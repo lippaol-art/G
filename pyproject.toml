@@ -17,7 +17,12 @@ data = [
     "databento>=0.34",       # Etap 1 — pobieranie danych historycznych
 ]
 validation = [
-    "arch>=6.3",             # test SPA Hansena (rozdz. 7.2)
+    # Gorna granica NIE jest kosmetyka: golden baseline utrwala wynik sciezki
+    # `arch.bootstrap.SPA`, a arch 9.0.0 (grudzien 2026) liczy ja inaczej niz
+    # 8.0.0 (szum_arch.p 0,248 -> 0,31). Bez przypiecia CI, ktore instaluje
+    # najnowsze wersje, robi sie czerwone bez zadnej zmiany w kodzie.
+    # Podniesienie granicy = swiadoma zmiana baseline'u (golden/ZMIANY.md).
+    "arch>=6.3,<9",          # test SPA Hansena (rozdz. 7.2)
     "scikit-learn>=1.4",     # silhouette dla ONC przy N_eff (rozdz. 6.5, A.3)
 ]
 live = [
