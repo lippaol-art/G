@@ -698,3 +698,27 @@ P2, P5 i P6 padają niezależnie od granicznego P1.
 
 **Wpływ na wnioski W001–W015: żaden.** Dodaje wniosek W016. **Licznik prób: 0.**
 D5 zamknięte.
+
+## v16 — normalizacja końców linii trzech plików CSV (CRLF → LF)
+
+```
+hash_danych   595a3ab7e31b6fda362521bd786c2f1fa8cc998abf3c74d3dd43ebe4f2f34c36
+           -> ad4ca0fbd5dda6374f2f294ec50cb6519b4bfd8aacb791b2b87b824d8f52129a
+hash_wynikow  6af727ceb287fe7582a38fecb4aab6854e6c55abb57b809e550f18b5c8b64f29   BEZ ZMIANY
+```
+
+**Zmienione klucze — sześć, wszystkie w `dane.csv`:** `bajtow` i `sha256` dla
+`earnings.csv`, `earnings_rodzaj.csv` i `macro_events.csv` (262, 262 i 322
+bajty mniej — po jednym znaku CR na wiersz) oraz pochodny `hash_danych`.
+
+**Powód:** te trzy pliki były zacommitowane z końcami CRLF, a `.gitattributes`
+(dodany później, `8fc8e4c`) wymusza LF. Rozjazd sprawiał, że git w każdym
+świeżym klonie pokazywał je jako zmienione — także na komputerze właściciela
+(`macro_events.csv` przy `git commit`) — a ich commit z dowolnego
+systemu zmieniłby `hash_danych` bez zmiany treści.
+
+**Treść identyczna.** Sprawdzone bajt po bajcie: wersja z HEAD po zdjęciu CR
+równa się nowej wersji we wszystkich trzech plikach. `hash_wynikow` bez zmiany
+oznacza, że żaden wynik się nie przesunął.
+
+**Wpływ na wnioski W001–W016: żaden.** Licznik prób: 0.

@@ -2,21 +2,21 @@
  "dane": {
   "csv": {
    "earnings.csv": {
-    "bajtow": 31643,
+    "bajtow": 31381,
     "naglowek": "symbol,cik,accession,okres,data_zlozenia,akceptacja_et,klasa,sesja_reakcji,znacznik_json,json_zgodny",
-    "sha256": "0bd0571255347d1220a7818bd4f740f64687a66e0df1e796163d49aa97582222",
+    "sha256": "01bdcdd06487a4724883fee43becd5c14385dd9007f58f3c5e171aafecdd95de",
     "wierszy": 261
    },
    "earnings_rodzaj.csv": {
-    "bajtow": 65988,
+    "bajtow": 65726,
     "naglowek": "symbol,cik,accession,okres,data_zlozenia,akceptacja_et,klasa,sesja_reakcji,znacznik_json,json_zgodny,rodzaj,naglowek",
-    "sha256": "08ec786e6332bec9dd947f5a2a5c1fec174e9504c105ae0a9c46cf62e178fee6",
+    "sha256": "1f0d3f1943735d9f8eeed8aa5307d0fb58bb3fe5937fa5d60c8e429b4bfa3ad1",
     "wierszy": 261
    },
    "macro_events.csv": {
-    "bajtow": 40653,
+    "bajtow": 40331,
     "naglowek": "event_type,scheduled_timestamp_et,scheduled_timestamp_utc,actual_date,source,session_date,has_second_stage,second_stage_timestamp_et,second_stage_timestamp_utc,bars_pre,bars_impulse,bars_outcome,bars_ok,reference_period,notes",
-    "sha256": "ad419db41e128a30d77e710ef2a2bf9348562dde16a598df7d97fd5560c130e4",
+    "sha256": "f64b395f01830dd2b2c004410f4dacea81a05923ba1b884605132541f8263a24",
     "wierszy": 321
    }
   },
@@ -345,7 +345,7 @@
    }
   }
  },
- "hash_danych": "595a3ab7e31b6fda362521bd786c2f1fa8cc998abf3c74d3dd43ebe4f2f34c36",
+ "hash_danych": "ad4ca0fbd5dda6374f2f294ec50cb6519b4bfd8aacb791b2b87b824d8f52129a",
  "hash_wynikow": "6af727ceb287fe7582a38fecb4aab6854e6c55abb57b809e550f18b5c8b64f29",
  "metryki": {
   "bramki": {
