@@ -55,7 +55,7 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 pip install cadquery trimesh numpy scipy pdfplumber pytest
 python SOURCES/fetch_sources.py --only rimmer_catalog   # katalog części (lokalnie, nie jest publikowany)
 python DATABASE/tools/build_all.py                       # katalog → BOM → CAD → baza → dokumentacja
-python -m pytest TESTS                                   # 38 testów (test przeglądarki wymaga Node.js + playwright)
+python -m pytest TESTS                                   # 39 testów (test przeglądarki wymaga Node.js + playwright)
 ```
 
 ## Zasady

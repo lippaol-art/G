@@ -108,8 +108,9 @@ def qa_status() -> str:
             f = by.get(code, Counter())
             out.append(f"| {s['no']} | {s['name_pl']} ({code}) | {sum(f.values())} | {f['yes']} | {f['needs_vin']} | "
                        f"{f['needs_engine_no']} | {f['option_unknown']} | {f['ambiguous_source']} |")
-        out += ["", "Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); 51 pozycji "
-                "powiązanych z modelem CAD silnika ma status **D**."]
+        n_geom = sum(1 for i in bom if i["qa_status"] != "E")
+        out += ["", "Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); "
+                f"pozycje powiązane z modelem CAD silnika (liczba: {n_geom}) mają status **D**."]
     else:
         out += ["", "Lista części całego pojazdu nie jest dostępna w tym checkoucie (wymaga lokalnego katalogu PDF)."]
     out.append("")

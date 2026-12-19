@@ -169,3 +169,18 @@ def test_step_files_reimport(manifest):
         assert abs(shape.Volume() - p["volume_mm3"]) <= max(1.0, 1e-4 * p["volume_mm3"]), key
         bb = shape.BoundingBox()
         assert np.allclose([bb.xlen, bb.ylen, bb.zlen], p["bbox_mm"], atol=0.05), key
+
+
+def test_every_3d_instance_links_to_bom_item_with_geometry_status(manifest):
+    """Każda pozycja BOM, do której odwołuje się instancja 3D, ma powiązanie z bryłą i status geometrii ≠ E."""
+    from conftest import load
+
+    bundle = load("GAME/data/twin_bundle.json")
+    eb = bundle["engine_bom"]
+    items = {it["id"]: it for it in (eb["items"] if isinstance(eb, dict) else eb)}
+    for inst in manifest["instances"]:
+        if not inst["bom_instance"]:
+            continue
+        it = items[inst["bom_instance"].split("#")[0]]
+        assert inst["part"] in (it.get("cad_parts") or []), inst["id"]
+        assert it["qa_status"] != "E", inst["id"]

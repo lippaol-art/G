@@ -94,6 +94,12 @@ def main():
     for key, p in manifest["parts"].items():
         if p.get("bom_id"):
             cad_by_bom[p["bom_id"]].append(key)
+    # instancje z innym numerem niż typ (np. wtryskiwacz 1 „with flylead”) – powiązanie przez bom_instance
+    for inst in manifest["instances"]:
+        if inst.get("bom_instance"):
+            bom_id = inst["bom_instance"].split("#")[0]
+            if inst["part"] not in cad_by_bom[bom_id]:
+                cad_by_bom[bom_id].append(inst["part"])
 
     def enrich(lst):
         """Status QA pozycji = najlepszy status powiązanego modelu CAD; krzyżowe odwołania wspólnych numerów."""

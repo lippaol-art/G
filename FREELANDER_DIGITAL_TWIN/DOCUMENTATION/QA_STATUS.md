@@ -91,8 +91,8 @@ Pozycji: **341**. Dopasowanie do egzemplarza:
 
 | Status QA | Pozycji |
 |---|---|
-| D | 51 |
-| E | 290 |
+| D | 52 |
+| E | 289 |
 
 ## Lista części całego pojazdu (lokalna – nie jest publikowana w repozytorium)
 
@@ -129,4 +129,4 @@ Pozycji: **2770** w 28 systemach. Pochodzi z katalogu Rimmer Bros (prawa autorsk
 | 27 | Elementy mocujące (FAST) | 643 | 624 | 0 | 4 | 12 | 3 |
 | 28 | Uszczelki, łożyska, tuleje i drobne elementy (SEAL) | 192 | 192 | 0 | 0 | 0 | 0 |
 
-Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); 51 pozycji powiązanych z modelem CAD silnika ma status **D**.
+Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 52) mają status **D**.

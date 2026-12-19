@@ -72,7 +72,7 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Baza SQLite (systemy, źródła, specyfikacja, BOM, numery, części CAD, zespoły, zależności, instancje, parametry) | `DATABASE/build/freelander.sqlite` (generowana) |
 | Przeglądarka/symulator 3D dla Windows | `START_WINDOWS.bat` → `GAME/` |
 | Symulacja kinematyki 720° (tłoki, prędkości, wznios zaworów) | `ENGINE/sim/` – status D (długość korbowodu i krzywki założone) |
-| Testy: 38 (dane, CAD, ponowny import STEP, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka) | `TESTS/` – wszystkie przechodzą |
+| Testy: 39 (dane, CAD, powiązania BOM ↔ 3D, ponowny import STEP, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka) | `TESTS/` – wszystkie przechodzą |
 
 ## 6. Czego brakuje (brak geometrii – status E)
 
