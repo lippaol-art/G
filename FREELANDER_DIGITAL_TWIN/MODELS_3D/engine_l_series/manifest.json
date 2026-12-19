@@ -1,0 +1,6770 @@
+{
+ "schema": "fl-twin/engine-manifest/1",
+ "engine": "L-Series 2.0 TCIE (20T2N)",
+ "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
+ "glb": "engine_l_series.glb",
+ "glb_sha256": "ee52220e411ff47f952f4deef5f2cef3bfbdd08b762ddc727169723848e20335",
+ "glb_root_node": "ENGINE_L_SERIES",
+ "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
+ "kinematics": {
+  "stroke_mm": 88.9,
+  "crank_radius_mm": 44.45,
+  "conrod_length_mm": 145.0,
+  "compression_height_mm": 46.0,
+  "deck_z_mm": 235.45,
+  "cam_axis_z_mm": 380.15,
+  "head_z0_mm": 236.64999999999998,
+  "valve_lift_mm": 9.0,
+  "crank_pin_phase_deg": [
+   0,
+   180,
+   180,
+   0
+  ],
+  "firing_order": [
+   1,
+   3,
+   4,
+   2
+  ],
+  "inlet_peak_deg": -250,
+  "exhaust_peak_deg": 250,
+  "event_duration_deg": 240,
+  "cylinder_x_mm": [
+   -139.5,
+   -46.5,
+   46.5,
+   139.5
+  ],
+  "valve_x_offset_mm": 15.0,
+  "cam_base_r_mm": 17.5,
+  "cam_nose_r_mm": 9.0,
+  "event_duration_geom_deg": 243.76,
+  "lift_law": "popychacz płaski: h = max(0, (r_b + h_max − r_n)·cos((θ − θ_szczyt)/2) − (r_b − r_n))",
+  "pump_axis_mm": [
+   244.0,
+   155.0,
+   140.45
+  ],
+  "status": "D (geometria) / B (skok) / C (fazy, kolejność zapłonu)"
+ },
+ "parts": {
+  "cyl_block": {
+   "key": "cyl_block",
+   "name_pl": "Blok cylindrów",
+   "name_en": "Cylinder block",
+   "function_pl": "Korpus silnika: cylindry, gniazda łożysk głównych, kanały olejowe i chłodzące; przenosi siły spalania; baza montażowa.",
+   "function_status": "C",
+   "part_no": "LCF104180",
+   "bom_id": "FL-ENG-6B84F",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "C",
+   "material_source": "Wikipedia: Rover L-series engine (infobox: Block = cast iron)",
+   "qa_status": "D",
+   "qa_reason": "Średnica cylindrów 84,5 mm (B); rozstaw, gabaryty, przegrody i kanały – założenia (D).",
+   "params": [
+    "bore",
+    "bore_spacing",
+    "block_width",
+    "block_skirt_z",
+    "main_journals"
+   ],
+   "bbox_mm": [
+    448.0,
+    190.0,
+    305.45
+   ],
+   "volume_mm3": 14604785.4,
+   "step": "step/cyl_block.step",
+   "triangles": 4116
+  },
+  "main_cap": {
+   "key": "main_cap",
+   "name_pl": "Pokrywa łożyska głównego",
+   "name_en": "Main bearing cap",
+   "function_pl": "Zamyka od dołu gniazdo łożyska głównego i wraz z blokiem ustala położenie wału korbowego.",
+   "function_status": "C",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "system": "ENG",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Liczba i kształt pokryw – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – układ niepotwierdzony.",
+   "params": [
+    "main_journals",
+    "main_journal_d"
+   ],
+   "bbox_mm": [
+    24.0,
+    120.0,
+    40.0
+   ],
+   "volume_mm3": 77077.2,
+   "step": "step/main_cap.step",
+   "triangles": 120
+  },
+  "main_shell": {
+   "key": "main_shell",
+   "name_pl": "Panewka łożyska głównego (połówka)",
+   "name_en": "Main bearing shell (half)",
+   "function_pl": "Wymienna panewka ślizgowa łożyska głównego – smarowana olejem powierzchnia nośna czopa.",
+   "function_status": "C",
+   "part_no": "LEB101060L",
+   "bom_id": "FL-ENG-57051",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "bearing",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Kompletny zestaw panewek LEB101060L (B); wymiary panewek – założenia (D).",
+   "params": [
+    "main_journal_d",
+    "bearing_shell_t",
+    "journal_w"
+   ],
+   "bbox_mm": [
+    20.0,
+    63.6,
+    31.8
+   ],
+   "volume_mm3": 3494.7,
+   "step": "step/main_shell.step",
+   "triangles": 212
+  },
+  "crankshaft": {
+   "key": "crankshaft",
+   "name_pl": "Wał korbowy",
+   "name_en": "Crankshaft",
+   "function_pl": "Zamienia ruch posuwisto-zwrotny tłoków na obrotowy; przeciwciężary równoważą siły bezwładności.",
+   "function_status": "C",
+   "part_no": "LEF101290L",
+   "bom_id": "FL-ENG-43E7D",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Skok 88,9 mm → promień wykorbienia 44,45 mm (B); fazy czopów z kolejności zapłonu (C); średnice/szerokości czopów i przeciwwagi – założenia (D).",
+   "params": [
+    "stroke",
+    "crank_pin_phase_deg",
+    "main_journal_d",
+    "crankpin_d",
+    "journal_w"
+   ],
+   "bbox_mm": [
+    560.0,
+    144.9,
+    154.9
+   ],
+   "volume_mm3": 2486293.9,
+   "step": "step/crankshaft.step",
+   "triangles": 4140
+  },
+  "flywheel": {
+   "key": "flywheel",
+   "name_pl": "Koło zamachowe z wieńcem",
+   "name_en": "Flywheel & ring gear",
+   "function_pl": "Magazynuje energię i wygładza obroty; wieniec współpracuje z rozrusznikiem, powierzchnia cierna – ze sprzęgłem.",
+   "function_status": "C",
+   "part_no": "ERR6745L",
+   "bom_id": "FL-ENG-527FD",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR6745L (B); średnica i grubość – założenia (D).",
+   "params": [
+    "flywheel_d",
+    "flywheel_t"
+   ],
+   "bbox_mm": [
+    32.0,
+    292.0,
+    292.0
+   ],
+   "volume_mm3": 1719029.2,
+   "step": "step/flywheel.step",
+   "triangles": 1224
+  },
+  "piston": {
+   "key": "piston",
+   "name_pl": "Tłok (z komorą spalania)",
+   "name_en": "Piston",
+   "function_pl": "Przenosi ciśnienie gazów na korbowód; komora spalania w denku tłoka (wtrysk bezpośredni – wersja „Di”).",
+   "function_status": "C",
+   "part_no": "LFL104750L",
+   "bom_id": "FL-ENG-55B9F",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Średnica nominalna = otwór 84,5 mm − luz (B/D); wysokości, komora, rowki – założenia (D).",
+   "params": [
+    "bore",
+    "piston_clearance",
+    "piston_compression_h",
+    "piston_total_h",
+    "piston_bowl_d"
+   ],
+   "bbox_mm": [
+    84.4,
+    84.4,
+    72.0
+   ],
+   "volume_mm3": 139893.0,
+   "step": "step/piston.step",
+   "triangles": 2404
+  },
+  "piston_ring_1": {
+   "key": "piston_ring_1",
+   "name_pl": "Pierścień tłokowy 1",
+   "name_en": "Piston ring 1",
+   "function_pl": "Pierścień uszczelniający (kompresyjny): szczelność komory spalania, odprowadzanie ciepła do gładzi.",
+   "function_status": "C",
+   "part_no": "LFP101751L",
+   "bom_id": "FL-ENG-3FF78",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Zestaw pierścieni LFP101751L (B); liczba (C) i przekroje (D).",
+   "params": [
+    "bore",
+    "ring_count",
+    "ring_widths"
+   ],
+   "bbox_mm": [
+    84.5,
+    84.5,
+    2.5
+   ],
+   "volume_mm3": 2104.6,
+   "step": "step/piston_ring_1.step",
+   "triangles": 408
+  },
+  "piston_ring_2": {
+   "key": "piston_ring_2",
+   "name_pl": "Pierścień tłokowy 2",
+   "name_en": "Piston ring 2",
+   "function_pl": "Drugi pierścień: wspomaga uszczelnienie i zgarnia nadmiar oleju (typowy układ 3 pierścieni – C).",
+   "function_status": "C",
+   "part_no": "LFP101751L",
+   "bom_id": "FL-ENG-3FF78",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Zestaw pierścieni LFP101751L (B); liczba (C) i przekroje (D).",
+   "params": [
+    "bore",
+    "ring_count",
+    "ring_widths"
+   ],
+   "bbox_mm": [
+    84.5,
+    84.5,
+    2.0
+   ],
+   "volume_mm3": 1683.6,
+   "step": "step/piston_ring_2.step",
+   "triangles": 408
+  },
+  "piston_ring_3": {
+   "key": "piston_ring_3",
+   "name_pl": "Pierścień tłokowy 3",
+   "name_en": "Piston ring 3",
+   "function_pl": "Pierścień zgarniający olej: reguluje grubość filmu olejowego na gładzi cylindra.",
+   "function_status": "C",
+   "part_no": "LFP101751L",
+   "bom_id": "FL-ENG-3FF78",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Zestaw pierścieni LFP101751L (B); liczba (C) i przekroje (D).",
+   "params": [
+    "bore",
+    "ring_count",
+    "ring_widths"
+   ],
+   "bbox_mm": [
+    84.5,
+    84.5,
+    3.0
+   ],
+   "volume_mm3": 2525.5,
+   "step": "step/piston_ring_3.step",
+   "triangles": 408
+  },
+  "gudgeon_pin": {
+   "key": "gudgeon_pin",
+   "name_pl": "Sworzeń tłokowy",
+   "name_en": "Gudgeon pin",
+   "function_pl": "Przegubowo łączy tłok z główką korbowodu.",
+   "function_status": "C",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "system": "ENG",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Brak osobnego numeru w katalogu (prawdopodobnie w zestawie tłoka – niepotwierdzone); wymiary D.",
+   "params": [
+    "pin_d",
+    "pin_l"
+   ],
+   "bbox_mm": [
+    70.0,
+    28.0,
+    28.0
+   ],
+   "volume_mm3": 29028.3,
+   "step": "step/gudgeon_pin.step",
+   "triangles": 408
+  },
+  "pin_circlip": {
+   "key": "pin_circlip",
+   "name_pl": "Pierścień osadczy sworznia",
+   "name_en": "Gudgeon pin circlip",
+   "function_pl": "Zabezpiecza sworzeń tłokowy przed przesunięciem osiowym.",
+   "function_status": "C",
+   "part_no": "LFN10006L",
+   "bom_id": "FL-FAST-18FA2",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 szt. (B); wymiary D.",
+   "params": [
+    "pin_d"
+   ],
+   "bbox_mm": [
+    1.5,
+    32.0,
+    32.0
+   ],
+   "volume_mm3": 410.0,
+   "step": "step/pin_circlip.step",
+   "triangles": 408
+  },
+  "conrod": {
+   "key": "conrod",
+   "name_pl": "Korbowód",
+   "name_en": "Connecting rod",
+   "function_pl": "Łączy tłok z wałem korbowym; przenosi siły gazowe i bezwładności.",
+   "function_status": "C",
+   "part_no": "ERR6953",
+   "bom_id": "FL-ENG-7191C",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); długość 145 mm i przekroje – założenia (D).",
+   "params": [
+    "conrod_length",
+    "crankpin_d",
+    "pin_d"
+   ],
+   "bbox_mm": [
+    22.0,
+    75.6,
+    167.0
+   ],
+   "volume_mm3": 71580.3,
+   "step": "step/conrod.step",
+   "triangles": 648
+  },
+  "conrod_cap": {
+   "key": "conrod_cap",
+   "name_pl": "Pokrywa stopy korbowodu",
+   "name_en": "Con rod cap",
+   "function_pl": "Zamyka stopę korbowodu na czopie korbowym.",
+   "function_status": "C",
+   "part_no": "ERR6953",
+   "bom_id": "FL-ENG-7191C",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Część zespołu korbowodu ERR6953; wymiary D.",
+   "params": [
+    "crankpin_d"
+   ],
+   "bbox_mm": [
+    22.0,
+    75.6,
+    37.8
+   ],
+   "volume_mm3": 24556.6,
+   "step": "step/conrod_cap.step",
+   "triangles": 212
+  },
+  "small_end_bush": {
+   "key": "small_end_bush",
+   "name_pl": "Tulejka główki korbowodu",
+   "name_en": "Small end bush",
+   "function_pl": "Łożysko ślizgowe sworznia tłokowego w główce korbowodu.",
+   "function_status": "C",
+   "part_no": "ERR6978",
+   "bom_id": "FL-SEAL-0CDBA",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "bearing",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); wymiary D.",
+   "params": [
+    "pin_d"
+   ],
+   "bbox_mm": [
+    22.0,
+    32.0,
+    32.0
+   ],
+   "volume_mm3": 4146.9,
+   "step": "step/small_end_bush.step",
+   "triangles": 408
+  },
+  "bigend_shell": {
+   "key": "bigend_shell",
+   "name_pl": "Panewka korbowodowa (połówka)",
+   "name_en": "Big end bearing (half)",
+   "function_pl": "Wymienna panewka ślizgowa czopa korbowego.",
+   "function_status": "C",
+   "part_no": "ERR6376",
+   "bom_id": "FL-ENG-8F811",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "bearing",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [
+    "crankpin_d",
+    "bearing_shell_t"
+   ],
+   "bbox_mm": [
+    20.0,
+    53.6,
+    26.8
+   ],
+   "volume_mm3": 2929.2,
+   "step": "step/bigend_shell.step",
+   "triangles": 212
+  },
+  "rod_bolt": {
+   "key": "rod_bolt",
+   "name_pl": "Śruba korbowodu",
+   "name_en": "Con rod bolt",
+   "function_pl": "Śruba pokrywy stopy korbowodu – napięcie wstępne zapewnia docisk pokrywy.",
+   "function_status": "C",
+   "part_no": "ERR6954L",
+   "bom_id": "FL-FAST-EEC7D",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); gwint i długość nieznane (D).",
+   "params": [],
+   "bbox_mm": [
+    15.0,
+    12.99,
+    58.0
+   ],
+   "volume_mm3": 4184.9,
+   "step": "step/rod_bolt.step",
+   "triangles": 224
+  },
+  "rod_nut": {
+   "key": "rod_nut",
+   "name_pl": "Nakrętka korbowodu",
+   "name_en": "Con rod nut",
+   "function_pl": "Nakrętka śruby korbowodu.",
+   "function_status": "C",
+   "part_no": "CAM6263L",
+   "bom_id": "FL-FAST-221E4",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    15.5,
+    13.42,
+    9.0
+   ],
+   "volume_mm3": 831.9,
+   "step": "step/rod_nut.step",
+   "triangles": 228
+  },
+  "head_gasket": {
+   "key": "head_gasket",
+   "name_pl": "Uszczelka pod głowicę",
+   "name_en": "Cylinder head gasket",
+   "function_pl": "Uszczelnia głowicę z blokiem (komory spalania, kanały oleju i cieczy). Katalog: 3 grubości rozróżniane otworami; kryterium doboru – do potwierdzenia w instrukcji serwisowej.",
+   "function_status": "C",
+   "part_no": "LVB100920",
+   "bom_id": "FL-ENG-818C9",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "composite",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Katalog: 3 grubości 1,05/1,20/1,35 mm (B) – dobór wg wystawania tłoków; przyjęto 1,20 mm (D).",
+   "params": [
+    "head_gasket_t",
+    "head_gasket_options"
+   ],
+   "bbox_mm": [
+    444.0,
+    184.0,
+    1.2
+   ],
+   "volume_mm3": 68470.6,
+   "step": "step/head_gasket.step",
+   "triangles": 2924
+  },
+  "cyl_head": {
+   "key": "cyl_head",
+   "name_pl": "Głowica cylindrów (z nośnikiem wałka)",
+   "name_en": "Cylinder head",
+   "function_pl": "Zamyka cylindry od góry: kanały dolotowe/wydechowe, gniazda i prowadnice zaworów, wtryskiwacze, świece żarowe, łoża wałka.",
+   "function_status": "C",
+   "part_no": "LDF107830L",
+   "bom_id": "FL-ENG-DB018",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "C",
+   "material_source": "Wikipedia: Rover L-series engine (infobox: Head = aluminium alloy)",
+   "qa_status": "D",
+   "qa_reason": "Numer LDF107830L (B); bryła, kanały i wysokość – założenia (D).",
+   "params": [
+    "head_h",
+    "valve_len",
+    "tappet_h",
+    "cam_base_r"
+   ],
+   "bbox_mm": [
+    448.0,
+    184.0,
+    165.0
+   ],
+   "volume_mm3": 11417137.5,
+   "step": "step/cyl_head.step",
+   "triangles": 5148
+  },
+  "head_bolt": {
+   "key": "head_bolt",
+   "name_pl": "Śruba głowicy",
+   "name_en": "Cylinder head bolt",
+   "function_pl": "Dociska głowicę do bloku przez uszczelkę (10 szt. wg katalogu).",
+   "function_status": "C",
+   "part_no": "LDG100040L",
+   "bom_id": "FL-FAST-196AB",
+   "bom_qty": "10",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 10 (B); średnica, długość i rozmieszczenie – założenia (D).",
+   "params": [
+    "head_bolts",
+    "head_bolt_d",
+    "head_bolt_l"
+   ],
+   "bbox_mm": [
+    24.2,
+    24.2,
+    179.0
+   ],
+   "volume_mm3": 19599.3,
+   "step": "step/head_bolt.step",
+   "triangles": 632
+  },
+  "camshaft": {
+   "key": "camshaft",
+   "name_pl": "Wałek rozrządu",
+   "name_en": "Camshaft",
+   "function_pl": "Krzywki sterują zaworami w kolejności pracy cylindrów; 1/2 prędkości wału; tylny koniec napędza pasek pompy wtryskowej.",
+   "function_status": "C",
+   "part_no": "LGC105230L",
+   "bom_id": "FL-ENG-A272F",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LGC105230L (B); 8 krzywek (B); profile, fazy i czopy – założenia (D).",
+   "params": [
+    "cam_base_r",
+    "valve_lift",
+    "inlet_peak_deg",
+    "exhaust_peak_deg",
+    "firing_order"
+   ],
+   "bbox_mm": [
+    543.0,
+    46.67,
+    46.67
+   ],
+   "volume_mm3": 398845.7,
+   "step": "step/camshaft.step",
+   "triangles": 5984
+  },
+  "tappet": {
+   "key": "tappet",
+   "name_pl": "Popychacz hydrauliczny",
+   "name_en": "Hydraulic tappet",
+   "function_pl": "Przenosi ruch krzywki na zawór; element hydrauliczny kasuje luz zaworowy.",
+   "function_status": "C",
+   "part_no": "LGR100340L",
+   "bom_id": "FL-ENG-6F952",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [
+    "tappet_d",
+    "tappet_h"
+   ],
+   "bbox_mm": [
+    33.0,
+    33.0,
+    26.0
+   ],
+   "volume_mm3": 7045.8,
+   "step": "step/tappet.step",
+   "triangles": 404
+  },
+  "valve_inlet": {
+   "key": "valve_inlet",
+   "name_pl": "Zawór dolotowy",
+   "name_en": "Inlet valve",
+   "function_pl": "Otwiera i zamyka dopływ powietrza do cylindra.",
+   "function_status": "C",
+   "part_no": "LGH100990L",
+   "bom_id": "FL-ENG-71C08",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); wymiary D.",
+   "params": [
+    "inlet_valve_d",
+    "valve_len"
+   ],
+   "bbox_mm": [
+    36.0,
+    36.0,
+    100.0
+   ],
+   "volume_mm3": 9290.0,
+   "step": "step/valve_inlet.step",
+   "triangles": 508
+  },
+  "valve_exhaust": {
+   "key": "valve_exhaust",
+   "name_pl": "Zawór wydechowy",
+   "name_en": "Exhaust valve",
+   "function_pl": "Otwiera i zamyka wylot spalin z cylindra; pracuje w najwyższej temperaturze.",
+   "function_status": "C",
+   "part_no": "LGH100980L",
+   "bom_id": "FL-ENG-333F6",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); wymiary D.",
+   "params": [
+    "exhaust_valve_d",
+    "valve_len"
+   ],
+   "bbox_mm": [
+    32.0,
+    32.0,
+    100.0
+   ],
+   "volume_mm3": 8056.9,
+   "step": "step/valve_exhaust.step",
+   "triangles": 508
+  },
+  "valve_spring": {
+   "key": "valve_spring",
+   "name_pl": "Sprężyna zaworu",
+   "name_en": "Valve spring",
+   "function_pl": "Zamyka zawór i utrzymuje kontakt popychacza z krzywką.",
+   "function_status": "C",
+   "part_no": "LGL100430L",
+   "bom_id": "FL-ENG-AB0B0",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [
+    "spring_od",
+    "spring_wire"
+   ],
+   "bbox_mm": [
+    30.0,
+    30.0,
+    42.0
+   ],
+   "volume_mm3": 5065.2,
+   "step": "step/valve_spring.step",
+   "triangles": 29472
+  },
+  "spring_cap": {
+   "key": "spring_cap",
+   "name_pl": "Talerzyk sprężyny",
+   "name_en": "Valve spring cap",
+   "function_pl": "Talerzyk przenoszący siłę sprężyny na trzonek zaworu przez kliny.",
+   "function_status": "C",
+   "part_no": "LJC100130L",
+   "bom_id": "FL-ENG-848D1",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    32.0,
+    32.0,
+    8.0
+   ],
+   "volume_mm3": 2789.7,
+   "step": "step/spring_cap.step",
+   "triangles": 612
+  },
+  "valve_collet": {
+   "key": "valve_collet",
+   "name_pl": "Klin zaworu (połówka)",
+   "name_en": "Valve collet (half)",
+   "function_pl": "Klin (połówka) mocujący talerzyk sprężyny na trzonku zaworu.",
+   "function_status": "C",
+   "part_no": "WAM2578L",
+   "bom_id": "FL-ENG-4777C",
+   "bom_qty": "16",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 16 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    5.0,
+    10.0,
+    8.0
+   ],
+   "volume_mm3": 160.2,
+   "step": "step/valve_collet.step",
+   "triangles": 212
+  },
+  "valve_guide": {
+   "key": "valve_guide",
+   "name_pl": "Prowadnica zaworu",
+   "name_en": "Valve guide",
+   "function_pl": "Prowadzi trzonek zaworu współosiowo z gniazdem i odprowadza ciepło.",
+   "function_status": "C",
+   "part_no": "LGJ100510L",
+   "bom_id": "FL-ENG-D3663",
+   "bom_qty": "8",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 8 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    13.0,
+    13.0,
+    45.0
+   ],
+   "volume_mm3": 4241.2,
+   "step": "step/valve_guide.step",
+   "triangles": 408
+  },
+  "seat_insert_in": {
+   "key": "seat_insert_in",
+   "name_pl": "Gniazdo zaworu dolotowego",
+   "name_en": "Valve seat insert, inlet",
+   "function_pl": "Wstawione gniazdo zaworu dolotowego – przylgnia odporna na zużycie.",
+   "function_status": "C",
+   "part_no": "LGK101070L",
+   "bom_id": "FL-ENG-5DD40",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    40.0,
+    40.0,
+    7.0
+   ],
+   "volume_mm3": 3848.5,
+   "step": "step/seat_insert_in.step",
+   "triangles": 408
+  },
+  "seat_insert_ex": {
+   "key": "seat_insert_ex",
+   "name_pl": "Gniazdo zaworu wydechowego",
+   "name_en": "Valve seat insert, exhaust",
+   "function_pl": "Wstawione gniazdo zaworu wydechowego – przylgnia odporna na zużycie i temperaturę.",
+   "function_status": "C",
+   "part_no": "LGK101080L",
+   "bom_id": "FL-ENG-905E4",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); wymiary D.",
+   "params": [],
+   "bbox_mm": [
+    36.0,
+    36.0,
+    7.0
+   ],
+   "volume_mm3": 3408.6,
+   "step": "step/seat_insert_ex.step",
+   "triangles": 408
+  },
+  "cam_cover": {
+   "key": "cam_cover",
+   "name_pl": "Pokrywa wałka rozrządu",
+   "name_en": "Camshaft cover",
+   "function_pl": "Zamyka od góry komorę wałka rozrządu i popychaczy; utrzymuje olej wewnątrz głowicy.",
+   "function_status": "C",
+   "part_no": "LDR102190L",
+   "bom_id": "FL-ENG-E15F1",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LDR102190L (B); kształt – założenie (D); materiał – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    438.0,
+    170.0,
+    44.0
+   ],
+   "volume_mm3": 520292.0,
+   "step": "step/cam_cover.step",
+   "triangles": 540
+  },
+  "engine_cover": {
+   "key": "engine_cover",
+   "name_pl": "Osłona silnika (wygłuszająca)",
+   "name_en": "Engine cover, sound deadening",
+   "function_pl": "Górna osłona silnika (akustyczna/estetyczna).",
+   "function_status": "C",
+   "part_no": "ERR5558",
+   "bom_id": "FL-ENG-47B0D",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "plastic",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR5558 (B); kształt – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    458.0,
+    220.0,
+    28.0
+   ],
+   "volume_mm3": 471502.7,
+   "step": "step/engine_cover.step",
+   "triangles": 164
+  },
+  "crank_gear": {
+   "key": "crank_gear",
+   "name_pl": "Koło zębate wału (rozrząd przedni)",
+   "name_en": "Crankshaft gear, front timing belt",
+   "function_pl": "Koło zębate paska rozrządu na wale korbowym.",
+   "function_status": "C",
+   "part_no": "LHH100670",
+   "bom_id": "FL-ENG-59C97",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LHH100670 (B); średnica – założenie (D).",
+   "params": [
+    "crank_gear_d"
+   ],
+   "bbox_mm": [
+    28.0,
+    62.0,
+    62.0
+   ],
+   "volume_mm3": 47249.6,
+   "step": "step/crank_gear.step",
+   "triangles": 816
+  },
+  "cam_gear": {
+   "key": "cam_gear",
+   "name_pl": "Koło zębate wałka rozrządu (przednie)",
+   "name_en": "Camshaft gear, front timing belt",
+   "function_pl": "Koło zębate wałka rozrządu – przełożenie 2:1 względem wału korbowego.",
+   "function_status": "C",
+   "part_no": "LHB101610",
+   "bom_id": "FL-ENG-A536B",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LHB101610 (B); przełożenie 2:1 (B); średnica – założenie (D).",
+   "params": [
+    "crank_gear_d",
+    "cam_gear_ratio"
+   ],
+   "bbox_mm": [
+    28.0,
+    116.0,
+    116.0
+   ],
+   "volume_mm3": 247268.5,
+   "step": "step/cam_gear.step",
+   "triangles": 816
+  },
+  "tensioner": {
+   "key": "tensioner",
+   "name_pl": "Napinacz paska rozrządu (przód)",
+   "name_en": "Tensioner, front timing belt",
+   "function_pl": "Utrzymuje napięcie przedniego paska rozrządu.",
+   "function_status": "C",
+   "part_no": "LHP100840",
+   "bom_id": "FL-ENG-20E57",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LHP100840 (B); położenie i średnica – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    26.0,
+    68.0,
+    68.0
+   ],
+   "volume_mm3": 71502.6,
+   "step": "step/tensioner.step",
+   "triangles": 816
+  },
+  "idler": {
+   "key": "idler",
+   "name_pl": "Rolka prowadząca paska rozrządu",
+   "name_en": "Idler, front timing belt",
+   "function_pl": "Prowadzi pasek rozrządu i zwiększa kąt opasania kół.",
+   "function_status": "C",
+   "part_no": "LHV100160",
+   "bom_id": "FL-ENG-1DAA2",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LHV100160 (B); położenie i średnica – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    26.0,
+    64.0,
+    64.0
+   ],
+   "volume_mm3": 61826.5,
+   "step": "step/idler.step",
+   "triangles": 816
+  },
+  "timing_belt_front": {
+   "key": "timing_belt_front",
+   "name_pl": "Pasek rozrządu przedni",
+   "name_en": "Front timing belt",
+   "function_pl": "Synchronizuje wałek rozrządu z wałem korbowym; 114 lub 112 zębów zależnie od numeru silnika (katalog).",
+   "function_status": "C",
+   "part_no": "LHN100760",
+   "bom_id": "FL-ENG-7D2D8",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numery i punkt zmiany (B): 114 zębów LHN100610 do nr silnika 17N000186, 112 zębów LHN100760 od 17N000187. Model: wariant od 17N000187 – ZAŁOŻENIE (D) przyjęte dla spójności z 4 świecami żarowymi (ten sam punkt zmiany); rozstrzygnie numer silnika właściciela. Kształt = obwiednia kół (D).",
+   "params": [],
+   "bbox_mm": [
+    25.0,
+    160.0,
+    469.15
+   ],
+   "volume_mm3": 104153.3,
+   "step": "step/timing_belt_front.step",
+   "triangles": 608
+  },
+  "crank_damper": {
+   "key": "crank_damper",
+   "name_pl": "Koło pasowe z tłumikiem drgań",
+   "name_en": "Crankshaft pulley & damper",
+   "function_pl": "Koło pasowe napędu osprzętu z tłumikiem drgań skrętnych wału.",
+   "function_status": "C",
+   "part_no": "LHG100740",
+   "bom_id": "FL-ENG-C5F3A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LHG100740 (B); wymiary – założenia (D).",
+   "params": [
+    "damper_d"
+   ],
+   "bbox_mm": [
+    30.0,
+    150.0,
+    150.0
+   ],
+   "volume_mm3": 294247.9,
+   "step": "step/crank_damper.step",
+   "triangles": 2856
+  },
+  "timing_cover_upper": {
+   "key": "timing_cover_upper",
+   "name_pl": "Osłona rozrządu zewn. górna",
+   "name_en": "Front timing cover, outer upper",
+   "function_pl": "Osłania górną część napędu rozrządu.",
+   "function_status": "C",
+   "part_no": "LJR104550L",
+   "bom_id": "FL-ENG-3B990",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "plastic",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LJR104550L (B); kształt – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    38.0,
+    170.0,
+    260.0
+   ],
+   "volume_mm3": 291584.0,
+   "step": "step/timing_cover_upper.step",
+   "triangles": 28
+  },
+  "timing_cover_lower": {
+   "key": "timing_cover_lower",
+   "name_pl": "Osłona rozrządu zewn. dolna",
+   "name_en": "Front timing cover, outer lower",
+   "function_pl": "Osłania dolną część napędu rozrządu.",
+   "function_status": "C",
+   "part_no": "ERR6147L",
+   "bom_id": "FL-ENG-13789",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "plastic",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR6147L (B); kształt – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    38.0,
+    170.0,
+    240.0
+   ],
+   "volume_mm3": 272544.0,
+   "step": "step/timing_cover_lower.step",
+   "triangles": 28
+  },
+  "cam_gear_rear": {
+   "key": "cam_gear_rear",
+   "name_pl": "Koło wałka rozrządu (pasek tylny)",
+   "name_en": "Camshaft gear, rear timing belt",
+   "function_pl": "Koło na tylnym końcu wałka rozrządu – napęd tylnego paska (pompa wtryskowa).",
+   "function_status": "C",
+   "part_no": "LXX100010L",
+   "bom_id": "FL-ENG-FD704",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LXX100010L (B); średnica – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    22.0,
+    89.0,
+    89.0
+   ],
+   "volume_mm3": 105958.1,
+   "step": "step/cam_gear_rear.step",
+   "triangles": 816
+  },
+  "pump_gear": {
+   "key": "pump_gear",
+   "name_pl": "Koło pompy wtryskowej",
+   "name_en": "Injection pump gear",
+   "function_pl": "Koło zębate wałka pompy wtryskowej.",
+   "function_status": "C",
+   "part_no": "MVE100100",
+   "bom_id": "FL-ENG-5666D",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer MVE100100 (B); pompa obraca się z prędkością wałka rozrządu (B dla R4 z pompą rozdzielaczową); średnica D.",
+   "params": [],
+   "bbox_mm": [
+    22.0,
+    89.0,
+    89.0
+   ],
+   "volume_mm3": 110727.0,
+   "step": "step/pump_gear.step",
+   "triangles": 816
+  },
+  "timing_belt_rear": {
+   "key": "timing_belt_rear",
+   "name_pl": "Pasek rozrządu tylny (napęd pompy)",
+   "name_en": "Rear timing belt",
+   "function_pl": "Napędza pompę wtryskową od tylnego końca wałka rozrządu.",
+   "function_status": "C",
+   "part_no": "MVF100040",
+   "bom_id": "FL-ENG-A58BD",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer MVF100040 (B); kształt = obwiednia kół (D).",
+   "params": [],
+   "bbox_mm": [
+    20.0,
+    244.0,
+    328.7
+   ],
+   "volume_mm3": 66976.5,
+   "step": "step/timing_belt_rear.step",
+   "triangles": 592
+  },
+  "injection_pump": {
+   "key": "injection_pump",
+   "name_pl": "Pompa wtryskowa (obwiednia)",
+   "name_en": "Fuel injection pump (envelope)",
+   "function_pl": "Pompa rozdzielaczowa sterowana elektronicznie (Bosch VP37 – C): wytwarza ciśnienie i dawkuje paliwo do wtryskiwaczy.",
+   "function_status": "C",
+   "part_no": "ERR5634E",
+   "bom_id": "FL-FUEL-33FAA",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 2
+   },
+   "system": "FUEL",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer wymiany ERR5634E (B); typ Bosch VP37 (C, specs.json:eng.injection_pump); bryła = obwiednia (D).",
+   "params": [],
+   "bbox_mm": [
+    180.0,
+    100.0,
+    120.0
+   ],
+   "volume_mm3": 2127002.9,
+   "step": "step/injection_pump.step",
+   "triangles": 1716
+  },
+  "injector": {
+   "key": "injector",
+   "name_pl": "Wtryskiwacz",
+   "name_en": "Fuel injector",
+   "function_pl": "Rozpyla paliwo w komorze spalania. Nr 1 (MSC100610) ma przewód (flylead) – w układach VP37 typowo czujnik ruchu iglicy (interpretacja, niepotwierdzona).",
+   "function_status": "C",
+   "part_no": "MSC100620",
+   "bom_id": "FL-FUEL-A0847",
+   "bom_qty": "3",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "system": "FUEL",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "MSC100620 ×3 (bez przewodu) + MSC100610 ×1 (z przewodem – „with flylead”) (B); położenie i kształt – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    17.0,
+    17.0,
+    110.0
+   ],
+   "volume_mm3": 20059.1,
+   "step": "step/injector.step",
+   "triangles": 608
+  },
+  "glow_plug": {
+   "key": "glow_plug",
+   "name_pl": "Świeca żarowa",
+   "name_en": "Glow plug",
+   "function_pl": "Podgrzewa komorę spalania przy zimnym rozruchu; 3 lub 4 świece zależnie od numeru silnika (katalog).",
+   "function_status": "C",
+   "part_no": "NCC100050L",
+   "bom_id": "FL-ENG-9E9DB",
+   "bom_qty": "3/4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer NCC100050L, 3 lub 4 szt. zależnie od nr silnika (B); model: 4 szt. = wariant od 17N000187 – ZAŁOŻENIE (D), spójne z paskiem LHN100760; położenie i kształt – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    14.0,
+    12.12,
+    70.0
+   ],
+   "volume_mm3": 3932.3,
+   "step": "step/glow_plug.step",
+   "triangles": 632
+  },
+  "oil_sump": {
+   "key": "oil_sump",
+   "name_pl": "Miska olejowa",
+   "name_en": "Oil sump",
+   "function_pl": "Zbiornik oleju; zamyka skrzynię korbową od dołu.",
+   "function_status": "C",
+   "part_no": "LSB102490",
+   "bom_id": "FL-LUB-CF0B1",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "system": "LUB",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LSB102490 (B); kształt i głębokość – założenia (D).",
+   "params": [
+    "sump_depth"
+   ],
+   "bbox_mm": [
+    448.0,
+    190.0,
+    150.0
+   ],
+   "volume_mm3": 1105792.0,
+   "step": "step/oil_sump.step",
+   "triangles": 44
+  },
+  "oil_strainer": {
+   "key": "oil_strainer",
+   "name_pl": "Smok olejowy z rurą",
+   "name_en": "Oil strainer and pick-up pipe",
+   "function_pl": "Wstępnie filtruje olej zasysany przez pompę oleju.",
+   "function_status": "C",
+   "part_no": "ERR6229",
+   "bom_id": "FL-LUB-E6C32",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "system": "LUB",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR6229 (B); kształt – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    90.0,
+    90.0,
+    122.0
+   ],
+   "volume_mm3": 118155.3,
+   "step": "step/oil_strainer.step",
+   "triangles": 404
+  },
+  "oil_pump": {
+   "key": "oil_pump",
+   "name_pl": "Pompa oleju (obwiednia)",
+   "name_en": "Oil pump (envelope)",
+   "function_pl": "Wytwarza ciśnienie oleju w układzie smarowania.",
+   "function_status": "C",
+   "part_no": "LPF101200",
+   "bom_id": "FL-LUB-5EB39",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "system": "LUB",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LPF101200 (B); położenie i bryła – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    40.0,
+    150.0,
+    150.0
+   ],
+   "volume_mm3": 889782.4,
+   "step": "step/oil_pump.step",
+   "triangles": 1716
+  },
+  "oil_filter": {
+   "key": "oil_filter",
+   "name_pl": "Filtr oleju",
+   "name_en": "Oil filter",
+   "function_pl": "Oczyszcza olej przed doprowadzeniem do łożysk.",
+   "function_status": "C",
+   "part_no": "ERR5542",
+   "bom_id": "FL-LUB-B7CC8",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "system": "LUB",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR5542 (B); wymiary – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    76.0,
+    76.0,
+    100.0
+   ],
+   "volume_mm3": 548764.3,
+   "step": "step/oil_filter.step",
+   "triangles": 1716
+  },
+  "water_pump": {
+   "key": "water_pump",
+   "name_pl": "Pompa wody (obwiednia)",
+   "name_en": "Water pump (envelope)",
+   "function_pl": "Wymusza obieg cieczy chłodzącej (sposób napędu w L-Series – niepotwierdzony w źródłach projektu).",
+   "function_status": "C",
+   "part_no": "PEB102420L",
+   "bom_id": "FL-COOL-FEE3A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "system": "COOL",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer PEB102420L (B); położenie i bryła – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    70.0,
+    110.0,
+    110.0
+   ],
+   "volume_mm3": 831753.6,
+   "step": "step/water_pump.step",
+   "triangles": 1716
+  },
+  "turbo": {
+   "key": "turbo",
+   "name_pl": "Turbosprężarka (obwiednia)",
+   "name_en": "Turbocharger (envelope)",
+   "function_pl": "Energia spalin napędza turbinę, która spręża powietrze dolotowe (sprężarka).",
+   "function_status": "C",
+   "part_no": "PMF100490",
+   "bom_id": "FL-AIRX-AB899",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer PMF100490 (B); typ Garrett GT15 (C, specs.json:eng.turbo); bryła i położenie – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    124.0,
+    175.0,
+    124.0
+   ],
+   "volume_mm3": 1404040.6,
+   "step": "step/turbo.step",
+   "triangles": 608
+  },
+  "exhaust_manifold": {
+   "key": "exhaust_manifold",
+   "name_pl": "Kolektor wydechowy (obwiednia)",
+   "name_en": "Exhaust manifold (envelope)",
+   "function_pl": "Zbiera spaliny z cylindrów i kieruje je do turbiny.",
+   "function_status": "C",
+   "part_no": "ERR6154",
+   "bom_id": "FL-AIRX-669DA",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "cast_iron",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer ERR6154 (B); kształt – założenie (D); strona wydechu (-Y) – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    339.0,
+    144.0,
+    50.0
+   ],
+   "volume_mm3": 946428.4,
+   "step": "step/exhaust_manifold.step",
+   "triangles": 1028
+  },
+  "inlet_manifold": {
+   "key": "inlet_manifold",
+   "name_pl": "Kolektor dolotowy (obwiednia)",
+   "name_en": "Inlet manifold (envelope)",
+   "function_pl": "Rozprowadza powietrze doładowane do kanałów dolotowych głowicy.",
+   "function_status": "C",
+   "part_no": "LKB106700L",
+   "bom_id": "FL-AIRX-80CD9",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer LKB106700L (B); kształt – założenie (D).",
+   "params": [],
+   "bbox_mm": [
+    339.0,
+    144.0,
+    50.0
+   ],
+   "volume_mm3": 946428.4,
+   "step": "step/inlet_manifold.step",
+   "triangles": 1028
+  },
+  "alternator": {
+   "key": "alternator",
+   "name_pl": "Alternator z pompą podciśnienia (obwiednia)",
+   "name_en": "Alternator/vacuum pump (envelope)",
+   "function_pl": "Wytwarza energię elektryczną; zintegrowana pompa podciśnienia (katalog) zasila m.in. serwo hamulców.",
+   "function_status": "C",
+   "part_no": "YLE102080",
+   "bom_id": "FL-ELEC-8636F",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "system": "ELEC",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer YLE102080 – alternator zintegrowany z pompą podciśnienia (B); bryła i położenie – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    130.0,
+    130.0,
+    150.0
+   ],
+   "volume_mm3": 2404935.1,
+   "step": "step/alternator.step",
+   "triangles": 1716
+  },
+  "starter": {
+   "key": "starter",
+   "name_pl": "Rozrusznik (obwiednia)",
+   "name_en": "Starter motor (envelope)",
+   "function_pl": "Obraca wał korbowy przez wieniec koła zamachowego podczas rozruchu.",
+   "function_status": "C",
+   "part_no": "NAD100580",
+   "bom_id": "FL-ELEC-88973",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 3
+   },
+   "system": "ELEC",
+   "system_source": "bom",
+   "material_class": "steel_dark",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer NAD100580 (B); bryła i położenie – założenia (D).",
+   "params": [],
+   "bbox_mm": [
+    180.0,
+    85.0,
+    85.0
+   ],
+   "volume_mm3": 1237420.3,
+   "step": "step/starter.step",
+   "triangles": 1716
+  }
+ },
+ "instances": [
+  {
+   "id": "ENG.BLOCK",
+   "node": "ENG_BLOCK",
+   "bom_instance": "FL-ENG-6B84F#1",
+   "part": "cyl_block",
+   "unit": "U-BLOCK",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINCAP.1",
+   "node": "ENG_MAINCAP_1",
+   "bom_instance": null,
+   "part": "main_cap",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINCAP.2",
+   "node": "ENG_MAINCAP_2",
+   "bom_instance": null,
+   "part": "main_cap",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    -93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINCAP.3",
+   "node": "ENG_MAINCAP_3",
+   "bom_instance": null,
+   "part": "main_cap",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINCAP.4",
+   "node": "ENG_MAINCAP_4",
+   "bom_instance": null,
+   "part": "main_cap",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINCAP.5",
+   "node": "ENG_MAINCAP_5",
+   "bom_instance": null,
+   "part": "main_cap",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.1.U",
+   "node": "ENG_MAINSHELL_1_U",
+   "bom_instance": "FL-ENG-57051#1",
+   "part": "main_shell",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.1.L",
+   "node": "ENG_MAINSHELL_1_L",
+   "bom_instance": "FL-ENG-57051#2",
+   "part": "main_shell",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.2.U",
+   "node": "ENG_MAINSHELL_2_U",
+   "bom_instance": "FL-ENG-57051#3",
+   "part": "main_shell",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    -93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.2.L",
+   "node": "ENG_MAINSHELL_2_L",
+   "bom_instance": "FL-ENG-57051#4",
+   "part": "main_shell",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    -93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.3.U",
+   "node": "ENG_MAINSHELL_3_U",
+   "bom_instance": "FL-ENG-57051#5",
+   "part": "main_shell",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.3.L",
+   "node": "ENG_MAINSHELL_3_L",
+   "bom_instance": "FL-ENG-57051#6",
+   "part": "main_shell",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.4.U",
+   "node": "ENG_MAINSHELL_4_U",
+   "bom_instance": "FL-ENG-57051#7",
+   "part": "main_shell",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.4.L",
+   "node": "ENG_MAINSHELL_4_L",
+   "bom_instance": "FL-ENG-57051#8",
+   "part": "main_shell",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    93.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.5.U",
+   "node": "ENG_MAINSHELL_5_U",
+   "bom_instance": "FL-ENG-57051#9",
+   "part": "main_shell",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.MAINSHELL.5.L",
+   "node": "ENG_MAINSHELL_5_L",
+   "bom_instance": "FL-ENG-57051#10",
+   "part": "main_shell",
+   "unit": "U-MAINCAPS",
+   "parent": null,
+   "pos_mm": [
+    186.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.CRANK",
+   "node": "ENG_CRANK",
+   "bom_instance": "FL-ENG-43E7D#1",
+   "part": "crankshaft",
+   "unit": "U-CRANK",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "crank",
+   "cyl": null
+  },
+  {
+   "id": "ENG.FLYWHEEL",
+   "node": "ENG_FLYWHEEL",
+   "bom_instance": "FL-ENG-527FD#1",
+   "part": "flywheel",
+   "unit": "U-FLYWHEEL",
+   "parent": null,
+   "pos_mm": [
+    242.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "crank_child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1",
+   "node": "ENG_PISTON_1",
+   "bom_instance": "FL-ENG-55B9F#1",
+   "part": "piston",
+   "unit": "U-PISTON-1",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    0,
+    189.45
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "piston",
+   "cyl": 1
+  },
+  {
+   "id": "ENG.PISTON.1.RING1",
+   "node": "ENG_PISTON_1_RING1",
+   "bom_instance": "FL-ENG-3FF78#1",
+   "part": "piston_ring_1",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    0,
+    0,
+    37.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1.RING2",
+   "node": "ENG_PISTON_1_RING2",
+   "bom_instance": "FL-ENG-3FF78#2",
+   "part": "piston_ring_2",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    0,
+    0,
+    32.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1.RING3",
+   "node": "ENG_PISTON_1_RING3",
+   "bom_instance": "FL-ENG-3FF78#3",
+   "part": "piston_ring_3",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    0,
+    0,
+    26.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1.PIN",
+   "node": "ENG_PISTON_1_PIN",
+   "bom_instance": null,
+   "part": "gudgeon_pin",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1.CLIPA",
+   "node": "ENG_PISTON_1_CLIPA",
+   "bom_instance": "FL-FAST-18FA2#1",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    -36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.1.CLIPB",
+   "node": "ENG_PISTON_1_CLIPB",
+   "bom_instance": "FL-FAST-18FA2#2",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.PISTON.1",
+   "pos_mm": [
+    36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1",
+   "node": "ENG_ROD_1",
+   "bom_instance": "FL-ENG-7191C#1",
+   "part": "conrod",
+   "unit": "U-PISTON-1",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    -0.0,
+    44.45
+   ],
+   "rot_deg": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "role": "conrod",
+   "cyl": 1
+  },
+  {
+   "id": "ENG.ROD.1.BUSH",
+   "node": "ENG_ROD_1_BUSH",
+   "bom_instance": "FL-SEAL-0CDBA#1",
+   "part": "small_end_bush",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    0,
+    145.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.SHELL.U",
+   "node": "ENG_ROD_1_SHELL_U",
+   "bom_instance": "FL-ENG-8F811#1",
+   "part": "bigend_shell",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.CAP",
+   "node": "ENG_ROD_1_CAP",
+   "bom_instance": "FL-ENG-7191C#2",
+   "part": "conrod_cap",
+   "unit": "U-RODCAP-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.SHELL.L",
+   "node": "ENG_ROD_1_SHELL_L",
+   "bom_instance": "FL-ENG-8F811#2",
+   "part": "bigend_shell",
+   "unit": "U-RODCAP-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.BOLTA",
+   "node": "ENG_ROD_1_BOLTA",
+   "bom_instance": "FL-FAST-EEC7D#1",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    -30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.NUTA",
+   "node": "ENG_ROD_1_NUTA",
+   "bom_instance": "FL-FAST-221E4#1",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    -30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.BOLTB",
+   "node": "ENG_ROD_1_BOLTB",
+   "bom_instance": "FL-FAST-EEC7D#2",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.1.NUTB",
+   "node": "ENG_ROD_1_NUTB",
+   "bom_instance": "FL-FAST-221E4#2",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-1",
+   "parent": "ENG.ROD.1",
+   "pos_mm": [
+    0,
+    30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2",
+   "node": "ENG_PISTON_2",
+   "bom_instance": "FL-ENG-55B9F#2",
+   "part": "piston",
+   "unit": "U-PISTON-2",
+   "parent": null,
+   "pos_mm": [
+    -46.5,
+    0,
+    100.55
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "piston",
+   "cyl": 2
+  },
+  {
+   "id": "ENG.PISTON.2.RING1",
+   "node": "ENG_PISTON_2_RING1",
+   "bom_instance": "FL-ENG-3FF78#4",
+   "part": "piston_ring_1",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    0,
+    0,
+    37.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2.RING2",
+   "node": "ENG_PISTON_2_RING2",
+   "bom_instance": "FL-ENG-3FF78#5",
+   "part": "piston_ring_2",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    0,
+    0,
+    32.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2.RING3",
+   "node": "ENG_PISTON_2_RING3",
+   "bom_instance": "FL-ENG-3FF78#6",
+   "part": "piston_ring_3",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    0,
+    0,
+    26.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2.PIN",
+   "node": "ENG_PISTON_2_PIN",
+   "bom_instance": null,
+   "part": "gudgeon_pin",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2.CLIPA",
+   "node": "ENG_PISTON_2_CLIPA",
+   "bom_instance": "FL-FAST-18FA2#3",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    -36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.2.CLIPB",
+   "node": "ENG_PISTON_2_CLIPB",
+   "bom_instance": "FL-FAST-18FA2#4",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.PISTON.2",
+   "pos_mm": [
+    36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2",
+   "node": "ENG_ROD_2",
+   "bom_instance": "FL-ENG-7191C#3",
+   "part": "conrod",
+   "unit": "U-PISTON-2",
+   "parent": null,
+   "pos_mm": [
+    -46.5,
+    -0.0,
+    -44.45
+   ],
+   "rot_deg": [
+    -2.1509843332405192e-15,
+    0.0,
+    0.0
+   ],
+   "role": "conrod",
+   "cyl": 2
+  },
+  {
+   "id": "ENG.ROD.2.BUSH",
+   "node": "ENG_ROD_2_BUSH",
+   "bom_instance": "FL-SEAL-0CDBA#2",
+   "part": "small_end_bush",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    0,
+    145.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.SHELL.U",
+   "node": "ENG_ROD_2_SHELL_U",
+   "bom_instance": "FL-ENG-8F811#3",
+   "part": "bigend_shell",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.CAP",
+   "node": "ENG_ROD_2_CAP",
+   "bom_instance": "FL-ENG-7191C#4",
+   "part": "conrod_cap",
+   "unit": "U-RODCAP-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.SHELL.L",
+   "node": "ENG_ROD_2_SHELL_L",
+   "bom_instance": "FL-ENG-8F811#4",
+   "part": "bigend_shell",
+   "unit": "U-RODCAP-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.BOLTA",
+   "node": "ENG_ROD_2_BOLTA",
+   "bom_instance": "FL-FAST-EEC7D#3",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    -30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.NUTA",
+   "node": "ENG_ROD_2_NUTA",
+   "bom_instance": "FL-FAST-221E4#3",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    -30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.BOLTB",
+   "node": "ENG_ROD_2_BOLTB",
+   "bom_instance": "FL-FAST-EEC7D#4",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.2.NUTB",
+   "node": "ENG_ROD_2_NUTB",
+   "bom_instance": "FL-FAST-221E4#4",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-2",
+   "parent": "ENG.ROD.2",
+   "pos_mm": [
+    0,
+    30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3",
+   "node": "ENG_PISTON_3",
+   "bom_instance": "FL-ENG-55B9F#3",
+   "part": "piston",
+   "unit": "U-PISTON-3",
+   "parent": null,
+   "pos_mm": [
+    46.5,
+    0,
+    100.55
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "piston",
+   "cyl": 3
+  },
+  {
+   "id": "ENG.PISTON.3.RING1",
+   "node": "ENG_PISTON_3_RING1",
+   "bom_instance": "FL-ENG-3FF78#7",
+   "part": "piston_ring_1",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    0,
+    0,
+    37.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3.RING2",
+   "node": "ENG_PISTON_3_RING2",
+   "bom_instance": "FL-ENG-3FF78#8",
+   "part": "piston_ring_2",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    0,
+    0,
+    32.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3.RING3",
+   "node": "ENG_PISTON_3_RING3",
+   "bom_instance": "FL-ENG-3FF78#9",
+   "part": "piston_ring_3",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    0,
+    0,
+    26.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3.PIN",
+   "node": "ENG_PISTON_3_PIN",
+   "bom_instance": null,
+   "part": "gudgeon_pin",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3.CLIPA",
+   "node": "ENG_PISTON_3_CLIPA",
+   "bom_instance": "FL-FAST-18FA2#5",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    -36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.3.CLIPB",
+   "node": "ENG_PISTON_3_CLIPB",
+   "bom_instance": "FL-FAST-18FA2#6",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.PISTON.3",
+   "pos_mm": [
+    36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3",
+   "node": "ENG_ROD_3",
+   "bom_instance": "FL-ENG-7191C#5",
+   "part": "conrod",
+   "unit": "U-PISTON-3",
+   "parent": null,
+   "pos_mm": [
+    46.5,
+    -0.0,
+    -44.45
+   ],
+   "rot_deg": [
+    -2.1509843332405192e-15,
+    0.0,
+    0.0
+   ],
+   "role": "conrod",
+   "cyl": 3
+  },
+  {
+   "id": "ENG.ROD.3.BUSH",
+   "node": "ENG_ROD_3_BUSH",
+   "bom_instance": "FL-SEAL-0CDBA#3",
+   "part": "small_end_bush",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    0,
+    145.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.SHELL.U",
+   "node": "ENG_ROD_3_SHELL_U",
+   "bom_instance": "FL-ENG-8F811#5",
+   "part": "bigend_shell",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.CAP",
+   "node": "ENG_ROD_3_CAP",
+   "bom_instance": "FL-ENG-7191C#6",
+   "part": "conrod_cap",
+   "unit": "U-RODCAP-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.SHELL.L",
+   "node": "ENG_ROD_3_SHELL_L",
+   "bom_instance": "FL-ENG-8F811#6",
+   "part": "bigend_shell",
+   "unit": "U-RODCAP-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.BOLTA",
+   "node": "ENG_ROD_3_BOLTA",
+   "bom_instance": "FL-FAST-EEC7D#5",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    -30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.NUTA",
+   "node": "ENG_ROD_3_NUTA",
+   "bom_instance": "FL-FAST-221E4#5",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    -30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.BOLTB",
+   "node": "ENG_ROD_3_BOLTB",
+   "bom_instance": "FL-FAST-EEC7D#6",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.3.NUTB",
+   "node": "ENG_ROD_3_NUTB",
+   "bom_instance": "FL-FAST-221E4#6",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-3",
+   "parent": "ENG.ROD.3",
+   "pos_mm": [
+    0,
+    30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4",
+   "node": "ENG_PISTON_4",
+   "bom_instance": "FL-ENG-55B9F#4",
+   "part": "piston",
+   "unit": "U-PISTON-4",
+   "parent": null,
+   "pos_mm": [
+    139.5,
+    0,
+    189.45
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "piston",
+   "cyl": 4
+  },
+  {
+   "id": "ENG.PISTON.4.RING1",
+   "node": "ENG_PISTON_4_RING1",
+   "bom_instance": "FL-ENG-3FF78#10",
+   "part": "piston_ring_1",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    0,
+    0,
+    37.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4.RING2",
+   "node": "ENG_PISTON_4_RING2",
+   "bom_instance": "FL-ENG-3FF78#11",
+   "part": "piston_ring_2",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    0,
+    0,
+    32.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4.RING3",
+   "node": "ENG_PISTON_4_RING3",
+   "bom_instance": "FL-ENG-3FF78#12",
+   "part": "piston_ring_3",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    0,
+    0,
+    26.5
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4.PIN",
+   "node": "ENG_PISTON_4_PIN",
+   "bom_instance": null,
+   "part": "gudgeon_pin",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4.CLIPA",
+   "node": "ENG_PISTON_4_CLIPA",
+   "bom_instance": "FL-FAST-18FA2#7",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    -36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PISTON.4.CLIPB",
+   "node": "ENG_PISTON_4_CLIPB",
+   "bom_instance": "FL-FAST-18FA2#8",
+   "part": "pin_circlip",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.PISTON.4",
+   "pos_mm": [
+    36.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4",
+   "node": "ENG_ROD_4",
+   "bom_instance": "FL-ENG-7191C#7",
+   "part": "conrod",
+   "unit": "U-PISTON-4",
+   "parent": null,
+   "pos_mm": [
+    139.5,
+    -0.0,
+    44.45
+   ],
+   "rot_deg": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "role": "conrod",
+   "cyl": 4
+  },
+  {
+   "id": "ENG.ROD.4.BUSH",
+   "node": "ENG_ROD_4_BUSH",
+   "bom_instance": "FL-SEAL-0CDBA#4",
+   "part": "small_end_bush",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    0,
+    145.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.SHELL.U",
+   "node": "ENG_ROD_4_SHELL_U",
+   "bom_instance": "FL-ENG-8F811#7",
+   "part": "bigend_shell",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.CAP",
+   "node": "ENG_ROD_4_CAP",
+   "bom_instance": "FL-ENG-7191C#8",
+   "part": "conrod_cap",
+   "unit": "U-RODCAP-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.SHELL.L",
+   "node": "ENG_ROD_4_SHELL_L",
+   "bom_instance": "FL-ENG-8F811#8",
+   "part": "bigend_shell",
+   "unit": "U-RODCAP-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    180,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.BOLTA",
+   "node": "ENG_ROD_4_BOLTA",
+   "bom_instance": "FL-FAST-EEC7D#7",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    -30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.NUTA",
+   "node": "ENG_ROD_4_NUTA",
+   "bom_instance": "FL-FAST-221E4#7",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    -30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.BOLTB",
+   "node": "ENG_ROD_4_BOLTB",
+   "bom_instance": "FL-FAST-EEC7D#8",
+   "part": "rod_bolt",
+   "unit": "U-PISTON-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    30.8,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ROD.4.NUTB",
+   "node": "ENG_ROD_4_NUTB",
+   "bom_instance": "FL-FAST-221E4#8",
+   "part": "rod_nut",
+   "unit": "U-RODCAP-4",
+   "parent": "ENG.ROD.4",
+   "pos_mm": [
+    0,
+    30.8,
+    -44.8
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADGASKET",
+   "node": "ENG_HEADGASKET",
+   "bom_instance": "FL-ENG-818C9#1",
+   "part": "head_gasket",
+   "unit": "U-HEADGASKET",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEAD",
+   "node": "ENG_HEAD",
+   "bom_instance": "FL-ENG-DB018#1",
+   "part": "cyl_head",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.01",
+   "node": "ENG_HEADBOLT_01",
+   "bom_instance": "FL-FAST-196AB#1",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-01",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    -62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.02",
+   "node": "ENG_HEADBOLT_02",
+   "bom_instance": "FL-FAST-196AB#2",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-02",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.03",
+   "node": "ENG_HEADBOLT_03",
+   "bom_instance": "FL-FAST-196AB#3",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-03",
+   "parent": null,
+   "pos_mm": [
+    -93.0,
+    -62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.04",
+   "node": "ENG_HEADBOLT_04",
+   "bom_instance": "FL-FAST-196AB#4",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-04",
+   "parent": null,
+   "pos_mm": [
+    -93.0,
+    62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.05",
+   "node": "ENG_HEADBOLT_05",
+   "bom_instance": "FL-FAST-196AB#5",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-05",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    -62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.06",
+   "node": "ENG_HEADBOLT_06",
+   "bom_instance": "FL-FAST-196AB#6",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-06",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.07",
+   "node": "ENG_HEADBOLT_07",
+   "bom_instance": "FL-FAST-196AB#7",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-07",
+   "parent": null,
+   "pos_mm": [
+    93.0,
+    -62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.08",
+   "node": "ENG_HEADBOLT_08",
+   "bom_instance": "FL-FAST-196AB#8",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-08",
+   "parent": null,
+   "pos_mm": [
+    93.0,
+    62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.09",
+   "node": "ENG_HEADBOLT_09",
+   "bom_instance": "FL-FAST-196AB#9",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-09",
+   "parent": null,
+   "pos_mm": [
+    186.0,
+    -62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.HEADBOLT.10",
+   "node": "ENG_HEADBOLT_10",
+   "bom_instance": "FL-FAST-196AB#10",
+   "part": "head_bolt",
+   "unit": "U-HEADBOLT-10",
+   "parent": null,
+   "pos_mm": [
+    186.0,
+    62.0,
+    371.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "fastener",
+   "cyl": null
+  },
+  {
+   "id": "ENG.CAMSHAFT",
+   "node": "ENG_CAMSHAFT",
+   "bom_instance": "FL-ENG-A272F#1",
+   "part": "camshaft",
+   "unit": "U-CAMSHAFT",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    380.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "cam",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX",
+   "node": "ENG_VALVE_1EX",
+   "bom_instance": "FL-ENG-333F6#1",
+   "part": "valve_exhaust",
+   "unit": "U-VALVE-1EX",
+   "parent": null,
+   "pos_mm": [
+    -154.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 1,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.1EX.SPRING",
+   "node": "ENG_VALVE_1EX_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#1",
+   "part": "valve_spring",
+   "unit": "U-VALVE-1EX",
+   "parent": null,
+   "pos_mm": [
+    -154.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX.CAP",
+   "node": "ENG_VALVE_1EX_CAP",
+   "bom_instance": "FL-ENG-848D1#1",
+   "part": "spring_cap",
+   "unit": "U-VALVE-1EX",
+   "parent": "ENG.VALVE.1EX",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX.COLLETA",
+   "node": "ENG_VALVE_1EX_COLLETA",
+   "bom_instance": "FL-ENG-4777C#1",
+   "part": "valve_collet",
+   "unit": "U-VALVE-1EX",
+   "parent": "ENG.VALVE.1EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX.COLLETB",
+   "node": "ENG_VALVE_1EX_COLLETB",
+   "bom_instance": "FL-ENG-4777C#2",
+   "part": "valve_collet",
+   "unit": "U-VALVE-1EX",
+   "parent": "ENG.VALVE.1EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX.GUIDE",
+   "node": "ENG_VALVE_1EX_GUIDE",
+   "bom_instance": "FL-ENG-D3663#1",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -154.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1EX.SEAT",
+   "node": "ENG_VALVE_1EX_SEAT",
+   "bom_instance": "FL-ENG-905E4#1",
+   "part": "seat_insert_ex",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -154.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.1EX",
+   "node": "ENG_TAPPET_1EX",
+   "bom_instance": "FL-ENG-6F952#1",
+   "part": "tappet",
+   "unit": "U-TAPPET-1EX",
+   "parent": null,
+   "pos_mm": [
+    -154.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 1,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.1IN",
+   "node": "ENG_VALVE_1IN",
+   "bom_instance": "FL-ENG-71C08#1",
+   "part": "valve_inlet",
+   "unit": "U-VALVE-1IN",
+   "parent": null,
+   "pos_mm": [
+    -124.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 1,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.1IN.SPRING",
+   "node": "ENG_VALVE_1IN_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#2",
+   "part": "valve_spring",
+   "unit": "U-VALVE-1IN",
+   "parent": null,
+   "pos_mm": [
+    -124.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1IN.CAP",
+   "node": "ENG_VALVE_1IN_CAP",
+   "bom_instance": "FL-ENG-848D1#2",
+   "part": "spring_cap",
+   "unit": "U-VALVE-1IN",
+   "parent": "ENG.VALVE.1IN",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1IN.COLLETA",
+   "node": "ENG_VALVE_1IN_COLLETA",
+   "bom_instance": "FL-ENG-4777C#3",
+   "part": "valve_collet",
+   "unit": "U-VALVE-1IN",
+   "parent": "ENG.VALVE.1IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1IN.COLLETB",
+   "node": "ENG_VALVE_1IN_COLLETB",
+   "bom_instance": "FL-ENG-4777C#4",
+   "part": "valve_collet",
+   "unit": "U-VALVE-1IN",
+   "parent": "ENG.VALVE.1IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1IN.GUIDE",
+   "node": "ENG_VALVE_1IN_GUIDE",
+   "bom_instance": "FL-ENG-D3663#2",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -124.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.1IN.SEAT",
+   "node": "ENG_VALVE_1IN_SEAT",
+   "bom_instance": "FL-ENG-5DD40#1",
+   "part": "seat_insert_in",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -124.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.1IN",
+   "node": "ENG_TAPPET_1IN",
+   "bom_instance": "FL-ENG-6F952#2",
+   "part": "tappet",
+   "unit": "U-TAPPET-1IN",
+   "parent": null,
+   "pos_mm": [
+    -124.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 1,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.2EX",
+   "node": "ENG_VALVE_2EX",
+   "bom_instance": "FL-ENG-333F6#2",
+   "part": "valve_exhaust",
+   "unit": "U-VALVE-2EX",
+   "parent": null,
+   "pos_mm": [
+    -61.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 2,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.2EX.SPRING",
+   "node": "ENG_VALVE_2EX_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#3",
+   "part": "valve_spring",
+   "unit": "U-VALVE-2EX",
+   "parent": null,
+   "pos_mm": [
+    -61.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2EX.CAP",
+   "node": "ENG_VALVE_2EX_CAP",
+   "bom_instance": "FL-ENG-848D1#3",
+   "part": "spring_cap",
+   "unit": "U-VALVE-2EX",
+   "parent": "ENG.VALVE.2EX",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2EX.COLLETA",
+   "node": "ENG_VALVE_2EX_COLLETA",
+   "bom_instance": "FL-ENG-4777C#5",
+   "part": "valve_collet",
+   "unit": "U-VALVE-2EX",
+   "parent": "ENG.VALVE.2EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2EX.COLLETB",
+   "node": "ENG_VALVE_2EX_COLLETB",
+   "bom_instance": "FL-ENG-4777C#6",
+   "part": "valve_collet",
+   "unit": "U-VALVE-2EX",
+   "parent": "ENG.VALVE.2EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2EX.GUIDE",
+   "node": "ENG_VALVE_2EX_GUIDE",
+   "bom_instance": "FL-ENG-D3663#3",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -61.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2EX.SEAT",
+   "node": "ENG_VALVE_2EX_SEAT",
+   "bom_instance": "FL-ENG-905E4#2",
+   "part": "seat_insert_ex",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -61.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.2EX",
+   "node": "ENG_TAPPET_2EX",
+   "bom_instance": "FL-ENG-6F952#3",
+   "part": "tappet",
+   "unit": "U-TAPPET-2EX",
+   "parent": null,
+   "pos_mm": [
+    -61.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 2,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.2IN",
+   "node": "ENG_VALVE_2IN",
+   "bom_instance": "FL-ENG-71C08#2",
+   "part": "valve_inlet",
+   "unit": "U-VALVE-2IN",
+   "parent": null,
+   "pos_mm": [
+    -31.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 2,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.2IN.SPRING",
+   "node": "ENG_VALVE_2IN_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#4",
+   "part": "valve_spring",
+   "unit": "U-VALVE-2IN",
+   "parent": null,
+   "pos_mm": [
+    -31.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2IN.CAP",
+   "node": "ENG_VALVE_2IN_CAP",
+   "bom_instance": "FL-ENG-848D1#4",
+   "part": "spring_cap",
+   "unit": "U-VALVE-2IN",
+   "parent": "ENG.VALVE.2IN",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2IN.COLLETA",
+   "node": "ENG_VALVE_2IN_COLLETA",
+   "bom_instance": "FL-ENG-4777C#7",
+   "part": "valve_collet",
+   "unit": "U-VALVE-2IN",
+   "parent": "ENG.VALVE.2IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2IN.COLLETB",
+   "node": "ENG_VALVE_2IN_COLLETB",
+   "bom_instance": "FL-ENG-4777C#8",
+   "part": "valve_collet",
+   "unit": "U-VALVE-2IN",
+   "parent": "ENG.VALVE.2IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2IN.GUIDE",
+   "node": "ENG_VALVE_2IN_GUIDE",
+   "bom_instance": "FL-ENG-D3663#4",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -31.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.2IN.SEAT",
+   "node": "ENG_VALVE_2IN_SEAT",
+   "bom_instance": "FL-ENG-5DD40#2",
+   "part": "seat_insert_in",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    -31.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.2IN",
+   "node": "ENG_TAPPET_2IN",
+   "bom_instance": "FL-ENG-6F952#4",
+   "part": "tappet",
+   "unit": "U-TAPPET-2IN",
+   "parent": null,
+   "pos_mm": [
+    -31.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 2,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.3EX",
+   "node": "ENG_VALVE_3EX",
+   "bom_instance": "FL-ENG-333F6#3",
+   "part": "valve_exhaust",
+   "unit": "U-VALVE-3EX",
+   "parent": null,
+   "pos_mm": [
+    31.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 3,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.3EX.SPRING",
+   "node": "ENG_VALVE_3EX_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#5",
+   "part": "valve_spring",
+   "unit": "U-VALVE-3EX",
+   "parent": null,
+   "pos_mm": [
+    31.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3EX.CAP",
+   "node": "ENG_VALVE_3EX_CAP",
+   "bom_instance": "FL-ENG-848D1#5",
+   "part": "spring_cap",
+   "unit": "U-VALVE-3EX",
+   "parent": "ENG.VALVE.3EX",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3EX.COLLETA",
+   "node": "ENG_VALVE_3EX_COLLETA",
+   "bom_instance": "FL-ENG-4777C#9",
+   "part": "valve_collet",
+   "unit": "U-VALVE-3EX",
+   "parent": "ENG.VALVE.3EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3EX.COLLETB",
+   "node": "ENG_VALVE_3EX_COLLETB",
+   "bom_instance": "FL-ENG-4777C#10",
+   "part": "valve_collet",
+   "unit": "U-VALVE-3EX",
+   "parent": "ENG.VALVE.3EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3EX.GUIDE",
+   "node": "ENG_VALVE_3EX_GUIDE",
+   "bom_instance": "FL-ENG-D3663#5",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    31.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3EX.SEAT",
+   "node": "ENG_VALVE_3EX_SEAT",
+   "bom_instance": "FL-ENG-905E4#3",
+   "part": "seat_insert_ex",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    31.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.3EX",
+   "node": "ENG_TAPPET_3EX",
+   "bom_instance": "FL-ENG-6F952#5",
+   "part": "tappet",
+   "unit": "U-TAPPET-3EX",
+   "parent": null,
+   "pos_mm": [
+    31.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 3,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.3IN",
+   "node": "ENG_VALVE_3IN",
+   "bom_instance": "FL-ENG-71C08#3",
+   "part": "valve_inlet",
+   "unit": "U-VALVE-3IN",
+   "parent": null,
+   "pos_mm": [
+    61.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 3,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.3IN.SPRING",
+   "node": "ENG_VALVE_3IN_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#6",
+   "part": "valve_spring",
+   "unit": "U-VALVE-3IN",
+   "parent": null,
+   "pos_mm": [
+    61.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3IN.CAP",
+   "node": "ENG_VALVE_3IN_CAP",
+   "bom_instance": "FL-ENG-848D1#6",
+   "part": "spring_cap",
+   "unit": "U-VALVE-3IN",
+   "parent": "ENG.VALVE.3IN",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3IN.COLLETA",
+   "node": "ENG_VALVE_3IN_COLLETA",
+   "bom_instance": "FL-ENG-4777C#11",
+   "part": "valve_collet",
+   "unit": "U-VALVE-3IN",
+   "parent": "ENG.VALVE.3IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3IN.COLLETB",
+   "node": "ENG_VALVE_3IN_COLLETB",
+   "bom_instance": "FL-ENG-4777C#12",
+   "part": "valve_collet",
+   "unit": "U-VALVE-3IN",
+   "parent": "ENG.VALVE.3IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3IN.GUIDE",
+   "node": "ENG_VALVE_3IN_GUIDE",
+   "bom_instance": "FL-ENG-D3663#6",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    61.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.3IN.SEAT",
+   "node": "ENG_VALVE_3IN_SEAT",
+   "bom_instance": "FL-ENG-5DD40#3",
+   "part": "seat_insert_in",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    61.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.3IN",
+   "node": "ENG_TAPPET_3IN",
+   "bom_instance": "FL-ENG-6F952#6",
+   "part": "tappet",
+   "unit": "U-TAPPET-3IN",
+   "parent": null,
+   "pos_mm": [
+    61.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 3,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.4EX",
+   "node": "ENG_VALVE_4EX",
+   "bom_instance": "FL-ENG-333F6#4",
+   "part": "valve_exhaust",
+   "unit": "U-VALVE-4EX",
+   "parent": null,
+   "pos_mm": [
+    124.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 4,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.4EX.SPRING",
+   "node": "ENG_VALVE_4EX_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#7",
+   "part": "valve_spring",
+   "unit": "U-VALVE-4EX",
+   "parent": null,
+   "pos_mm": [
+    124.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4EX.CAP",
+   "node": "ENG_VALVE_4EX_CAP",
+   "bom_instance": "FL-ENG-848D1#7",
+   "part": "spring_cap",
+   "unit": "U-VALVE-4EX",
+   "parent": "ENG.VALVE.4EX",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4EX.COLLETA",
+   "node": "ENG_VALVE_4EX_COLLETA",
+   "bom_instance": "FL-ENG-4777C#13",
+   "part": "valve_collet",
+   "unit": "U-VALVE-4EX",
+   "parent": "ENG.VALVE.4EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4EX.COLLETB",
+   "node": "ENG_VALVE_4EX_COLLETB",
+   "bom_instance": "FL-ENG-4777C#14",
+   "part": "valve_collet",
+   "unit": "U-VALVE-4EX",
+   "parent": "ENG.VALVE.4EX",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4EX.GUIDE",
+   "node": "ENG_VALVE_4EX_GUIDE",
+   "bom_instance": "FL-ENG-D3663#7",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    124.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4EX.SEAT",
+   "node": "ENG_VALVE_4EX_SEAT",
+   "bom_instance": "FL-ENG-905E4#4",
+   "part": "seat_insert_ex",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    124.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.4EX",
+   "node": "ENG_TAPPET_4EX",
+   "bom_instance": "FL-ENG-6F952#7",
+   "part": "tappet",
+   "unit": "U-TAPPET-4EX",
+   "parent": null,
+   "pos_mm": [
+    124.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 4,
+   "valve_kind": "exhaust"
+  },
+  {
+   "id": "ENG.VALVE.4IN",
+   "node": "ENG_VALVE_4IN",
+   "bom_instance": "FL-ENG-71C08#4",
+   "part": "valve_inlet",
+   "unit": "U-VALVE-4IN",
+   "parent": null,
+   "pos_mm": [
+    154.5,
+    0,
+    236.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "valve",
+   "cyl": 4,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.VALVE.4IN.SPRING",
+   "node": "ENG_VALVE_4IN_SPRING",
+   "bom_instance": "FL-ENG-AB0B0#8",
+   "part": "valve_spring",
+   "unit": "U-VALVE-4IN",
+   "parent": null,
+   "pos_mm": [
+    154.5,
+    0,
+    284.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4IN.CAP",
+   "node": "ENG_VALVE_4IN_CAP",
+   "bom_instance": "FL-ENG-848D1#8",
+   "part": "spring_cap",
+   "unit": "U-VALVE-4IN",
+   "parent": "ENG.VALVE.4IN",
+   "pos_mm": [
+    0,
+    0,
+    84.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4IN.COLLETA",
+   "node": "ENG_VALVE_4IN_COLLETA",
+   "bom_instance": "FL-ENG-4777C#15",
+   "part": "valve_collet",
+   "unit": "U-VALVE-4IN",
+   "parent": "ENG.VALVE.4IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4IN.COLLETB",
+   "node": "ENG_VALVE_4IN_COLLETB",
+   "bom_instance": "FL-ENG-4777C#16",
+   "part": "valve_collet",
+   "unit": "U-VALVE-4IN",
+   "parent": "ENG.VALVE.4IN",
+   "pos_mm": [
+    0,
+    0,
+    86.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180
+   ],
+   "role": "child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4IN.GUIDE",
+   "node": "ENG_VALVE_4IN_GUIDE",
+   "bom_instance": "FL-ENG-D3663#8",
+   "part": "valve_guide",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    154.5,
+    0,
+    248.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.VALVE.4IN.SEAT",
+   "node": "ENG_VALVE_4IN_SEAT",
+   "bom_instance": "FL-ENG-5DD40#4",
+   "part": "seat_insert_in",
+   "unit": "U-HEAD",
+   "parent": null,
+   "pos_mm": [
+    154.5,
+    0,
+    236.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TAPPET.4IN",
+   "node": "ENG_TAPPET_4IN",
+   "bom_instance": "FL-ENG-6F952#8",
+   "part": "tappet",
+   "unit": "U-TAPPET-4IN",
+   "parent": null,
+   "pos_mm": [
+    154.5,
+    0,
+    336.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "tappet",
+   "cyl": 4,
+   "valve_kind": "inlet"
+  },
+  {
+   "id": "ENG.CAMCOVER",
+   "node": "ENG_CAMCOVER",
+   "bom_instance": "FL-ENG-E15F1#1",
+   "part": "cam_cover",
+   "unit": "U-CAMCOVER",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ENGINECOVER",
+   "node": "ENG_ENGINECOVER",
+   "bom_instance": "FL-ENG-47B0D#1",
+   "part": "engine_cover",
+   "unit": "U-ENGINECOVER",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.CRANKGEAR",
+   "node": "ENG_CRANKGEAR",
+   "bom_instance": "FL-ENG-59C97#1",
+   "part": "crank_gear",
+   "unit": "U-CRANKGEAR",
+   "parent": null,
+   "pos_mm": [
+    -260.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "crank_child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.CAMGEAR",
+   "node": "ENG_CAMGEAR",
+   "bom_instance": "FL-ENG-A536B#1",
+   "part": "cam_gear",
+   "unit": "U-CAMGEAR",
+   "parent": null,
+   "pos_mm": [
+    -260.0,
+    0,
+    380.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "cam_child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TENSIONER",
+   "node": "ENG_TENSIONER",
+   "bom_instance": "FL-ENG-20E57#1",
+   "part": "tensioner",
+   "unit": "U-TENSIONER",
+   "parent": null,
+   "pos_mm": [
+    -259.0,
+    48.0,
+    171.0675
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "idler",
+   "cyl": null
+  },
+  {
+   "id": "ENG.IDLER",
+   "node": "ENG_IDLER",
+   "bom_instance": "FL-ENG-1DAA2#1",
+   "part": "idler",
+   "unit": "U-IDLER",
+   "parent": null,
+   "pos_mm": [
+    -259.0,
+    -46.0,
+    228.09
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "idler",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TBELT.F",
+   "node": "ENG_TBELT_F",
+   "bom_instance": "FL-ENG-7D2D8#1",
+   "part": "timing_belt_front",
+   "unit": "U-TBELT-F",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.DAMPER",
+   "node": "ENG_DAMPER",
+   "bom_instance": "FL-ENG-C5F3A#1",
+   "part": "crank_damper",
+   "unit": "U-DAMPER",
+   "parent": null,
+   "pos_mm": [
+    -316.0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "crank_child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TCOVER.U",
+   "node": "ENG_TCOVER_U",
+   "bom_instance": "FL-ENG-3B990#1",
+   "part": "timing_cover_upper",
+   "unit": "U-TCOVER-U",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TCOVER.L",
+   "node": "ENG_TCOVER_L",
+   "bom_instance": "FL-ENG-13789#1",
+   "part": "timing_cover_lower",
+   "unit": "U-TCOVER-L",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.CAMGEAR.R",
+   "node": "ENG_CAMGEAR_R",
+   "bom_instance": "FL-ENG-FD704#1",
+   "part": "cam_gear_rear",
+   "unit": "U-CAMGEAR-R",
+   "parent": null,
+   "pos_mm": [
+    244.0,
+    0,
+    380.15
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "cam_child",
+   "cyl": null
+  },
+  {
+   "id": "ENG.PUMPGEAR",
+   "node": "ENG_PUMPGEAR",
+   "bom_instance": "FL-ENG-5666D#1",
+   "part": "pump_gear",
+   "unit": "U-PUMPGEAR",
+   "parent": null,
+   "pos_mm": [
+    244.0,
+    155.0,
+    140.45
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "cam_child_offset",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TBELT.R",
+   "node": "ENG_TBELT_R",
+   "bom_instance": "FL-ENG-A58BD#1",
+   "part": "timing_belt_rear",
+   "unit": "U-TBELT-R",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.INJPUMP",
+   "node": "ENG_INJPUMP",
+   "bom_instance": "FL-FUEL-33FAA#1",
+   "part": "injection_pump",
+   "unit": "U-INJPUMP",
+   "parent": null,
+   "pos_mm": [
+    132.0,
+    155.0,
+    140.45
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.INJECTOR.1",
+   "node": "ENG_INJECTOR_1",
+   "bom_instance": "FL-FUEL-14BE6#1",
+   "part": "injector",
+   "unit": "U-INJECTOR-1",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    30.0,
+    258.65
+   ],
+   "rot_deg": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "part_no_override": "MSC100610"
+  },
+  {
+   "id": "ENG.INJECTOR.2",
+   "node": "ENG_INJECTOR_2",
+   "bom_instance": "FL-FUEL-A0847#1",
+   "part": "injector",
+   "unit": "U-INJECTOR-2",
+   "parent": null,
+   "pos_mm": [
+    -46.5,
+    30.0,
+    258.65
+   ],
+   "rot_deg": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "part_no_override": null
+  },
+  {
+   "id": "ENG.INJECTOR.3",
+   "node": "ENG_INJECTOR_3",
+   "bom_instance": "FL-FUEL-A0847#2",
+   "part": "injector",
+   "unit": "U-INJECTOR-3",
+   "parent": null,
+   "pos_mm": [
+    46.5,
+    30.0,
+    258.65
+   ],
+   "rot_deg": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "part_no_override": null
+  },
+  {
+   "id": "ENG.INJECTOR.4",
+   "node": "ENG_INJECTOR_4",
+   "bom_instance": "FL-FUEL-A0847#3",
+   "part": "injector",
+   "unit": "U-INJECTOR-4",
+   "parent": null,
+   "pos_mm": [
+    139.5,
+    30.0,
+    258.65
+   ],
+   "rot_deg": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "part_no_override": null
+  },
+  {
+   "id": "ENG.GLOWPLUG.1",
+   "node": "ENG_GLOWPLUG_1",
+   "bom_instance": "FL-ENG-9E9DB#1",
+   "part": "glow_plug",
+   "unit": "U-GLOWPLUG-1",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    -34.0,
+    250.65
+   ],
+   "rot_deg": [
+    25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.GLOWPLUG.2",
+   "node": "ENG_GLOWPLUG_2",
+   "bom_instance": "FL-ENG-9E9DB#2",
+   "part": "glow_plug",
+   "unit": "U-GLOWPLUG-2",
+   "parent": null,
+   "pos_mm": [
+    -46.5,
+    -34.0,
+    250.65
+   ],
+   "rot_deg": [
+    25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.GLOWPLUG.3",
+   "node": "ENG_GLOWPLUG_3",
+   "bom_instance": "FL-ENG-9E9DB#3",
+   "part": "glow_plug",
+   "unit": "U-GLOWPLUG-3",
+   "parent": null,
+   "pos_mm": [
+    46.5,
+    -34.0,
+    250.65
+   ],
+   "rot_deg": [
+    25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.GLOWPLUG.4",
+   "node": "ENG_GLOWPLUG_4",
+   "bom_instance": "FL-ENG-9E9DB#4",
+   "part": "glow_plug",
+   "unit": "U-GLOWPLUG-4",
+   "parent": null,
+   "pos_mm": [
+    139.5,
+    -34.0,
+    250.65
+   ],
+   "rot_deg": [
+    25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "note": "4. świeca tylko w głowicy późniejszego typu (od nr silnika 17N000187)"
+  },
+  {
+   "id": "ENG.SUMP",
+   "node": "ENG_SUMP",
+   "bom_instance": "FL-LUB-CF0B1#1",
+   "part": "oil_sump",
+   "unit": "U-SUMP",
+   "parent": null,
+   "pos_mm": [
+    0,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.STRAINER",
+   "node": "ENG_STRAINER",
+   "bom_instance": "FL-LUB-E6C32#1",
+   "part": "oil_strainer",
+   "unit": "U-STRAINER",
+   "parent": null,
+   "pos_mm": [
+    -46.5,
+    0,
+    0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.OILPUMP",
+   "node": "ENG_OILPUMP",
+   "bom_instance": "FL-LUB-5EB39#1",
+   "part": "oil_pump",
+   "unit": "U-OILPUMP",
+   "parent": null,
+   "pos_mm": [
+    -244.0,
+    0,
+    -10.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.OILFILTER",
+   "node": "ENG_OILFILTER",
+   "bom_instance": "FL-LUB-B7CC8#1",
+   "part": "oil_filter",
+   "unit": "U-OILFILTER",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    -145.0,
+    40.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.WATERPUMP",
+   "node": "ENG_WATERPUMP",
+   "bom_instance": "FL-COOL-FEE3A#1",
+   "part": "water_pump",
+   "unit": "U-WATERPUMP",
+   "parent": null,
+   "pos_mm": [
+    -184.0,
+    135.0,
+    150.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.TURBO",
+   "node": "ENG_TURBO",
+   "bom_instance": "FL-AIRX-AB899#1",
+   "part": "turbo",
+   "unit": "U-TURBO",
+   "parent": null,
+   "pos_mm": [
+    46.5,
+    -245.0,
+    226.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.EXHMAN",
+   "node": "ENG_EXHMAN",
+   "bom_instance": "FL-AIRX-669DA#1",
+   "part": "exhaust_manifold",
+   "unit": "U-EXHMAN",
+   "parent": null,
+   "pos_mm": [
+    0,
+    -92.0,
+    258.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.INLMAN",
+   "node": "ENG_INLMAN",
+   "bom_instance": "FL-AIRX-80CD9#1",
+   "part": "inlet_manifold",
+   "unit": "U-INLMAN",
+   "parent": null,
+   "pos_mm": [
+    0,
+    92.0,
+    258.65
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.ALTERNATOR",
+   "node": "ENG_ALTERNATOR",
+   "bom_instance": "FL-ELEC-8636F#1",
+   "part": "alternator",
+   "unit": "U-ALTERNATOR",
+   "parent": null,
+   "pos_mm": [
+    -154.0,
+    180.0,
+    40.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  },
+  {
+   "id": "ENG.STARTER",
+   "node": "ENG_STARTER",
+   "bom_instance": "FL-ELEC-88973#1",
+   "part": "starter",
+   "unit": "U-STARTER",
+   "parent": null,
+   "pos_mm": [
+    182.0,
+    -150.0,
+    -20.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null
+  }
+ ],
+ "units": {
+  "U-ENGINECOVER": {
+   "id": "U-ENGINECOVER",
+   "name_pl": "Osłona silnika",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    0,
+    260
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-CAMCOVER": {
+   "id": "U-CAMCOVER",
+   "name_pl": "Pokrywa wałka rozrządu",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    200
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-DAMPER": {
+   "id": "U-DAMPER",
+   "name_pl": "Koło pasowe z tłumikiem",
+   "requires_removed": [],
+   "explode_mm": [
+    -180,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TCOVER-U": {
+   "id": "U-TCOVER-U",
+   "name_pl": "Osłona rozrządu górna",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    -150,
+    0,
+    60
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TCOVER-L": {
+   "id": "U-TCOVER-L",
+   "name_pl": "Osłona rozrządu dolna",
+   "requires_removed": [
+    "U-DAMPER"
+   ],
+   "explode_mm": [
+    -150,
+    0,
+    -60
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TENSIONER": {
+   "id": "U-TENSIONER",
+   "name_pl": "Napinacz paska (przód)",
+   "requires_removed": [
+    "U-TCOVER-U",
+    "U-TCOVER-L"
+   ],
+   "explode_mm": [
+    -110,
+    60,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-IDLER": {
+   "id": "U-IDLER",
+   "name_pl": "Rolka prowadząca",
+   "requires_removed": [
+    "U-TCOVER-U",
+    "U-TCOVER-L"
+   ],
+   "explode_mm": [
+    -110,
+    -60,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TBELT-F": {
+   "id": "U-TBELT-F",
+   "name_pl": "Pasek rozrządu przedni",
+   "requires_removed": [
+    "U-TCOVER-U",
+    "U-TCOVER-L",
+    "U-DAMPER",
+    "U-TENSIONER"
+   ],
+   "explode_mm": [
+    -90,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Przed zdjęciem paska: blokada wału i wałka w położeniu ustawczym (narzędzia LRT – brak danych w projekcie). Kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-CAMGEAR": {
+   "id": "U-CAMGEAR",
+   "name_pl": "Koło wałka (przód)",
+   "requires_removed": [
+    "U-TBELT-F"
+   ],
+   "explode_mm": [
+    -70,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-CRANKGEAR": {
+   "id": "U-CRANKGEAR",
+   "name_pl": "Koło wału (przód)",
+   "requires_removed": [
+    "U-TBELT-F"
+   ],
+   "explode_mm": [
+    -70,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TBELT-R": {
+   "id": "U-TBELT-R",
+   "name_pl": "Pasek rozrządu tylny",
+   "requires_removed": [],
+   "explode_mm": [
+    120,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-CAMGEAR-R": {
+   "id": "U-CAMGEAR-R",
+   "name_pl": "Koło wałka (tył)",
+   "requires_removed": [
+    "U-TBELT-R"
+   ],
+   "explode_mm": [
+    100,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-PUMPGEAR": {
+   "id": "U-PUMPGEAR",
+   "name_pl": "Koło pompy wtryskowej",
+   "requires_removed": [
+    "U-TBELT-R"
+   ],
+   "explode_mm": [
+    100,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INJPUMP": {
+   "id": "U-INJPUMP",
+   "name_pl": "Pompa wtryskowa",
+   "requires_removed": [
+    "U-PUMPGEAR"
+   ],
+   "explode_mm": [
+    0,
+    160,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INJECTOR-1": {
+   "id": "U-INJECTOR-1",
+   "name_pl": "Wtryskiwacz 1",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    40,
+    160
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-GLOWPLUG-1": {
+   "id": "U-GLOWPLUG-1",
+   "name_pl": "Świeca żarowa 1",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -60,
+    80
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INJECTOR-2": {
+   "id": "U-INJECTOR-2",
+   "name_pl": "Wtryskiwacz 2",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    40,
+    160
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-GLOWPLUG-2": {
+   "id": "U-GLOWPLUG-2",
+   "name_pl": "Świeca żarowa 2",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -60,
+    80
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INJECTOR-3": {
+   "id": "U-INJECTOR-3",
+   "name_pl": "Wtryskiwacz 3",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    40,
+    160
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-GLOWPLUG-3": {
+   "id": "U-GLOWPLUG-3",
+   "name_pl": "Świeca żarowa 3",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -60,
+    80
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INJECTOR-4": {
+   "id": "U-INJECTOR-4",
+   "name_pl": "Wtryskiwacz 4",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    40,
+    160
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-GLOWPLUG-4": {
+   "id": "U-GLOWPLUG-4",
+   "name_pl": "Świeca żarowa 4",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -60,
+    80
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-CAMSHAFT": {
+   "id": "U-CAMSHAFT",
+   "name_pl": "Wałek rozrządu",
+   "requires_removed": [
+    "U-CAMCOVER",
+    "U-CAMGEAR",
+    "U-CAMGEAR-R"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    160
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TAPPET-1EX": {
+   "id": "U-TAPPET-1EX",
+   "name_pl": "Popychacz 1EX",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-1EX": {
+   "id": "U-VALVE-1EX",
+   "name_pl": "Zawór z osprzętem 1EX",
+   "requires_removed": [
+    "U-TAPPET-1EX",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-1IN": {
+   "id": "U-TAPPET-1IN",
+   "name_pl": "Popychacz 1IN",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-1IN": {
+   "id": "U-VALVE-1IN",
+   "name_pl": "Zawór z osprzętem 1IN",
+   "requires_removed": [
+    "U-TAPPET-1IN",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-2EX": {
+   "id": "U-TAPPET-2EX",
+   "name_pl": "Popychacz 2EX",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-2EX": {
+   "id": "U-VALVE-2EX",
+   "name_pl": "Zawór z osprzętem 2EX",
+   "requires_removed": [
+    "U-TAPPET-2EX",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-2IN": {
+   "id": "U-TAPPET-2IN",
+   "name_pl": "Popychacz 2IN",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-2IN": {
+   "id": "U-VALVE-2IN",
+   "name_pl": "Zawór z osprzętem 2IN",
+   "requires_removed": [
+    "U-TAPPET-2IN",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-3EX": {
+   "id": "U-TAPPET-3EX",
+   "name_pl": "Popychacz 3EX",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-3EX": {
+   "id": "U-VALVE-3EX",
+   "name_pl": "Zawór z osprzętem 3EX",
+   "requires_removed": [
+    "U-TAPPET-3EX",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-3IN": {
+   "id": "U-TAPPET-3IN",
+   "name_pl": "Popychacz 3IN",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-3IN": {
+   "id": "U-VALVE-3IN",
+   "name_pl": "Zawór z osprzętem 3IN",
+   "requires_removed": [
+    "U-TAPPET-3IN",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-4EX": {
+   "id": "U-TAPPET-4EX",
+   "name_pl": "Popychacz 4EX",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-4EX": {
+   "id": "U-VALVE-4EX",
+   "name_pl": "Zawór z osprzętem 4EX",
+   "requires_removed": [
+    "U-TAPPET-4EX",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-TAPPET-4IN": {
+   "id": "U-TAPPET-4IN",
+   "name_pl": "Popychacz 4IN",
+   "requires_removed": [
+    "U-CAMSHAFT"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    120
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-VALVE-4IN": {
+   "id": "U-VALVE-4IN",
+   "name_pl": "Zawór z osprzętem 4IN",
+   "requires_removed": [
+    "U-TAPPET-4IN",
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    90
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z LRL0157ENG."
+  },
+  "U-HEADBOLT-01": {
+   "id": "U-HEADBOLT-01",
+   "name_pl": "Śruba głowicy 1",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-02": {
+   "id": "U-HEADBOLT-02",
+   "name_pl": "Śruba głowicy 2",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-03": {
+   "id": "U-HEADBOLT-03",
+   "name_pl": "Śruba głowicy 3",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-04": {
+   "id": "U-HEADBOLT-04",
+   "name_pl": "Śruba głowicy 4",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-05": {
+   "id": "U-HEADBOLT-05",
+   "name_pl": "Śruba głowicy 5",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-06": {
+   "id": "U-HEADBOLT-06",
+   "name_pl": "Śruba głowicy 6",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-07": {
+   "id": "U-HEADBOLT-07",
+   "name_pl": "Śruba głowicy 7",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-08": {
+   "id": "U-HEADBOLT-08",
+   "name_pl": "Śruba głowicy 8",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-09": {
+   "id": "U-HEADBOLT-09",
+   "name_pl": "Śruba głowicy 9",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-HEADBOLT-10": {
+   "id": "U-HEADBOLT-10",
+   "name_pl": "Śruba głowicy 10",
+   "requires_removed": [
+    "U-CAMCOVER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność luzowania/dokręcania śrub głowicy: brak danych (E) – wymagana instrukcja LRL0157ENG."
+  },
+  "U-EXHMAN": {
+   "id": "U-EXHMAN",
+   "name_pl": "Kolektor wydechowy",
+   "requires_removed": [
+    "U-TURBO"
+   ],
+   "explode_mm": [
+    0,
+    -160,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-TURBO": {
+   "id": "U-TURBO",
+   "name_pl": "Turbosprężarka",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -220,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-INLMAN": {
+   "id": "U-INLMAN",
+   "name_pl": "Kolektor dolotowy",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    160,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-HEAD": {
+   "id": "U-HEAD",
+   "name_pl": "Głowica cylindrów",
+   "requires_removed": [
+    "U-HEADBOLT-01",
+    "U-HEADBOLT-02",
+    "U-HEADBOLT-03",
+    "U-HEADBOLT-04",
+    "U-HEADBOLT-05",
+    "U-HEADBOLT-06",
+    "U-HEADBOLT-07",
+    "U-HEADBOLT-08",
+    "U-HEADBOLT-09",
+    "U-HEADBOLT-10",
+    "U-TBELT-F",
+    "U-TBELT-R",
+    "U-EXHMAN",
+    "U-INLMAN",
+    "U-INJECTOR-1",
+    "U-INJECTOR-2",
+    "U-INJECTOR-3",
+    "U-INJECTOR-4"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    330
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-HEADGASKET": {
+   "id": "U-HEADGASKET",
+   "name_pl": "Uszczelka pod głowicę",
+   "requires_removed": [
+    "U-HEAD"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    250
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-SUMP": {
+   "id": "U-SUMP",
+   "name_pl": "Miska olejowa",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    0,
+    -260
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-STRAINER": {
+   "id": "U-STRAINER",
+   "name_pl": "Smok olejowy",
+   "requires_removed": [
+    "U-SUMP"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -180
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-OILPUMP": {
+   "id": "U-OILPUMP",
+   "name_pl": "Pompa oleju",
+   "requires_removed": [
+    "U-SUMP",
+    "U-CRANKGEAR",
+    "U-DAMPER"
+   ],
+   "explode_mm": [
+    -120,
+    0,
+    -40
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-OILFILTER": {
+   "id": "U-OILFILTER",
+   "name_pl": "Filtr oleju",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -120,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-WATERPUMP": {
+   "id": "U-WATERPUMP",
+   "name_pl": "Pompa wody",
+   "requires_removed": [],
+   "explode_mm": [
+    -60,
+    120,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-ALTERNATOR": {
+   "id": "U-ALTERNATOR",
+   "name_pl": "Alternator / pompa podciśnienia",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    180,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-STARTER": {
+   "id": "U-STARTER",
+   "name_pl": "Rozrusznik",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -160,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-RODCAP-1": {
+   "id": "U-RODCAP-1",
+   "name_pl": "Pokrywa korbowodu 1 z nakrętkami",
+   "requires_removed": [
+    "U-SUMP",
+    "U-STRAINER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-PISTON-1": {
+   "id": "U-PISTON-1",
+   "name_pl": "Tłok z korbowodem 1",
+   "requires_removed": [
+    "U-RODCAP-1",
+    "U-HEAD",
+    "U-HEADGASKET"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    420
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Tłok wyjmowany górą po zdjęciu głowicy i pokrywy korbowodu – kolejność logiczna, do weryfikacji z LRL0157ENG."
+  },
+  "U-RODCAP-2": {
+   "id": "U-RODCAP-2",
+   "name_pl": "Pokrywa korbowodu 2 z nakrętkami",
+   "requires_removed": [
+    "U-SUMP",
+    "U-STRAINER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-PISTON-2": {
+   "id": "U-PISTON-2",
+   "name_pl": "Tłok z korbowodem 2",
+   "requires_removed": [
+    "U-RODCAP-2",
+    "U-HEAD",
+    "U-HEADGASKET"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    420
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Tłok wyjmowany górą po zdjęciu głowicy i pokrywy korbowodu – kolejność logiczna, do weryfikacji z LRL0157ENG."
+  },
+  "U-RODCAP-3": {
+   "id": "U-RODCAP-3",
+   "name_pl": "Pokrywa korbowodu 3 z nakrętkami",
+   "requires_removed": [
+    "U-SUMP",
+    "U-STRAINER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-PISTON-3": {
+   "id": "U-PISTON-3",
+   "name_pl": "Tłok z korbowodem 3",
+   "requires_removed": [
+    "U-RODCAP-3",
+    "U-HEAD",
+    "U-HEADGASKET"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    420
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Tłok wyjmowany górą po zdjęciu głowicy i pokrywy korbowodu – kolejność logiczna, do weryfikacji z LRL0157ENG."
+  },
+  "U-RODCAP-4": {
+   "id": "U-RODCAP-4",
+   "name_pl": "Pokrywa korbowodu 4 z nakrętkami",
+   "requires_removed": [
+    "U-SUMP",
+    "U-STRAINER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -140
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-PISTON-4": {
+   "id": "U-PISTON-4",
+   "name_pl": "Tłok z korbowodem 4",
+   "requires_removed": [
+    "U-RODCAP-4",
+    "U-HEAD",
+    "U-HEADGASKET"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    420
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Tłok wyjmowany górą po zdjęciu głowicy i pokrywy korbowodu – kolejność logiczna, do weryfikacji z LRL0157ENG."
+  },
+  "U-MAINCAPS": {
+   "id": "U-MAINCAPS",
+   "name_pl": "Pokrywy łożysk głównych",
+   "requires_removed": [
+    "U-SUMP",
+    "U-STRAINER",
+    "U-OILPUMP",
+    "U-RODCAP-1",
+    "U-RODCAP-2",
+    "U-RODCAP-3",
+    "U-RODCAP-4"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -220
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-FLYWHEEL": {
+   "id": "U-FLYWHEEL",
+   "name_pl": "Koło zamachowe",
+   "requires_removed": [],
+   "explode_mm": [
+    160,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-CRANK": {
+   "id": "U-CRANK",
+   "name_pl": "Wał korbowy",
+   "requires_removed": [
+    "U-MAINCAPS",
+    "U-FLYWHEEL",
+    "U-CRANKGEAR",
+    "U-DAMPER",
+    "U-PISTON-1",
+    "U-PISTON-2",
+    "U-PISTON-3",
+    "U-PISTON-4"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    -320
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  },
+  "U-BLOCK": {
+   "id": "U-BLOCK",
+   "name_pl": "Blok cylindrów (baza)",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją LRL0157ENG; momenty dokręcania: brak danych (E)."
+  }
+ }
+}

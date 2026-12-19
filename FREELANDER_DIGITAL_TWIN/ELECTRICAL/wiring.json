@@ -1,0 +1,7 @@
+{
+  "schema": "freelander-twin/wiring/1",
+  "vehicle": "Land Rover Freelander I MY1999, 5d, LHD, 2.0 Di (L-Series 20T2N), manualna",
+  "status_note": "Brak wpisów (status E): projekt nie ma schematów elektrycznych MY1999. Wpisy dodawać wyłącznie ze schematu producenta albo z oględzin egzemplarza (wtedy status C i opis w polu source). Katalog części (Rimmer, lokalnie) zawiera wiązki jako pozycje BOM, ale bez przebiegu przewodów.",
+  "connectors": [],
+  "wires": []
+}

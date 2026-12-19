@@ -1,0 +1,37 @@
+{
+  "schema": "fl-twin/systems/1",
+  "systems": [
+    {"no": 1,  "code": "BODY", "name_pl": "Nadwozie i konstrukcja",               "name_en": "Body & structure",              "folder": "BODY"},
+    {"no": 2,  "code": "ENG",  "name_pl": "Silnik L-Series",                      "name_en": "L-Series engine",               "folder": "ENGINE"},
+    {"no": 3,  "code": "FUEL", "name_pl": "Układ paliwowy",                       "name_en": "Fuel system",                   "folder": "ENGINE"},
+    {"no": 4,  "code": "LUB",  "name_pl": "Układ smarowania",                     "name_en": "Lubrication",                   "folder": "ENGINE"},
+    {"no": 5,  "code": "COOL", "name_pl": "Układ chłodzenia",                     "name_en": "Cooling",                       "folder": "ENGINE"},
+    {"no": 6,  "code": "AIRX", "name_pl": "Dolot i wydech",                       "name_en": "Intake & exhaust",              "folder": "ENGINE"},
+    {"no": 7,  "code": "CLU",  "name_pl": "Sprzęgło",                             "name_en": "Clutch",                        "folder": "TRANSMISSION"},
+    {"no": 8,  "code": "GBX",  "name_pl": "Skrzynia biegów",                      "name_en": "Gearbox (PG1)",                 "folder": "TRANSMISSION"},
+    {"no": 9,  "code": "IRD",  "name_pl": "Układ IRD",                            "name_en": "Intermediate reduction drive",  "folder": "TRANSMISSION"},
+    {"no": 10, "code": "PROP", "name_pl": "Wał napędowy",                         "name_en": "Propshaft & VCU",               "folder": "TRANSMISSION"},
+    {"no": 11, "code": "FDRV", "name_pl": "Przedni układ napędowy",               "name_en": "Front driveline",               "folder": "TRANSMISSION"},
+    {"no": 12, "code": "RDRV", "name_pl": "Tylny układ napędowy",                 "name_en": "Rear driveline",                "folder": "TRANSMISSION"},
+    {"no": 13, "code": "FSUS", "name_pl": "Zawieszenie przednie",                 "name_en": "Front suspension",              "folder": "SUSPENSION"},
+    {"no": 14, "code": "RSUS", "name_pl": "Zawieszenie tylne",                    "name_en": "Rear suspension",               "folder": "SUSPENSION"},
+    {"no": 15, "code": "STR",  "name_pl": "Układ kierowniczy",                    "name_en": "Steering",                      "folder": "CHASSIS"},
+    {"no": 16, "code": "BRK",  "name_pl": "Układ hamulcowy",                      "name_en": "Brakes",                        "folder": "BRAKES"},
+    {"no": 17, "code": "ABS",  "name_pl": "ABS",                                  "name_en": "Anti-lock braking",             "folder": "BRAKES"},
+    {"no": 18, "code": "ELEC", "name_pl": "Instalacja elektryczna",               "name_en": "Electrical",                    "folder": "ELECTRICAL"},
+    {"no": 19, "code": "AC",   "name_pl": "Klimatyzacja",                         "name_en": "Air conditioning",              "folder": "INTERIOR"},
+    {"no": 20, "code": "HVAC", "name_pl": "Ogrzewanie i wentylacja",              "name_en": "Heating & ventilation",         "folder": "INTERIOR"},
+    {"no": 21, "code": "INT",  "name_pl": "Wnętrze",                              "name_en": "Interior",                      "folder": "INTERIOR"},
+    {"no": 22, "code": "DOOR", "name_pl": "Drzwi i zamki",                        "name_en": "Doors & locks",                 "folder": "BODY"},
+    {"no": 23, "code": "GLASS","name_pl": "Szyby i mechanizmy szyb",              "name_en": "Glass & window regulators",     "folder": "BODY"},
+    {"no": 24, "code": "SUNR", "name_pl": "Szyberdach",                           "name_en": "Sunroof",                       "folder": "BODY"},
+    {"no": 25, "code": "LAMP", "name_pl": "Oświetlenie",                          "name_en": "Lighting",                      "folder": "ELECTRICAL"},
+    {"no": 26, "code": "WHL",  "name_pl": "Koła i ogumienie",                     "name_en": "Wheels & tyres",                "folder": "CHASSIS"},
+    {"no": 27, "code": "FAST", "name_pl": "Elementy mocujące",                    "name_en": "Fasteners",                     "folder": "FASTENERS"},
+    {"no": 28, "code": "SEAL", "name_pl": "Uszczelki, łożyska, tuleje i drobne elementy", "name_en": "Seals, bearings, bushes & small parts", "folder": "FASTENERS"}
+  ],
+  "rules": {
+    "partition": "Każda pozycja BOM ma dokładnie jeden system główny (system). Elementy złączne trafiają do FAST, a uszczelnienia/łożyska/tuleje do SEAL; ich system funkcjonalny zapisany jest w polu host_system.",
+    "ids": "ID pozycji BOM: FL-<KOD>-<5 znaków hex> (deterministyczny skrót treści źródłowej). Instancja w scenie 3D ma własne ID semantyczne (np. ENG.PISTON.1; węzeł glTF ENG_PISTON_1, bo three.js usuwa kropki z nazw) oraz pole bom_instance = <ID pozycji BOM>#<n>."
+  }
+}

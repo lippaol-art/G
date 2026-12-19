@@ -1,0 +1,16 @@
+# Pliki osób trzecich bez licencji na redystrybucję – pobierane lokalnie przez SOURCES/fetch_sources.py
+SOURCES/downloads/rimmer/
+SOURCES/downloads/SafetyComplianceTestingForFmvss201u2004LandRoverFreelander/
+SOURCES/downloads/sketchfab/
+DOCUMENTATION/private/
+# Artefakty generowane (odtwarzalne skryptami)
+DATABASE/build/
+GAME/data/catalog_bundle.json
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+TESTS/artifacts/
+
+# zdjęcia egzemplarza właściciela (VIN, tablice) – tylko lokalnie
+REFERENCE_PHOTOS/owner/

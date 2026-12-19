@@ -1,0 +1,7590 @@
+{
+ "schema": "fl-twin/engine-bom/1",
+ "engine": "Rover/Land Rover L-Series 2.0 TCIE diesel (20T2N), Freelander I MY1999",
+ "source": {
+  "id": "SRC-RIMMER-CAT-2017",
+  "url": "https://rimmerbros.com/images/PDFs/Freelander_Web_Cat_070517.pdf",
+  "attribution": "Opisy i numery części cytowane z katalogu Rimmer Bros 'Freelander' (07/2017) z podaniem strony. PDF katalogu nie jest redystrybuowany w repozytorium."
+ },
+ "selection": "systemy ENG/LUB/COOL/AIRX/FUEL (host) + alternator, rozrusznik, czujniki/sterownik/wiązka silnika; bez rozmiarów naprawczych i bez kodów zamienników",
+ "count": 341,
+ "by_section": {
+  "Stripped & Short Engines": 2,
+  "Cylinder Block": 35,
+  "Cylinder Head": 27,
+  "Oil Pump & Oil Filter": 11,
+  "Oil Sump & Dipstick": 13,
+  "Camshaft": 2,
+  "Front Timing Belt & Gear": 31,
+  "Rear Timing Belt & Gear": 12,
+  "Flywheel": 4,
+  "Gaskets": 6,
+  "Oil Seals": 19,
+  "Engine Mountings": 14,
+  "Engine Water Outlet": 3,
+  "Coolant Pipes & Hoses": 10,
+  "Water Pump": 7,
+  "Drive Belts": 3,
+  "Intercooler & Air Hoses": 8,
+  "Engine Thermostat, Oil Cooler & Pipes": 14,
+  "Auxiliary Fuel Fired Pre-Heater": 1,
+  "Air Filter": 12,
+  "Inlet Manifold": 6,
+  "Glow Plugs": 3,
+  "Fuel Injection Pump": 3,
+  "Fuel Injectors & Fittings": 19,
+  "Fuel Pipes": 7,
+  "Fuel Filter": 3,
+  "Fuel Cooler": 2,
+  "Turbocharger": 19,
+  "Exhaust Manifold": 4,
+  "Exhaust Heatshield": 1,
+  "Alternator": 12,
+  "Starter Motor": 4,
+  "Engine Control Units": 2,
+  "Engine Sensors & Switches": 15,
+  "Engine Harnesses": 1,
+  "Exhaust Heatshields": 1,
+  "Air Deflector (Radiator Cowling)": 5
+ },
+ "items": [
+  {
+   "id": "FL-ENG-69F24",
+   "name_en": "STRIPPED ENGINE ASS’Y > reconditioned, exchange",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Stripped & Short Engines",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LBB110410E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-32B9C",
+   "name_en": "SHORT ENGINE ASSEMBLY > new,exchange",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Stripped & Short Engines",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LBB110420",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-6B84F",
+   "name_en": "CYLINDER BLOCK, new, exchange",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LCF104180",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-8C09F",
+   "name_en": "SCREW, main bearing cap",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BDU1934L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-3BD89",
+   "name_en": "DOWEL > main bearing cap",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "12H4547",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-E3930",
+   "name_en": "DOWEL > LH side of cylinder block, lower",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BDU1649L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-FB9C9",
+   "name_en": "DOWEL > rear of cylinder block",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FRC2482",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-55C11",
+   "name_en": "DOWEL > cylinder head to cylinder block",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LCL100020L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-23012",
+   "name_en": "DOWEL > engine backplate to block",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CAM7824L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-5D525",
+   "name_en": "DOWEL > oil pump to cylinder block > RH",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "12H4636L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-F78E1",
+   "name_en": "DOWEL > oil pump to cylinder block > LH",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYU100300L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-D1FAD",
+   "name_en": "PLUG > core > sides of cylinder block",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "6",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "37D2260L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-58F20",
+   "name_en": "PLUG > core > rear of cylinder block",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6164",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-265D0",
+   "name_en": "PLUG > gallery, rear of cylinder block",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYQ100120L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-8B32B",
+   "name_en": "ADAPTOR, inlet manifold pipe > side of cylinder block",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7321",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-4F5CC",
+   "name_en": "ADAPTOR, inlet manifold pipe > front of cylinder block",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5608",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-A4DEB",
+   "name_en": "RESTRICTOR, cylinder head oil feed",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LCL100010L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-2618A",
+   "name_en": "JET ASSEMBLY, piston cooling",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5197",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-EB5CF",
+   "name_en": "BOLT, banjo, piston cooling jet",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFH100170L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-DB018",
+   "name_en": "CYLINDER HEAD ASSEMBLY > bare, new, outright",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LDF107830L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-43719",
+   "name_en": "BOLT > cam carrier (incl. in cylinder head)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB106075L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-B8931",
+   "name_en": "BOLT > plug, LH side (incl. in cylinder head)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DBM572L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-0FEF0",
+   "name_en": "WASHER, plug bolt (incl. in cyl. head)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ALU1403L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-C804F",
+   "name_en": "PLUG, core (incl. in cylinder head)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYB100430L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-7F0F6",
+   "name_en": "DOWEL, carrier to head (incl. in cyl.head)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYU100350L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-196AB",
+   "name_en": "BOLT, cylinder head to block > each",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "10",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LDG100040L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-12108",
+   "name_en": "BOLT, cylinder head to block > engine set of 10",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LDG100040LKP1",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-9BF73",
+   "name_en": "DOWEL, cylinder head to block",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LCL100020L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-D3663",
+   "name_en": "VALVE GUIDE",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGJ100510L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-5DD40",
+   "name_en": "VALVE SEAT INSERT > inlet",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGK101070L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-905E4",
+   "name_en": "VALVE SEAT INSERT > exhaust",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGK101080L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-71C08",
+   "name_en": "VALVE > inlet",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGH100990L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-333F6",
+   "name_en": "VALVE > exhaust",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGH100980L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-AB0B0",
+   "name_en": "VALVE SPRING",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGL100430L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-848D1",
+   "name_en": "CAP, valve spring",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJC100130L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-4777C",
+   "name_en": "COLLET, spring cap (each, not pair)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "16",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WAM2578L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-43E7D",
+   "name_en": "CRANKSHAFT ASS’Y, new, outright",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LEF101290L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-9B063",
+   "name_en": "DOWEL (incl. in crankshaft)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "12H1301L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-81AB4",
+   "name_en": "KEY, timing gear (incl. in crankshaft)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LEK100080L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-C5F3A",
+   "name_en": "PULLEY & DAMPER, crankshaft",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHG100740",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-83061",
+   "name_en": "BOLT, crankshaft pulley",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFH100160L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-57051",
+   "name_en": "MAIN BEARING SET (engine set of bearings) > std.",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LEB101060L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-D1851",
+   "name_en": "THRUST WASHER SET (engine set)",
+   "system": "SEAL",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BHM1592L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-8F811",
+   "name_en": "BIG END BEARING, half",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6376",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-55B9F",
+   "name_en": "PISTON AND RINGS ASSEMBLY (one > std.",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFL104750L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-3FF78",
+   "name_en": "PISTON RING SET (for one piston)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFP101751L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-6F952",
+   "name_en": "TAPPET, hydraulic",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGR100340L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-F3CF1",
+   "name_en": "BRACKET, engine lifting",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5726L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-E15F1",
+   "name_en": "CAMSHAFT COVER",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LDR102190L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-4C73C",
+   "name_en": "BOLT, camshaft cover",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "12",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB106105L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-47B0D",
+   "name_en": "ENGINE COVER, sound deadening",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5558",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-1AEC6",
+   "name_en": "SCREW, engine cover securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SN106165L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-40146",
+   "name_en": "OIL FILLER CAP, yellow (incl. seal)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LQC100270L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-2497B",
+   "name_en": "GROMMET, oil filler, in engine cover",
+   "system": "SEAL",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LWY100020L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-D396A",
+   "name_en": "HOSE, camshaft cover breather",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6161",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-B65C2",
+   "name_en": "CLIP, breather hose",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Head",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PYC101400",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-18FA2",
+   "name_en": "CIRCLIP, piston gudgeon pin",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFN10006L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-7191C",
+   "name_en": "CONNECTING ROD ASSEMBLY",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6953",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-EEC7D",
+   "name_en": "BOLT, con rod",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6954L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-221E4",
+   "name_en": "NUT, con rod",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CAM6263L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-0CDBA",
+   "name_en": "BUSH, small end",
+   "system": "SEAL",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6978",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-B78C1",
+   "name_en": "BACKPLATE, engine to gearbox",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6157",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-A33EC",
+   "name_en": "SCREW, backplate to engine > pan head",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SS106120ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-2AB59",
+   "name_en": "SCREW, backplate to engine > countersunk head",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Cylinder Block",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CDU1346L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-5EB39",
+   "name_en": "OIL PUMP ASS’Y",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LPF101200",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-DB1DF",
+   "name_en": "BOLT, oil pump to block > M10 x 45mm",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB110091L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-12F37",
+   "name_en": "BOLT, oil pump to block > M6 x 40mm",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB106081L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-5E2C9",
+   "name_en": "BOLT, oil pump to block > M6 x 30mm",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "7",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYG10035L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-1A5CF",
+   "name_en": "RELIEF VALVE KIT, oil pump",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WZX1917",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-20C7F",
+   "name_en": "THERMOSTAT KIT, oil pump",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LQX100110L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-C1AA6",
+   "name_en": "PLUG, oil pump thermostat (with washer)",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LQX100120L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-10847",
+   "name_en": "WASHER, sealing plug",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LRH100000L",
+     "kind": "unspecified"
+    },
+    {
+     "no": "6K432L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-B129D",
+   "name_en": "PLUG, oil pump blanking",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BDU1487L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-B7CC8",
+   "name_en": "OIL FILTER",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5542",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-EEB3D",
+   "name_en": "THREADED ADAPTOR, filter to pump",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Pump & Oil Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CAM5331L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-CF0B1",
+   "name_en": "OIL SUMP",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LSB102490",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-8B2D1",
+   "name_en": "SCREW, sump to block",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "17",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108256",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-EFB3C",
+   "name_en": "SUMP PLUG",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LSF100040L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-3A1DD",
+   "name_en": "OIL DRAIN VALVE KIT",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LSF100040LODV",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": "A conventional oil change is always associated hands. Therefore, this system has been perform an oil change completely safe and valve will easily replace the existing drain screw. you unscrew the cap and put on the hose Once this is locked, the valve opens and the oil appropriate container. When disconnecting the closes automatically and you only have to turn"
+  },
+  {
+   "id": "FL-FAST-E6F25",
+   "name_en": "WASHER, sump plug",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ALU1403L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-70F11",
+   "name_en": "ADAPTOR, oil drain",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LPY100100",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-E6C32",
+   "name_en": "OIL STRAINER AND PICK UP PIPE",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6229",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-F0668",
+   "name_en": "‘O’ RING, oil pick up",
+   "system": "SEAL",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CDU1344L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-F53F6",
+   "name_en": "SCREW > pick up pipe flange",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106181ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-C7FA2",
+   "name_en": "SCREW > pick up pipe bracket",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106127ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-1EE3A",
+   "name_en": "DIPSTICK",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6219",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-160C8",
+   "name_en": "TUBE, dipstick",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5646L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-07A99",
+   "name_en": "SCREW, tube bracket to engine",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Oil Sump & Dipstick",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108122",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-A272F",
+   "name_en": "CAMSHAFT ASSEMBLY",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Camshaft",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGC105230L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": "Includes roll pin."
+  },
+  {
+   "id": "FL-ENG-74807",
+   "name_en": "ROLL PIN, cam gear locating",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Camshaft",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PA112180",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-8C80F",
+   "name_en": "FRONT TIMING BELT > 114 teeth",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "LHN100610",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-7D2D8",
+   "name_en": "FRONT TIMING BELT > 112 teeth",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "LHN100760",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-C2128",
+   "name_en": "FRONT TIMING BELT KIT > 114 teeth - Britpart",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "LHN100610BPK",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": "Up to eng. 17N000186. Includes cam gear"
+  },
+  {
+   "id": "FL-ENG-C80DA",
+   "name_en": "FRONT TIMING BELT KIT > 112 teeth- Britpart",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "LHN100760BPK",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": "From eng. 17N000187 on. Includes cam"
+  },
+  {
+   "id": "FL-ENG-A536B",
+   "name_en": "GEAR > camshaft, front timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHB101610",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-59C97",
+   "name_en": "GEAR > crankshaft, front timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHH100670",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-314E5",
+   "name_en": "DAMPER, front camshaft gear",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHG100760L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-D7343",
+   "name_en": "SCREW > front camshaft gear securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS112406",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-78C4C",
+   "name_en": "SCREW > damper to front camshaft gear",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SYG10006L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-39A05",
+   "name_en": "BOLT, crankshaft gear",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LFH100160L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-20E57",
+   "name_en": "TENSIONER ASS’Y, front timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHP100840",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-65DFE",
+   "name_en": "SCREW, tensioner ass’y to bracket > up to eng. 17N000186 (M8 thread)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "FS108256",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-3FA2E",
+   "name_en": "SCREW, tensioner ass’y to bracket > eng. 17N000187 on (M10 thread)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "FS110306",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-55773",
+   "name_en": "BOLT, tensioner ass’y, lower",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "FC110087ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": "Eng. 17N000187 on."
+  },
+  {
+   "id": "FL-FAST-14747",
+   "name_en": "WASHER, lower tensioner bolt",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "WA110061L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": "Eng. 17N000187 on."
+  },
+  {
+   "id": "FL-ENG-55A70",
+   "name_en": "CUP, front timing belt tensioner",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LXQ100020L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-46653",
+   "name_en": "SPRING, front timing belt tensioner",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHR100330L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-1DAA2",
+   "name_en": "IDLER, front timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHV100160",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-99E9E",
+   "name_en": "STUD, front timing belt idler support",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LXJ100010",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-56A0C",
+   "name_en": "NUT, front timing belt idler",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LXE100010L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-3B990",
+   "name_en": "FRONT TIMING COVER, outer > upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJR104550L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-13789",
+   "name_en": "FRONT TIMING COVER, outer > lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6147L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-AC9D8",
+   "name_en": "SCREW, outer cover securing > upper",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106205L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-93AB4",
+   "name_en": "SCREW, outer cover securing > lower",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106205L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-E1C85",
+   "name_en": "BOLT, outer cover securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB106065L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-4C062",
+   "name_en": "PLUG, outer timing cover blanking",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LGY100030L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-BE8E5",
+   "name_en": "FRONT TIMING COVER, inner > upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJR104570",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-CB8BC",
+   "name_en": "FRONT TIMING COVER, inner > lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJR104590",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-C09C3",
+   "name_en": "SCREW, inner timing cover securing > upper",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "5",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106201PL",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-36067",
+   "name_en": "SCREW, inner timing cover securing > lower",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106201PL",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-7B7BD",
+   "name_en": "PLUG, inner timing cover blanking",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Front Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "EYB10009L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-A58BD",
+   "name_en": "REAR TIMING BELT",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MVF100040",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-FD704",
+   "name_en": "GEAR > camshaft, rear timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LXX100010L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-5666D",
+   "name_en": "GEAR > rear timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MVE100100",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-6AC08",
+   "name_en": "HUB, rear camshaft gear",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHC100380",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-5E048",
+   "name_en": "SCREW > rear camshaft gear to hub",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108181L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-954D1",
+   "name_en": "SCREW > hub to camshaft",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS112406",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-E713E",
+   "name_en": "TENSIONER ASS’Y, rear timing belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LHP100550L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-D8FD1",
+   "name_en": "SCREW, tensioner securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SS110201E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-3E07E",
+   "name_en": "REAR TIMING COVER > outer",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJR103770",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": "Includes seal and grommets."
+  },
+  {
+   "id": "FL-ENG-F15F9",
+   "name_en": "REAR TIMING COVER > inner",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJJ100380L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-50C80",
+   "name_en": "SCREW > outer cover securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "6",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106205L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-BF1B1",
+   "name_en": "SCREW > inner cover securing",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Rear Timing Belt & Gear",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106127ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-527FD",
+   "name_en": "FLYWHEEL & RING GEAR",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Flywheel",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6745L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-03579",
+   "name_en": "RING GEAR (incl. in flywheel ass’y)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Flywheel",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DAM8566L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-4A35F",
+   "name_en": "DOWEL, CLUTCH (incl. in flywheel ass’y)",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Flywheel",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PSJ10001L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-59BED",
+   "name_en": "BOLT, flywheel to crankshaft",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Flywheel",
+   "qty": "6",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYG10012L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-3E305",
+   "name_en": "CYLINDER HEAD GASKET > 1.05mm thick (1 identification hole)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LVB100910",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-818C9",
+   "name_en": "CYLINDER HEAD GASKET > 1.20mm thick (2 identification",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LVB100920",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-ED897",
+   "name_en": "CYLINDER HEAD GASKET > 1.35mm thick (3 identification",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LVB100930",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-6C91C",
+   "name_en": "CAMSHAFT COVER GASKET",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LVP100400",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-0BB8B",
+   "name_en": "OIL PUMP GASKET",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LVG10005",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-EB497",
+   "name_en": "OIL SUMP GASKET",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Gaskets",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7029",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-1E1BB",
+   "name_en": "CRANKSHAFT OIL SEAL > front ( incl. in oil pump ass’y )",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WZX1915",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-B86DC",
+   "name_en": "CRANKSHAFT OIL SEAL > rear (with housing)",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7028",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-EC2D7",
+   "name_en": "SCREW, rear seal housing to block",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "5",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106165L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-46ABC",
+   "name_en": "CAMSHAFT OIL SEALKIT",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LZB100271",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-AFFCD",
+   "name_en": "VALVE STEM OIL SEAL",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100680L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-CCB73",
+   "name_en": "OIL FILLER CAP SEAL",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LUD100040",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-29D8A",
+   "name_en": "FRONT TIMING COVER SEAL KIT",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LF1002",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-64947",
+   "name_en": "FRONT TIMING COVER SEAL > outer upper cover",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100490",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-F99DE",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > RH upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101000",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-6002D",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > RH lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101020",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-B0D65",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > LH top",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101010",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-B3D3A",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > LH 2nd from top",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100430",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-FB391",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > LH 2nd from bottom",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100450",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-63EB1",
+   "name_en": "FRONT TIMING COVER SEAL > outer lower cover > LH bottom",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101020",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-DF871",
+   "name_en": "FRONT TIMING COVER SEAL > inner upper cover > upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101080",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-E007B",
+   "name_en": "FRONT TIMING COVER SEAL > inner upper cover > lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ101090",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-A836A",
+   "name_en": "FRONT TIMING COVER SEAL > inner lower cover > upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100630",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-D7528",
+   "name_en": "FRONT TIMING COVER SEAL > inner lower cover > lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100470",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-34D90",
+   "name_en": "REAR TIMING COVER SEAL",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Oil Seals",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LJQ100690",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 23,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-E2237",
+   "name_en": "ENGINE MOUNTING > RH",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KKB102480",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-3F9BC",
+   "name_en": "ENGINE MOUNTING > LH",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KKB102850",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-0FEA2",
+   "name_en": "STRUT, LH mounting support",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KLJ100250",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-A5777",
+   "name_en": "TIE ROD, with bush > upper",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KKH101900",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-121DD",
+   "name_en": "TIE ROD, with bush > lower",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KKH102260",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-2AD32",
+   "name_en": "ENGINE MOUNTING FIXINGS > RH engine mounting > nut",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN112047L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-B2B09",
+   "name_en": "ENGINE MOUNTING FIXINGS > RH engine mounting > screw",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS110207L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-EEF11",
+   "name_en": "ENGINE MOUNTING FIXINGS > LH engine mounting > eye bolt, mounting to housing",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112221L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-D743C",
+   "name_en": "ENGINE MOUNTING FIXINGS > LH engine mounting > bolt, mounting securing",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "KYG101150",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-83F10",
+   "name_en": "ENGINE MOUNTING FIXINGS > LH engine mounting > screw, mounting to strut",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FT110167",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-68191",
+   "name_en": "ENGINE MOUNTING FIXINGS > upper tie rod > eye bolt, tie rod bush",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112181L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-19A51",
+   "name_en": "ENGINE MOUNTING FIXINGS > upper tie rod > bolt, tie rod to bracket",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112117L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-1DDC4",
+   "name_en": "ENGINE MOUNTING FIXINGS > lower tie rod > eye bolt, tie rod bush",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112181L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-38ED3",
+   "name_en": "ENGINE MOUNTING FIXINGS > lower tie rod > bolt, tie rod to bracket",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Engine Mountings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112117L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 28,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-C1EEB",
+   "name_en": "ENGINE OUTLET ELBOW ASSEMBLY",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Engine Water Outlet",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PEQ100710L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": "Includes outlet elbow seal and screws."
+  },
+  {
+   "id": "FL-SEAL-C5FF3",
+   "name_en": "SEAL, engine outlet elbow to head",
+   "system": "SEAL",
+   "host_system": "COOL",
+   "section": "Engine Water Outlet",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PES100130L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-DDCAE",
+   "name_en": "SCREW, engine outlet elbow to head",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Engine Water Outlet",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108207L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-35676",
+   "name_en": "PIPE/HOSE > overflow tank to radiator hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH115970",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-A4878",
+   "name_en": "PIPE/HOSE > radiator top hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH115940",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-57D24",
+   "name_en": "PIPE/HOSE > radiator bottom hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH115960",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-E17BF",
+   "name_en": "PIPE/HOSE > coolant/fuel rail & hose ass’y",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PEP103060",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-4CEB8",
+   "name_en": "PIPE/HOSE > heater inlet hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH115990",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-F0040",
+   "name_en": "PIPE/HOSE > heater outlet hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH116000",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": "Includes intermediate reduction drive oil cooler connection."
+  },
+  {
+   "id": "FL-COOL-201D5",
+   "name_en": "PIPE/HOSE > IRD unit oil cooler hose",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH115980",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-F396F",
+   "name_en": "PIPE/HOSE > thermostat & oil cooler hose > with air conditioning",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7139",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-92F4E",
+   "name_en": "PIPE/HOSE > cooling system bleed pipe",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCH114920",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-7E5A5",
+   "name_en": "CLIP, double, heater hose tidy",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Coolant Pipes & Hoses",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PYC101940",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-FEE3A",
+   "name_en": "WATER PUMP",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PEB102420L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-3F385",
+   "name_en": "SEAL SET, ‘D’ rings, water pump",
+   "system": "SEAL",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PFQ10001L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-44504",
+   "name_en": "‘O’ RING, water pump nose",
+   "system": "SEAL",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6711",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-787A2",
+   "name_en": "COVER, rear, water pump",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PEN100440L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-3384A",
+   "name_en": "SCREW, cover to water pump",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "5",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "4378449",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-C0AFD",
+   "name_en": "HOUSING & BRACKET, water pump > with air conditioning",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6249",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-4909D",
+   "name_en": "DOWEL, steering pump locating",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Water Pump",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR3286",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": "Included in water pump housing and bracket"
+  },
+  {
+   "id": "FL-ENG-FC8D6",
+   "name_en": "DRIVE BELT > with air conditioning",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Drive Belts",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PQS100851",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-917DE",
+   "name_en": "TENSIONER ASSEMBLY, drive belt",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Drive Belts",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PQG100230L",
+     "kind": "genuine"
+    },
+    {
+     "no": "PQG100230A",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-123DB",
+   "name_en": "BOLT, tensioner to engine",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Drive Belts",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SS110657ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-A9ED8",
+   "name_en": "INTERCOOLER ASSEMBLY",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PCM100200",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-3D9C4",
+   "name_en": "SCREW, upper, intercooler mounting",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB106105L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-022A4",
+   "name_en": "NUT, upper, intercooler mounting",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN106045L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-9B1E7",
+   "name_en": "GROMMET, lower, intercooler mounting",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "STC4638",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-1D006",
+   "name_en": "HOSE > turbocharger outlet > straight, short",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PNH000560L",
+     "kind": "genuine"
+    },
+    {
+     "no": "PNH000560",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-7E3EE",
+   "name_en": "HOSE > turbocharger outlet > elbow, long",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PNP101030",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-18949",
+   "name_en": "HOSE > turbocharger to intercooler",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4263",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-D822C",
+   "name_en": "HOSE > intercooler to inlet manifold",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Intercooler & Air Hoses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PNH101720",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-4C27F",
+   "name_en": "OIL COOLER ASSEMBLY",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PBC101260",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-B625D",
+   "name_en": "THERMOSTAT, engine cooling system",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PBM100040",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-1D5D7",
+   "name_en": "END CAP, oil cooler > LH end (t’stat housing)",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PBQ100010",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-FE3C1",
+   "name_en": "END CAP, oil cooler > RH end (incl. inner pipe)",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PBQ100000",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-4982B",
+   "name_en": "O RING, oil cooler end cap",
+   "system": "SEAL",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LUE100110",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": "Included in oil cooler assembly."
+  },
+  {
+   "id": "FL-FAST-47569",
+   "name_en": "SCREW > oil cooler end cap",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "6",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "4378449",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": "Included in oil cooler assembly."
+  },
+  {
+   "id": "FL-FAST-CD19A",
+   "name_en": "SCREW > oil cooler securing > upper",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS110251L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-622A6",
+   "name_en": "SCREW > oil cooler securing > lower",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108256",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-B594E",
+   "name_en": "OIL COOLER PIPE ASSEMBLY > engine to oil cooler",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7141L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-7E65E",
+   "name_en": "OIL COOLER PIPE ASSEMBLY > oil cooler to engine",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR7140L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-69BF3",
+   "name_en": "O RING, oil cooler pipe union",
+   "system": "SEAL",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR1594L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-5AEF2",
+   "name_en": "PLUG, oil pump thermostat",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LQX100120L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": "Includes sealing washer. Screws to end of"
+  },
+  {
+   "id": "FL-FAST-39426",
+   "name_en": "WASHER, sealing oil pump plug",
+   "system": "FAST",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LRH100000L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-LUB-13409",
+   "name_en": "OIL COOLER ASSEMBLY",
+   "system": "LUB",
+   "host_system": "LUB",
+   "section": "Engine Thermostat, Oil Cooler & Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "TAR100010",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-D74AE",
+   "name_en": "PRE-HEATER ASSEMBLY > up to VIN YA999999",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Auxiliary Fuel Fired Pre-Heater",
+   "qty": "1",
+   "fit": "option_unknown",
+   "fit_reasons": [
+    "factory_option_not_confirmed"
+   ],
+   "part_numbers": [
+    {
+     "no": "AWR7103",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 38,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-09421",
+   "name_en": "AIR BOX ASSEMBLY, with filter",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4102",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-FF86A",
+   "name_en": "SCREW, air box mounting",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106206",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-D2083",
+   "name_en": "INSERT, air box mounting",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WAM4166L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-8EC46",
+   "name_en": "AIR FILTER ELEMENT ONLY",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4103",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-7AF03",
+   "name_en": "AIR FLOW METER",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MHK100850",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-2E880",
+   "name_en": "‘O’ RING, air flow meter to air box",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PKD100090L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-C03CA",
+   "name_en": "DUCT, air flow meter to engine",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PHD104060",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": "Includes hose clips and depression control"
+  },
+  {
+   "id": "FL-FAST-08DF0",
+   "name_en": "CLIP, duct to air flow meter",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MYC100340",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-69F7A",
+   "name_en": "CLIP, duct to engine",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MYC100330",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-B2241",
+   "name_en": "VALVE, depression control",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LLN100140L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": "Included in air duct assembly."
+  },
+  {
+   "id": "FL-AIRX-F8AE0",
+   "name_en": "RESONATOR, air intake to air box",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4104",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-77A58",
+   "name_en": "SCREW, resonator securing",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Air Filter",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "GG106301L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-80CD9",
+   "name_en": "INLET MANIFOLD ASSEMBLY",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LKB106700L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-1936A",
+   "name_en": "GASKET, manifold to head",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LKJ100790",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-12F2F",
+   "name_en": "SCREW, manifold to head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FT108301ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-BA28D",
+   "name_en": "NUT, manifold to head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN108046",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-52528",
+   "name_en": "SPACER, manifold nut and stud",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LKS100150L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-62E87",
+   "name_en": "STUD, manifold to head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Inlet Manifold",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "TE108101L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ENG-9E9DB",
+   "name_en": "GLOW PLUG",
+   "system": "ENG",
+   "host_system": "ENG",
+   "section": "Glow Plugs",
+   "qty": "3/4",
+   "fit": "needs_engine_no",
+   "fit_reasons": [
+    "engine_number_change_point"
+   ],
+   "part_numbers": [
+    {
+     "no": "NCC100050L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-D674E",
+   "name_en": "HARNESS, glow plugs",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Glow Plugs",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NCD100080L",
+     "kind": "genuine"
+    },
+    {
+     "no": "NCD100080",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-63552",
+   "name_en": "NUT, harness to glow plug",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Glow Plugs",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NH104041L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-33FAA",
+   "name_en": "FUEL INJECTION PUMP ASSEMBLY > reconditioned, exchange",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injection Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR5634E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-D12AD",
+   "name_en": "SOLENOID ASSEMBLY, shut off",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injection Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MAM100020L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-C1CF4",
+   "name_en": "GEAR, injection pump timing belt",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injection Pump",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MVE100100",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-A0847",
+   "name_en": "FUEL INJECTOR ASSEMBLY > without flylead > new",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSC100620",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-41A73",
+   "name_en": "FUEL INJECTOR ASSEMBLY > without flylead > reconditioned, exchange",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSC100620E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-14BE6",
+   "name_en": "FUEL INJECTOR ASSEMBLY > with flylead > new",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSC100610",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-EF3E4",
+   "name_en": "FUEL INJECTOR ASSEMBLY > with flylead > reconditioned, exchange",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSC100610E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-B157C",
+   "name_en": "SEALING WASHER, injector to head",
+   "system": "SEAL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR4621",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-094F0",
+   "name_en": "CLAMP, injector to head",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MUX100060L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-7D907",
+   "name_en": "SCREW, injector to head",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FT108255L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-546AD",
+   "name_en": "FUEL RAIL ASS’Y, feed and return",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PEP103060",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": "Includes fuel return hoses and clips."
+  },
+  {
+   "id": "FL-FUEL-6275C",
+   "name_en": "HOSE, fuel return > 6.3mm dia.",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MAH100960L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-4D096",
+   "name_en": "HOSE, fuel return > 9mm dia.",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MAH100940L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-B2FD6",
+   "name_en": "CLIP, fuel return hose > 6.3mm dia. hose",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "UKC3803L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-5D9F5",
+   "name_en": "CLIP, fuel return hose > 9mm dia.hose",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CRC5968L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-B52F5",
+   "name_en": "PIPE ASSEMBLY > fuel rail feed to injectors > to RH injectors",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSP101070",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-C5327",
+   "name_en": "PIPE ASSEMBLY > fuel rail feed to injectors > to LH injectors",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSP101080",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-CDAFD",
+   "name_en": "PIPE ASSEMBLY > injectors to fuel rail return",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSP100730L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": "Includes pipes, unions and sealing washers."
+  },
+  {
+   "id": "FL-FUEL-B1E93",
+   "name_en": "PIPE, fuel return > injector to injector",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSP100850L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-297D6",
+   "name_en": "PIPE, fuel return > injectors to fuel rail return",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSP100840L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-CEA35",
+   "name_en": "SEALING WASHER > fuel rail feed pipe to fuel rail",
+   "system": "SEAL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR894",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-6C295",
+   "name_en": "SEALING WASHER > fuel return pipe to injectors",
+   "system": "SEAL",
+   "host_system": "FUEL",
+   "section": "Fuel Injectors & Fittings",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR1304",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-404C0",
+   "name_en": "UNDERFLOOR FUEL PIPE ASS’Y",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WJP107060",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": "Includes feed and return pipes, pipe to floor and feed hoses from the fuel filter to the pipe"
+  },
+  {
+   "id": "FL-SEAL-979FF",
+   "name_en": "BELLOWS, system priming",
+   "system": "SEAL",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WKJ10001L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": "Included in underfloor fuel pipe assembly. This bladder in the fuel feed line that is squeezed by pump."
+  },
+  {
+   "id": "FL-FUEL-C4E61",
+   "name_en": "FEED HOSE > tank to filter",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4370",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-11951",
+   "name_en": "FEED HOSE > filter to bellows",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4369",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": "Included in underfloor fuel pipe assembly."
+  },
+  {
+   "id": "FL-FUEL-5F3E8",
+   "name_en": "FEED HOSE > bellows to underfloor pipe",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR4368",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": "Included in underfloor fuel pipe assembly."
+  },
+  {
+   "id": "FL-FAST-A4AAA",
+   "name_en": "CLIP > feed hose to tank, filter and pipe",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WJM10006L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-A53F3",
+   "name_en": "CLIP > double, fuel pipes to floor",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Pipes",
+   "qty": "8",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ESR3940",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-09C9B",
+   "name_en": "FUEL FILTER, disposable cartridge type",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WJN000130",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-7814B",
+   "name_en": "BRACKET, filter mounting",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WJU101671L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": "Includes clamping screw."
+  },
+  {
+   "id": "FL-FAST-4DF4C",
+   "name_en": "SCREW, clamping filter to bracket",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Filter",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106205L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FUEL-22AE1",
+   "name_en": "FUEL COOLER ASSEMBLY",
+   "system": "FUEL",
+   "host_system": "FUEL",
+   "section": "Fuel Cooler",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PIB100101",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": "Includes connection pipes."
+  },
+  {
+   "id": "FL-FAST-8A210",
+   "name_en": "NUT, fuel cooler fixing",
+   "system": "FAST",
+   "host_system": "FUEL",
+   "section": "Fuel Cooler",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN106047L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-AB899",
+   "name_en": "TURBOCHARGER ASSEMBLY > new",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PMF100490",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-5F800",
+   "name_en": "TURBOCHARGER ASSEMBLY > reconditioned, exchange",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PMF100490E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-4165F",
+   "name_en": "ACTUATOR, turbocharger wastegate",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "STC4000",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": "Included in turbochargerassembly."
+  },
+  {
+   "id": "FL-AIRX-B20A4",
+   "name_en": "SPINDLE CLIP, actuator > middle",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "STC4001",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-29AFC",
+   "name_en": "SPINDLE CLIP, actuator > end",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LR008722",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-DC984",
+   "name_en": "HOSE, wastegate control",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "STC4290",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": "Included in turbochargerassembly."
+  },
+  {
+   "id": "FL-FAST-C7A24",
+   "name_en": "CLIP, wastegate control hose",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BAU2335L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": "Included in turbochargerassembly."
+  },
+  {
+   "id": "FL-AIRX-2E72C",
+   "name_en": "ELBOW, turbocharger exhaust outlet",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6849",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-35C57",
+   "name_en": "NUT, elbow to turbocharger",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WYH500060",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-ADB1B",
+   "name_en": "STUD, elbow to turbocharger",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "3",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "TE110051L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-AE935",
+   "name_en": "PIPE ASSEMBLY > turbocharger oil feed",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PNP101210",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": "Includes ‘O’ ring."
+  },
+  {
+   "id": "FL-AIRX-5BBF6",
+   "name_en": "PIPE ASSEMBLY > turbocharger oil return",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6213",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-8650E",
+   "name_en": "BANJO BOLT, oil feed pipe union",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SYG100510L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-90987",
+   "name_en": "SEALING WASHER, banjo bolt",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ADU6847L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-B6863",
+   "name_en": "‘O’ RING, oil feed pipe to engine",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LYX100350L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-28FEA",
+   "name_en": "GASKET, oil return pipe union",
+   "system": "SEAL",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PNT100030",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-497BF",
+   "name_en": "HEATSHIELD, turbocharger",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PMC100310",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-DD225",
+   "name_en": "SCREW, heatshield securing",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108165L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-14581",
+   "name_en": "WASHER, heatshield securing screw",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Turbocharger",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WC108051L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 45,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-669DA",
+   "name_en": "EXHAUST MANIFOLD",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Exhaust Manifold",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6154",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-87980",
+   "name_en": "STUD, manifold to cylinder head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Exhaust Manifold",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "TE108101L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-B374C",
+   "name_en": "NUT, manifold to cylinder head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Exhaust Manifold",
+   "qty": "4",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN108046",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-DDF5C",
+   "name_en": "SCREW, manifold to cylinder head",
+   "system": "FAST",
+   "host_system": "AIRX",
+   "section": "Exhaust Manifold",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FT108301ML",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-27A8E",
+   "name_en": "HEATSHIELD, exhaust manifold",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Exhaust Heatshield",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PMC100310",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-8636F",
+   "name_en": "ALTERNATOR/VACUUM PUMP > new",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "YLE102080",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-49A3C",
+   "name_en": "ALTERNATOR/VACUUM PUMP > reconditioned, exchange",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LR006191",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-4A10C",
+   "name_en": "BRACKET, alternator support",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "QEU101130",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-6ADD5",
+   "name_en": "SCREW, alternator mounting, upper",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS108256",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-9031D",
+   "name_en": "BOLT, alternator mounting, lower",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "BH110261L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-206E8",
+   "name_en": "NUT > alternator mounting, lower",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FN110046",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-E49FE",
+   "name_en": "NUT > alternator terminal, rear",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "AAU9091L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-526B7",
+   "name_en": "PIPE ASSEMBLY > alternator vacuum pump > upper",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SQF000080",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-2E438",
+   "name_en": "PIPE ASSEMBLY > alternator vacuum pump > lower, drain",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SQC100550L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-9875D",
+   "name_en": "PIPE ASSEMBLY > alternator vacuum pump > oil feed, side",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "YKL000020",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-6C40D",
+   "name_en": "CLIP, hose > alternator vacuum pump pipe > upper",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "QYC100300",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-038C2",
+   "name_en": "CLIP, hose > alternator vacuum pump pipe > lower, drain",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Alternator",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6102L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-88973",
+   "name_en": "STARTER MOTOR ASSEMBLY > new",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Starter Motor",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NAD100580",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-2E56C",
+   "name_en": "STARTER MOTOR ASSEMBLY > reconditioned, exchange",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Starter Motor",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NAD100580E",
+     "kind": "exchange"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-6D36F",
+   "name_en": "SOLENOID, starter motor",
+   "system": "ELEC",
+   "host_system": "ELEC",
+   "section": "Starter Motor",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LR005973",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-4FDFA",
+   "name_en": "BOLT, starter motor to engine",
+   "system": "FAST",
+   "host_system": "ELEC",
+   "section": "Starter Motor",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FB112191L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 76,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-721F1",
+   "name_en": "MODULE, engine control unit (ECU) > all models except Cyprus, Mauritius > new, exchange",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Control Units",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MSB101071",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 77,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-E2B8B",
+   "name_en": "MODULE, engine control unit (ECU) > Cyprus, Mauritius & South Africa > new, outright",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Control Units",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NNN100930",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 77,
+    "column": 2
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-E2BA4",
+   "name_en": "SENSOR, crankshaft position",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NSC100110L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-F7B5D",
+   "name_en": "SPACER, crankshaft sensor to engine1",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NSJ100050L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-09CB7",
+   "name_en": "SCREW, crankshaft sensor to engine",
+   "system": "FAST",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "FS106165L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-1374B",
+   "name_en": "SENSOR, engine oil temperature",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR6397",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-1ADC6",
+   "name_en": "SENSOR, engine coolant temperature",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR2081",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-FE8B4",
+   "name_en": "SENSOR, inlet air temperature",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "ERR2082",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-4DEFA",
+   "name_en": "SENSOR, intercooler air temperature",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "LR006796",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-F304B",
+   "name_en": "SEALING WASHER, air temp. sensor",
+   "system": "SEAL",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "VYX000040",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-8E8CD",
+   "name_en": "SENSOR, manifold absolute pressure > up to VIN YA567906",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MHK100410L",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-797CE",
+   "name_en": "SENSOR, air flow (air mass meter)",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "MHK100850",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-SEAL-2541F",
+   "name_en": "‘O’ RING, air flow sensor to air box",
+   "system": "SEAL",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PKD100090L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-64537",
+   "name_en": "SENSOR, throttle position",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "SLD100061",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-295B2",
+   "name_en": "SWITCH, inertia, fuel pump cut off > complete ass’y, with bracket > up to VIN 1A570640",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "AMR6341",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-35F8F",
+   "name_en": "SWITCH, inertia, fuel pump cut off > switch only, without bracket",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "WQT100030",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-FA9D6",
+   "name_en": "SWITCH, oil pressure",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Sensors & Switches",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "NUC10003",
+     "kind": "genuine"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 80,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-ELEC-09971",
+   "name_en": "WIRING HARNESS, engine > with air conditioning",
+   "system": "ELEC",
+   "host_system": "ENG",
+   "section": "Engine Harnesses",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "YSB105710",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 97,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-AIRX-749B8",
+   "name_en": "HEATSHIELD, exhaust manifold",
+   "system": "AIRX",
+   "host_system": "AIRX",
+   "section": "Exhaust Heatshields",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "PMC100310",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 100,
+    "column": 3
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-06842",
+   "name_en": "FOAM PAD, main deflector > RH > lower > 2.7 TDV6 diesel models",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Air Deflector (Radiator Cowling)",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DZL500011",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 106,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-COOL-2498E",
+   "name_en": "FOAM PAD, main deflector > RH > upper",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Air Deflector (Radiator Cowling)",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DZL500040",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 106,
+    "column": 1
+   },
+   "note": "2.7 TDV6 diesel models only."
+  },
+  {
+   "id": "FL-COOL-9B63C",
+   "name_en": "FOAM PAD, main deflector > LH",
+   "system": "COOL",
+   "host_system": "COOL",
+   "section": "Air Deflector (Radiator Cowling)",
+   "qty": "1",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DZL500030",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 106,
+    "column": 1
+   },
+   "note": "All models."
+  },
+  {
+   "id": "FL-FAST-11CD5",
+   "name_en": "SCREW, air deflector",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Air Deflector (Radiator Cowling)",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "DYP101620",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 106,
+    "column": 1
+   },
+   "note": ""
+  },
+  {
+   "id": "FL-FAST-4640B",
+   "name_en": "NUT, Lokut, air deflector",
+   "system": "FAST",
+   "host_system": "COOL",
+   "section": "Air Deflector (Radiator Cowling)",
+   "qty": "2",
+   "fit": "yes",
+   "fit_reasons": [],
+   "part_numbers": [
+    {
+     "no": "CZA4705L",
+     "kind": "unspecified"
+    }
+   ],
+   "source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 106,
+    "column": 1
+   },
+   "note": ""
+  }
+ ]
+}
