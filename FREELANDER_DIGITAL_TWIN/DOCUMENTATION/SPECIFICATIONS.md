@@ -40,7 +40,7 @@ Pojazd: Land Rover Freelander I (L314), MY1999, 5-drzwiowy, LHD, 2.0 L-Series di
 | `eng.layout` | Układ | R4, poprzecznie, wtrysk bezpośredni, turbo z intercoolerem | — | **B** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, SRC-RIMMER-CAT-2017:p34 (INTERCOOLER ASSEMBLY PCM100200) |  |
 | `eng.bore` | Średnica cylindra | 84.5 | mm | **B** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, SRC-ULTIMATESPECS-7377, SRC-AUTODATA-5181 | Potwierdzone krzyżowo pojemnością: patrz eng.displacement. Wartość 84.45 daje 1992 cm3 – niezgodne z 1994 cm3. · alternatywy: 84.45 (SRC-MYMOTORLIST-20T2N) |
 | `eng.stroke` | Skok tłoka | 88.9 | mm | **B** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, SRC-ULTIMATESPECS-7377, SRC-AUTODATA-5181, SRC-MYMOTORLIST-20T2N |  |
-| `eng.displacement` | Pojemność skokowa | 1994 | cm3 | **B** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, calc | V = 4 × π/4 × 84.5² × 88.9 = 4 × 0.785398 × 7140.25 × 88.9 = 1 994 178 mm³ = 1994.2 cm³ (zgodne). Dla 84.45 mm: 1991.8 cm³ (niezgodne). |
+| `eng.displacement` | Pojemność skokowa | 1994 | cm3 | **B** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, calc | V = 4 × π/4 × 84.5² × 88.9 = 4 × 0.785398 × 7140.25 × 88.9 = 1 994 183 mm³ = 1994.2 cm³ (zgodne). Dla 84.45 mm: 1991.8 cm³ (niezgodne). |
 | `eng.compression_ratio` | Stopień sprężania | 19.5:1 | — | **C** | SRC-WIKI-LSERIES, SRC-MOTORCAR-LSERIES, SRC-AUTODATA-5181 |  |
 | `eng.valvetrain` | Rozrząd | SOHC, 2 zawory/cyl. (4 dolotowe + 4 wylotowe), popychacze hydrauliczne ×8 | — | **B** | SRC-RIMMER-CAT-2017:p21 (VALVE inlet ×4 LGH100990L, exhaust ×4 LGH100980L, TAPPET hydraulic ×8 LGR100340L), SRC-WIKI-LSERIES |  |
 | `eng.firing_order` | Kolejność zapłonu (wtrysku) | 1-3-4-2 | — | **C** | SRC-MOTORCAR-LSERIES |  |

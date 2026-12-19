@@ -38,7 +38,7 @@ Pełna lista z numerami części: zakładka „Części” w przeglądarce lub `
 ## Kinematyka (sprawdzona testami)
 
 * skok 88,9 mm (B): GMP z = 189,45 mm, DMP z = 100,55 mm (przy założonym L = 145 mm, D);
-* pojemność: 4 × π/4 × 84,5² × 88,9 = 1 994 178 mm³ = 1994,2 cm³ (katalogowo 1994 cm³, B);
+* pojemność: 4 × π/4 × 84,5² × 88,9 = 1 994 183 mm³ = 1994,2 cm³ (katalogowo 1994 cm³, B);
 * kolejność zapłonu 1-3-4-2 (C), czopy [0, 180, 180, 0]°;
 * wzniosy zaworów wynikają z geometrii krzywki (popychacz płaski); test sprawdza na siatce GLB, że nosek krzywki
   naciska zawór zgodnie z animacją. Czas otwarcia z geometrii: 4·acos(8,5/17,5) = 243,76° OWK (D);

@@ -318,7 +318,7 @@
         "SRC-MOTORCAR-LSERIES",
         "calc"
       ],
-      "calc": "V = 4 × π/4 × 84.5² × 88.9 = 4 × 0.785398 × 7140.25 × 88.9 = 1 994 178 mm³ = 1994.2 cm³ (zgodne). Dla 84.45 mm: 1991.8 cm³ (niezgodne)."
+      "calc": "V = 4 × π/4 × 84.5² × 88.9 = 4 × 0.785398 × 7140.25 × 88.9 = 1 994 183 mm³ = 1994.2 cm³ (zgodne). Dla 84.45 mm: 1991.8 cm³ (niezgodne)."
     },
     {
       "id": "eng.compression_ratio",
