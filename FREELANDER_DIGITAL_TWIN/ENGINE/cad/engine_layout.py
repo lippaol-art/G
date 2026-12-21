@@ -246,3 +246,20 @@ TAP_M6_RINNER = 12.0       # FS106127ML M6×12: oparcie 230,5 → koniec 218,5 (
 TAP_M6_RTOWER = 17.0       # FS106205L M6×20: oparcie 234 → koniec 214 (wkręcenie 14)
 TAP_M10_RTENS = 16.0       # SS110201E M10×20: oparcie 252 → koniec 232 (wkręcenie 12)
 HEAD_REAR_PLUG = (-55.0, 256.0)   # DBM572L M14×1,5 + ALU1403L (katalog: „LH side” = strona skrzyni = tył) – położenie D
+
+
+# ---- Wtryskiwacze: kołnierz pod docisk, docisk widełkowy, postument śruby (D) ----
+INJ_BOSS_T = 145.0          # koniec nadlewu wtryskiwacza w głowicy (odległość od końcówki wzdłuż osi)
+INJ_COLLAR_T = (146.5, 150.5)   # kołnierz oprawy (⌀26) – górna powierzchnia = styk docisku
+INJ_INLET_T = 172.0         # oś króćca przewodu wtryskowego (⟂ osi wtryskiwacza, kierunek +X; nad łbami śrub głowicy)
+INJ_TOP_T = 180.0           # wierzch oprawy wtryskiwacza
+INJ_PEDESTAL_Z = 371.0      # czoło postumentu śruby i stopki docisku (półka głowicy CAM_Z + 3,05)
+INJ_CLAMP_DX = -24.0        # śruba docisku: x = xc − 24 (między widłami a kolumną śruby głowicy xc − 46,5)
+INJ_HEEL_DX = -31.0         # stopka docisku: x = xc − 33 … xc − 29
+INJ_PED_X = (-34.0, -19.5)  # zakres X postumentu względem osi cylindra
+INJ_CLAMP_Y = 62.4
+
+
+def inj_clamp_screw(xc):
+    """Punkt osi śruby docisku na czole postumentu."""
+    return (xc + INJ_CLAMP_DX, INJ_CLAMP_Y, INJ_PEDESTAL_Z)

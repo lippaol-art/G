@@ -49,6 +49,11 @@ def piston():
                       ("L", (4.0, CH - 10.0), (0.0, CH - 6.0)), ("L", (0.0, CH - 6.0), (0.0, CH + 0.5))])
     pockets = [L.cyl("Z", v("inlet_valve_d") + 2.0, 3.0, (E.VX, 0, CH - 1.2)),
                L.cyl("Z", v("exhaust_valve_d") + 2.0, 3.0, (-E.VX, 0, CH - 1.2))]
+    # wybranie w krawędzi komory pod końcówkę świecy żarowej (świeca wystaje poniżej płaszczyzny bloku – D)
+    gx, gy, gz = E.GLOW_TIP(0.0)
+    gz -= E.R + E.L                                       # w układzie tłoka w GMP
+    gd = (0.0, -math.sin(E.GLOW_TILT), math.cos(E.GLOW_TILT))
+    pockets.append(L.cyl_between((gx - 3 * gd[0], gy - 3 * gd[1], gz - 3 * gd[2]), (gx + 15 * gd[0], gy + 15 * gd[1], gz + 15 * gd[2]), 8.0))
     cavity = L.revolve([(0.0, z_bot - 1.0), (36.0, z_bot - 1.0), (36.0, 12.0), (30.0, 22.0), (0.0, 24.0)])
     body = L.cut(body, bowl, *pockets, cavity)
     bosses = []

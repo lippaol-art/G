@@ -208,22 +208,23 @@ def roll_pin(d, length):
     return L.cut(body, L.box(-0.06 * d, 0.06 * d, 0, d, -length, length))
 
 
-def banjo_bolt(d, length, P=None, head_s=None, bore=None):
-    """Śruba drążona (banjo): łeb sześciokątny, otwór osiowy i poprzeczny."""
-    key = ("BANJO", d, length, P)
+def banjo_bolt(d, length, P=None, head_s=None, bore=None, eye=None):
+    """Śruba drążona (banjo): łeb sześciokątny, otwór osiowy i poprzeczny.
+    eye – odległość środka oczka (rowka i otworu poprzecznego) od powierzchni oporowej łba; domyślnie 0,45·L."""
+    key = ("BANJO", d, length, P, head_s, bore, eye)
     if key in _CACHE:
         return _CACHE[key]
     P = pitch(d, P)
     s = head_s or HEX_HEAD.get(int(round(d)), (1.6 * d, 0.6 * d))[0]
     k = 0.6 * d
     bore = bore or 0.4 * d
-    tl = min(length * 0.45, 1.5 * d)
+    ez = eye if eye is not None else length * 0.45
+    tl = min(length - ez - 3.5, 1.5 * d) if eye is not None else min(length * 0.45, 1.5 * d)
     body = L.fuse(_hex_head(s, k), L.thread_solid(d, P, tl, z0=-length),
                   L.cyl("Z", d * 0.98, length - tl + 0.2, (0, 0, -length + tl - 0.1)))
-    groove = L.revolve([(d / 2 - 0.9, -length * 0.45 - 2.5), (d, -length * 0.45 - 2.5), (d, -length * 0.45 + 2.5),
-                        (d / 2 - 0.9, -length * 0.45 + 2.5)])
-    axial = L.cyl("Z", bore, length - 0.4 * d + 0.1, (0, 0, -length - 0.1))
-    cross = L.cyl("X", bore, 2 * d, (-d, 0, -length * 0.45))
+    groove = L.revolve([(d / 2 - 0.9, -ez - 2.5), (d, -ez - 2.5), (d, -ez + 2.5), (d / 2 - 0.9, -ez + 2.5)])
+    axial = L.cyl("Z", bore, length - ez + 2.0, (0, 0, -length - 0.1))
+    cross = L.cyl("X", bore, 2 * d, (-d, 0, -ez))
     out = L.cut(body, groove, axial, cross)
     _CACHE[key] = out
     return out

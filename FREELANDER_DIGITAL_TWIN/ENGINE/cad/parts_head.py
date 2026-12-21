@@ -116,8 +116,10 @@ def cyl_head():
         adds.append(L.xz_prism(pad, HW - 0.5, HW + 2.0) if side > 0 else L.xz_prism(pad, -HW - 2.0, -HW + 0.5))
     for (x, y) in E.HEAD_BOLTS:                      # kolumny śrub głowicy (gniazda na półce)
         adds.append(L.cyl("Z", 26.0, E.HEAD_BOLT_SEAT_Z - (top - 12.0), (x, y, top - 12.0)))
-    for xc in E.XC:                                   # nadlewy wtryskiwaczy (oś pochylona)
-        adds.append(L.cyl_between(E.inj_point(xc, 95.0), E.inj_point(xc, 150.0), 30.0))
+    for xc in E.XC:                                   # nadlewy wtryskiwaczy (oś pochylona) i postumenty śrub docisków
+        adds.append(L.cyl_between(E.inj_point(xc, 95.0), E.inj_point(xc, E.INJ_BOSS_T), 30.0))
+        adds.append(L.xy_prism(L.rect(xc + E.INJ_PED_X[0] / 2 + E.INJ_PED_X[1] / 2, E.INJ_CLAMP_Y, E.INJ_PED_X[1] - E.INJ_PED_X[0],
+                                      18.0, 3.0), top - 3.0, E.INJ_PEDESTAL_Z))
     wx, wy, wz = E.WOUTLET_POS                        # podkładka króćca wylotu cieczy
     adds.append(L.xz_prism(L.rect(wx, wz, 58.0, 58.0, 8.0), HW - 0.5, HW + 2.0))
     adds += _timing_bosses()
@@ -142,9 +144,11 @@ def cyl_head():
         cuts.append(L.cyl_between(E.inj_point(xc, -3.0), E.inj_point(xc, 6.0), 7.5))
         cuts.append(L.cyl_between(E.inj_point(xc, 4.0), E.inj_point(xc, 62.0), 17.2))
         cuts.append(L.cyl_between(E.inj_point(xc, 60.0), E.inj_point(xc, 175.0), 21.5))
+        cuts.append(L.cyl_between(E.inj_point(xc, E.INJ_BOSS_T), E.inj_point(xc, 190.0), 34.0))   # kieszeń kołnierza i docisku
         cuts.append(L.cyl_between(E.glow_point(xc, -3.0), E.glow_point(xc, 22.0), 5.6))
         cuts.append(L.cyl_between(E.glow_point(xc, 21.0), E.glow_point(xc, 35.0), 9.0))
         cuts.append(L.cyl_between(E.glow_point(xc, 34.0), E.glow_point(xc, 140.0), 12.5))
+        cuts.append(L.cyl_between(E.glow_point(xc, 86.0), E.glow_point(xc, 140.0), 20.0))   # pogłębienie: klucz do sześciokąta, zacisk
     for (x, y) in E.HEAD_BOLTS:
         cuts.append(L.cyl("Z", 12.2, E.HEAD_BOLT_SEAT_Z - Z0 + 2, (x, y, Z0 - 1)))
         cuts.append(L.hole_tool(24.0, 0.8, (x, y, E.HEAD_BOLT_SEAT_Z), (0, 0, -1), point=False))
@@ -178,8 +182,7 @@ def cyl_head():
     for (y, z) in LIFT_BOLTS:
         cuts.append(L.tapped_hole_tool(10.0, 1.5, 18.0, (X1, y, z), (-1, 0, 0)))
     for xc in E.XC:
-        p = INJ_CLAMP_SCREW(xc)
-        cuts.append(L.tapped_hole_tool(8.0, 1.25, 18.0, p, (0, 0, -1)))
+        cuts.append(L.tapped_hole_tool(8.0, 1.25, 21.0, E.inj_clamp_screw(xc), (0, 0, -1)))
     body = L.cut(body, *cuts)
     return L.drop_slivers(body)
 
@@ -187,11 +190,6 @@ def cyl_head():
 LIFT_Y = -80.0                         # ucho po stronie wydechu, poza obrysem tylnej osłony paska – D
 LIFT_BOLTS = [(LIFT_Y, 315.0), (LIFT_Y, 343.0)]
 LIFT_EYE = (LIFT_Y - 6.0, 400.0, 20.0, 11.0)   # środek ucha (y, z), promień zewnętrzny, promień otworu – D
-
-
-def INJ_CLAMP_SCREW(xc):          # noqa: N802 – punkt gwintu śruby docisku wtryskiwacza (na półce, obok nadlewu)
-    x, y, z = E.inj_point(xc, 150.0)
-    return (xc + 24.0, y - 6.0, CAMZ)
 
 
 # ----------------------------------------------------------------------------------------------
