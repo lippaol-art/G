@@ -1,0 +1,248 @@
+"""
+Układ silnika L-Series (20T2N): parametry, wymiary pochodne i WSPÓLNE współrzędne interfejsów
+(otwory, osie, płaszczyzny montażowe) – z nich korzystają zarówno bryły części, jak i rozmieszczenie złączy,
+dzięki czemu śruby trafiają dokładnie w otwory.
+
+Układ współrzędnych silnika [mm]: X – oś wału (−X przód/pasek rozrządu, +X koło zamachowe),
+Z – oś cylindrów (w górę), Y – poprzecznie (+Y strona dolotu – ZAŁOŻENIE). Początek: oś wału w połowie długości.
+Statusy wymiarów: patrz params_l_series.json (B/C – źródła, D – założenia).
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SPECS = {e["id"]: e for e in json.load(open(ROOT / "DATABASE/data/specs.json", encoding="utf-8"))["specs"]}
+PARAMS = json.load(open(ROOT / "ENGINE/cad/params_l_series.json", encoding="utf-8"))
+P = PARAMS["params"]
+STATUS_ORDER = "ABCDE"
+
+for k_par, k_spec in (("bore", "eng.bore"), ("stroke", "eng.stroke"), ("main_journal_d", "eng.main_journal_dia"),
+                      ("crankpin_d", "eng.crankpin_dia")):
+    assert abs(P[k_par]["value"] - SPECS[k_spec]["value"]) < 1e-9, f"{k_par}: params != specs"
+
+
+def v(name):
+    return P[name]["value"]
+
+
+def pstat(*names):
+    return max((P[n]["status"] for n in names), key=STATUS_ORDER.index)
+
+
+# --- kinematyka i główne płaszczyzny
+BORE, STROKE = v("bore"), v("stroke")
+R = STROKE / 2.0                                   # 44,45 (B)
+L = v("conrod_length")                             # D
+S = v("bore_spacing")                              # D
+CH = v("piston_compression_h")                     # D
+XC = [(i - 1.5) * S for i in range(4)]             # osie cylindrów 1..4 (cyl. 1 od strony rozrządu)
+DECK = R + L + CH                                  # płaszczyzna bloku (denko tłoka w GMP – bez wystawania, D)
+GASKET_T = v("head_gasket_t")
+HEAD_Z0 = DECK + GASKET_T                          # płaszczyzna dolna głowicy
+VALVE_Z = HEAD_Z0 + v("valve_recess")              # płaszczyzna czoła grzybków (zagłębione w głowicy; zawór zamknięty)
+TAPPET_Z = VALVE_Z + v("inlet_valve_len")          # płaszczyzna styku popychacz–trzonek
+TAPPET_H = v("tappet_h")
+CAM_Z = TAPPET_Z + TAPPET_H + v("cam_base_r")      # oś wałka rozrządu (= płaszczyzna podziału głowica/nośnik)
+HEAD_H = v("head_h")
+HEAD_TOP = HEAD_Z0 + HEAD_H                        # górna płaszczyzna nośnika wałka (podstawa pokrywy wałka)
+HEAD_BOLT_SEAT_Z = HEAD_Z0 + v("head_bolt_seat_h")  # gniazda śrub głowicy (na półce głowicy, poza pokrywą)
+SPRING_SEAT_Z = VALVE_Z + 40.0                     # gniazdo sprężyny zaworu (D)
+SPRING_L = v("spring_installed_l")
+INJ_TILT = math.radians(v("injector_tilt_deg"))
+GLOW_TILT = math.radians(v("glow_plug_tilt_deg"))
+VX = v("valve_x_offset")                           # zawory w rzędzie wzdłuż X: wydech xc − VX, dolot xc + VX
+MAIN_X = [XC[0] - S / 2 + k * S for k in range(5)] # czopy główne
+JW = v("journal_w")
+W = v("block_width")
+HW = W / 2.0
+SKIRT_Z = v("block_skirt_z")
+BLOCK_X0 = XC[0] - S / 2 - v("block_end_margin")
+BLOCK_X1 = XC[3] + S / 2 + v("block_end_margin")
+HEAD_HW = HW - 3.0                                 # połowa szerokości głowicy
+SUMP_FLANGE_T = 6.0
+SUMP_Z1 = SKIRT_Z - v("sump_depth")
+
+# --- napęd rozrządu (przód) – płaszczyzna pasa
+OILPUMP_T = 20.0                                   # grubość obudowy pompy oleju (pokrywa przednia bloku) – D
+BELT_W = v("front_belt_width")                     # 30 (C)
+BELT_X0 = BLOCK_X0 - OILPUMP_T - 12.0              # tylna krawędź pasa przedniego
+BELT_X1 = BELT_X0 - BELT_W                         # przednia krawędź (X maleje do przodu)
+PITCH = v("front_belt_pitch")                      # 9,525 (C)
+Z_CRANK_GEAR = v("crank_gear_teeth")               # D
+Z_CAM_GEAR = int(Z_CRANK_GEAR * v("cam_gear_ratio"))
+RP_CRANK = Z_CRANK_GEAR * PITCH / (2 * math.pi)
+RP_CAM = Z_CAM_GEAR * PITCH / (2 * math.pi)
+FRONT_TEETH = v("front_belt_teeth")                # 112 (B)
+IDLER_POS = (-42.0, 140.0)                         # (y, z) rolki prowadzącej – D (dobrane tak, by napinacz pracował w połowie zakresu)
+IDLER_R = 28.0
+TENS_PIVOT = (71.3, 157.3)                         # oś wahacza napinacza – D
+TENS_ARM = 50.0                                    # ramię ≥ promień rolki 30 + miseczka sprężyny 15 + luz 5 (bez kolizji osiowej)
+TENS_R = 30.0
+TENS_PHI_NOM = 114.98                              # kąt wahacza dla pasa 112 z.; dokładnie: parts_timing.TENS_PHI (test zgodności)
+TENS_LOCK = (TENS_PIVOT[0], TENS_PIVOT[1] - 32.0)  # śruba blokująca w łukowym wycięciu wahacza – D
+DAMPER_X1 = BELT_X1 - 10.0                         # tył koła pasowego z tłumikiem (przed osłoną dolną)
+DAMPER_W = 40.0
+ACC_X = DAMPER_X1 - DAMPER_W / 2                   # płaszczyzna napędu osprzętu (środek rowków)
+
+# --- napęd pompy wtryskowej (tył)
+RBELT_W = v("rear_belt_width")
+RBELT_X0 = BLOCK_X1 + 14.0                         # przednia krawędź pasa tylnego
+RBELT_X1 = RBELT_X0 + RBELT_W
+Z_RCAM = v("pump_gear_teeth")
+RP_RCAM = Z_RCAM * v("rear_belt_pitch") / (2 * math.pi)
+PUMP_AXIS = (160.0, 180.0)                         # (y, z) osi pompy wtryskowej – D
+RTENS_BOLT = (7.0, 268.0)                          # oś śruby napinacza mimośrodowego (tylna ściana głowicy) – D
+RTENS_ECC = 6.0                                    # mimośród napinacza – D
+RTENS_R = 26.0                                     # rolka na łożysku cienkościennym 25×37×7 – D
+RTENS_PSI_NOM = -58.70                             # kąt mimośrodu dla pasa REAR_TEETH (dokładnie: parts_timing.RTENS_PSI)
+REAR_TEETH = 82                                    # liczba zębów pasa tylnego MVF100040 – D (najbliższa całkowita dla układu kół)
+
+# --- tył: płyta, uszczelniacz, koło zamachowe
+BACKPLATE_T = 2.5
+REAR_X = BLOCK_X1 + 18.0                           # powierzchnia montażowa koła zamachowego (kołnierz wału)
+FLYWHEEL_T = v("flywheel_t")
+RING_Z, RING_M = v("flywheel_ring_teeth"), v("flywheel_ring_module")
+RING_RP = RING_Z * RING_M / 2.0
+
+# --- położenie osprzętu (D)
+STARTER_AXIS = (-90.0, 131.0)                      # (y, z): |oś| = 158,9 ≈ r_p wieńca 147,5 + r_p zębnika (9 z., m 2,5) 11,25 – D
+ALT_AXIS = (150.0, 20.0)
+WPUMP_AXIS = (-118.0, 120.0)
+OILFILTER_POS = (BLOCK_X0 - OILPUMP_T / 2 - 6.0, -112.0, -10.0)
+OILCOOLER_AXIS = (-132.0, 52.0)
+TURBO_POS = (XC[2] + 10.0, -HW - 140.0, HEAD_Z0 + 5.0)
+
+# ----------------------------------------------------------------------------------------------
+# Wzory otworów (wspólne dla części i złączy)
+# ----------------------------------------------------------------------------------------------
+HEAD_BOLT_Y = 62.0
+HEAD_BOLTS = [(x, y) for x in MAIN_X for y in (-HEAD_BOLT_Y, HEAD_BOLT_Y)]          # 10 (B: liczba)
+HEAD_DOWELS = [(MAIN_X[0], -HEAD_BOLT_Y), (MAIN_X[4], HEAD_BOLT_Y)]                  # współosiowe ze śrubami – D
+
+
+def _lin(a, b, n):
+    return [a + (b - a) * k / (n - 1) for k in range(n)]
+
+
+SUMP_BOLTS = ([(x, -(HW - 9.0)) for x in _lin(BLOCK_X0 + 14, BLOCK_X1 - 14, 6)] +
+              [(x, HW - 9.0) for x in _lin(BLOCK_X0 + 14, BLOCK_X1 - 14, 6)] +
+              [(BLOCK_X0 + 7.0, y) for y in (-40.0, 40.0)] +
+              [(BLOCK_X1 - 7.0, y) for y in (-50.0, 0.0, 50.0)])                     # 17 (B: liczba)
+END_WALL = 16.0                                    # grubość ścian czołowych bloku (D)
+MAINCAP_BOLT_Y = 45.0
+MAINCAP_H = 44.0
+CAMCOVER_BOLTS = [(x, s * 34.0) for s in (-1, 1) for x in _lin(BLOCK_X0 + 20, BLOCK_X1 - 20, 6)]   # 12 (B: liczba)
+CARRIER_HW = 40.0
+CAM_JOURNAL_W = 18.0
+CAM_TUNNEL_HW = 30.0
+CAMCOVER_H = 40.0
+GUIDE_Z0, GUIDE_Z1 = 253.0, SPRING_SEAT_Z + 11.0
+CARRIER_BOLTS = [(MAIN_X[k], s * 25.0) for k in (0, 1, 3, 4) for s in (-1, 1)]       # 8 (B: liczba) – układ D
+CARRIER_DOWELS = [(MAIN_X[2], 25.0), (MAIN_X[2], -25.0)]
+ENGCOVER_SCREWS = [(XC[0] - 30.0, 0.0), (XC[3] + 10.0, 26.0), (XC[3] + 10.0, -26.0)]  # 3 (B: liczba) – położenie D
+# (y, z) na czole bloku; liczba i rozmiary – katalog (B), rozmieszczenie – D
+OILPUMP_BOLTS_M6 = [(-84.0, 34.0), (-84.0, -22.0), (-56.0, -60.0), (0.0, -62.0), (56.0, -60.0), (84.0, -22.0), (84.0, 34.0)]
+OILPUMP_BOLT_M6X40 = (-40.0, 72.0)
+OILPUMP_BOLT_M10 = (40.0, 72.0)
+OILPUMP_DOWELS = [(76.0, 60.0), (-76.0, 60.0)]                                       # RH (+Y), LH (−Y) – D
+REARSEAL_R = 64.0
+REARSEAL_SCREWS = [(REARSEAL_R * math.cos(math.radians(a)), REARSEAL_R * math.sin(math.radians(a))) for a in (-90, -18, 54, 126, 198)]
+FLYWHEEL_BOLT_PCD = 75.0
+FLYWHEEL_BOLTS = [(FLYWHEEL_BOLT_PCD / 2 * math.cos(math.radians(30 + 60 * k)), FLYWHEEL_BOLT_PCD / 2 * math.sin(math.radians(30 + 60 * k)))
+                  for k in range(6)]
+CLUTCH_DOWELS = [(108.0 * math.cos(math.radians(90 + 120 * k)), 108.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
+CAMGEAR_DAMPER_SCREWS = [(25.0 * math.cos(math.radians(90 + 120 * k)), 25.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
+RHUB_SCREWS = [(24.0 * math.cos(math.radians(45 + 90 * k)), 24.0 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
+WOUTLET_POS = (BLOCK_X1 - 36.0, HEAD_HW, HEAD_Z0 + 92.0)                              # króciec wylotu cieczy (+Y, tył)
+WOUTLET_SCREWS = [(-20.0, -20.0), (20.0, -20.0), (20.0, 20.0), (-20.0, 20.0)]           # (x, z) względem WOUTLET_POS
+PORT_Z = HEAD_Z0 + 40.0                                                               # oś wylotów kanałów
+PORT_DX = 4.0                                                                        # odsunięcie kanału od osi zaworu (omija wtryskiwacz)
+PORT_D = 27.0
+EXH_STUDS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
+EXH_SCREWS = [(MAIN_X[0], PORT_Z), (MAIN_X[4], PORT_Z)]
+INL_SCREWS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
+INL_STUDS = [(MAIN_X[2], PORT_Z - 24.0), (MAIN_X[2], PORT_Z + 24.0)]
+INJ_TIP = lambda xc: (xc, 5.0, HEAD_Z0 - 1.5)                                         # noqa: E731  końcówka rozpylacza
+GLOW_TIP = lambda xc: (xc + 6.0, -18.0, HEAD_Z0 - 2.0)                                # noqa: E731
+
+
+def inj_point(xc, t):
+    """Punkt na osi wtryskiwacza w odległości t od końcówki (oś pochylona o INJ_TILT w stronę +Y)."""
+    x, y, z = INJ_TIP(xc)
+    return (x, y + t * math.sin(INJ_TILT), z + t * math.cos(INJ_TILT))
+
+
+def glow_point(xc, t):
+    x, y, z = GLOW_TIP(xc)
+    return (x, y - t * math.sin(GLOW_TILT), z + t * math.cos(GLOW_TILT))
+
+
+def tensioner_pos(phi_deg):
+    """Środek rolki napinacza dla kąta wahacza phi (od osi +Y wokół osi obrotu)."""
+    a = math.radians(phi_deg)
+    return (TENS_PIVOT[0] + TENS_ARM * math.cos(a), TENS_PIVOT[1] + TENS_ARM * math.sin(a))
+
+
+# ----------------------------------------------------------------------------------------------
+# Osłony rozrządu i nadlewy pod ich śruby (rozmieszczenie D; liczby śrub – katalog, B)
+# Obrys osłon przednich = otoczka kół/rolek/napinacza z luzem; zaczepy zewnętrzne leżą 8,5 mm poza obrysem.
+# ----------------------------------------------------------------------------------------------
+TIMING_BOSS_X = BLOCK_X0 - 24.0                    # −248: czoła nadlewów osi napinacza, śruby blokującej i rolki
+FCOVER_INNER_X = (BLOCK_X0 - 23.5, BLOCK_X0 - 21.0)  # (−247,5; −245): płyty osłon wewnętrznych (na nadlewach)
+FCOVER_LUG_FACE = BLOCK_X0 - 25.0                  # −249: czoła nadlewów pod zaczepy zewnętrzne osłon
+FCOVER_SKIRT_X = -250.5                            # krawędź tylna ścianek osłon zewnętrznych (uszczelka do −247,5)
+FCOVER_LOWER_FRONT = DAMPER_X1 + 4.0               # −292: przednia powierzchnia osłony dolnej
+FCOVER_UPPER_FRONT = -316.0                        # przednia powierzchnia osłony górnej (przed tłumikiem koła wałka)
+FCOVER_SPLIT_Z = 248.0                             # podział osłony górnej i dolnej
+FCOVER_T = 2.5
+FCOVER_UPPER_LUGS = [(-85.5, 270.0), (-85.0, 345.0)]                      # FS106205L ×2 (zaczepy na czole głowicy)
+FCOVER_UPPER_TOWERS = [(68.0, 290.0), (0.0, 280.0)]                       # FS106205L ×2 – kominki w osłonie
+FCOVER_LOWER_TOWERS = [(5.0, 150.0), (-55.0, 200.0), (45.0, 108.0)]       # FB106065L M6×30 ×3 (do bloku)
+FCOVER_LOWER_LUGS = [(53.1 * math.cos(math.radians(a)), 53.1 * math.sin(math.radians(a))) for a in (190.0, 240.0, 300.0)]  # FS106205L ×3 (pompa oleju)
+FCOVER_INNER_UPPER_SCREWS = [(-60.0, 262.0), (40.0, 262.0), (-66.0, 330.0), (62.0, 335.0), (0.0, 300.0)]   # FS106201PL ×5
+FCOVER_INNER_LOWER_SCREWS = [(-67.0, 215.0), (25.0, 112.0)]                                             # FS106201PL ×2
+FCOVER_INNER_PLUG = (-40.0, 318.0)                 # EYB10009L – zaślepka w osłonie wewnętrznej górnej
+FCOVER_OUTER_PLUG = TENS_LOCK                      # LGY100030L – zaślepka w osłonie zewnętrznej (dostęp do śruby blokującej)
+RCOVER_INNER_X = (BLOCK_X1 + 4.0, BLOCK_X1 + 6.5)  # 228 … 230,5: płyta tylnej osłony wewnętrznej
+RCOVER_LUG_FACE = BLOCK_X1 + 8.0                   # 232: czoła nadlewów pod zaczepy osłony tylnej zewnętrznej
+RCOVER_BACK_X = BLOCK_X1 + 38.0                    # 262: wewnętrzna powierzchnia ściany tylnej osłony zewnętrznej
+RCOVER_SKIRT_X = BLOCK_X1 + 9.5                    # 233,5: krawędź ścianek osłony zewnętrznej (uszczelka do 230,5)
+RCOVER_LUGS = [(-56.7, 337.7), (-28.6, 250.8), (54.4, 179.7), (160.7, 117.0), (218.5, 203.5)]   # FS106205L ×5 (zaczepy)
+RCOVER_TOWERS = [(70.0, 296.0)]          # FS106205L ×1 – kominek wewnątrz pętli paska (prawy górny róg osłony nie ma
+                                         # pod sobą materiału głowicy: korpus głowicy |y| ≤ 92 tylko do z = CAM_Z)
+RCOVER_INNER_SCREWS = [(-20.0, 330.0), (80.0, 262.0)]                                                   # FS106127ML ×2
+RTENS_BOSS_X = BLOCK_X1 + 20.0                     # 244: czoło nadlewu śruby napinacza tylnego
+STARTER_BOLTS = [(-40.0, 111.0), (-84.0, 82.0)]   # FB112191L M12×95 – w tylnej ścianie bloku – D
+
+
+def front_cover_circles(margin=0.0):
+    """Okręgi (y, z, r) wyznaczające obrys osłon przednich (otoczka wypukła)."""
+    ty, tz = tensioner_pos(TENS_PHI_NOM)
+    return [(0.0, 0.0, 44.6 + margin), (0.0, CAM_Z, 75.7 + margin), (ty, tz, 39.0 + margin),
+            (IDLER_POS[0], IDLER_POS[1], 37.0 + margin), (TENS_PIVOT[0], TENS_PIVOT[1], 21.0 + margin),
+            (TENS_LOCK[0], TENS_LOCK[1], 23.5 + margin)]
+
+
+def rear_cover_circles(margin=0.0):
+    a = math.radians(RTENS_PSI_NOM)
+    c = (RTENS_BOLT[0] + RTENS_ECC * math.cos(a), RTENS_BOLT[1] + RTENS_ECC * math.sin(a))
+    return [(0.0, CAM_Z, 54.5 + margin), (PUMP_AXIS[0], PUMP_AXIS[1], 54.5 + margin), (c[0], c[1], 34.0 + margin),
+            (RTENS_BOLT[0], RTENS_BOLT[1], 14.0 + margin)]
+
+
+# ---- Nadlewy pod mocowania osłon/napinaczy (długości wkręcenia sprawdzone dla śrub z katalogu; położenia D) ----
+TAP_M6_INNER = 19.0        # FS106201PL M6×20: oparcie łba na płycie osłony wewn. (x −247,5) → koniec −227,5
+TAP_M6_LUG = 14.0          # FS106205L M6×20 w zaczepie: oparcie −257 → koniec −237 (wkręcenie 12)
+TAP_M6_TOWER_BLOCK = 26.0  # FB106065L M6×30 w kominku: oparcie −251 → koniec −221 (wkręcenie 24)
+TAP_M6_TOWER_HEAD = 19.0   # FS106205L M6×20 w kominku: oparcie −251 → koniec −231
+TAP_M10_PIVOT = 18.0       # FS110306 M10×30: oparcie −264,5 → koniec −234,5 (wkręcenie 13,5)
+TAP_M10_LOCK = 32.0        # FC110087ML M10×40: oparcie −258,5 → koniec −218,5 (wkręcenie 29,5)
+TAP_M10_STUD = 22.0        # LXJ100010: koniec wkręcany 20 mm
+TAP_M6_RLUG = 14.0         # FS106205L M6×20 (tył): oparcie 240 → koniec 220 (wkręcenie 12)
+TAP_M6_RINNER = 12.0       # FS106127ML M6×12: oparcie 230,5 → koniec 218,5 (wkręcenie 9,5)
+TAP_M6_RTOWER = 17.0       # FS106205L M6×20: oparcie 234 → koniec 214 (wkręcenie 14)
+TAP_M10_RTENS = 16.0       # SS110201E M10×20: oparcie 252 → koniec 232 (wkręcenie 12)
+HEAD_REAR_PLUG = (-55.0, 256.0)   # DBM572L M14×1,5 + ALU1403L (katalog: „LH side” = strona skrzyni = tył) – położenie D

@@ -1,67 +1,472 @@
 {
- "schema": "fl-twin/cad-params/1",
- "engine": "L-Series 2.0 TCIE (20T2N)",
- "units": "mm, deg",
- "status_scale": "B = zgodne z dokumentacją/katalogiem (liczba, wymiar nominalny); C = źródła wtórne; D = ZAŁOŻENIE konstrukcyjne (wymiar nieznany – do zastąpienia pomiarem lub rysunkiem); E = brak danych",
- "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
- "params": {
-  "bore":                 {"value": 84.5,  "status": "B", "source": "specs.json:eng.bore"},
-  "stroke":               {"value": 88.9,  "status": "B", "source": "specs.json:eng.stroke"},
-  "cylinders":            {"value": 4,     "status": "B", "source": "specs.json:eng.layout"},
-  "firing_order":         {"value": [1, 3, 4, 2], "status": "C", "source": "specs.json:eng.firing_order"},
-  "crank_pin_phase_deg":  {"value": [0, 180, 180, 0], "status": "C", "source": "Wynika z kolejności zapłonu 1-3-4-2 dla rzędowego R4 z wałem płaskim (180°); układ wału nie potwierdzony rysunkiem."},
-  "valves_per_cyl":       {"value": 2,     "status": "B", "source": "Katalog Rimmer s.21: zawory dolotowe ×4 (LGH100990L), wydechowe ×4 (LGH100980L)"},
-  "tappets":              {"value": 8,     "status": "B", "source": "Katalog Rimmer s.21: TAPPET, hydraulic ×8 (LGR100340L)"},
-  "head_bolts":           {"value": 10,    "status": "B", "source": "Katalog Rimmer s.21: BOLT, cylinder head to block ×10 (LDG100040L)"},
-  "piston_cooling_jets":  {"value": 4,     "status": "B", "source": "Katalog Rimmer s.21: JET ASSEMBLY, piston cooling ×4 (ERR5197)"},
-  "head_gasket_options":  {"value": [1.05, 1.20, 1.35], "status": "B", "source": "Katalog Rimmer s.23: LVB100910/LVB100920/LVB100930 (1/2/3 otwory identyfikacyjne)"},
-  "head_gasket_t":        {"value": 1.20,  "status": "D", "source": "ZAŁOŻENIE: środkowa z 3 grubości; właściwa zależy od wystawania tłoków (pomiar)"},
-  "bore_spacing":         {"value": 93.0,  "status": "D", "source": "ZAŁOŻENIE (specs.json:eng.bore_spacing = brak danych)"},
-  "conrod_length":        {"value": 145.0, "status": "D", "source": "ZAŁOŻENIE (specs.json:eng.conrod_length = brak danych)"},
-  "piston_clearance":     {"value": 0.10,  "status": "D", "source": "ZAŁOŻENIE: luz tłok–cylinder"},
-  "piston_compression_h": {"value": 46.0,  "status": "D", "source": "ZAŁOŻENIE: wysokość od osi sworznia do denka"},
-  "piston_total_h":       {"value": 72.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "piston_bowl_d":        {"value": 42.0,  "status": "D", "source": "ZAŁOŻENIE: komora spalania w denku (wtrysk bezpośredni – TCIE); kształt nieznany"},
-  "piston_bowl_depth":    {"value": 14.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "pin_d":                {"value": 28.0,  "status": "D", "source": "ZAŁOŻENIE: średnica sworznia tłokowego"},
-  "pin_l":                {"value": 70.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "ring_count":           {"value": 3,     "status": "C", "source": "Typowo 3 pierścienie w dieslu; zestaw LFP101751L – liczba pierścieni w zestawie niepotwierdzona"},
-  "ring_widths":          {"value": [2.5, 2.0, 3.0], "status": "D", "source": "ZAŁOŻENIE"},
-  "main_journals":        {"value": 5,     "status": "D", "source": "ZAŁOŻENIE: 5 łożysk głównych. Uwaga: katalog s.21 podaje 8 śrub pokryw (BDU1934L) i 8 kołków (12H4547) – układ pokryw niepotwierdzony"},
-  "main_journal_d":       {"value": 60.0,  "status": "D", "source": "ZAŁOŻENIE (specs.json:eng.main_journal_dia = brak danych)"},
-  "crankpin_d":           {"value": 50.0,  "status": "D", "source": "ZAŁOŻENIE (specs.json:eng.crankpin_dia = brak danych)"},
-  "journal_w":            {"value": 24.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "bearing_shell_t":      {"value": 1.8,   "status": "D", "source": "ZAŁOŻENIE"},
-  "block_skirt_z":        {"value": -70.0, "status": "D", "source": "ZAŁOŻENIE: dolna płaszczyzna bloku"},
-  "block_width":          {"value": 190.0, "status": "D", "source": "ZAŁOŻENIE"},
-  "block_end_margin":     {"value": 38.0,  "status": "D", "source": "ZAŁOŻENIE: odległość skrajnej osi cylindra od czoła bloku poza połową rozstawu"},
-  "head_h":               {"value": 165.0, "status": "D", "source": "ZAŁOŻENIE: głowica + nośnik wałka"},
-  "valve_len":            {"value": 100.0, "status": "D", "source": "ZAŁOŻENIE"},
-  "valve_stem_d":         {"value": 7.0,   "status": "D", "source": "ZAŁOŻENIE"},
-  "inlet_valve_d":        {"value": 36.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "exhaust_valve_d":      {"value": 32.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "valve_x_offset":       {"value": 15.0,  "status": "D", "source": "ZAŁOŻENIE: zawory w jednym rzędzie wzdłuż osi X (brak dźwigienek w katalogu → popychacze szklankowe bezpośrednio pod wałkiem; wydechowy z przodu cylindra)"},
-  "valve_lift":           {"value": 9.0,   "status": "D", "source": "ZAŁOŻENIE"},
-  "tappet_d":             {"value": 33.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "tappet_h":             {"value": 26.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "cam_base_r":           {"value": 17.5,  "status": "D", "source": "ZAŁOŻENIE"},
-  "cam_nose_r":           {"value": 9.0,   "status": "D", "source": "ZAŁOŻENIE: promień noska krzywki; z cam_base_r i valve_lift wyznacza czas otwarcia (≈244° OWK dla popychacza płaskiego)"},
-  "cam_lobe_w":           {"value": 14.0,  "status": "D", "source": "ZAŁOŻENIE: szerokość krzywki"},
-  "cam_shaft_d":          {"value": 26.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "spring_od":            {"value": 30.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "spring_wire":          {"value": 3.6,   "status": "D", "source": "ZAŁOŻENIE"},
-  "spring_free_l":        {"value": 42.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "spring_coils":         {"value": 6,     "status": "D", "source": "ZAŁOŻENIE"},
-  "inlet_peak_deg":       {"value": -250,  "status": "D", "source": "ZAŁOŻENIE: maks. wznios zaworu dolotowego 110° po GMP wymiany (względem GMP sprężania)"},
-  "exhaust_peak_deg":     {"value": 250,   "status": "D", "source": "ZAŁOŻENIE: maks. wznios zaworu wydechowego 110° przed GMP wymiany"},
-  "event_duration_deg":   {"value": 240,   "status": "D", "source": "ZAŁOŻENIE: czas otwarcia zaworu (kąt OWK)"},
-  "crank_gear_d":         {"value": 54.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "cam_gear_ratio":       {"value": 2.0,   "status": "B", "source": "Silnik 4-suwowy: wałek rozrządu obraca się z połową prędkości wału"},
-  "flywheel_d":           {"value": 280.0, "status": "D", "source": "ZAŁOŻENIE"},
-  "flywheel_t":           {"value": 32.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "damper_d":             {"value": 150.0, "status": "D", "source": "ZAŁOŻENIE"},
-  "head_bolt_d":          {"value": 11.0,  "status": "D", "source": "ZAŁOŻENIE"},
-  "head_bolt_l":          {"value": 170.0, "status": "D", "source": "ZAŁOŻENIE"},
-  "sump_depth":           {"value": 150.0, "status": "D", "source": "ZAŁOŻENIE"}
- }
+  "schema": "fl-twin/cad-params/1",
+  "engine": "L-Series 2.0 TCIE (20T2N)",
+  "units": "mm, deg",
+  "status_scale": "B = zgodne z dokumentacją/katalogiem (liczba, wymiar nominalny); C = źródła wtórne; D = ZAŁOŻENIE konstrukcyjne (wymiar nieznany – do zastąpienia pomiarem lub rysunkiem); E = brak danych",
+  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
+  "params": {
+    "bore": {
+      "value": 84.5,
+      "status": "B",
+      "source": "specs.json:eng.bore"
+    },
+    "stroke": {
+      "value": 88.9,
+      "status": "B",
+      "source": "specs.json:eng.stroke"
+    },
+    "cylinders": {
+      "value": 4,
+      "status": "B",
+      "source": "specs.json:eng.layout"
+    },
+    "firing_order": {
+      "value": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "status": "C",
+      "source": "specs.json:eng.firing_order"
+    },
+    "crank_pin_phase_deg": {
+      "value": [
+        0,
+        180,
+        180,
+        0
+      ],
+      "status": "C",
+      "source": "Wynika z kolejności zapłonu 1-3-4-2 dla rzędowego R4 z wałem płaskim (180°); układ wału nie potwierdzony rysunkiem."
+    },
+    "valves_per_cyl": {
+      "value": 2,
+      "status": "B",
+      "source": "Katalog Rimmer s.21: zawory dolotowe ×4 (LGH100990L), wydechowe ×4 (LGH100980L)"
+    },
+    "tappets": {
+      "value": 8,
+      "status": "B",
+      "source": "Katalog Rimmer s.21: TAPPET, hydraulic ×8 (LGR100340L)"
+    },
+    "head_bolts": {
+      "value": 10,
+      "status": "B",
+      "source": "Katalog Rimmer s.21: BOLT, cylinder head to block ×10 (LDG100040L)"
+    },
+    "piston_cooling_jets": {
+      "value": 4,
+      "status": "B",
+      "source": "Katalog Rimmer s.21: JET ASSEMBLY, piston cooling ×4 (ERR5197)"
+    },
+    "head_gasket_options": {
+      "value": [
+        1.05,
+        1.2,
+        1.35
+      ],
+      "status": "B",
+      "source": "Katalog Rimmer s.23: LVB100910/LVB100920/LVB100930 (1/2/3 otwory identyfikacyjne)"
+    },
+    "head_gasket_t": {
+      "value": 1.2,
+      "status": "D",
+      "source": "ZAŁOŻENIE: środkowa z 3 grubości; właściwa zależy od wystawania tłoków (pomiar)"
+    },
+    "bore_spacing": {
+      "value": 93.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE (specs.json:eng.bore_spacing = brak danych)"
+    },
+    "conrod_length": {
+      "value": 145.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE (specs.json:eng.conrod_length = brak danych)"
+    },
+    "piston_clearance": {
+      "value": 0.1,
+      "status": "D",
+      "source": "ZAŁOŻENIE: luz tłok–cylinder"
+    },
+    "piston_compression_h": {
+      "value": 46.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: wysokość od osi sworznia do denka"
+    },
+    "piston_total_h": {
+      "value": 72.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "piston_bowl_d": {
+      "value": 42.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: komora spalania w denku (wtrysk bezpośredni – TCIE); kształt nieznany"
+    },
+    "piston_bowl_depth": {
+      "value": 14.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "pin_d": {
+      "value": 28.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: średnica sworznia tłokowego"
+    },
+    "pin_l": {
+      "value": 70.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "ring_count": {
+      "value": 3,
+      "status": "C",
+      "source": "Typowo 3 pierścienie w dieslu; zestaw LFP101751L – liczba pierścieni w zestawie niepotwierdzona"
+    },
+    "ring_widths": {
+      "value": [
+        2.5,
+        2.0,
+        3.0
+      ],
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "main_journals": {
+      "value": 5,
+      "status": "D",
+      "source": "ZAŁOŻENIE: 5 łożysk głównych. Uwaga: katalog s.21 podaje 8 śrub pokryw (BDU1934L) i 8 kołków (12H4547) – układ pokryw niepotwierdzony"
+    },
+    "main_journal_d": {
+      "value": 62.0,
+      "status": "C",
+      "source": "Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio)"
+    },
+    "crankpin_d": {
+      "value": 54.0,
+      "status": "C",
+      "source": "Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio)"
+    },
+    "journal_w": {
+      "value": 24.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "bearing_shell_t": {
+      "value": 1.8,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "block_skirt_z": {
+      "value": -70.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: dolna płaszczyzna bloku"
+    },
+    "block_width": {
+      "value": 190.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "block_end_margin": {
+      "value": 38.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: odległość skrajnej osi cylindra od czoła bloku poza połową rozstawu"
+    },
+    "head_h": {
+      "value": 165.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: głowica + nośnik wałka"
+    },
+    "inlet_valve_d": {
+      "value": 37.2,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: AE V94018 (OE LGH100990L) – grzybek 37,2 mm"
+    },
+    "exhaust_valve_d": {
+      "value": 32.5,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: FAI EV100980 i Freccia R6120/RNT (OE LGH100980) – grzybek 32,5 mm (AE V94019: 32,6)"
+    },
+    "valve_x_offset": {
+      "value": 20.5,
+      "status": "D",
+      "source": "ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm"
+    },
+    "valve_lift": {
+      "value": 9.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "tappet_d": {
+      "value": 33.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "tappet_h": {
+      "value": 26.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "cam_base_r": {
+      "value": 17.5,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "cam_nose_r": {
+      "value": 9.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: promień noska krzywki; z cam_base_r i valve_lift wyznacza czas otwarcia (≈244° OWK dla popychacza płaskiego)"
+    },
+    "cam_lobe_w": {
+      "value": 14.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: szerokość krzywki"
+    },
+    "cam_shaft_d": {
+      "value": 26.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "spring_od": {
+      "value": 30.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "spring_wire": {
+      "value": 3.6,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "spring_free_l": {
+      "value": 42.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "spring_coils": {
+      "value": 6,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "inlet_peak_deg": {
+      "value": -250,
+      "status": "D",
+      "source": "ZAŁOŻENIE: maks. wznios zaworu dolotowego 110° po GMP wymiany (względem GMP sprężania)"
+    },
+    "exhaust_peak_deg": {
+      "value": 250,
+      "status": "D",
+      "source": "ZAŁOŻENIE: maks. wznios zaworu wydechowego 110° przed GMP wymiany"
+    },
+    "event_duration_deg": {
+      "value": 240,
+      "status": "D",
+      "source": "ZAŁOŻENIE: czas otwarcia zaworu (kąt OWK)"
+    },
+    "cam_gear_ratio": {
+      "value": 2.0,
+      "status": "B",
+      "source": "Silnik 4-suwowy: wałek rozrządu obraca się z połową prędkości wału"
+    },
+    "flywheel_d": {
+      "value": 280.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "flywheel_t": {
+      "value": 32.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "damper_d": {
+      "value": 150.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "head_bolt_d": {
+      "value": 11.0,
+      "status": "C",
+      "source": "SRC-XREF-HEADBOLT: Reinz 14-32007-01 (OE LDG100040L ×10) – gwint M11×1,5, łeb Torx zewnętrzny"
+    },
+    "head_bolt_l": {
+      "value": 225.0,
+      "status": "C",
+      "source": "SRC-XREF-HEADBOLT: Reinz 14-32007-01 – 225 mm; Elring 022.490 – 230 mm (rozbieżność między źródłami)"
+    },
+    "sump_depth": {
+      "value": 150.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "inlet_valve_stem_d": {
+      "value": 6.92,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: AE V94018 – trzonek 6,92 mm (jedno źródło)"
+    },
+    "exhaust_valve_stem_d": {
+      "value": 7.0,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: FAI EV100980, Freccia R6120/RNT – trzonek 7 mm"
+    },
+    "inlet_valve_len": {
+      "value": 87.0,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: AE V94018 – długość 87 mm"
+    },
+    "exhaust_valve_len": {
+      "value": 86.7,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: FAI EV100980, Freccia R6120/RNT – długość 86,7 mm"
+    },
+    "valve_seat_angle_deg": {
+      "value": 45.0,
+      "status": "C",
+      "source": "SRC-XREF-VALVES: kąt przylgni 45° (FAI EV100980, AE V94018)"
+    },
+    "valve_recess": {
+      "value": 0.8,
+      "status": "D",
+      "source": "ZAŁOŻENIE: zagłębienie grzybka względem płaszczyzny głowicy"
+    },
+    "head_bolt_pitch": {
+      "value": 1.5,
+      "status": "C",
+      "source": "SRC-XREF-HEADBOLT: Reinz 14-32007-01 – skok 1,5 mm"
+    },
+    "head_bolt_thread_l": {
+      "value": 45.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: długość gwintu śruby głowicy"
+    },
+    "glow_plug_thread": {
+      "value": "M10x1",
+      "status": "D",
+      "source": "SRC-XREF-GLOWPLUG: Kamoka KP024 – M10×1, dł. 105 mm, głębokość wkręcania 32 mm, klucz 10, ⌀ grzałki 5; powiązanie KP024 ↔ NCC100050 z poprzedniej sesji – w tej sesji niepotwierdzone"
+    },
+    "glow_plug_len": {
+      "value": 105.0,
+      "status": "D",
+      "source": "SRC-XREF-GLOWPLUG (jw.)"
+    },
+    "glow_plug_terminal": {
+      "value": "M4",
+      "status": "C",
+      "source": "Katalog Rimmer s.44: nakrętka przewodu świecy NH104041L (rodzina NH1 04… = M4 – dekoder, D) – zgodne z zaciskiem M4"
+    },
+    "front_belt_pitch": {
+      "value": 9.525,
+      "status": "C",
+      "source": "SRC-XREF-BELT: Contitech CT1041 (OE LHN100760, 20T2N) – 112 zębów, podziałka 9,525 mm, szerokość 30 mm"
+    },
+    "front_belt_teeth": {
+      "value": 112,
+      "status": "B",
+      "source": "Katalog Rimmer s.22: LHN100760 = 112 zębów (od nr silnika 17N000187); LHN100610 = 114 zębów (do 17N000186)"
+    },
+    "front_belt_width": {
+      "value": 30.0,
+      "status": "C",
+      "source": "SRC-XREF-BELT: Contitech CT1041 (112 z.), Febi 100236/Hutchinson 114 HTDP 30 (114 z.) – 30 mm"
+    },
+    "crank_gear_teeth": {
+      "value": 22,
+      "status": "D",
+      "source": "ZAŁOŻENIE: liczba zębów koła wału nieznana (LHH100670 – brak danych). 22/44 z.: długość obwiedni samych kół = 2·368 + π·(33,35 + 66,71) + 33,36²/368 ≈ 1053,3 mm < 112 × 9,525 = 1066,8 mm; resztę pokrywa ugięcie pasa przez rolkę i napinacz (23/46 z. dawałoby ≈ 1067,9 mm > 1066,8 – niemożliwe)"
+    },
+    "rear_belt_pitch": {
+      "value": 9.525,
+      "status": "D",
+      "source": "ZAŁOŻENIE: jak pasek przedni (MVF100040 – brak danych)"
+    },
+    "rear_belt_width": {
+      "value": 20.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "pump_gear_teeth": {
+      "value": 30,
+      "status": "D",
+      "source": "ZAŁOŻENIE: koło pompy = koło tylne wałka (pompa obraca się z prędkością wałka – B)"
+    },
+    "oil_filter_h": {
+      "value": 81.0,
+      "status": "D",
+      "source": "SRC-XREF-OILFILTER: Knecht/Mahle OC312 – wysokość 81 mm; powiązanie ERR5542 ↔ OC312 niepotwierdzone"
+    },
+    "oil_filter_od": {
+      "value": 93.2,
+      "status": "D",
+      "source": "SRC-XREF-OILFILTER: OC312 – średnica 93,2 mm"
+    },
+    "oil_filter_thread": {
+      "value": "13/16-16 UNF",
+      "status": "D",
+      "source": "SRC-XREF-OILFILTER: OC312 – gwint 13/16\"-16 UNF-2B"
+    },
+    "spring_installed_l": {
+      "value": 38.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: długość sprężyny zaworu po zamontowaniu (zawór zamknięty)"
+    },
+    "cam_journal_d": {
+      "value": 36.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "crank_web_t": {
+      "value": 20.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: grubość ramienia wału"
+    },
+    "counterweight_r": {
+      "value": 80.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: promień zewnętrzny przeciwciężaru"
+    },
+    "rod_width": {
+      "value": 24.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: szerokość stopy korbowodu"
+    },
+    "rod_bolt_d": {
+      "value": 9.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: gwint śruby korbowodu M9×1"
+    },
+    "flywheel_ring_teeth": {
+      "value": 118,
+      "status": "D",
+      "source": "ZAŁOŻENIE: liczba zębów wieńca (DAM8566L – brak danych)"
+    },
+    "flywheel_ring_module": {
+      "value": 2.5,
+      "status": "D",
+      "source": "ZAŁOŻENIE"
+    },
+    "injector_tilt_deg": {
+      "value": 25.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: pochylenie wtryskiwacza w stronę dolotu (omija otwory popychaczy)"
+    },
+    "injector_len": {
+      "value": 168.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza"
+    },
+    "head_bolt_seat_h": {
+      "value": 140.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: wysokość gniazd śrub głowicy nad płaszczyzną dolną głowicy (przy dł. śruby 225 mm – C)"
+    },
+    "glow_plug_tilt_deg": {
+      "value": 50.0,
+      "status": "D",
+      "source": "ZAŁOŻENIE: pochylenie świecy żarowej (strona wydechu)"
+    },
+    "thrust_journal_w": {
+      "value": 27.2,
+      "status": "D",
+      "source": "ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × podkładka 2,3 + luz"
+    }
+  }
 }

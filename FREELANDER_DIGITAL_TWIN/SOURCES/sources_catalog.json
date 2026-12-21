@@ -775,6 +775,135 @@
       "how_to_get": "Otworzyć URL w przeglądarce",
       "used_for": "Potwierdzenie punktu zmiany 17N000186/17N000187 dla paska rozrządu (spec eng.timing_belt)",
       "sha256": null
+    },
+    {
+      "id": "SRC-TD5-JOURNALS",
+      "kind": "web",
+      "name": "Td5 – średnice czopów wału (dane techniczne)",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://www.td5inside.pt/en/tech-info",
+      "urls": [
+        "https://www.td5inside.pt/en/tech-info",
+        "https://discovery2a.com/Resources/Discovery%20Series%202%20Diesel%20Engine%20TD5.pdf",
+        "https://www.athousakis.gr/en/strofalos/crankshaft-td5-err5291-hrc2698-for-land-rover-8.html"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "Wartości (czop główny 61,9875–62,0125 mm; korbowy 53,99–54,01 mm) z podsumowań wyników wyszukiwania. Strony td5inside.pt i athousakis.gr zwróciły bramkę weryfikacyjną – nie obchodzono jej. PDF niepobrany (prawa nieustalone)."
+    },
+    {
+      "id": "SRC-XREF-HEADBOLT",
+      "kind": "web_shop",
+      "name": "Zamienniki śruby głowicy LDG100040L: Reinz 14-32007-01, Elring 022.490",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://spareto.com/products/reinz-bolt-kit-cylinder-head/14-32007-01",
+      "urls": [
+        "https://spareto.com/products/reinz-bolt-kit-cylinder-head/14-32007-01",
+        "https://www.winparts.co.uk/engine-parts-accessories/engine-parts/cylinder-head/cylinder-head-bolts/c682/cylinder-head-bolt/p440539.html",
+        "https://www.winparts.co.uk/engine-parts-accessories/engine-parts/cylinder-head/cylinder-head-bolts/c682/bolt-kit-cylinder-head/p1020082.html"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "Reinz 14-32007-01: M11, skok 1,5, łeb Torx zewnętrzny, 225 mm, OE LDG100040L ×10, Freelander I 2.0 DI. Elring 022.490: M11×1,5×230 (rozbieżność długości). Dane z podsumowań wyników wyszukiwania."
+    },
+    {
+      "id": "SRC-XREF-VALVES",
+      "kind": "web_shop",
+      "name": "Zamienniki zaworów LGH100980 / LGH100990: FAI EV100980, Freccia R6120/RNT, AE V94018/V94019",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://www.diycarserviceparts.co.uk/exhaust-valve-fai-ev100980.html",
+      "urls": [
+        "https://www.diycarserviceparts.co.uk/exhaust-valve-fai-ev100980.html",
+        "https://www.buycarparts.co.uk/freccia/2482083",
+        "https://www.autodoc.co.uk/ae/8286651"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "Wydechowy: 32,5 mm / trzonek 7 / dł. 86,7 / 45° (FAI, Freccia; AE V94019 32,6). Dolotowy AE V94018: 37,2 / 6,92 / 87 / 45° (jedno źródło; inny sklep podaje dla grzybka 37,2 trzonek 7,42 i dł. 93,8 – bez powiązania z LGH100990)."
+    },
+    {
+      "id": "SRC-XREF-BELT",
+      "kind": "web_shop",
+      "name": "Pasek rozrządu przedni: Contitech CT1041 (LHN100760), Febi 100236 (LHN100610), Febi 100237",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://spareto.com/products/contitech-timing-belt/ct1041",
+      "urls": [
+        "https://spareto.com/products/contitech-timing-belt/ct1041",
+        "https://www.winparts.co.uk/engine-parts-accessories/timing-and-belts/timing-belt/c606/timing-belt-ct1041-contitech/p150420.html",
+        "https://www.winparts.co.uk/engine-parts-accessories/timing-and-belts/timing-belt/c606/camshaft-timing-belt-100236-febi/p580077.html"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "CT1041: 112 zębów, 30 mm, podziałka 9,525 mm, OE LHN100760, silnik 20T2N. Febi 100236: 114 zębów (OE LHN100610), Hutchinson 114 HTDP 30. Febi 100237: 112 zębów, 30 mm."
+    },
+    {
+      "id": "SRC-XREF-OILFILTER",
+      "kind": "web_shop",
+      "name": "Filtr oleju Knecht/Mahle OC312 – wymiary",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://spareto.com/products/knecht-oil-filter/oc-312",
+      "urls": [
+        "https://spareto.com/products/knecht-oil-filter/oc-312",
+        "https://www.oilfilter-crossreference.com/convert/MAHLE/OC312"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "Wysokość 81 mm, ⌀ 93,2 mm, gwint 13/16\"-16 UNF-2B, uszczelka ok. 62/72 mm. Powiązanie ERR5542 ↔ OC312 NIEPOTWIERDZONE (status D)."
+    },
+    {
+      "id": "SRC-XREF-GLOWPLUG",
+      "kind": "web_shop",
+      "name": "Świeca żarowa Kamoka KP024 – wymiary",
+      "source": "Wyniki wyszukiwarki (podsumowania stron) – strony nie pobrane",
+      "url": "https://www.leebmann24.com/it/en/product/kamoka-glow-plug-10524187",
+      "urls": [
+        "https://www.leebmann24.com/it/en/product/kamoka-glow-plug-10524187"
+      ],
+      "format": "strona WWW / wynik wyszukiwania (nie pobrano)",
+      "license": "nie dotyczy – nic nie pobrano ani nie skopiowano; użyto wyłącznie pojedynczych wartości liczbowych",
+      "vehicle_fit": "patrz uwaga",
+      "part": "patrz uwaga",
+      "my1999_compatibility": "patrz uwaga – zgodność wymiaru z silnikiem 20T2N oceniona w specs.json",
+      "dimension_confidence": "C (pojedyncze źródło pośrednie / podsumowanie wyszukiwarki)",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_search_summary",
+      "note": "M10×1, 105 mm, głębokość wkręcania 32 mm, klucz 10, ⌀ 5, 11 V. Powiązanie KP024 ↔ NCC100050 ustalone w poprzedniej sesji – w tej sesji niepotwierdzone (status D)."
     }
   ]
 }

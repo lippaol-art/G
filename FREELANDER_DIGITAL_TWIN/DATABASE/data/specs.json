@@ -484,18 +484,26 @@
     {
       "id": "eng.main_journal_dia",
       "label": "Średnica czopów głównych",
-      "value": null,
+      "value": 62.0,
       "unit": "mm",
-      "confidence": "E",
-      "sources": []
+      "confidence": "C",
+      "sources": [
+        "SRC-TD5-JOURNALS",
+        "SRC-WIKI-LSERIES"
+      ],
+      "note": "Wartość dla Td5 (61,9875–62,0125 mm); wg Wikipedii (L-series) Td5 ma te same wymiary wału korbowego co L-Series – przeniesienie pośrednie (C). Strony źródłowe za bramką weryfikacyjną – dane z podsumowań wyników wyszukiwania."
     },
     {
       "id": "eng.crankpin_dia",
       "label": "Średnica czopów korbowych",
-      "value": null,
+      "value": 54.0,
       "unit": "mm",
-      "confidence": "E",
-      "sources": []
+      "confidence": "C",
+      "sources": [
+        "SRC-TD5-JOURNALS",
+        "SRC-WIKI-LSERIES"
+      ],
+      "note": "Wartość dla Td5 (53,99–54,01 mm); przeniesienie na L-Series jak wyżej (C)."
     },
     {
       "id": "trans.gearbox",
