@@ -92,6 +92,15 @@ pogłębienia pod kulkę zaślepiającą było styczne do kanału olejowego.
 ## Znane niepewności
 
 * liczba łożysk głównych (założono 5) wobec 8 śrub pokryw w katalogu (BDU1934L) – układ niepotwierdzony;
+* rozbieżności i niejasności w katalogu Rimmer 2017 (pozycje oznaczone filtrem jako pasujące):
+  * LFH100160L występuje dwa razy (str. 21 „bolt, crankshaft pulley”, str. 22 „bolt, crankshaft gear”) – model
+    przyjmuje jedną śrubę mocującą koło pasowe i koło zębate;
+  * LQX100120L (korek termostatu oleju) i LRH100000L (podkładka) występują na str. 22 i 34 – model ma po 1 szt.;
+  * PEP103060 („fuel rail ass’y, feed and return”, str. 44; także str. 33) oraz MSP101070/MSP101080 („pipe
+    assembly, fuel rail feed to RH/LH injectors”, str. 44) opisują listwę paliwową, a pompa rozdzielaczowa VP37
+    zasila każdy wtryskiwacz osobnym przewodem. Interpretacja (niepotwierdzona): pozycje mogą dotyczyć innego
+    silnika; model ma 4 przewody wysokiego ciśnienia bez numeru katalogowego;
+  * LPY100100 („adaptor, oil drain”, str. 22) – funkcja i miejsce montażu nieustalone, część nie jest zamodelowana;
 * napęd pompy wody – niepotwierdzony w źródłach projektu;
 * części zależne od numeru silnika (punkt zmiany 17N000186/17N000187): pasek 114 zębów (LHN100610) lub 112 zębów
   (LHN100760), 3 lub 4 świece żarowe, śruba napinacza M8 lub M10. Model pokazuje wariant od 17N000187 (4 świece,
