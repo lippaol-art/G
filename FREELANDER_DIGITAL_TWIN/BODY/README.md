@@ -18,9 +18,17 @@ Systemy: 1 `BODY` (nadwozie i konstrukcja), 22 `DOOR` (drzwi i zamki), 23 `GLASS
 ## Źródła do wykorzystania
 
 * Model siatkowy CC BY 4.0 „Land Rover Freelander MK1 (L314) 1997-2006” (`SRC-SKF-5B905383`, autor
-  szymonpasterczyk / Merc_TV). Model artystyczny, nie CAD; zgodność z MY1999 niezweryfikowana. Pobranie wymaga tokenu
-  darmowego konta Sketchfab: `python SOURCES/fetch_sources.py --only sketchfab_l314`. Użycie wyłącznie jako
-  referencja wizualna po przeskalowaniu do wymiarów C, z atrybucją.
+  szymonpasterczyk / Merc_TV) – **pobrany lokalnie 2026-12-22 i odrzucony jako geometria nadwozia**:
+  * przód (reflektory z okrągłymi wkładami, inna atrapa i zderzak) różni się od zdjęcia egzemplarza z 1998 r.
+    w `REFERENCE_PHOTOS/commons/` i odpowiada wersji po liftingu (ocena wizualna, niepotwierdzona dokumentem);
+  * koła: 6-ramienne felgi aluminiowe zamiast felg stalowych 15x5.5 (`wheel.rim`, C);
+  * wymiary po przeskalowaniu do rozstawu osi 2555 mm (skala 2555 / 7,8945 j. = 323,64 mm/j.): rozstaw kół przód
+    1535 mm (źródło 1534), tył 1559 mm (źródło 1545), długość 4521 mm (źródło 4382, +3,2%), szerokość nadwozia
+    1962 mm (źródło 1805, +8,7%) – model artystyczny, nie wymiarowy;
+  * nazwy części utracone (siatki `imagetostl_mesh0_mat…`), pochodzenia siatki nie da się zweryfikować.
+
+  Pobranie (token darmowego konta Sketchfab): `python SOURCES/fetch_sources.py --only sketchfab_l314`; plik zostaje
+  poza repozytorium.
 * 7 zdjęć z Wikimedia Commons (`REFERENCE_PHOTOS/commons/`): wersje przedliftowe, w większości brytyjskie (RHD).
 * Raport NHTSA 4617 (FMVSS 201U, Freelander 2004, rynek USA) – skan 129 stron, pobierany skryptem, nieprzetworzony
   (OCR w planie). Inny rocznik i rynek: dane co najwyżej C.

@@ -33,7 +33,7 @@ imitującym przeglądarkę zostały zablokowane przez zasady tej sesji i nie by�
 
 | Źródło | Co to jest | Licencja | Status | Ocena |
 |---|---|---|---|---|
-| Sketchfab 5b905383… „Freelander MK1 (L314) 1997–2006” | siatka nadwozia, 455 639 ścian | CC BY 4.0 | nie pobrano – pobranie wymaga tokenu API darmowego konta | **wymaga poprawy** (model artystyczny: skalowanie do rozstawu osi, weryfikacja wersji MY1999, podział na części); geometrii nie oceniono |
+| Sketchfab 5b905383… „Freelander MK1 (L314) 1997–2006” | siatka nadwozia, 455 639 ścian | CC BY 4.0 (potwierdzona w API) | pobrano lokalnie 2026-12-22 (38,3 MB, poza repozytorium) | **odrzucony jako geometria**: przód jak po liftingu (porównanie ze zdjęciem z 1998 r., ocena wizualna), felgi aluminiowe zamiast stalowych; po skalowaniu do rozstawu osi 2555 mm rozstaw kół zgodny (1535/1559 vs 1534/1545 mm), ale długość +3,2% i szerokość +8,7% względem danych C |
 | Sketchfab e2970fa6… „Freelander 2004” | siatka low-poly, 9 571 ścian | CC BY | nie pobrano (token) | wersja po liftingu – do MY1999 tylko orientacyjnie |
 | Sketchfab e2a4803b…, 9cbda9e3…, 053e35b3… | inne siatki | różne | odrzucone | prawdopodobny reupload / niska wartość / zbyt uproszczony (586 ścian) |
 | Thingiverse 5824591 – spinki wykładziny | 3× OBJ | GPL-2.0 | pobrano, w repo | **bez zmian** jako referencja akcesorium (zgodność z OEM niezweryfikowana, C) |
