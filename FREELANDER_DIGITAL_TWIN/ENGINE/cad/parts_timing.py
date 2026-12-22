@@ -149,13 +149,15 @@ def crank_gear():
     teeth = L.extrude(_gear_face(z, P_F, FT0, 0.0, holes=[(0.0, 0.0, 17.5)]), Vec(FT1 - FT0, 0, 0))
     front = L.revolve([(17.5, GEAR_FRONT_X), (21.0, GEAR_FRONT_X), (22.0, GEAR_FRONT_X + 1.0), (22.0, FT0 - 1.2),
                        (fl - 0.4, FT0 - 1.2), (fl, FT0 - 0.8), (fl, FT0), (17.5, FT0)], axis="X")
+    xs = E.CRANK_SHOULDER_X                     # piasta tylna ⌀45 = bieżnia wargi uszczelniacza WZX1915 (D)
     rear = L.revolve([(17.5, FT1), (fl, FT1), (fl, FT1 + 0.8), (fl - 0.4, FT1 + 1.2), (24.0, FT1 + 1.2),
-                      (24.0, -251.0), (23.0, -250.0), (17.5, -250.0)], axis="X")
+                      (24.0, -251.0), (23.0, -250.0), (22.5, -250.0), (22.5, xs - 0.6), (22.1, xs - 0.2), (21.7, xs),
+                      (17.5, xs)], axis="X")
     g = L.fuse(teeth, front, rear)
     cuts = [L.box(GEAR_FRONT_X - 1.0, -249.0, -2.55, 2.55, 15.0, 17.5 + 2.3),              # rowek wpustu (LEK100080L)
             L.yz_prism([(-1.2, fl + 0.1), (1.2, fl + 0.1), (0.0, fl - 2.2)], FT0 - 1.3, FT0 + 0.1),   # znak ustawienia
             L.revolve([(17.0, GEAR_FRONT_X - 0.1), (18.6, GEAR_FRONT_X - 0.1), (17.0, GEAR_FRONT_X + 1.5)], axis="X"),
-            L.revolve([(17.0, -249.9), (18.6, -249.9), (17.0, -251.5)], axis="X")]
+            L.revolve([(17.0, E.CRANK_SHOULDER_X + 0.1), (18.6, E.CRANK_SHOULDER_X + 0.1), (17.0, E.CRANK_SHOULDER_X - 1.5)], axis="X")]
     return L.cut(g, *cuts)
 
 

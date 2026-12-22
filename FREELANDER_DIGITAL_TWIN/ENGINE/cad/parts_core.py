@@ -24,18 +24,28 @@ SHELL_T = v("bearing_shell_t")            # 1,8 (D)
 RHOUSE = RJ + SHELL_T                     # gniazdo łożyska głównego
 CAP_HALF_W = 58.0                         # połowa szerokości pokrywy łożyska (D)
 BULK_T = 22.0                             # grubość ściany łożyskowej / pokrywy (D)
-GALLERY = (-60.0, 40.0)                   # główny kanał olejowy (y, z) – D
+GALLERY = (-91.0, 62.0)                   # główny kanał olejowy ⌀10 (y, z) w żebrze zewnętrznym ściany −Y – D
+MAIN_FEED_D = 6.0                         # wiercenia zasilania łożysk głównych: od żebra przez kanał do szczytu gniazda
+MAIN_FEED_BALL_D = 8.0                    # kulka zaślepiająca wejście wiercenia (część bloku LCF104180, nie w katalogu) – D
+CAP_BOLT_TAP = 28.0                       # głębokość gwintu śrub pokryw łożysk (pozostawia ≥ 2,5 mm do wierceń zasilania) – D
 CKP_YZ = (40.0, 117.9)                    # oś czujnika położenia wału (y, z): r = 124,5 = promień otworów wieńca
                                           # impulsowego w czole koła zamachowego (czujnik osiowy) – D
 CKP_BORE = (18.5, 25.0)                   # otwór korpusu czujnika w bloku: średnica, głębokość – D
 GEARBOX_BOLTS = [(-88.0, 40.0), (88.0, 40.0), (-80.0, 205.0), (0.0, -62.0)]   # M12 obudowy sprzęgła – D
 # (górna prawa śruba obudowy sprzęgła pominięta: w tym miejscu leży tylna osłona paska pompy – konflikt założeń D)
-COOLER_BOSSES = [(-120.0, 95.0, 10), (100.0, 95.0, 10), (-10.0, 10.0, 8)]   # (x, z, M) na ścianie −Y – D
+COOLER_BOSSES = [(-110.0, 95.0, 10), (90.0, 95.0, 10), (-10.0, 95.0, 8)]   # (x, z, M) na ścianie −Y – D (nad skrzynią korbową)
 CORE_PLUGS = [(x, s) for s in (-1, 1) for x in (E.XC[0], E.XC[1], E.XC[3])]     # 6 szt. (B: liczba) – położenie D
 CORE_PLUG_Z = 165.0
-JET_POS = [(xc - 14.0, -79.0, 62.0) for xc in E.XC]                             # dysze chłodzenia tłoków – D
+JET_POS = [(xc - 14.0, -78.0, 92.0) for xc in E.XC]          # dysze chłodzenia tłoków: czoło nadlewu (y) i oś śruby – D
+# Rurka dyszy biegnie nad obwiednią ruchu stopy korbowodu (luz ≥ 4 mm), końcówka leży poza tłokiem w DMP (r ≥ 46 od osi
+# cylindra) i strzela 25° do osi cylindra przez wybranie w dolnej krawędzi tulei (wybranie kończy się ≥ 18 mm poniżej
+# najniższego położenia pierścienia zgarniającego) – ZAŁOŻENIE konstrukcyjne.
+JET_TILT = math.radians(25.0)
+JET_N_LOCAL = (0.0, math.sin(JET_TILT), math.cos(JET_TILT))
+JET_TIP_LOCAL = (0.0, 34.0, -5.0)          # wylot dyszy (układ lokalny dyszy: przylga oczka y = 0, oś śruby w 0, wnętrze +Y)
+JET_D_LOCAL = tuple(t - 8.0 * n for t, n in zip(JET_TIP_LOCAL, JET_N_LOCAL))   # początek prostego odcinka końcówki
 BACKPLATE_DOWELS = [(-72.0, -52.0), (72.0, -52.0)]                              # CAM7824L (y, z) – D
-GEARBOX_DOWELS_LOW = [(-84.0, -64.0), (84.0, -64.0)]                            # BDU1649L – D
+GEARBOX_DOWELS_LOW = [(-84.0, -60.0), (84.0, -60.0)]                            # BDU1649L – D (otwór ⌀14 nad płaszczyzną miski)
 GEARBOX_DOWELS_UP = [(-78.0, 150.0), (78.0, 150.0)]                             # FRC2482 – D
 BACKPLATE_CSK = [(-62.0, -60.0), (62.0, -60.0), (-80.0, 110.0), (80.0, 110.0)]  # CDU1346L ×4 – D
 BACKPLATE_PAN = (0.0, 130.0)                                                    # SS106120ML – D
@@ -57,6 +67,95 @@ def _in_backplate(y, z, r=6.5):
     q, n = L.hull_boundary(BACKPLATE_CIRCLES, n_line=200, n_arc=360)
     i = int(np.argmin(np.linalg.norm(q - np.array((y, z)), axis=1)))
     return float(np.dot(np.array((y, z)) - q[i], n[i])) < r
+
+
+COOLER_BOSS_FACE = -100.0                 # czoła nadlewów mocowania chłodnicy oleju (y)
+FRONT_WALL_HOLE_D = 48.0                  # otwór wału w ścianie czołowej (czop ⌀45) – tylna ściana komory pompy
+PICKUP_BOSS = (-208.0, -177.0, -6.0, 33.0, E.SKIRT_Z, -48.0)   # nadlew gniazda smoka pod pokrywą łożyska nr 1
+PICKUP_BOSS_LOW = (25.0, 37.0, -57.0)     # poszerzenie dolnej części nadlewu (y0, y1, z_top) – pod łbem śruby pokrywy
+PICKUP_PORT = (-190.0, 15.0)              # (x, y) gniazdo rury smoka (⌀20, oring CDU1344L) w płaszczyźnie miski
+PICKUP_SCREWS = [(-190.0, -1.0), (-190.0, 31.0)]               # FS106181ML (M6×18): łby poza rurą ⌀16
+SUCTION_Z = -58.0                         # poziomy kanał ssawny: od czoła bloku do gniazda smoka
+SPILL_YZ = (-68.0, -35.0)                 # spust zaworu redukcyjnego pompy do skrzyni korbowej
+# Obrys poprzeczny bloku (połówka, (y, z)): dół (kołnierz miski) ±100, wybrzuszenie ±104 na wysokości osi wału (ściana
+# ≥ 5,3 mm wokół wnęki skrzyni korbowej), ściany ±93 z kanałem olejowym, ściany cylindrów ±82, kołnierz płaszczyzny ±95 – D
+BLOCK_HALF = [(E.SKIRT_HW, E.SKIRT_Z), (E.SKIRT_HW, -50.0), (104.0, -36.0), (104.0, 2.0), (93.0, 26.0), (93.0, 98.0),
+              (82.0, 112.0), (82.0, E.DECK - 14.0), (95.0, E.DECK - 12.0), (95.0, E.DECK)]
+
+
+def wall_y(z):
+    """Połowa szerokości obrysu bloku na wysokości z (bez nadlewów)."""
+    for (y0, z0), (y1, z1) in zip(BLOCK_HALF, BLOCK_HALF[1:]):
+        if z0 <= z <= z1 and z1 > z0:
+            return y0 + (y1 - y0) * (z - z0) / (z1 - z0)
+    raise ValueError(z)
+
+
+DIPSTICK_X = 202.8                        # tylna komora x 197…208 (pręt schodzi 2° ku przodowi: przy z −70 x = 200,0 –
+                                          # środek między ścianą łożyskową x 197 a tylną ścianą miski x 203)
+DIPSTICK_TILT = math.radians(20.0)        # odchylenie osi otworu bagnetu od pionu (ku środkowi silnika)
+DIPSTICK_P0 = (DIPSTICK_X, -wall_y(11.0), 11.0)   # przecięcie osi z zewnętrzną powierzchnią ściany (nad wybrzuszeniem)
+_dd = (-math.tan(math.radians(2.0)) * math.cos(DIPSTICK_TILT), math.sin(DIPSTICK_TILT), -math.cos(DIPSTICK_TILT))
+DIPSTICK_DIR = tuple(c / math.sqrt(sum(q * q for q in _dd)) for c in _dd)   # w głąb: 20° ku środkowi, 3° do przodu
+                                                                          # (pręt omija tylną ścianę miski)
+DIPSTICK_BRACKET = (DIPSTICK_X, 160.0)    # (x, z) nadlew M8 wspornika rurki (FS108122), czoło y = −96
+COOLER_RETURN_PORT = (160.0, 62.0)        # (x, z) gniazdo rury ERR7140L (z chłodnicy do kanału głównego)
+COOLER_RETURN_FACE = -105.0               # czoło nadlewu gniazda (poza żebrem kanału głównego, które sięga y −103)
+INLET_KIDNEY = (29.0, 38.0, -70.0, 70.0)  # wnęka ssawna pompy w czole bloku: r_wewn, r_zewn, φ0, φ1 [°] (φ od +Y ku +Z)
+
+
+def _kidney(r0, r1, a0, a1, cy=0.0, cz=0.0, n=24):
+    """Zarys nerki (wycinek pierścienia) w płaszczyźnie YZ."""
+    pts = [(cy + r1 * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cz + r1 * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
+           for k in range(n + 1)]
+    pts += [(cy + r0 * math.cos(math.radians(a1 - (a1 - a0) * k / n)), cz + r0 * math.sin(math.radians(a1 - (a1 - a0) * k / n)))
+            for k in range(n + 1)]
+    return pts
+
+
+def _pt(p, d, s):
+    return (p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s)
+
+
+def _lube_adds():
+    """Nadlewy układu smarowania na bloku (D)."""
+    out = []
+    gy, gz = GALLERY
+    rib = L.cyl("X", 24.0, E.BLOCK_X1 - E.BLOCK_X0, (E.BLOCK_X0, gy, gz))           # żebro kanału głównego
+    out.append(rib.intersect(L.box(E.BLOCK_X0 - 1, E.BLOCK_X1 + 1, -200, -82.0, gz - 20, gz + 20)))
+    out.append(L.cyl("Y", 20.0, 15.0, (COOLER_RETURN_PORT[0], COOLER_RETURN_FACE, COOLER_RETURN_PORT[1])))   # nadlew gniazda powrotu
+    o = tuple(-c for c in DIPSTICK_DIR)
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, DIPSTICK_DIR, 5.0), _pt(DIPSTICK_P0, o, 18.0), 20.0))   # nadlew rurki bagnetu
+    out.append(L.cyl("Y", 18.0, 16.0, (DIPSTICK_BRACKET[0], -96.0, DIPSTICK_BRACKET[1])))           # nadlew wspornika rurki
+    return out
+
+
+def _lube_post_adds():
+    """Nadlewy dodawane po wycięciu skrzyni korbowej (inaczej zostałyby usunięte razem z wnęką)."""
+    x0, x1, y0, y1, z0, z1 = PICKUP_BOSS
+    ly0, ly1, lz = PICKUP_BOSS_LOW
+    boss = L.fuse(L.box(x0 - 2.0, x1, y0, y1, z0, z1), L.box(x0 - 2.0, x1, ly0, ly1, z0, lz))   # gniazdo smoka
+    return [boss]
+
+
+def _lube_cuts():
+    """Kanały i gwinty układu smarowania w bloku (D)."""
+    X0 = E.BLOCK_X0
+    out = []
+    r0, r1, a0, a1 = INLET_KIDNEY
+    out.append(L.yz_prism(_kidney(r0, r1, a0, a1), X0 - 1.0, X0 + 4.0))               # wnęka ssawna w czole bloku
+    out.append(L.yz_prism(L.slot((PICKUP_PORT[1], SUCTION_Z), (13.5, -31.0), 4.5), X0 - 1.0, X0 + 4.0))   # rowek do wnęki
+    out.append(L.cyl("X", 10.0, PICKUP_PORT[0] - X0 + 5.0, (X0 - 1.0, PICKUP_PORT[1], SUCTION_Z)))       # kanał ssawny
+    out.append(L.hole_tool(20.0, 17.0, (PICKUP_PORT[0], PICKUP_PORT[1], E.SKIRT_Z), (0, 0, 1), point=False, csink=21.0))   # gniazdo smoka
+    for (x, y) in PICKUP_SCREWS:
+        out.append(L.tapped_hole_tool(6.0, 1.0, 16.0, (x, y, E.SKIRT_Z), (0, 0, 1)))
+    out.append(L.cyl("X", 8.0, E.END_WALL + 2.0, (X0 - 1.0, *SPILL_YZ)))             # spust zaworu redukcyjnego
+    o = tuple(-c for c in DIPSTICK_DIR)
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 18.5), _pt(DIPSTICK_P0, o, 4.0), 12.2))       # gniazdo rurki bagnetu
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 4.5), _pt(DIPSTICK_P0, DIPSTICK_DIR, 40.0), 7.5))   # przejście pręta
+    out.append(L.tapped_hole_tool(8.0, 1.25, 14.0, (DIPSTICK_BRACKET[0], -96.0, DIPSTICK_BRACKET[1]), (0, 1, 0)))
+    out.append(L.hole_tool(10.2, 18.0, (COOLER_RETURN_PORT[0], COOLER_RETURN_FACE, COOLER_RETURN_PORT[1]), (0, 1, 0), point=False))
+    return out
 
 
 def _timing_bosses():
@@ -87,16 +186,49 @@ def _timing_taps():
 # ----------------------------------------------------------------------------------------------
 # Blok cylindrów
 # ----------------------------------------------------------------------------------------------
+# Wnęka skrzyni korbowej między ścianami łożyskowymi (połówka, (y, z)): obwiednia ruchu stopy korbowodu z pokrywą,
+# śrubami i nakrętkami (krok 2°) oraz przeciwciężarów (r 80,5) + luz 3,5 mm; sprawdzone: luz ≥ 3 mm na całym obwodzie.
+CRANKCASE_HALF = [(80.0, -71.0), (82.3, -57.0), (85.3, -53.0), (87.9, -49.0), (90.0, -45.0), (91.7, -41.0), (93.7, -37.0),
+                  (94.8, -33.0), (95.9, -29.0), (96.4, -25.0), (96.7, -21.0), (96.7, -13.0), (96.5, -9.0), (96.0, -5.0),
+                  (95.6, -1.0), (95.1, 3.0), (94.0, 7.0), (92.4, 11.0), (91.1, 15.0), (89.8, 19.0), (88.6, 23.0), (87.4, 27.0),
+                  (86.1, 31.0), (84.9, 35.0), (83.7, 39.0), (82.5, 43.0), (81.3, 47.0), (80.0, 110.0)]
+
+
+def _cavity_profile():
+    return [(y, z) for (y, z) in CRANKCASE_HALF] + [(-y, z) for (y, z) in CRANKCASE_HALF[::-1]]
+
+
 def _block_profile():
-    Z0, D = E.SKIRT_Z, E.DECK
-    half = [(95, Z0), (95, Z0 + 10), (90, Z0 + 13), (90, 98), (82, 112), (82, D - 14), (95, D - 12), (95, D)]
-    return [(-y, z) for (y, z) in half[::-1]] + half
+    return [(-y, z) for (y, z) in BLOCK_HALF[::-1]] + BLOCK_HALF
+
+
+def main_feed_line():
+    """Wiercenie zasilania łożyska głównego (w płaszczyźnie ściany łożyskowej): od szczytu gniazda (0, RHOUSE) przez środek
+    kanału głównego do powierzchni żebra. Zwraca (punkt w gnieździe, wektor jednostkowy ku żebru, t wyjścia z żebra)."""
+    gy, gz = GALLERY
+    by, bz = 0.0, RHOUSE
+    n = math.hypot(gy - by, gz - bz)
+    u = ((gy - by) / n, (gz - bz) / n)
+    return (by, bz), u, n + 12.0                      # żebro: walec R12 wokół osi kanału
+
+
+def main_feed_ball_pos(x):
+    (by, bz), u, t_exit = main_feed_line()
+    rb = MAIN_FEED_BALL_D / 2.0
+    t_seat = t_exit - 7.0                             # dno pogłębienia ⌀8 (kulka 0,35 mm pod powierzchnią)
+    t_c = t_seat + math.sqrt(rb ** 2 - (MAIN_FEED_D / 2.0) ** 2)
+    return (x, by + u[0] * t_c, bz + u[1] * t_c)
+
+
+def gallery_ball_plug():
+    """Kulka stalowa ⌀8 zaślepiająca wiercenie zasilania łożyska (wciśnięta, oparta na krawędzi otworu ⌀6) – D."""
+    return cq.Solid.makeSphere(MAIN_FEED_BALL_D / 2.0, Vec(0, 0, 0), angleDegrees1=-90, angleDegrees2=90)
 
 
 def cyl_block():
     X0, X1, D, Z0 = E.BLOCK_X0, E.BLOCK_X1, E.DECK, E.SKIRT_Z
     body = L.yz_prism(_block_profile(), X0, X1)
-    env = L.xy_prism(L.rect((X0 + X1) / 2, 0, X1 - X0, 2 * E.HW, 10.0), Z0 - 1, D + 1)
+    env = L.xy_prism(L.rect((X0 + X1) / 2, 0, X1 - X0, 2 * 104.0, 10.0), Z0 - 1, D + 1)
     body = body.intersect(env)
     adds = []
     for x in E.MAIN_X:                                   # żebra na ścianach bocznych (wysokość ścian łożyskowych)
@@ -104,8 +236,8 @@ def cyl_block():
             rib = [(s * 89, Z0 + 13), (s * 94, Z0 + 13), (s * 94, 96), (s * 86, 112), (s * 86, D - 15), (s * 81, D - 15),
                    (s * 81, 112), (s * 89, 98)]
             adds.append(L.yz_prism(rib, x - 4.0, x + 4.0))
-    for (x, z, m) in COOLER_BOSSES:                      # nadlewy mocowania chłodnicy oleju (−Y)
-        adds.append(L.cyl("Y", 2.4 * m + 6, 8.0, (x, -96.0, z)))
+    for (x, z, m) in COOLER_BOSSES:                      # nadlewy mocowania chłodnicy oleju (−Y): czoło y = −100
+        adds.append(L.cyl("Y", 2.4 * m + 6, 12.0, (x, COOLER_BOSS_FACE, z)))
     for (x, s) in CORE_PLUGS:                            # nadlewy pod zaślepki rdzeni
         adds.append(L.cyl("Y", 44.0, 6.0, (x, 82.0 if s > 0 else -88.0, CORE_PLUG_Z)))
     # ucho mocowania pompy wtryskowej (tył, strona +Y) – ZAŁOŻENIE konstrukcyjne
@@ -113,27 +245,27 @@ def cyl_block():
     ear = L.circle_hull([(60.0, 150.0, 18.0), (60.0, 205.0, 18.0), (py, pz, 46.0)] + [(y, z, 8.0) for (y, z) in EAR_LUGS])
     adds.append(L.yz_prism(ear, PUMP_EAR["x0"], PUMP_EAR["x1"]))
     adds.append(L.cyl("Y", 24.0, 10.0, (E.XC[3] - 20.0, -92.0, 120.0)))   # nadlew powrotu oleju z turbosprężarki
-    adds.append(L.cyl("Y", 20.0, 8.0, (X0 + 40.0, -96.0, 60.0)))          # nadlew czujnika ciśnienia oleju
-    adds.append(L.cyl("Y", 18.0, 8.0, (X0 + 70.0, -96.0, 20.0)))          # nadlew rurki bagnetu
+    adds += _lube_adds()
     adds += _timing_bosses()
     body = L.fuse(body, *adds)
 
     # skrzynia korbowa: wnęki między ścianami łożyskowymi, gniazda pokryw, końcówki
     cav = []
     for k in range(4):
-        cav.append(L.box(E.MAIN_X[k] + BULK_T / 2, E.MAIN_X[k + 1] - BULK_T / 2, -80, 80, Z0 - 1, 110))
+        cav.append(L.yz_prism(_cavity_profile(), E.MAIN_X[k] + BULK_T / 2, E.MAIN_X[k + 1] - BULK_T / 2))
     cav.append(L.box(X0 + E.END_WALL, E.MAIN_X[0] - BULK_T / 2, -80, 80, Z0 - 1, 40))
-    cav.append(L.box(E.MAIN_X[4] + BULK_T / 2, X1 - E.END_WALL, -80, 80, Z0 - 1, 40))
+    cav.append(L.yz_prism(_cavity_profile(), E.MAIN_X[4] + BULK_T / 2, X1 - E.END_WALL).intersect(
+        L.box(E.MAIN_X[4], X1, -150, 150, Z0 - 2, 40)))                                     # komora tylna (bagnet)
     for x in E.MAIN_X:
         cav.append(L.box(x - BULK_T / 2 - 0.1, x + BULK_T / 2 + 0.1, -CAP_HALF_W, CAP_HALF_W, Z0 - 1, 0))
     body = L.cut(body, *cav)
     barrels = [L.cyl("Z", v("bore") + 13.0, 111 - 78, (xc, 0, 78)) for xc in E.XC]
-    body = L.fuse(body, *barrels)
+    body = L.fuse(body, *barrels, *_lube_post_adds())
     cuts = [L.cyl("Z", v("bore"), D - 70 + 1, (xc, 0, 70)) for xc in E.XC]
     for xc in E.XC:                                      # fazka wejściowa gładzi
         cuts.append(L.revolve([(0, D - 1.0), (v("bore") / 2, D - 1.0), (v("bore") / 2 + 1.0, D + 0.01), (0, D + 0.01)]).translate(Vec(xc, 0, 0)))
-    cuts.append(L.cyl("X", 2 * RHOUSE, X1 - X0 + 2, (X0 - 1, 0, 0)))
-    cuts.append(L.cyl("X", 80.0, E.END_WALL + 2, (X0 - 1, 0, 0)))
+    cuts.append(L.cyl("X", 2 * RHOUSE, X1 - X0 - E.END_WALL + 2, (X0 + E.END_WALL - 1, 0, 0)))
+    cuts.append(L.cyl("X", FRONT_WALL_HOLE_D, E.END_WALL + 2, (X0 - 1, 0, 0)))          # przejście czopu uszczelniacza ⌀45
     cuts.append(L.cyl("X", 104.0, E.END_WALL + 2, (X1 - E.END_WALL - 1, 0, 0)))
     # płaszczyzna bloku: śruby głowicy, tuleje ustalające, otwory wodne, zasilanie oleju, spływy
     for (x, y) in E.HEAD_BOLTS:
@@ -143,7 +275,14 @@ def cyl_block():
     for xc in E.XC:
         for a in (70, 90, 110, 250, 270, 290):
             cuts.append(L.hole_tool(9.0, 24.0, (xc + 54 * math.cos(math.radians(a)), 54 * math.sin(math.radians(a)), D), (0, 0, -1)))
-    cuts.append(L.hole_tool(8.0, 40.0, (E.MAIN_X[3] + 22.0, -62.0, D), (0, 0, -1), cbore=(11.0, 6.0)))   # zasilanie oleju głowicy
+    fx, fy = E.HEAD_OIL_FEED                                                               # zasilanie oleju głowicy:
+    cuts.append(L.hole_tool(11.0, 6.0, (fx, fy, D), (0, 0, -1), point=False))                # gniazdo dławika
+    cuts.append(L.cyl_between((fx, fy, D - 5.0), (fx, GALLERY[0] + 1.5, GALLERY[1]), 8.0))   # wiercenie ukośne do kanału
+    (by, bz), u, t_exit = main_feed_line()                                                 # zasilanie łożysk głównych
+    for x in E.MAIN_X:
+        cuts.append(L.cyl_between((x, by - 2.0 * u[0], bz - 2.0 * u[1]), (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_D))
+        cuts.append(L.cyl_between((x, by + u[0] * (t_exit - 7.0), bz + u[1] * (t_exit - 7.0)),
+                                  (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_BALL_D))
     for x in (X0 + 12.0, X1 - 12.0):
         for y in (-70.0, 70.0):
             cuts.append(L.hole_tool(13.0, 40.0, (x, y, D), (0, 0, -1)))                                  # spływ oleju
@@ -153,7 +292,7 @@ def cyl_block():
     # śruby i tuleje pokryw łożysk
     for x in E.MAIN_X:
         for y in (-E.MAINCAP_BOLT_Y, E.MAINCAP_BOLT_Y):
-            cuts.append(L.tapped_hole_tool(10.0, 1.5, 55.0, (x, y, 0.0), (0, 0, 1)))
+            cuts.append(L.tapped_hole_tool(10.0, 1.5, CAP_BOLT_TAP, (x, y, 0.0), (0, 0, 1)))
             cuts.append(L.hole_tool(14.1, 6.0, (x, y, 0.0), (0, 0, 1), point=False))
     # czoło (−X): pompa oleju
     for (y, z) in E.OILPUMP_BOLTS_M6:
@@ -174,7 +313,7 @@ def cyl_block():
     cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (X1, *BACKPLATE_PAN), (-1, 0, 0)))
     for (y, z) in GEARBOX_BOLTS:
         cuts.append(L.tapped_hole_tool(12.0, 1.75, 24.0, (X1, y, z), (-1, 0, 0)))                       # śruby obudowy sprzęgła (skrzynia)
-    cuts.append(L.hole_tool(22.0, 12.0, (X1, *REAR_GALLERY_PLUG), (-1, 0, 0), point=False))
+    cuts.append(L.tapped_hole_tool(16.0, 1.5, 12.0, (X1, *REAR_GALLERY_PLUG), (-1, 0, 0)))          # korek LYQ100120L (M16×1,5 – D)
     cuts.append(L.hole_tool(30.0, 9.0, (X1, *REAR_CORE_PLUG), (-1, 0, 0), point=False))
     cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (X1, CKP_YZ[0] + 16.0, CKP_YZ[1]), (-1, 0, 0)))
     cuts.append(L.hole_tool(CKP_BORE[0], CKP_BORE[1], (X1, *CKP_YZ), (-1, 0, 0)))
@@ -189,26 +328,33 @@ def cyl_block():
     for (x, s) in CORE_PLUGS:
         cuts.append(L.hole_tool(35.0, 9.0, (x, s * 88.0, CORE_PLUG_Z), (0, -s, 0), point=False))
     for (x, z, m) in COOLER_BOSSES:
-        cuts.append(L.tapped_hole_tool(m, F.pitch(m), 20.0, (x, -104.0, z), (0, 1, 0)))
-    cuts.append(L.tapped_hole_tool(14.0, 1.5, 16.0, (X0 + 40.0, -104.0, 60.0), (0, 1, 0)))     # czujnik ciśnienia oleju
-    cuts.append(L.hole_tool(10.2, 30.0, (X0 + 70.0, -104.0, 20.0), (0, 1, 0)))                 # rurka bagnetu
+        cuts.append(L.tapped_hole_tool(m, F.pitch(m), 18.0, (x, COOLER_BOSS_FACE, z), (0, 1, 0)))
+    cuts += _lube_cuts()
     cuts.append(L.hole_tool(14.0, 20.0, (E.XC[3] - 20.0, -102.0, 120.0), (0, 1, 0)))           # powrót oleju z turbo
     for dz in (-17.0, 17.0):
         cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (E.XC[3] - 20.0, -102.0, 120.0 + dz), (0, 1, 0)))
-    cuts.append(L.hole_tool(10.0, X1 - X0 - 40.0, (X1, *GALLERY), (-1, 0, 0), point=False))    # główny kanał olejowy
+    cuts.append(L.hole_tool(10.0, X1 - X0 + 2.0, (X1 + 1.0, *GALLERY), (-1, 0, 0), point=False))  # główny kanał olejowy (przelotowy)
     for (x, y, z) in JET_POS:                                                                  # gwinty śrub dysz chłodzenia
-        cuts.append(L.tapped_hole_tool(8.0, 1.25, 12.0, (x, y + 1.0, z), (0, -1, 0)))
+        cuts.append(L.tapped_hole_tool(8.0, 1.25, 10.0, (x, y, z), (0, -1, 0)))
+        cuts.append(L.cyl_between((x, -86.0, z), (x, GALLERY[0] + 1.0, GALLERY[1]), 5.0))                # zasilanie z kanału
+        d = _pt((x, y, z), JET_D_LOCAL, 1.0)
+        n = JET_N_LOCAL
+        cuts.append(L.cyl_between(_pt(d, n, -4.0), _pt(d, n, 20.0), 11.0))                    # wybranie tulei pod natrysk
     body = L.cut(body, *cuts)
     # nadlewy pod dysze chłodzenia (wewnątrz skrzyni)
-    pads = [L.cyl("Y", 20.0, 3.0, (x, y - 2.0, z)).cut(L.cyl("Y", 6.8, 6.0, (x, y - 4.0, z))) for (x, y, z) in JET_POS]
+    pads = [L.cyl("Y", 20.0, 3.0, (x, y - 3.0, z)).cut(L.cyl("Y", 6.8, 6.0, (x, y - 4.0, z))) for (x, y, z) in JET_POS]
     return L.fuse(body, *pads)
 
 
 # ----------------------------------------------------------------------------------------------
 # Pokrywy łożysk, panewki, podkładki oporowe
 # ----------------------------------------------------------------------------------------------
-def main_cap(thrust=False):
-    """Układ lokalny: oś wału = oś X, środek pokrywy w 0; pokrywa poniżej płaszczyzny podziału z = 0."""
+PICKUP_BRACKET_TAP = (0.0, -25.0)          # (x, y) lokalnie: gwint M6 śruby wspornika smoka (FS106127ML) – pokrywa nr 1
+
+
+def main_cap(thrust=False, pickup_tap=False):
+    """Układ lokalny: oś wału = oś X, środek pokrywy w 0; pokrywa poniżej płaszczyzny podziału z = 0.
+    pickup_tap – pokrywa nr 1 (przednia) z gwintem M6 pod wspornik rury smoka."""
     W, H, r = CAP_HALF_W, E.MAINCAP_H, RHOUSE
     m = (0.0, -r)
     segs = [("L", (-W, 0), (-r, 0)), ("A", (-r, 0), m, (r, 0)), ("L", (r, 0), (W, 0)), ("L", (W, 0), (W, -26)),
@@ -224,6 +370,8 @@ def main_cap(thrust=False):
         pockets.append(L.hole_tool(14.1, 6.0, (0, y, 0.0), (0, 0, -1), point=False))
         pockets.append(L.hole_tool(22.0, 0.8, (0, y, -H), (0, 0, 1), point=False))
     pockets.append(L.hole_tool(6.0, 10.0, (0, 0, -r), (0, 0, -1)))                     # otwór smarowania (dół panewki)
+    if pickup_tap:
+        pockets.append(L.tapped_hole_tool(6.0, 1.0, 10.0, (PICKUP_BRACKET_TAP[0], PICKUP_BRACKET_TAP[1], -H), (0, 0, 1)))
     if thrust:
         for x0, x1 in ((BULK_T / 2 - 2.3, BULK_T / 2 + 1), (-BULK_T / 2 - 1, -BULK_T / 2 + 2.3)):
             pockets.append(L.half_tube_x(r - 0.5, 46.4, x0, x1, upper=False))
@@ -313,15 +461,15 @@ def crankshaft():
         cuts.append(L.cyl_between((p0.x, p0.y, p0.z), (p1.x, p1.y, p1.z), 6.0))
     # przód: czop uszczelniacza (z płaskami napędu pompy oleju), gniazdo koła zębatego z wpustem, gniazdo koła pasowego
     x_front = E.MAIN_X[0] - JW / 2
-    x_seal_end = E.BELT_X0 + 6.0
+    x_shoulder = E.CRANK_SHOULDER_X                       # ⌀45 od tyłu uszczelniacza; z przodu ⌀35 (piasta koła)
     x_gear_end = E.DAMPER_X1 + 4.0
     x_nose = E.DAMPER_X1 - E.DAMPER_W - 2.0
-    parts.append(L.cyl("X", 45.0, x_front - x_seal_end, (x_seal_end, 0, 0)))
-    parts.append(L.cyl("X", 35.0, x_seal_end - x_gear_end + 0.5, (x_gear_end, 0, 0)))
+    parts.append(L.cyl("X", 45.0, x_front - x_shoulder, (x_shoulder, 0, 0)))
+    parts.append(L.cyl("X", 35.0, x_shoulder - x_gear_end + 0.5, (x_gear_end, 0, 0)))
     parts.append(L.cyl("X", 32.0, x_gear_end - x_nose + 0.5, (x_nose, 0, 0)))
-    cuts.append(L.box(E.BLOCK_X0 - E.OILPUMP_T, E.BLOCK_X0 - 2.0, -30, 30, 19.0, 30).fuse(
-        L.box(E.BLOCK_X0 - E.OILPUMP_T, E.BLOCK_X0 - 2.0, -30, 30, -30, -19.0)))               # płaski napęd wirnika pompy
-    cuts.append(L.box(E.BELT_X1 - 1.0, x_seal_end - 3.0, -2.5, 2.5, 17.5 - 3.0, 18.0))           # rowek wpustu
+    cuts.append(L.box(x_shoulder - 0.5, E.BLOCK_X0 + 2.0, -30, 30, 19.0, 30).fuse(
+        L.box(x_shoulder - 0.5, E.BLOCK_X0 + 2.0, -30, 30, -30, -19.0)))                        # płaski napęd wirnika pompy
+    cuts.append(L.box(E.BELT_X1 - 1.0, E.BELT_X0 + 3.0, -2.5, 2.5, 17.5 - 3.0, 18.0))            # rowek wpustu
     cuts.append(L.hole_tool(12.5, 38.0, (x_nose, 0, 0), (1, 0, 0), csink=14.6))                # gwint M14×1,5 śruby koła (D)
     cuts.append(L.revolve([(0, x_nose - 0.1), (16.0 + 0.1, x_nose - 0.1), (16.0 + 0.1, x_nose + 1.0)], axis="X"))
     # tył: czop uszczelniacza i kołnierz koła zamachowego
@@ -401,6 +549,10 @@ def backplate():
     cuts = [L.hole_tool(8.6, t + 3, (X1 + t + 1.2, y, z), (-1, 0, 0), csink=16.4 + 2.4, point=False) for (y, z) in BACKPLATE_CSK]
     cuts += [L.cyl("X", 2 * h[2], t + 4, (X1 - 1, h[0], h[1])) for h in holes]
     cuts.append(L.cyl("X", 84.0, t + 4, (X1 - 1, *E.STARTER_AXIS)))
+    zf = E.SKIRT_Z - E.SUMP_FLANGE_T                                                   # wycięcia pod łby tylnych śrub miski
+    for (x, y) in E.SUMP_BOLTS:
+        if x > X1 - 12.0:
+            cuts.append(L.box(X1 - 1, X1 + t + 1, y - 9.5, y + 9.5, zf - 10.0, zf + 0.5))
     return L.cut(plate, *cuts)
 
 
@@ -425,10 +577,15 @@ def core_plug(d, depth=8.0, t=1.5):
 
 
 def cooling_jet():
-    """Dysza chłodzenia tłoka (ERR5197): oczko banjo (oś Y, płaszczyzna przylgowa y = 0, wnętrze w −Y… +Y)
-    i rurka wygięta ku denku tłoka. Układ lokalny: środek oczka w 0, oś śruby wzdłuż Y."""
-    eye = L.tube("Y", 18.0, 8.2, 9.0, (0, 0.0, 0)).translate(Vec(0, 0, 0))
-    tube_pts = [(0.0, 4.5, 6.0), (0.0, 8.0, 18.0), (6.0, 12.0, 46.0), (10.0, 16.0, 62.0)]
-    tb = L.bent_tube(tube_pts, 6.0, 3.6, bend_r=10.0)
-    nozzle = L.cyl_between((10.0, 16.0, 62.0), (10.6, 16.4, 66.0), 7.0)
-    return L.fuse(eye, tb, nozzle)
+    """Dysza chłodzenia tłoka (ERR5197): oczko banjo ⌀18 × 9 (oś Y, przylga y = 0, oczko w +Y), rurka ⌀6 × 1,2 wychodząca
+    z dołu oczka, poprowadzona nad obwiednią korbowodu i zakończona końcówką ⌀5 skierowaną 20° do osi cylindra.
+    Układ lokalny: środek przylgi oczka w 0 (w bloku: czoło nadlewu w JET_POS). Wymiary – D."""
+    eye = L.tube("Y", 18.0, 8.2, 9.0, (0, 0.0, 0))
+    eye = L.cut(eye, L.cut(L.cyl("Y", 9.0, 5.0, (0, 2.0, 0)), L.cyl("Y", 8.2, 6.0, (0, 1.5, 0))))   # rowek pierścieniowy
+    d, n = JET_D_LOCAL, JET_N_LOCAL
+    e = _pt(d, n, 5.0)
+    pts = [(0.0, 4.5, -5.0), (0.0, 4.5, -13.0), (0.0, 24.0, -13.0), d, e]
+    tb = L.bent_tube(pts, 6.0, 3.6, bend_r=4.0)
+    nozzle = L.cut(L.cyl_between(e, _pt(e, n, 3.0), 5.0), L.cyl_between(_pt(e, n, -1.0), _pt(e, n, 4.0), 1.6))
+    inlet = L.cyl_between((0.0, 4.5, -3.5), (0.0, 4.5, -6.0), 1.6)                          # przelot oczko → rurka
+    return L.cut(L.fuse(eye, tb, nozzle), inlet)

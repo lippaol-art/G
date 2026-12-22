@@ -57,7 +57,7 @@ def head_gasket():
     for xc in E.XC:
         for a in (70, 90, 110, 250, 270, 290):
             cuts.append(L.cyl("Z", 9.0 if a in (90, 270) else 7.0, t + 2, (xc + 54 * math.cos(math.radians(a)), 54 * math.sin(math.radians(a)), D - 1)))
-    cuts.append(L.cyl("Z", 9.0, t + 2, (E.MAIN_X[3] + 22.0, -62.0, D - 1)))
+    cuts.append(L.cyl("Z", 9.0, t + 2, (*E.HEAD_OIL_FEED, D - 1)))
     for x in (X0 + 12.0, X1 - 12.0):
         for y in (-70.0, 70.0):
             cuts.append(L.cyl("Z", 13.0, t + 2, (x, y, D - 1)))
@@ -157,7 +157,7 @@ def cyl_head():
     for xc in E.XC:                                   # otwory wodne i kanały w płaszczyźnie przylgowej
         for a in (70, 110, 250, 290):
             cuts.append(L.hole_tool(7.0, 18.0, (xc + 54 * math.cos(math.radians(a)), 54 * math.sin(math.radians(a)), Z0), (0, 0, 1)))
-    cuts.append(L.hole_tool(8.0, 60.0, (E.MAIN_X[3] + 22.0, -62.0, Z0), (0, 0, 1)))
+    cuts.append(L.hole_tool(8.0, 60.0, (*E.HEAD_OIL_FEED, Z0), (0, 0, 1)))
     for x in (X0 + 12.0, X1 - 12.0):
         for y in (-70.0, 70.0):
             cuts.append(L.hole_tool(13.0, 70.0, (x, y, Z0), (0, 0, 1)))

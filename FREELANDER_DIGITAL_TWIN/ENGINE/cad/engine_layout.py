@@ -67,6 +67,9 @@ SUMP_Z1 = SKIRT_Z - v("sump_depth")
 
 # --- napęd rozrządu (przód) – płaszczyzna pasa
 OILPUMP_T = 20.0                                   # grubość obudowy pompy oleju (pokrywa przednia bloku) – D
+FRONT_SEAL_W = 7.0                    # szerokość uszczelniacza WZX1915 (D)
+CRANK_SHOULDER_X = BLOCK_X0 - OILPUMP_T + FRONT_SEAL_W   # −237: odsadzenie wału (⌀35 → ⌀45) = tył uszczelniacza;
+                                      # warga uszczelniacza pracuje na piaście koła zębatego wału (⌀45) – D
 BELT_W = v("front_belt_width")                     # 30 (C)
 BELT_X0 = BLOCK_X0 - OILPUMP_T - 12.0              # tylna krawędź pasa przedniego
 BELT_X1 = BELT_X0 - BELT_W                         # przednia krawędź (X maleje do przodu)
@@ -111,8 +114,8 @@ RING_RP = RING_Z * RING_M / 2.0
 STARTER_AXIS = (-90.0, 131.0)                      # (y, z): |oś| = 158,9 ≈ r_p wieńca 147,5 + r_p zębnika (9 z., m 2,5) 11,25 – D
 ALT_AXIS = (150.0, 20.0)
 WPUMP_AXIS = (-118.0, 120.0)
-OILFILTER_POS = (BLOCK_X0 - OILPUMP_T / 2 - 6.0, -112.0, -10.0)
-OILCOOLER_AXIS = (-132.0, 52.0)
+OILFILTER_POS = (-252.0, -117.0, 6.0)              # środek gniazda filtra (x, y czoła, z) na obudowie pompy, oś −Y – D
+OILCOOLER_AXIS = (-137.0, 52.0)                    # (y, z) osi płaszcza chłodnicy oleju PBC101260 – D
 TURBO_POS = (XC[2] + 10.0, -HW - 140.0, HEAD_Z0 + 5.0)
 
 # ----------------------------------------------------------------------------------------------
@@ -120,6 +123,8 @@ TURBO_POS = (XC[2] + 10.0, -HW - 140.0, HEAD_Z0 + 5.0)
 # ----------------------------------------------------------------------------------------------
 HEAD_BOLT_Y = 62.0
 HEAD_BOLTS = [(x, y) for x in MAIN_X for y in (-HEAD_BOLT_Y, HEAD_BOLT_Y)]          # 10 (B: liczba)
+HEAD_OIL_FEED = (-216.0, -44.0)        # (x, y) zasilanie oleju głowicy w płaszczyźnie bloku (dławik LCL100010L): przednia
+                                       # ściana czołowa, wiercenie ukośne do kanału głównego – położenie D
 HEAD_DOWELS = [(MAIN_X[0], -HEAD_BOLT_Y), (MAIN_X[4], HEAD_BOLT_Y)]                  # współosiowe ze śrubami – D
 
 
@@ -127,10 +132,13 @@ def _lin(a, b, n):
     return [a + (b - a) * k / (n - 1) for k in range(n)]
 
 
-SUMP_BOLTS = ([(x, -(HW - 9.0)) for x in _lin(BLOCK_X0 + 14, BLOCK_X1 - 14, 6)] +
-              [(x, HW - 9.0) for x in _lin(BLOCK_X0 + 14, BLOCK_X1 - 14, 6)] +
-              [(BLOCK_X0 + 7.0, y) for y in (-40.0, 40.0)] +
-              [(BLOCK_X1 - 7.0, y) for y in (-50.0, 0.0, 50.0)])                     # 17 (B: liczba)
+SKIRT_HW = 100.0                                   # połowa szerokości dołu bloku = kołnierza miski (D)
+SUMP_BOLT_Y = 91.0                                 # rząd boczny śrub miski: między skrzynią korbową a krawędzią (D)
+SUMP_BOLTS = ([(x, -SUMP_BOLT_Y) for x in _lin(BLOCK_X0 + 18, BLOCK_X1 - 18, 6)] +
+              [(x, SUMP_BOLT_Y) for x in _lin(BLOCK_X0 + 18, BLOCK_X1 - 18, 6)] +
+              [(BLOCK_X0 + 7.0, y) for y in (-40.0, 0.0, 40.0)] +
+              [(BLOCK_X1 - 7.0, y) for y in (-50.0, 50.0)])                          # 17 (B: liczba); rozkład D:
+# z tyłu brak śruby środkowej – w osi leży gniazdo uszczelniacza tylnego (⌀104), gwint by się z nim przeciął
 END_WALL = 16.0                                    # grubość ścian czołowych bloku (D)
 MAINCAP_BOLT_Y = 45.0
 MAINCAP_H = 44.0
@@ -144,7 +152,8 @@ CARRIER_BOLTS = [(MAIN_X[k], s * 25.0) for k in (0, 1, 3, 4) for s in (-1, 1)]  
 CARRIER_DOWELS = [(MAIN_X[2], 25.0), (MAIN_X[2], -25.0)]
 ENGCOVER_SCREWS = [(XC[0] - 30.0, 0.0), (XC[3] + 10.0, 26.0), (XC[3] + 10.0, -26.0)]  # 3 (B: liczba) – położenie D
 # (y, z) na czole bloku; liczba i rozmiary – katalog (B), rozmieszczenie – D
-OILPUMP_BOLTS_M6 = [(-84.0, 34.0), (-84.0, -22.0), (-56.0, -60.0), (0.0, -62.0), (56.0, -60.0), (84.0, -22.0), (84.0, 34.0)]
+OILPUMP_BOLTS_M6 = [(-84.0, 34.0), (-84.0, -22.0), (-56.0, -60.0), (-20.0, -62.0), (56.0, -60.0), (84.0, -22.0), (84.0, 34.0)]
+# (−20, −62): poza osią, bo w osi (x −217, y 0) wchodzi od dołu gwint przedniej środkowej śruby miski – D
 OILPUMP_BOLT_M6X40 = (-40.0, 72.0)
 OILPUMP_BOLT_M10 = (40.0, 72.0)
 OILPUMP_DOWELS = [(76.0, 60.0), (-76.0, 60.0)]                                       # RH (+Y), LH (−Y) – D
