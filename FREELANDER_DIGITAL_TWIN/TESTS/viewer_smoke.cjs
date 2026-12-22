@@ -109,6 +109,7 @@ async function waitHttp(url, ms) {
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(ART, 'viewer_vehicle_context.png') });
     await page.evaluate(() => window.__twin.setVehicle(false));
+    await page.close();          // renderowanie programowe (bez GPU): dwie strony rysujące naraz wydłużały klatkę do kilku sekund
 
     // zrzuty do dokumentacji: osobna strona w rozdzielczości 2×, sam obszar widoku 3D, JPEG
     const ctx2 = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
@@ -117,7 +118,8 @@ async function waitHttp(url, ms) {
     doc.on('pageerror', (e) => errors.push('(doc) pageerror: ' + e.message));
     await doc.goto(url);
     await doc.waitForFunction(() => window.__twin && window.__twin.ready, null, { timeout: 90000 });
-    await doc.click('#ghost');                                  // przezroczystość bloku i głowicy: wyłączona
+    await doc.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));   // pierwsze klatki
+    await doc.click('#ghost', { noWaitAfter: true });           // przezroczystość bloku i głowicy: wyłączona (bez nawigacji)
     await doc.waitForTimeout(600);
     const shot = async (name) => doc.screenshot({ path: path.join(IMG, name), type: 'jpeg', quality: 85, clip: await doc.locator('#c').boundingBox() });
     await shot('viewer_engine_solid.jpg');

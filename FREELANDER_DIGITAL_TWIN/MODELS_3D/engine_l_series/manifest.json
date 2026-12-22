@@ -1,20 +1,20 @@
 {
  "schema": "fl-twin/engine-manifest/2",
  "engine": "L-Series 2.0 Di (20T2N) – Freelander I MY1999",
- "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
- "source_sha256": "ff1fb5a48e8190dce123d2a353de2208d3f373cd0b69c796367749ac4a4597c3",
+ "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona kolektorów dolotowego i wydechowego – rysunki JLR LB0041/LB0012A i wspólna uszczelka LKJ100790, C). Początek: oś wału w środku długości.",
+ "source_sha256": "233ea801dd9b330050ea1c1e933ab785a35a170e978fa3cc6d5b08f035a692b6",
  "glb": "engine_l_series.glb",
- "glb_sha256": "99b0b35d512771e248c5cad3bb40f286b6a5eea1112ba751af019d4026c1c910",
- "glb_bytes": 7775828,
+ "glb_sha256": "820618cf8cfa3c895b1d81e117879bac8ae56c5cde836dd99f4000973dc0add9",
+ "glb_bytes": 7791768,
  "glb_encoding": {
   "encoding": "EXT_meshopt_compression + KHR_mesh_quantization",
   "position_bits": 18,
   "normal_bits": 8,
   "meshes": 209,
-  "triangles_encoded": 1218092,
+  "triangles_encoded": 1220665,
   "max_position_error_mm": 0.001953125,
   "max_normal_error_deg": 1.17,
-  "raw_bytes": 40279760
+  "raw_bytes": 40353108
  },
  "glb_root_node": "ENGINE_L_SERIES",
  "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
@@ -99,8 +99,8 @@
   "part_types": 209,
   "instances": 530,
   "units": 126,
-  "triangles_types": 1261704,
-  "triangles_instances": 3212590,
+  "triangles_types": 1264277,
+  "triangles_instances": 3215073,
   "qa_part_types": {
    "C": 2,
    "D": 207
@@ -1257,8 +1257,8 @@
     84.4,
     72.0
    ],
-   "volume_mm3": 209741.776,
-   "triangles": 10564,
+   "volume_mm3": 209529.148,
+   "triangles": 10534,
    "tessellation_tol_mm": 0.08,
    "step": "step/piston.step"
   },
@@ -1707,11 +1707,11 @@
    "params": [],
    "bbox_mm": [
     493.0,
-    188.0,
+    186.0,
     140.0
    ],
-   "volume_mm3": 8832240.371,
-   "triangles": 66989,
+   "volume_mm3": 8903328.316,
+   "triangles": 69546,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_head.step"
   },
@@ -5200,7 +5200,7 @@
     109.31,
     228.03
    ],
-   "volume_mm3": 11016.065,
+   "volume_mm3": 11091.463,
    "triangles": 15300,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_2.step"
@@ -5256,11 +5256,11 @@
    "qa_reason": "⌀6×2 (D); trasa D (równa długość przewodów – założenie).",
    "params": [],
    "bbox_mm": [
-    201.0,
+    204.0,
     109.31,
     237.97
    ],
-   "volume_mm3": 14622.266,
+   "volume_mm3": 14697.664,
    "triangles": 14484,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_4.step"
@@ -5320,11 +5320,11 @@
    "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
    "params": [],
    "bbox_mm": [
-    73.0,
-    6.59,
-    16.07
+    76.0,
+    6.64,
+    16.3
    ],
-   "volume_mm3": 643.875,
+   "volume_mm3": 666.48,
    "triangles": 5100,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_1.step"
@@ -5354,12 +5354,12 @@
    "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
    "params": [],
    "bbox_mm": [
-    73.0,
-    6.59,
-    16.07
+    70.0,
+    6.52,
+    15.78
    ],
-   "volume_mm3": 643.875,
-   "triangles": 5100,
+   "volume_mm3": 621.038,
+   "triangles": 5712,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_2.step"
   },
@@ -5388,11 +5388,11 @@
    "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
    "params": [],
    "bbox_mm": [
-    73.0,
-    6.59,
-    16.07
+    76.0,
+    6.64,
+    16.3
    ],
-   "volume_mm3": 643.875,
+   "volume_mm3": 666.48,
    "triangles": 5100,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_3.step"
@@ -5422,11 +5422,11 @@
    "qa_reason": "Numer (B); trasa D.",
    "params": [],
    "bbox_mm": [
-    48.0,
+    51.0,
     83.6,
     168.11
    ],
-   "volume_mm3": 2325.423,
+   "volume_mm3": 2342.233,
    "triangles": 13464,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_return_pipe.step"
@@ -5530,8 +5530,8 @@
     20.93,
     20.28
    ],
-   "volume_mm3": 19037.461,
-   "triangles": 9956,
+   "volume_mm3": 19093.812,
+   "triangles": 9388,
    "tessellation_tol_mm": 0.08,
    "step": "step/glow_harness.step"
   },
@@ -7004,7 +7004,7 @@
     56.0
    ],
    "volume_mm3": 42126.816,
-   "triangles": 6366,
+   "triangles": 6368,
    "tessellation_tol_mm": 0.08,
    "step": "step/outlet_elbow.step"
   },
@@ -7103,7 +7103,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "qa_reason": "Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
    "params": [],
    "bbox_mm": [
     65.0,
@@ -7240,7 +7240,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B). Kształt wg zdjęcia w katalogu (C): korpus misowy, kołnierz wielokątny z uszami, wirnik otwarty z 7 łopatkami; ⌀ wirnika 66 mm – C (opisy zamienników w wynikach wyszukiwania, strony sklepu nieodczytane; inne opisy podają 85,5 mm – rozbieżność nierozstrzygnięta); pozostałe wymiary, okna przepływu i nosek ze sprzęgłem – D. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "qa_reason": "Numer (B). Kształt wg zdjęcia w katalogu (C): korpus misowy, kołnierz wielokątny z uszami, wirnik otwarty z 7 łopatkami; ⌀ wirnika 66 mm – C (opisy zamienników w wynikach wyszukiwania, strony sklepu nieodczytane; inne opisy podają 85,5 mm – rozbieżność nierozstrzygnięta); pozostałe wymiary, okna przepływu i nosek ze sprzęgłem – D. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
    "params": [],
    "bbox_mm": [
     88.0,
@@ -7342,7 +7342,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "qa_reason": "Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
    "params": [],
    "bbox_mm": [
     40.8,
@@ -11864,7 +11864,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     236.65
    ],
@@ -11887,7 +11887,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     253.0
    ],
@@ -11910,7 +11910,7 @@
    "unit": "U-VALVE-2EX",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     280.45
    ],
@@ -11934,7 +11934,7 @@
    "unit": "U-VALVE-2EX",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     277.45
    ],
@@ -11956,7 +11956,7 @@
    "unit": "U-VALVE-2EX",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     237.75
    ],
@@ -12051,7 +12051,7 @@
    "unit": "U-TAPPET-2EX",
    "parent": null,
    "pos_mm": [
-    -67.0,
+    -26.0,
     0.0,
     324.45
    ],
@@ -12075,7 +12075,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     236.65
    ],
@@ -12098,7 +12098,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     253.0
    ],
@@ -12121,7 +12121,7 @@
    "unit": "U-VALVE-2IN",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     280.45
    ],
@@ -12145,7 +12145,7 @@
    "unit": "U-VALVE-2IN",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     277.45
    ],
@@ -12167,7 +12167,7 @@
    "unit": "U-VALVE-2IN",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     237.45
    ],
@@ -12262,7 +12262,7 @@
    "unit": "U-TAPPET-2IN",
    "parent": null,
    "pos_mm": [
-    -26.0,
+    -67.0,
     0.0,
     324.45
    ],
@@ -12708,7 +12708,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     236.65
    ],
@@ -12731,7 +12731,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     253.0
    ],
@@ -12754,7 +12754,7 @@
    "unit": "U-VALVE-4EX",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     280.45
    ],
@@ -12778,7 +12778,7 @@
    "unit": "U-VALVE-4EX",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     277.45
    ],
@@ -12800,7 +12800,7 @@
    "unit": "U-VALVE-4EX",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     237.75
    ],
@@ -12895,7 +12895,7 @@
    "unit": "U-TAPPET-4EX",
    "parent": null,
    "pos_mm": [
-    119.0,
+    160.0,
     0.0,
     324.45
    ],
@@ -12919,7 +12919,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     236.65
    ],
@@ -12942,7 +12942,7 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     253.0
    ],
@@ -12965,7 +12965,7 @@
    "unit": "U-VALVE-4IN",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     280.45
    ],
@@ -12989,7 +12989,7 @@
    "unit": "U-VALVE-4IN",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     277.45
    ],
@@ -13011,7 +13011,7 @@
    "unit": "U-VALVE-4IN",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     237.45
    ],
@@ -13106,7 +13106,7 @@
    "unit": "U-TAPPET-4IN",
    "parent": null,
    "pos_mm": [
-    160.0,
+    119.0,
     0.0,
     324.45
    ],
@@ -15855,7 +15855,7 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     14.0,
     235.15
    ],
@@ -15878,7 +15878,7 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     14.0,
     235.15
    ],
@@ -15901,7 +15901,7 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -46.5,
+    -43.5,
     0.0,
     0.0
    ],
@@ -15924,7 +15924,7 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -70.5,
+    -67.5,
     71.4,
     378.5
    ],
@@ -15948,7 +15948,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     14.0,
     235.15
    ],
@@ -15971,7 +15971,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     90.0713,
     398.2854
    ],
@@ -15992,7 +15992,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     94.0862,
     406.8953
    ],
@@ -16013,7 +16013,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -48.0,
+    -45.0,
     94.7201,
     408.2548
    ],
@@ -16217,7 +16217,7 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     14.0,
     235.15
    ],
@@ -16240,7 +16240,7 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     14.0,
     235.15
    ],
@@ -16263,7 +16263,7 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    139.5,
+    142.5,
     0.0,
     0.0
    ],
@@ -16286,7 +16286,7 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    115.5,
+    118.5,
     71.4,
     378.5
    ],
@@ -16310,7 +16310,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     14.0,
     235.15
    ],
@@ -16333,7 +16333,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     90.0713,
     398.2854
    ],
@@ -16354,7 +16354,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     94.0862,
     406.8953
    ],
@@ -16375,7 +16375,7 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    138.0,
+    141.0,
     94.7201,
     408.2548
    ],
@@ -16512,7 +16512,7 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    -33.0,
+    -30.0,
     86.6903,
     391.0349
    ],
@@ -16650,7 +16650,7 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    153.0,
+    156.0,
     86.6903,
     391.0349
    ],
@@ -16843,7 +16843,7 @@
    "unit": "U-GLOWPLUG-1",
    "parent": null,
    "pos_mm": [
-    -136.5,
+    -139.5,
     -19.0,
     234.65
    ],
@@ -16866,7 +16866,7 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    -136.5,
+    -139.5,
     -96.3705,
     299.5715
    ],
@@ -16889,7 +16889,7 @@
    "unit": "U-GLOWPLUG-2",
    "parent": null,
    "pos_mm": [
-    -43.5,
+    -46.5,
     -19.0,
     234.65
    ],
@@ -16912,7 +16912,7 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    -43.5,
+    -46.5,
     -96.3705,
     299.5715
    ],
@@ -16935,7 +16935,7 @@
    "unit": "U-GLOWPLUG-3",
    "parent": null,
    "pos_mm": [
-    49.5,
+    46.5,
     -19.0,
     234.65
    ],
@@ -16958,7 +16958,7 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    49.5,
+    46.5,
     -96.3705,
     299.5715
    ],
@@ -16981,7 +16981,7 @@
    "unit": "U-GLOWPLUG-4",
    "parent": null,
    "pos_mm": [
-    142.5,
+    139.5,
     -19.0,
     234.65
    ],
@@ -17004,7 +17004,7 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    142.5,
+    139.5,
     -96.3705,
     299.5715
    ],
@@ -19016,9 +19016,9 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    168.0,
-    106.0,
-    308.65
+    163.0,
+    103.0,
+    319.95
    ],
    "rot_deg": [
     -90.0,
@@ -19040,9 +19040,9 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    208.0,
-    106.0,
-    308.65
+    203.0,
+    103.0,
+    319.95
    ],
    "rot_deg": [
     -90.0,
@@ -19064,9 +19064,9 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    208.0,
-    106.0,
-    348.65
+    203.0,
+    103.0,
+    359.95
    ],
    "rot_deg": [
     -90.0,
@@ -19088,9 +19088,9 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    168.0,
-    106.0,
-    348.65
+    163.0,
+    103.0,
+    359.95
    ],
    "rot_deg": [
     -90.0,

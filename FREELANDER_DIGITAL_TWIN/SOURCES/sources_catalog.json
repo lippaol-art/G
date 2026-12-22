@@ -906,6 +906,37 @@
       "committed": false,
       "status": "web_reference_search_summary",
       "note": "M10×1, 105 mm, głębokość wkręcania 32 mm, klucz 10, ⌀ 5, 11 V. Powiązanie KP024 ↔ NCC100050 ustalone w poprzedniej sesji – w tej sesji niepotwierdzone (status D)."
+    },
+    {
+      "id": "SRC-JLRC-PARTS-LSERIES",
+      "kind": "web_catalogue",
+      "name": "Katalog części JLR Classic – Freelander 1, silnik 2.0L I4 8v TCIE (L-Series): 28 sekcji z rysunkami rozstrzelonymi",
+      "source": "Jaguar Land Rover Classic Parts – publiczny sklep/katalog producenta (strony HTML z rysunkami © 2016 Jaguar Land Rover Ltd.)",
+      "url": "https://parts.jaguarlandroverclassic.com/",
+      "urls": [
+        "https://parts.jaguarlandroverclassic.com/lkj100790-gasket-inlet-manifold.html?code=60402",
+        "https://parts.jaguarlandroverclassic.com/lks100150l-spacer-exhaust-manifold-stud-nut.html?code=60402",
+        "https://parts.jaguarlandroverclassic.com/err6154-manifold-engine-exhaust.html?code=60397",
+        "https://parts.jaguarlandroverclassic.com/pmf100400-turbocharger-assembly.html?code=60411"
+      ],
+      "format": "HTML (listy pozycji z numerami) + obrazy rysunków rozstrzelonych (PNG)",
+      "size_bytes": null,
+      "license": "© Jaguar Land Rover Ltd. – rysunki obejrzane lokalnie w tej sesji (tymczasowo), NIE zapisane w repozytorium; cytowane są tylko fakty (numery, nazwy pozycji, układ części)",
+      "vehicle_fit": "Land Rover Freelander 1 (L314) z silnikiem 2.0 L-Series (TCIE) diesel – sekcje 60386–60413",
+      "part": "Silnik L-Series: blok, głowica (LB0011, LB0012A), silnik bez osprzętu (LB0041/LB0042), kolektor dolotowy z uszczelką (LB0108), kolektor wydechowy (EABYHC1A), turbosprężarka (LB0069A), wtryskiwacze (LB0141), pompa wtryskowa (LB0064) i in.",
+      "my1999_compatibility": "Wysoka: sekcje dotyczą silnika 2.0 L-Series montowanego w Freelanderze 1 (punkty zmian wg numeru silnika podane przy pozycjach, np. turbosprężarka PMF100400 do 18N1010791, PMF100490 od 18N1010792)",
+      "dimension_confidence": "Brak wymiarów; rysunki rozstrzelone pokazują układ i kształt części – interpretacja układu: C; nazwy i numery pozycji: źródło producenta",
+      "downloaded": false,
+      "committed": false,
+      "status": "web_reference_viewed_not_stored",
+      "how_to_get": "Otworzyć URL w przeglądarce (sekcja silnika 2.0L I4 8v TCIE Freelandera 1)",
+      "used_for": [
+        "kanały dolotowe i wydechowe po jednej stronie głowicy (+Y): wspólna uszczelka LKJ100790 'Gasket-inlet manifold' z 8 otworami S-L-L-S-S-L-L-S (rysunek LB0108; zgodne ze zdjęciem sprzedawcy) → układ zaworów W-D-D-W-W-D-D-W (C)",
+        "tuleja LKS100150L = 'Spacer-exhaust manifold stud nut' (pozycja w grupie kolektora dolotowego) – pod nakrętką szpilki kolektora wydechowego",
+        "kolektor wydechowy ERR6154: 3 kołnierze (1 / 2 / 1 kanał), mocowanie szpilki TE108101L + nakrętki FN108046/FN108047L oraz śruby FT108301M(L) (EABYHC1A)",
+        "ucho do podnoszenia na tylnej ścianie głowicy przy krawędzi −Y (LB0012A poz. 23); króciec wylotu cieczy na tylnej ścianie przy krawędzi strony kolektorów (LB0041, LB0012A) – w modelu odstępstwo (D), patrz ENGINE/README.md",
+        "turbosprężarka: wariant zależny od numeru silnika (PMF100400 / PMF100490)"
+      ]
     }
   ]
 }

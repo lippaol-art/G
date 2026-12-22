@@ -37,7 +37,7 @@ SOURCES/sources_catalog.json ──────────┘                  
 ## Układ współrzędnych silnika
 
 X = oś wału korbowego (−X przód/strona paska rozrządu, +X koło zamachowe), Z = oś cylindrów w górę, Y poprzecznie
-(+Y strona dolotu – założenie). Początek: oś wału, środek długości bloku. Jednostka: mm. W GLB węzeł
+(+Y strona obu kolektorów – rysunki JLR, C; −Y strona świec żarowych i pompy cieczy). Początek: oś wału, środek długości bloku. Jednostka: mm. W GLB węzeł
 `ENGINE_L_SERIES` przelicza mm → m i Z-up → Y-up: (x, y, z) → (x, z, −y). Węzły instancji są jego dziećmi, więc
 przeglądarka ustawia pozycje bezpośrednio w mm układu silnika.
 

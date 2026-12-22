@@ -2,12 +2,13 @@
 Układ chłodzenia – części silnika (D, chyba że zaznaczono inaczej).
 
 Króciec wylotu cieczy PEQ100710L z uszczelką PES100130L i 4 śrubami FS108207L (M8×20, dekoder numeru – C) na podkładce
-głowicy (E.WOUTLET_POS, strona +Y, tył). Kształt wg zdjęcia sprzedawcy części (kołnierz z 4 otworami w narożach i
+głowicy (E.WOUTLET_POS, ściana +Y nad przylgą kolektorów, przy tyle – ODSTĘPSTWO od rysunków JLR, które
+pokazują króciec na tylnym czole głowicy; patrz engine_layout). Kształt wg zdjęcia sprzedawcy części (kołnierz z 4 otworami w narożach i
 uszczelką profilową wokół kanału, korpus skrzynkowy, boczny króciec węża, 3 nadlewy gwintowane na górze) – proporcje
 odczytane ze zdjęcia, wymiary D. Kierunek króćca węża (−X, wzdłuż głowicy) – ZAŁOŻENIE.
 
 Bryły budowane od razu w układzie silnika (instancja w punkcie 0): X – oś wału (+X koło zamachowe), Z – w górę,
-+Y – strona dolotu.
++Y – strona kolektorów.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ import engine_layout as E
 Vec = cq.Vector
 
 WO_X, _WO_Y, WO_Z = E.WOUTLET_POS
-WO_FACE = E.HW + 2.0                 # przylga podkładki głowicy (y)
+WO_FACE = E.HEAD_HW + 2.0            # przylga podkładki głowicy (y) – podkładka na ścianie głowicy HEAD_HW … HEAD_HW + 2
 WO_FLANGE_T = 9.0
 WO_FLANGE = (54.0, 56.0, 9.0)        # szerokość (x), wysokość (z), promień naroży
 WO_BODY = (32.0, 32.0, 12.0)         # przekrój korpusu (x, z, r): naroża omijają łby M8 (⌀17,9) o 1,7 mm
@@ -29,7 +30,8 @@ WO_BODY_DEPTH = 40.0                 # korpus od tylnej powierzchni kołnierza w
 WO_PORT = (26.0, 26.0, 9.0)          # kanał wewnętrzny (ścianka 3 mm)
 WO_SPIGOT = (34.0, 28.0, 38.0)       # króciec węża: ⌀ zewn., ⌀ wewn., wysięg od ściany korpusu
 WO_BEAD = (37.0, 3.0, 6.0)           # zgrubienie zabezpieczające wąż: ⌀, szerokość, odległość od końca
-WO_BOSS_Y = (113.0, 126.0, 139.0)    # 3 nadlewy gwintowane na górze korpusu (położenie wzdłuż y) – liczba wg zdjęcia
+WO_BOSS_Y = tuple(WO_FACE + WO_FLANGE_T + dy for dy in (7.0, 20.0, 33.0))   # 3 nadlewy gwintowane na górze korpusu (y) –
+                                                                         # liczba wg zdjęcia, położenie D
 WO_BOSS = (11.0, 8.0)                # ⌀ i wysokość nadlewu ponad korpus
 WO_GROOVE = (36.0, 36.0, 13.0, 2.4, 1.6)   # rowek uszczelki: oś rowka (x, z, r), szerokość, głębokość
 

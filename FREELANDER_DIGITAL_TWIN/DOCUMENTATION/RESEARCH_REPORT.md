@@ -10,7 +10,8 @@ Przeszukano (wyszukiwarka internetowa, API i strony publiczne): Sketchfab (API w
 kopie w Internet Archive), Printables, Cults3D, MakerWorld, GrabCAD, CGTrader, Free3D, 3DCADBrowser,
 the-blueprints.com, Internet Archive, Scribd, Wikimedia Commons, Wikipedia, serwisy specyfikacji (carsales,
 ultimatespecs, auto-data, tirewheelguide, mymotorlist, motorcarhistory), lrman.ru, fora (LandyZone,
-landroverforums.com, AULRO), NHTSA oraz publiczny katalog części Rimmer Bros.
+landroverforums.com, AULRO), NHTSA, publiczny katalog części Rimmer Bros oraz publiczny katalog części producenta
+JLR Classic (rysunki rozstrzelone silnika 2.0 L-Series – oglądane, nie zapisane).
 
 Zasady: pobierane są wyłącznie pliki udostępnione publicznie przez ich właścicieli lub na wolnych licencjach. Nie
 korzystano z nieautoryzowanych kopii (w wynikach wyszukiwania pojawiła się nieautoryzowana kopia instrukcji
@@ -22,7 +23,7 @@ imitującym przeglądarkę zostały zablokowane przez zasady tej sesji i nie by�
 
 | Pozycja | Liczba |
 |---|---|
-| Zidentyfikowane zasoby (wpisy w katalogu źródeł) | **44** – 16 modeli 3D, 12 dokumentów, 11 stron ze specyfikacjami, 1 kolekcja zdjęć, 1 rysunek, 1 artykuł, 1 sklep z częściami (tylko tytuły stron), 1 wyszukiwanie bez wyników |
+| Zidentyfikowane zasoby (wpisy w katalogu źródeł) | **51** – 16 modeli 3D, 12 dokumentów, 12 stron ze specyfikacjami i danymi, 6 sklepów z częściami (tytuły stron lub podsumowania wyszukiwarki), 1 katalog części producenta (JLR Classic), 1 kolekcja zdjęć, 1 rysunek, 1 artykuł, 1 wyszukiwanie bez wyników |
 | Pobrane pliki źródłowe | **5** – katalog części Rimmer Bros (PDF, 27 998 132 B), raport NHTSA 4617 (PDF, 13 744 396 B), 3 archiwa Thingiverse (kopie z Internet Archive) – sumy kontrolne zgodne |
 | Pobrane zdjęcia referencyjne | **7** z 103 w kategorii Commons „Land Rover Freelander (1st generation)” (wybór: wersja przedliftowa 1997–2000); ósme wybrane – HTTP 429 |
 | W repozytorium | 3 archiwa Thingiverse + 7 zdjęć (licencje GPL-2.0 / CC BY-SA 3.0 / CC BY / CC BY-SA 4.0 / CC0 / PD – atrybucja w `SOURCES/downloads/ATTRIBUTION.md` i `REFERENCE_PHOTOS/commons/ATTRIBUTION.md`) |
@@ -53,6 +54,7 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Dokument | Dostęp | Wykorzystanie |
 |---|---|---|
 | Katalog części Rimmer Bros 07/2017 (203 str.) | publiczny PDF, lokalnie | numery części LR, ilości, punkty zmian VIN/numeru silnika, struktura zespołów → lista części (status B dla tożsamości części) |
+| Katalog części JLR Classic – silnik 2.0L I4 8v TCIE (28 sekcji z rysunkami rozstrzelonymi) | publiczne strony producenta; rysunki © JLR obejrzane, **nie zapisane w repozytorium** | nazwy i numery pozycji; układ części z rysunków (interpretacja – C): oba kolektory po stronie +Y ze wspólną uszczelką LKJ100790 (8 otworów S-L-L-S-S-L-L-S) → zawory W-D-D-W-W-D-D-W; tuleje LKS100150L pod nakrętkami szpilek kolektora wydechowego; ucho do podnoszenia i króciec wylotu cieczy na tylnej ścianie głowicy. Rysunki pokazują układ, nie wymiary |
 | Raport NHTSA 4617 (FMVSS 201U, Freelander MY2004) | domena publiczna (USA), lokalnie | wnętrze/słupki – skan, **OCR jeszcze nie wykonany** |
 | Wikipedia (L-series, Freelander), serwisy specyfikacji, lrman.ru | strony WWW | dane techniczne (status C; B gdy zgodne źródła lub obliczenie) |
 | LRL0157ENG – instrukcja remontu silnika L-Series | © Land Rover, brak legalnej darmowej kopii | **kluczowa dla statusu A/B silnika** – zalecany legalny zakup/dostęp (TOPIx) |

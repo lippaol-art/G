@@ -1,7 +1,7 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "ff1fb5a48e8190dce123d2a353de2208d3f373cd0b69c796367749ac4a4597c3",
- "generated_utc": "2026-12-22T14:30:24+00:00",
+ "source_sha256": "233ea801dd9b330050ea1c1e933ab785a35a170e978fa3cc6d5b08f035a692b6",
+ "generated_utc": "2026-12-22T16:05:30+00:00",
  "counts": {
   "part_types": 209,
   "instances": 530
@@ -24,18 +24,18 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1327,
+  "pairs_tested": 1331,
   "pairs_skipped_mates": 616,
   "collisions": [],
   "errors": [],
-  "seconds": 63
+  "seconds": 77
  },
  "probe": {
   "fasteners": 160,
-  "pairs_tested": 585,
+  "pairs_tested": 587,
   "failures": [],
   "errors": [],
-  "seconds": 10
+  "seconds": 11
  },
  "moving": {
   "configurations": [
@@ -340,15 +340,15 @@
     "only": "ENG.PISTON.4"
    }
   ],
-  "pairs_tested": 9264,
+  "pairs_tested": 9312,
   "collisions": [],
   "errors": [],
-  "seconds": 313
+  "seconds": 390
  },
  "walls": {
   "min_mm": 1.5,
   "warn_mm": 2.5,
-  "pairs_tested": 214,
+  "pairs_tested": 302,
   "failures": [],
   "warnings": [
    {
@@ -439,28 +439,56 @@
     "group": "głowica",
     "a": "PORT.1.IN",
     "b": "HBOLT.4",
-    "wall_mm": 2.4,
+    "wall_mm": 2.264,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.2.IN",
-    "b": "HBOLT.6",
-    "wall_mm": 2.4,
+    "b": "HBOLT.4",
+    "wall_mm": 2.264,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.3.IN",
     "b": "HBOLT.8",
-    "wall_mm": 2.4,
+    "wall_mm": 2.264,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.4.IN",
-    "b": "HBOLT.10",
-    "wall_mm": 2.4,
+    "b": "HBOLT.8",
+    "wall_mm": 2.264,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.1",
+    "b": "PORT.1.EX",
+    "wall_mm": 2.484,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.2",
+    "b": "PORT.2.EX",
+    "wall_mm": 2.484,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.3",
+    "b": "PORT.3.EX",
+    "wall_mm": 2.484,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.4",
+    "b": "PORT.4.EX",
+    "wall_mm": 2.484,
     "status": "UWAGA"
    }
   ],
@@ -608,7 +636,7 @@
     "status": "OK"
    }
   ],
-  "seconds": 8,
+  "seconds": 10,
   "note": "Głowica: płaszcz wodny niezamodelowany – ścianki do płaszcza głowicy nie są sprawdzane. Blok: płaszcz wodny (D) względem cylindrów, gwintów, kanałów oleju, gniazd i obrysu zewnętrznego bez nadlewów (zachowawczo); gniazda zaślepek rdzeni i otwory wodne płyty połączone z płaszczem celowo – pominięte."
  },
  "stages": [
@@ -617,7 +645,7 @@
   "static",
   "walls"
  ],
- "seconds_total": 457,
+ "seconds_total": 556,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

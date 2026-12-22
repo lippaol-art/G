@@ -16,4 +16,4 @@ Systemy: 13 `FSUS` (zawieszenie przednie), 14 `RSUS` (zawieszenie tylne).
 ## Stan
 
 Geometria i punkty mocowania: brak (E). Kinematyka zawieszenia wymaga współrzędnych punktów mocowania z
-dokumentacji albo z pomiarów na podnośniku (pytanie 14) – bez nich nie jest budowana.
+dokumentacji albo z pomiarów na podnośniku (pytanie 15) – bez nich nie jest budowana.

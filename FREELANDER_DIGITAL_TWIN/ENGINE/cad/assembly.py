@@ -8,7 +8,7 @@ Używane przez:
 Konwencje:
   * typ części = jedna bryła w układzie lokalnym (funkcja budująca z modułów parts_*.py / fasteners.py);
   * instancja = typ części + macierz 4×4 względem rodzica (mm, układ silnika: X – oś wału, −X przód / rozrząd,
-    Z – oś cylindrów w górę, +Y – strona dolotu);
+    Z – oś cylindrów w górę, +Y – strona kolektorów);
   * role animacji (przeglądarka GAME/app.js): crank, cam (obrót wokół własnej osi X: θ, θ/2), spin (θ·spin_ratio),
     piston, conrod, valve, tappet (wznios krzywki), valve_spring (skalowanie Z ze wzniosem), child (dziedziczy ruch
     rodzica), static;
@@ -780,8 +780,9 @@ def _fuel():
         u = f"U-INJECTOR-{c}"
         inst(f"FUEL.INJECTOR.{c}", "injector_flylead" if c == 1 else "injector", u, Wf, mates=["ENG.HEAD"])
         inst(f"FUEL.INJECTOR.{c}.WASHER", "injector_washer", u, Wf, mates=["ENG.HEAD"])
-        inst(f"FUEL.INJECTOR.{c}.CLAMP", "injector_clamp", u, Tm(xc, 0, 0), mates=[f"FUEL.INJECTOR.{c}"])
-        inst(f"FUEL.INJECTOR.{c}.CLAMPSCREW", "injector_clamp_screw", u, Tm(xc + E.INJ_CLAMP_DX, E.INJ_CLAMP_Y, A.CLAMP_SCREW_Z),
+        gx = xc + E.inj_group_dx(xc)                  # docisk zbudowany dla układu cylindra 1; w cyl. 2 i 4 przesunięty o +3 mm
+        inst(f"FUEL.INJECTOR.{c}.CLAMP", "injector_clamp", u, Tm(gx, 0, 0), mates=[f"FUEL.INJECTOR.{c}"])
+        inst(f"FUEL.INJECTOR.{c}.CLAMPSCREW", "injector_clamp_screw", u, Tm(gx + E.INJ_CLAMP_DX, E.INJ_CLAMP_Y, A.CLAMP_SCREW_Z),
              mates=["ENG.HEAD", f"FUEL.INJECTOR.{c}.CLAMP"])
         inst(f"FUEL.LEAKOFF.{c}.BANJO", "leakoff_banjo_end" if c == 1 else "leakoff_banjo", "U-LEAKOFF", Wf, mates=[f"FUEL.LEAKOFF.{c}.BOLT"])
         inst(f"FUEL.LEAKOFF.{c}.WASHER_LO", "leakoff_washer", "U-LEAKOFF", Wf @ Tm(0, 0, A.LEAK_WASHER_T[0]))
@@ -985,7 +986,7 @@ def _cool():
 
 def _wpump():
     """Zespół pompy cieczy: skład i numery – katalog (B); położenie, wymiary, przepływ – ZAŁOŻENIE (D)."""
-    pos = ("Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu "
+    pos = ("Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu "
            "i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the "
            "power steering pump” – C.")
     part("wp_housing", W.wp_housing, name_pl="Obudowa ze wspornikiem pompy cieczy (wersja z klimatyzacją)",

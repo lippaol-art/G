@@ -34,7 +34,10 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   spływu oleju, 3 pierścienie, sworzeń, 2 pierścienie osadcze, korbowód i pokrywa (wycięcia pod noski panewek),
   tulejka główki, 2 panewki, 2 śruby, 2 nakrętki; dysze chłodzenia tłoków ze śrubami drążonymi.
 * **Głowica i rozrząd zaworowy:** głowica (kanały z gardzielami, gniazda popychaczy, prowadnice, gniazda
-  wstawiane, otwory wtryskiwaczy i świec), uszczelka 1,20 mm, 10 śrub, nośnik wałka, wałek z krzywkami
+  wstawiane, otwory wtryskiwaczy i świec), zawory wzdłuż głowicy w kolejności W-D-D-W-W-D-D-W (cylindry 2 i 4
+  w odbiciu lustrzanym), wszystkie 8 kanałów wychodzi na jedną ścianę (+Y) z przylgą kolektorów i 12 gwintami M8
+  (4 szpilki kolektora wydechowego, 2 ucha wydechowe, 6 mocowań dolotu – układ wg zdjęcia uszczelki LKJ100790,
+  D), uszczelka 1,20 mm, 10 śrub, nośnik wałka, wałek z krzywkami
   i uszczelniaczami, 8 popychaczy, 8 zaworów, 8 sprężyn, talerzyki, 16 klinów, uszczelniacze trzonków, pokrywa
   wałka z uszczelką (pętle wokół śrub), korek wlewu, osłona silnika.
 * **Rozrząd paskowy:** przód – koło wału z wpustem, koło wałka z tłumikiem, napinacz ze sprężyną skrętną, rolka
@@ -92,6 +95,9 @@ pogłębienia pod kulkę zaślepiającą było styczne do kanału olejowego, otw
 ślepy (kończył się w litym materiale nad skrzynią korbową, a gwinty M6 kołnierza wypadały poza ścianę – teraz
 prowadzi do wnęki między ścianami łożysk 4–5, na płaskim nadlewie), śruby pokryw chłodnicy oleju były za krótkie
 względem numeru (M6×16 założone → M6×25 wg sprzedawcy, nadlewy gwintowane wydłużone do 18 mm).
+Po przebudowie głowicy na układ W-D-D-W-W-D-D-W: gwint króćca wylotu cieczy przecinał otwór wtryskiwacza 4
+(ścianka 0 mm – króciec przesunięty z x = 168 na x = 183 mm, ścianka 3,9 mm), a kołnierz króćca odstawał 3 mm od
+przylgi (położenie liczone od szerokości bloku zamiast głowicy).
 
 ## Kinematyka (sprawdzona testami)
 
@@ -125,7 +131,7 @@ względem numeru (M6×16 założone → M6×25 wg sprzedawcy, nadlewy gwintowane
   widoczne w wynikach wyszukiwania (strony sklepu zwracały HTTP 403 – nie odczytano ich), inne opisy podają 85,5 mm
   – rozbieżność nierozstrzygnięta; fragmenty wpisów na forach w wynikach wyszukiwania (strony niedostępne): pompa
   cieczy „ukryta za pompą wspomagania”, dostęp wymaga zdjęcia alternatora, za kołem pasowym pompy wspomagania jest
-  5 śrub. Założenia (D): położenie na bloku (przód, strona wydechu, oś równoległa do wału – w wolnej przestrzeni
+  5 śrub. Założenia (D): położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału – w wolnej przestrzeni
   modelu), napęd od wałka pompy wspomagania przez sprzęgło noska, przepływ (króciec pokrywy → wirnik → okna
   kołnierza → komora obudowy → przelot ⌀12 do płaszcza bloku), liczba i miejsca pierścieni D, 3 śruby M8×20 obudowy
   (katalog nie wymienia mocowania obudowy do bloku), 5 gwintów M8 pod pompę wspomagania, wszystkie wymiary. Część
@@ -142,6 +148,19 @@ względem numeru (M6×16 założone → M6×25 wg sprzedawcy, nadlewy gwintowane
 * położenie końcówki wtryskiwacza i świecy, ścianka gniazd zaworów, przebieg kanałów, średnica podziałowa śrub
   koła zamachowego, promień przeciwciężarów i luz osiowy wału zostały dobrane tak, by złożenie było spójne
   (kontrola powyżej) – to założenia D, nie wymiary fabryczne;
+* **strona kolektorów i układ kanałów** (przebudowa 2026-12-22): uszczelka LKJ100790 jest wspólna dla kolektora
+  dolotowego i wydechowego (katalog Rimmer: „gasket, manifold to head” w grupie kolektora dolotowego; JLR Classic:
+  „Gasket-inlet manifold”, rysunek LB0108), ma 8 otworów w kolejności małe-duże-duże-małe-małe-duże-duże-małe
+  (rysunek LB0108 i zdjęcie sprzedawcy), a rysunki głowicy LB0012A i silnika LB0041 pokazują 8 wylotów na jednej
+  ścianie – stąd oba kolektory po stronie +Y i zawory W-D-D-W-W-D-D-W (C – interpretacja rysunków rozstrzelonych,
+  bez wymiarów). Wysokości i przekroje wylotów, rozmieszczenie 12 gwintów, kąty wtryskiwaczy (25° w stronę +Y)
+  i świec (50° w stronę −Y) – D;
+* **sprzeczność do rozstrzygnięcia zdjęciami** (pytanie 14 w `DOCUMENTATION/QUESTIONS_FOR_OWNER.md`): rysunki
+  JLR (LB0041, LB0012A) pokazują króciec wylotu cieczy na **tylnej ścianie** głowicy przy krawędzi strony
+  kolektorów, ale w modelu tę okolicę zajmuje osłona tylnego paska napędu pompy wtryskowej (pompa po stronie +Y –
+  założenie D). Model ma króciec na ścianie +Y nad przylgą kolektorów (ODSTĘPSTWO od rysunków, D). Przeniesienie
+  pompy na stronę −Y usunęłoby sprzeczność, ale koliduje w modelu z rozrusznikiem i uchem do podnoszenia
+  (LB0012A poz. 23: tylna ściana przy krawędzi −Y) – decyzja wymaga zdjęć komory silnika;
 * momenty dokręcania, luzy, masy części: E.
 
 ## Przebudowa

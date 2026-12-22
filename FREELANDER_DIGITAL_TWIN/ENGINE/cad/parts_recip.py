@@ -49,8 +49,9 @@ def piston():
                       ("A", (19.0, CH - 1.0), (v("piston_bowl_d") / 2.0, CH - 6.5), (17.5, CH - v("piston_bowl_depth") + 1.0)),
                       ("A", (17.5, CH - v("piston_bowl_depth") + 1.0), (10.0, CH - v("piston_bowl_depth")), (4.0, CH - 10.0)),
                       ("L", (4.0, CH - 10.0), (0.0, CH - 6.0)), ("L", (0.0, CH - 6.0), (0.0, CH + 0.5))])
-    pockets = [L.cyl("Z", v("inlet_valve_d") + 2.0, 3.0, (E.VX, 0, CH - 1.2)),
-               L.cyl("Z", v("exhaust_valve_d") + 2.0, 3.0, (-E.VX, 0, CH - 1.2))]
+    # wybrania zaworowe: oba pod średnicę grzybka dolotowego – w cylindrach 2 i 4 zawory są w odbiciu lustrzanym
+    # (W-D-D-W-W-D-D-W), a ten sam tłok pasuje do każdego cylindra (D)
+    pockets = [L.cyl("Z", v("inlet_valve_d") + 2.0, 3.0, (sx * E.VX, 0, CH - 1.2)) for sx in (-1.0, 1.0)]
     # wybranie w krawędzi komory pod końcówkę świecy żarowej (świeca wystaje poniżej płaszczyzny bloku – D)
     gx, gy, gz = E.GLOW_TIP(0.0)
     gz -= E.R + E.L                                       # w układzie tłoka w GMP

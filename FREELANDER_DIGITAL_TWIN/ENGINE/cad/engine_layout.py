@@ -4,7 +4,8 @@ Układ silnika L-Series (20T2N): parametry, wymiary pochodne i WSPÓLNE współr
 dzięki czemu śruby trafiają dokładnie w otwory.
 
 Układ współrzędnych silnika [mm]: X – oś wału (−X przód/pasek rozrządu, +X koło zamachowe),
-Z – oś cylindrów (w górę), Y – poprzecznie (+Y strona dolotu – ZAŁOŻENIE). Początek: oś wału w połowie długości.
+Z – oś cylindrów (w górę), Y – poprzecznie (+Y strona kolektorów: dolotowego i wydechowego – rysunki JLR, C).
+Początek: oś wału w połowie długości.
 Statusy wymiarów: patrz params_l_series.json (B/C – źródła, D – założenia).
 """
 from __future__ import annotations
@@ -55,7 +56,7 @@ SPRING_SEAT_Z = VALVE_Z + 40.0                     # gniazdo sprężyny zaworu (
 SPRING_L = v("spring_installed_l")
 INJ_TILT = math.radians(v("injector_tilt_deg"))
 GLOW_TILT = math.radians(v("glow_plug_tilt_deg"))
-VX = v("valve_x_offset")                           # zawory w rzędzie wzdłuż X: wydech xc − VX, dolot xc + VX
+VX = v("valve_x_offset")                           # zawory w rzędzie wzdłuż X: xc ± VX (który – patrz valve_x / CYL_SIGN)
 MAIN_X = [XC[0] - S / 2 + k * S for k in range(5)] # czopy główne
 JW = v("journal_w")
 W = v("block_width")
@@ -118,7 +119,7 @@ ALT_AXIS = (150.0, 20.0)
 # Pompa cieczy: zespół współosiowy z pompą wspomagania – pompę wspomagania ustalają na obudowie pompy cieczy 2 kołki
 # ERR3286 („DOWEL, steering pump locating – included in water pump housing and bracket”, katalog – B); „water pump
 # hidden behind the power steering pump” (fragment wpisu na forum w wynikach wyszukiwania; strona niedostępna – C). Położenie na bloku – ZAŁOŻENIE (D): oś równoległa do wału, przód
-# silnika po stronie wydechu, w wolnej przestrzeni nad chłodnicą oleju (sprawdzone kontrolą kolizji); wylot do płaszcza
+# silnika po stronie −Y (przeciwnej kolektorom), w wolnej przestrzeni nad chłodnicą oleju (sprawdzone kontrolą kolizji); wylot do płaszcza
 # wodnego bloku między kolumną śruby głowicy nr 1 a zaślepką rdzenia cylindra 1.
 WPUMP_AXIS = (-144.0, 165.0)                       # (y, z) osi pompy cieczy i pompy wspomagania – D
 WP_X_PAS = -214.0                                  # czoło przednie obudowy (przylga pompy wspomagania) – D
@@ -182,21 +183,73 @@ FLYWHEEL_DOWEL = (FLYWHEEL_BOLT_PCD / 2, 0.0)     # kołek 12H1301L na okręgu �
 CLUTCH_DOWELS = [(108.0 * math.cos(math.radians(90 + 120 * k)), 108.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
 CAMGEAR_DAMPER_SCREWS = [(25.0 * math.cos(math.radians(90 + 120 * k)), 25.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
 RHUB_SCREWS = [(24.0 * math.cos(math.radians(45 + 90 * k)), 24.0 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
-WOUTLET_POS = (BLOCK_X1 - 36.0, HEAD_HW, HEAD_Z0 + 92.0)                              # króciec wylotu cieczy (+Y, tył)
+# ----------------------------------------------------------------------------------------------
+# Kanały i kolektory. Oba kolektory po JEDNEJ stronie głowicy (+Y): wspólna uszczelka dolotu i wydechu LKJ100790
+# (katalog Rimmer: ta sama uszczelka w sekcjach „inlet” i „exhaust manifold” – C) z 8 otworami w rzędzie (zdjęcie
+# sprzedawcy: małe–duże–duże–małe–małe–duże–duże–małe), rysunki JLR LB0041 („Engine Stripped”) i LB0012A (głowica):
+# 8 wylotów kanałów z kołkami na jednej ścianie bocznej – C. Kolejność zaworów wzdłuż głowicy W-D-D-W-W-D-D-W
+# (wydech skrajnie i w środku): cylindry 2 i 4 są lustrzanym odbiciem cylindrów 1 i 3 (CYL_SIGN).
+# Wysokości, średnice i rozstawy – D (zdjęcie uszczelki ±5…10 mm, kontrola ścianek głowicy).
+# ----------------------------------------------------------------------------------------------
+CYL_SIGN = [1, -1, 1, -1]                # +1: zawór dolotowy po stronie +X osi cylindra (cyl. 1 i 3), −1: odbicie (cyl. 2 i 4)
+
+
+def cyl_sign(xc):
+    """Znak układu zaworów cylindra o osi xc; dla x spoza osi cylindrów (części budowane w x = 0) – układ cylindra 1."""
+    for k, x in enumerate(XC):
+        if abs(x - xc) < 1e-6:
+            return CYL_SIGN[k]
+    return 1
+
+
+def valve_x(xc, kind):
+    """Oś zaworu: dolotowy xc + s·VX, wydechowy xc − s·VX."""
+    s = cyl_sign(xc)
+    return xc + s * VX if kind == "IN" else xc - s * VX
+
+
+PORT_SIDE = 1                            # wyloty kanałów na ścianie +Y (dolot i wydech)
+PORT_EXIT_DX = 23.5                      # oś wylotu: x = xc ± 23,5 (osiem wylotów co ≈ 46,5 mm – zdjęcie uszczelki: D)
+PORT_D = {"IN": 27.0, "EX": 24.0}        # ⌀ kanału okrągłego (ograniczone ściankami do wtryskiwacza i śrub głowicy) – D
+PORT_MID_DX = {"IN": 25.5, "EX": 27.0}   # x punktu środkowego osi kanału względem xc (kanał omija wtryskiwacz) – D
+PORT_Z = {"IN": HEAD_Z0 + 35.0, "EX": HEAD_Z0 + 48.0}   # wysokość osi wylotu: wydech 13 mm wyżej (zdjęcie uszczelki – D)
+PORT_MOUTH = {"IN": (34.0, 27.0, 9.0), "EX": (29.0, 21.0, 7.0)}  # wylot w ścianie: szer. (x), wys. (z), promień naroży – D
+MANIFOLD_FACE = (-214.0, 214.0, HEAD_Z0 + 7.5, HEAD_Z0 + 73.5)  # obrobiona przylga kolektorów na ścianie +Y (x0, x1, z0, z1)
+MANIFOLD_TAP = 16.0                      # głębokość gwintu M8 w głowicy – D
+# 12 mocowań (katalog Rimmer, C: dolot – 4 śruby FT108301ML + 2 szpilki TE108101L z nakrętkami FN108046; wydech –
+# 4 szpilki TE108101L z nakrętkami FN108046 i tulejkami LKS100150L + 2 śruby FT108301ML); rozmieszczenie wg otworów
+# uszczelki na zdjęciu (D, symetrycznie): krawędź dolna – 4 szpilki wydechu między wylotami W i D każdego cylindra;
+# krawędź górna – 6 mocowań dolotu przy parach wylotów D-D oraz 2 uszy kolektora wydechowego na końcach.
+EXH_STUDS = [(xc - cyl_sign(xc) * 7.5, PORT_Z["IN"] - 17.5) for xc in XC]
+EXH_SCREWS = [(-200.0, PORT_Z["EX"] + 14.0), (200.0, PORT_Z["EX"] + 14.0)]
+INL_SCREWS = [(x, PORT_Z["EX"] + 14.0) for x in (-110.0, -55.0, 55.0, 110.0)]
+INL_STUDS = [(x, PORT_Z["EX"] + 14.0) for x in (-81.0, 81.0)]
+# Króciec wylotu cieczy PEQ100710L. Rysunki JLR LB0041 i LB0012A pokazują go na TYLNYM CZOLE głowicy przy krawędzi strony
+# kolektorów (C); w tym modelu tylne czoło po tej stronie zajmuje napęd pompy wtryskowej (strona pompy – D,
+# niepotwierdzona), dlatego króciec leży na ścianie +Y nad przylgą kolektorów, przy tyle głowicy – ODSTĘPSTWO (D).
+WOUTLET_POS = (183.0, HEAD_HW, CAM_Z - 28.0)                                          # (x, y przylgi, z) środka kanału
+# x = 183: gwinty króćca omijają otwór i kieszeń wtryskiwacza nr 4, kanał – otwór śruby głowicy nr 10; z: nad przylgą kolektorów
+WOUTLET_PAD = (58.0, 56.0)                                                            # podkładka na ścianie głowicy (x, z)
 WOUTLET_SCREWS = [(-20.0, -20.0), (20.0, -20.0), (20.0, 20.0), (-20.0, 20.0)]           # (x, z) względem WOUTLET_POS
-PORT_Z = HEAD_Z0 + 40.0                                                               # oś wylotów kanałów
-PORT_DX = 4.0                                                                        # odsunięcie kanału dolotowego od osi zaworu (omija wtryskiwacz)
-PORT_DX_EX = 0.0                                                                     # kanał wydechowy prosto (ścianka do śruby głowicy)
-PORT_D = 27.0
-EXH_STUDS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
-EXH_SCREWS = [(MAIN_X[0], PORT_Z), (MAIN_X[4], PORT_Z)]
-INL_SCREWS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
-INL_STUDS = [(MAIN_X[2], PORT_Z - 24.0), (MAIN_X[2], PORT_Z + 24.0)]
-# końcówka rozpylacza: rozpylacz ⌀7 przechodzi między gniazdami zaworów (ścianki ≥ 1,5 mm przy płaszczyźnie głowicy)
-INJ_TIP_DX, INJ_TIP_Y = -1.5, 14.0       # D: dobrane kontrolą ścianek głowicy (≥ 1,9 mm do gniazd zaworów)
-INJ_TIP = lambda xc: (xc + INJ_TIP_DX, INJ_TIP_Y, HEAD_Z0 - 1.5)                      # noqa: E731
-GLOW_TIP_DX, GLOW_TIP_Y = 3.0, -19.0     # D: ścianka do gniazda zaworu dolotowego ≥ 3 mm
-GLOW_TIP = lambda xc: (xc + GLOW_TIP_DX, GLOW_TIP_Y, HEAD_Z0 - 2.0)                   # noqa: E731
+# końcówka rozpylacza: rozpylacz ⌀7 przechodzi między gniazdami zaworów (ścianki ≥ 1,5 mm przy płaszczyźnie głowicy);
+# przesunięta o 1,5 mm w stronę mniejszego gniazda (wydechowego) – w cylindrach 2 i 4 w przeciwną stronę niż w 1 i 3
+INJ_TIP_DX, INJ_TIP_Y = 1.5, 14.0        # D: dobrane kontrolą ścianek głowicy
+
+
+def INJ_TIP(xc):                                                                      # noqa: N802
+    return (xc - cyl_sign(xc) * INJ_TIP_DX, INJ_TIP_Y, HEAD_Z0 - 1.5)
+
+
+def inj_group_dx(xc):
+    """Przesunięcie zespołu wtryskiwacza (docisk, śruba, postument) względem układu cylindra 1: 0 lub +3 mm."""
+    return INJ_TIP_DX * (1 - cyl_sign(xc))
+
+
+GLOW_TIP_DX, GLOW_TIP_Y = 0.0, -19.0     # D: świeca w osi cylindra (symetrycznie względem obu gniazd zaworów)
+
+
+def GLOW_TIP(xc):                                                                     # noqa: N802
+    return (xc + GLOW_TIP_DX, GLOW_TIP_Y, HEAD_Z0 - 2.0)
 
 
 def inj_point(xc, t):
@@ -292,4 +345,4 @@ INJ_CLAMP_Y = 71.4          # = 62,4 + (INJ_TIP_Y − 5): docisk przesuwa się r
 
 def inj_clamp_screw(xc):
     """Punkt osi śruby docisku na czole postumentu."""
-    return (xc + INJ_CLAMP_DX, INJ_CLAMP_Y, INJ_PEDESTAL_Z)
+    return (xc + inj_group_dx(xc) + INJ_CLAMP_DX, INJ_CLAMP_Y, INJ_PEDESTAL_Z)

@@ -113,7 +113,7 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `head_h` | 165.0 | **D** | ZAŁOŻENIE: głowica + nośnik wałka |
 | `inlet_valve_d` | 37.2 | **C** | SRC-XREF-VALVES: AE V94018 (OE LGH100990L) – grzybek 37,2 mm |
 | `exhaust_valve_d` | 32.5 | **C** | SRC-XREF-VALVES: FAI EV100980 i Freccia R6120/RNT (OE LGH100980) – grzybek 32,5 mm (AE V94019: 32,6) |
-| `valve_x_offset` | 20.5 | **D** | ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm |
+| `valve_x_offset` | 20.5 | **D** | ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm. Kolejność wzdłuż głowicy W-D-D-W-W-D-D-W (cylindry 2 i 4 w odbiciu lustrzanym; kanały obu kolektorów po jednej stronie – C) |
 | `valve_lift` | 9.0 | **D** | ZAŁOŻENIE |
 | `tappet_d` | 33.0 | **D** | ZAŁOŻENIE |
 | `tappet_h` | 26.0 | **D** | ZAŁOŻENIE |
@@ -164,10 +164,10 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `rod_bolt_d` | 9.0 | **D** | ZAŁOŻENIE: gwint śruby korbowodu M9×1 |
 | `flywheel_ring_teeth` | 118 | **D** | ZAŁOŻENIE: liczba zębów wieńca (DAM8566L – brak danych) |
 | `flywheel_ring_module` | 2.5 | **D** | ZAŁOŻENIE |
-| `injector_tilt_deg` | 25.0 | **D** | ZAŁOŻENIE: pochylenie wtryskiwacza w stronę dolotu (omija otwory popychaczy) |
+| `injector_tilt_deg` | 25.0 | **D** | ZAŁOŻENIE: pochylenie wtryskiwacza w stronę +Y (strony kolektorów); wtryskiwacz leży po tej stronie rzędu zaworów, świeca po przeciwnej; omija otwory popychaczy |
 | `injector_len` | 168.0 | **D** | ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza |
 | `head_bolt_seat_h` | 140.0 | **D** | ZAŁOŻENIE: wysokość gniazd śrub głowicy nad płaszczyzną dolną głowicy (przy dł. śruby 225 mm – C) |
-| `glow_plug_tilt_deg` | 50.0 | **D** | ZAŁOŻENIE: pochylenie świecy żarowej (strona wydechu) |
+| `glow_plug_tilt_deg` | 50.0 | **D** | ZAŁOŻENIE: pochylenie świecy żarowej w stronę −Y (przeciwną kolektorom); strona wg kierunku rozstrzelonej świecy na rysunku JLR LB0012A – interpretacja (C/D), kąt D |
 | `thrust_journal_w` | 26.8 | **D** | ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × półpierścień 2,3 + luz osiowy 0,2 (typowa wartość, niepotwierdzona dla L-Series) |
 
 Parametry CAD wg statusu: A: 0, B: 10, C: 18, D: 61, E: 0

@@ -3,7 +3,7 @@
   "engine": "L-Series 2.0 TCIE (20T2N)",
   "units": "mm, deg",
   "status_scale": "B = zgodne z dokumentacją/katalogiem (liczba, wymiar nominalny); C = źródła wtórne; D = ZAŁOŻENIE konstrukcyjne (wymiar nieznany – do zastąpienia pomiarem lub rysunkiem); E = brak danych",
-  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
+  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona kolektorów dolotowego i wydechowego – rysunki JLR LB0041/LB0012A i wspólna uszczelka LKJ100790, C). Początek: oś wału w środku długości.",
   "params": {
     "bore": {
       "value": 84.5,
@@ -191,7 +191,7 @@
     "valve_x_offset": {
       "value": 20.5,
       "status": "D",
-      "source": "ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm"
+      "source": "ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm. Kolejność wzdłuż głowicy W-D-D-W-W-D-D-W (cylindry 2 i 4 w odbiciu lustrzanym; kanały obu kolektorów po jednej stronie – C)"
     },
     "valve_lift": {
       "value": 9.0,
@@ -446,7 +446,7 @@
     "injector_tilt_deg": {
       "value": 25.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: pochylenie wtryskiwacza w stronę dolotu (omija otwory popychaczy)"
+      "source": "ZAŁOŻENIE: pochylenie wtryskiwacza w stronę +Y (strony kolektorów); wtryskiwacz leży po tej stronie rzędu zaworów, świeca po przeciwnej; omija otwory popychaczy"
     },
     "injector_len": {
       "value": 168.0,
@@ -461,7 +461,7 @@
     "glow_plug_tilt_deg": {
       "value": 50.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: pochylenie świecy żarowej (strona wydechu)"
+      "source": "ZAŁOŻENIE: pochylenie świecy żarowej w stronę −Y (przeciwną kolektorom); strona wg kierunku rozstrzelonej świecy na rysunku JLR LB0012A – interpretacja (C/D), kąt D"
     },
     "thrust_journal_w": {
       "value": 26.8,
