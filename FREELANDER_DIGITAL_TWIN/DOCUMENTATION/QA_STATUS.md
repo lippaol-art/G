@@ -6,14 +6,14 @@ Zasada: status części = najsłabszy status wymiarów użytych do jej geometrii
 
 ## Model CAD silnika L-Series
 
-Typy części: **209**, instancje w złożeniu: **530**, zespoły demontażowe: **126**.
+Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: **126**.
 
 | Status | Typów części |
 |---|---|
 | A | 0 |
 | B | 0 |
 | C | 2 |
-| D | 207 |
+| D | 210 |
 | E | 0 |
 
 | Część (CAD) | Nazwa | Nr części | Status | Uzasadnienie | Materiał (status) | Funkcja (status) |
@@ -162,15 +162,18 @@ Typy części: **209**, instancje w złożeniu: **530**, zespoły demontażowe: 
 | `injector_clamp` | Docisk wtryskiwacza (widełki) | MUX100060L | **D** | Numer (B); kształt – D. | steel (D) | C |
 | `injector_clamp_screw` | Śruba docisku wtryskiwacza M8×25 | FT108255L | **D** | Numer (B); dekoder FT: M8×25 (D). | steel_dark (D) | C |
 | `hp_union_nut` | Nakrętka przewodu wtryskowego M12×1,5 | — | **D** | M12×1,5, sz. 17 – D. | steel (D) | C |
-| `hp_pipe_1` | Przewód wtryskowy cylindra 1 | — | **D** | ⌀6×2 (D); trasa D (równa długość przewodów – założenie). | steel (D) | C |
-| `hp_pipe_2` | Przewód wtryskowy cylindra 2 | — | **D** | ⌀6×2 (D); trasa D (równa długość przewodów – założenie). | steel (D) | C |
-| `hp_pipe_3` | Przewód wtryskowy cylindra 3 | — | **D** | ⌀6×2 (D); trasa D (równa długość przewodów – założenie). | steel (D) | C |
-| `hp_pipe_4` | Przewód wtryskowy cylindra 4 | — | **D** | ⌀6×2 (D); trasa D (równa długość przewodów – założenie). | steel (D) | C |
+| `hp_pipe_1` | Przewód wtryskowy cylindra 1 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_2` | Przewód wtryskowy cylindra 2 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_3` | Przewód wtryskowy cylindra 3 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_4` | Przewód wtryskowy cylindra 4 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
 | `hp_clip` | Obejma przewodów wtryskowych | — | **D** | Kształt – D. | plastic (D) | C |
 | `leakoff_pipe_1` | Rurka przelewu 1–2 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
 | `leakoff_pipe_2` | Rurka przelewu 2–3 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
 | `leakoff_pipe_3` | Rurka przelewu 3–4 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
 | `leakoff_return_pipe` | Rurka przelewu do pompy | MSP100840L | **D** | Numer (B); trasa D. | plastic (D) | C |
+| `pump_ret_banjo` | Oczko powrotu paliwa na pompie | — | **D** | Kształt i wymiary – D. | steel (D) | C |
+| `pump_ret_washer` | Podkładka miedziana ⌀12 śruby powrotu | — | **D** | ⌀12,4/⌀18×1,5 – D. | copper (D) | C |
+| `pump_ret_bolt` | Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy) | — | **D** | M12×1,5×22, sz. 17 – D. | steel (D) | C |
 | `glow_plug` | Świeca żarowa M10×1 | NCC100050L | **D** | Numer (B); M10×1, dł. 105 (zamiennik Kamoka KP024 – D); 4 świece (katalog: 3 lub 4 zależnie od nr silnika). | steel (D) | C |
 | `glow_nut` | Nakrętka zacisku świecy M4 | NH104041L | **D** | Numer (B); dekoder NH: M4 (D). | steel_dark (D) | C |
 | `glow_harness` | Wiązka świec żarowych | NCD100080L | **D** | Numer (B); przebieg – D. | copper (D) | C |

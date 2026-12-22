@@ -63,13 +63,21 @@ def rear_tensioner_c(psi):
     return (E.RTENS_BOLT[0] + E.RTENS_ECC * math.cos(a), E.RTENS_BOLT[1] + E.RTENS_ECC * math.sin(a))
 
 
+# kolejność kół w pętli = obieg przeciwny do ruchu wskazówek zegara w płaszczyźnie (y, z): przy pompie po stronie −Y
+# wałek → pompa → napinacz (przy +Y było: wałek → napinacz → pompa)
+REAR_ORDER = ("cam", "pump", "tens") if E.PUMP_SIDE < 0 else ("cam", "tens", "pump")
+REAR_IDX = {k: i for i, k in enumerate(REAR_ORDER)}
+
+
 def rear_path(psi):
     c = rear_tensioner_c(psi)
-    return L.BeltPath([(0.0, E.CAM_Z, E.RP_RCAM, 1), (c[0], c[1], E.RTENS_R + BT, -1),
-                       (E.PUMP_AXIS[0], E.PUMP_AXIS[1], E.RP_RCAM, 1)])
+    wheels = {"cam": (0.0, E.CAM_Z, E.RP_RCAM, 1), "tens": (c[0], c[1], E.RTENS_R + BT, -1),
+              "pump": (E.PUMP_AXIS[0], E.PUMP_AXIS[1], E.RP_RCAM, 1)}
+    return L.BeltPath([wheels[k] for k in REAR_ORDER])
 
 
-RTENS_PSI = brentq(lambda s: rear_path(s).length - E.REAR_TEETH * P_R, -135.0, 45.0)
+_PSI_RANGE = (-135.0, 45.0) if E.PUMP_SIDE > 0 else (-225.0, -45.0)   # lustrzane odbicie zakresu: ψ → 180° − ψ
+RTENS_PSI = brentq(lambda s: rear_path(s).length - E.REAR_TEETH * P_R, *_PSI_RANGE)
 REAR_PATH = rear_path(RTENS_PSI)
 RTENS_C = rear_tensioner_c(RTENS_PSI)
 
@@ -94,8 +102,8 @@ def _gear_phase(path, i, s0, z):
 
 FRONT_S0 = _belt_s0(FRONT_PATH, 0, P_F)
 CAM_PHASE = _gear_phase(FRONT_PATH, 2, FRONT_S0, int(E.Z_CAM_GEAR))
-REAR_S0 = _belt_s0(REAR_PATH, 0, P_R)
-PUMP_PHASE = _gear_phase(REAR_PATH, 2, REAR_S0, int(E.Z_RCAM))
+REAR_S0 = _belt_s0(REAR_PATH, REAR_IDX["cam"], P_R)
+PUMP_PHASE = _gear_phase(REAR_PATH, REAR_IDX["pump"], REAR_S0, int(E.Z_RCAM))
 # prędkości kątowe rolek (od strony grzbietu – obrót przeciwny) względem prędkości wału
 SPIN_TENS = -E.RP_CRANK / (E.TENS_R + BT)
 SPIN_IDLER = -E.RP_CRANK / (E.IDLER_R + BT)
@@ -352,7 +360,8 @@ def _lug(circles, p, x0, x1, ear_x0, ear_x1, r=6.0, hole=3.3):
     pts, nrm = L.hull_boundary(circles)
     i = int(np.argmin(np.linalg.norm(pts - np.array(p), axis=1)))
     q = pts[i] - 3.0 * nrm[i]
-    sleeve = L.cyl("X", 2 * r, x1 - x0, (x0, p[0], p[1]))
+    seam = math.degrees(math.atan2(-nrm[i][0], nrm[i][1]))        # szew walca (domyślnie +Z) na zewnątrz osłony
+    sleeve = L.cyl("X", 2 * r, x1 - x0, (x0, p[0], p[1])).rotate(Vec(0, p[0], p[1]), Vec(1, p[0], p[1]), seam)
     ear = L.yz_prism(L.circle_hull([(p[0], p[1], r), (q[0], q[1], 4.0)]), ear_x0, ear_x1)
     ear = L.cut(ear, L.yz_prism(L.circle_hull([(y, z, rr - CT) for (y, z, rr) in circles]), ear_x0 - 1.0, ear_x1 + 1.0))
     return L.fuse(sleeve, ear), L.cyl("X", 2 * hole, abs(x1 - x0) + abs(ear_x1 - ear_x0) + 30.0, (min(x0, ear_x0) - 10.0, p[0], p[1]))
@@ -606,7 +615,8 @@ def rear_outer_cover():
         tw, _ = _tower(p, xb + 0.5, x_in + 3.5, x_in)
         parts.append(tw)
         cuts += [L.cyl("X", 15.0, CT + 4.0, (xb - 1.0, p[0], p[1])), L.cyl("X", 6.6, 10.0, (x_in - 2.0, p[0], p[1]))]
-    ribs = [L.yz_prism(L.rect(80.0, 274.0, 2.0, 120.0), xb - 2.0, xb + 0.01).rotate(Vec(0, 80.0, 274.0), Vec(1, 80.0, 274.0), 40.0)
+    ry = E.PUMP_SIDE * 80.0                                                  # żebro ściany tylnej – w stronę koła pompy
+    ribs = [L.yz_prism(L.rect(ry, 274.0, 2.0, 120.0), xb - 2.0, xb + 0.01).rotate(Vec(0, ry, 274.0), Vec(1, ry, 274.0), E.PUMP_SIDE * 40.0)
             .intersect(L.yz_prism(_rc_outline(-4.0), xb - 4, xb + 1))]
     return L.cut(L.fuse(*parts, *ribs), *cuts)
 

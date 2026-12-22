@@ -2,19 +2,19 @@
  "schema": "fl-twin/engine-manifest/2",
  "engine": "L-Series 2.0 Di (20T2N) – Freelander I MY1999",
  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona kolektorów dolotowego i wydechowego – rysunki JLR LB0041/LB0012A i wspólna uszczelka LKJ100790, C). Początek: oś wału w środku długości.",
- "source_sha256": "233ea801dd9b330050ea1c1e933ab785a35a170e978fa3cc6d5b08f035a692b6",
+ "source_sha256": "50b76af31f668c7cf9e91cd551e123beffa3058c14d9cc6cde930bfd42360b23",
  "glb": "engine_l_series.glb",
- "glb_sha256": "820618cf8cfa3c895b1d81e117879bac8ae56c5cde836dd99f4000973dc0add9",
- "glb_bytes": 7791768,
+ "glb_sha256": "2bff25b9f9f8e86e83a90227d33c64dbcffd33d824717842d092b676bc29f8af",
+ "glb_bytes": 8118224,
  "glb_encoding": {
   "encoding": "EXT_meshopt_compression + KHR_mesh_quantization",
   "position_bits": 18,
   "normal_bits": 8,
-  "meshes": 209,
-  "triangles_encoded": 1220665,
+  "meshes": 212,
+  "triangles_encoded": 1285543,
   "max_position_error_mm": 0.001953125,
   "max_normal_error_deg": 1.17,
-  "raw_bytes": 40353108
+  "raw_bytes": 42151260
  },
  "glb_root_node": "ENGINE_L_SERIES",
  "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
@@ -96,14 +96,14 @@
   "report": "interference_report.json"
  },
  "stats": {
-  "part_types": 209,
-  "instances": 530,
+  "part_types": 212,
+  "instances": 534,
   "units": 126,
-  "triangles_types": 1264277,
-  "triangles_instances": 3215073,
+  "triangles_types": 1329155,
+  "triangles_instances": 3280359,
   "qa_part_types": {
    "C": 2,
-   "D": 207
+   "D": 210
   }
  },
  "parts": {
@@ -140,8 +140,8 @@
     341.93,
     305.45
    ],
-   "volume_mm3": 9167478.978,
-   "triangles": 82124,
+   "volume_mm3": 9190584.376,
+   "triangles": 82130,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_block.step"
   },
@@ -1710,8 +1710,8 @@
     186.0,
     140.0
    ],
-   "volume_mm3": 8903328.316,
-   "triangles": 69546,
+   "volume_mm3": 8903330.818,
+   "triangles": 69588,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_head.step"
   },
@@ -3618,7 +3618,7 @@
     195.65
    ],
    "volume_mm3": 165911.506,
-   "triangles": 2376,
+   "triangles": 2368,
    "tessellation_tol_mm": 0.08,
    "step": "step/timing_cover_outer_upper.step"
   },
@@ -4419,7 +4419,7 @@
     255.54,
     283.49
    ],
-   "volume_mm3": 69208.904,
+   "volume_mm3": 68557.922,
    "triangles": 5248,
    "tessellation_tol_mm": 0.08,
    "step": "step/timing_belt_rear.step"
@@ -4595,7 +4595,7 @@
     311.45
    ],
    "volume_mm3": 171313.509,
-   "triangles": 3562,
+   "triangles": 3294,
    "tessellation_tol_mm": 0.08,
    "step": "step/rear_cover_outer.step"
   },
@@ -4699,10 +4699,10 @@
    "bbox_mm": [
     210.0,
     155.22,
-    161.79
+    145.79
    ],
-   "volume_mm3": 1569376.617,
-   "triangles": 9970,
+   "volume_mm3": 1509785.34,
+   "triangles": 10552,
    "tessellation_tol_mm": 0.08,
    "step": "step/injection_pump.step"
   },
@@ -5163,15 +5163,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D (równa długość przewodów – założenie).",
+   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    131.0,
-    109.31,
-    204.03
+    154.57,
+    235.72,
+    259.03
    ],
-   "volume_mm3": 10346.728,
-   "triangles": 13260,
+   "volume_mm3": 19021.179,
+   "triangles": 30396,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_1.step"
   },
@@ -5193,15 +5193,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D (równa długość przewodów – założenie).",
+   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    49.0,
-    109.31,
-    228.03
+    142.43,
+    269.66,
+    259.03
    ],
-   "volume_mm3": 11091.463,
-   "triangles": 15300,
+   "volume_mm3": 19021.179,
+   "triangles": 30804,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_2.step"
   },
@@ -5223,15 +5223,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D (równa długość przewodów – założenie).",
+   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    120.0,
-    109.31,
-    249.97
+    175.78,
+    235.72,
+    292.97
    ],
-   "volume_mm3": 12701.404,
-   "triangles": 14280,
+   "volume_mm3": 19021.179,
+   "triangles": 30600,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_3.step"
   },
@@ -5253,15 +5253,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D (równa długość przewodów – założenie).",
+   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
     204.0,
-    109.31,
-    237.97
+    269.66,
+    292.97
    ],
-   "volume_mm3": 14697.664,
-   "triangles": 14484,
+   "volume_mm3": 19021.179,
+   "triangles": 20400,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_4.step"
   },
@@ -5422,14 +5422,109 @@
    "qa_reason": "Numer (B); trasa D.",
    "params": [],
    "bbox_mm": [
-    51.0,
-    83.6,
-    168.11
+    34.0,
+    229.14,
+    215.54
    ],
-   "volume_mm3": 2342.233,
-   "triangles": 13464,
+   "volume_mm3": 3638.72,
+   "triangles": 15096,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_return_pipe.step"
+  },
+  "pump_ret_banjo": {
+   "key": "pump_ret_banjo",
+   "name_pl": "Oczko powrotu paliwa na pompie",
+   "name_en": "Pump return banjo",
+   "function_pl": "Łączy przelew z wtryskiwaczy i przelew pompy z przewodem powrotnym do zbiornika (przewód niezamodelowany).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
+   "system": "FUEL",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Kształt i wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    46.0,
+    20.0,
+    10.0
+   ],
+   "volume_mm3": 2317.2,
+   "triangles": 2508,
+   "tessellation_tol_mm": 0.061,
+   "step": "step/pump_ret_banjo.step"
+  },
+  "pump_ret_washer": {
+   "key": "pump_ret_washer",
+   "name_pl": "Podkładka miedziana ⌀12 śruby powrotu",
+   "name_en": "Return banjo copper washer",
+   "function_pl": "Uszczelnia oczko powrotu z obu stron.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
+   "system": "FUEL",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "copper",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "⌀12,4/⌀18×1,5 – D.",
+   "params": [],
+   "bbox_mm": [
+    18.0,
+    18.0,
+    1.5
+   ],
+   "volume_mm3": 200.559,
+   "triangles": 408,
+   "tessellation_tol_mm": 0.031,
+   "step": "step/pump_ret_washer.step"
+  },
+  "pump_ret_bolt": {
+   "key": "pump_ret_bolt",
+   "name_pl": "Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy)",
+   "name_en": "Pump return banjo bolt (overflow valve)",
+   "function_pl": "Mocuje oczko powrotu; w pompach rozdzielaczowych pełni też rolę zaworu przelewowego (kanał przez śrubę).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
+   "system": "FUEL",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "M12×1,5×22, sz. 17 – D.",
+   "params": [],
+   "bbox_mm": [
+    19.63,
+    17.0,
+    29.2
+   ],
+   "volume_mm3": 3436.903,
+   "triangles": 5092,
+   "tessellation_tol_mm": 0.047,
+   "step": "step/pump_ret_bolt.step",
+   "fastener_core_probe_mm": {
+    "r": 4.8,
+    "z0": -22.0,
+    "z1": 0.0
+   }
   },
   "glow_plug": {
    "key": "glow_plug",
@@ -7003,8 +7098,8 @@
     49.0,
     56.0
    ],
-   "volume_mm3": 42126.816,
-   "triangles": 6368,
+   "volume_mm3": 41511.064,
+   "triangles": 6376,
    "tessellation_tol_mm": 0.08,
    "step": "step/outlet_elbow.step"
   },
@@ -11039,7 +11134,7 @@
    "parent": null,
    "pos_mm": [
     225.5,
-    -55.0,
+    55.0,
     256.0
    ],
    "rot_deg": [
@@ -11062,7 +11157,7 @@
    "parent": null,
    "pos_mm": [
     224.0,
-    -55.0,
+    55.0,
     256.0
    ],
    "rot_deg": [
@@ -13617,7 +13712,7 @@
    "parent": null,
    "pos_mm": [
     230.0,
-    -80.0,
+    80.0,
     315.0
    ],
    "rot_deg": [
@@ -13641,7 +13736,7 @@
    "parent": null,
    "pos_mm": [
     230.0,
-    -80.0,
+    80.0,
     343.0
    ],
    "rot_deg": [
@@ -15130,7 +15225,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    160.0,
+    -160.0,
     180.0
    ],
    "rot_deg": [
@@ -15222,7 +15317,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    10.1171,
+    -10.1171,
     262.8732
    ],
    "rot_deg": [
@@ -15244,7 +15339,7 @@
    "parent": null,
    "pos_mm": [
     252.0,
-    7.0,
+    -7.0,
     268.0
    ],
    "rot_deg": [
@@ -15331,7 +15426,7 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    -56.7,
+    56.7,
     337.7
    ],
    "rot_deg": [
@@ -15357,7 +15452,7 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    -28.6,
+    28.6,
     250.8
    ],
    "rot_deg": [
@@ -15383,7 +15478,7 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    54.4,
+    -54.4,
     179.7
    ],
    "rot_deg": [
@@ -15409,7 +15504,7 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    160.7,
+    -160.7,
     117.0
    ],
    "rot_deg": [
@@ -15435,7 +15530,7 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    218.5,
+    -218.5,
     203.5
    ],
    "rot_deg": [
@@ -15461,7 +15556,7 @@
    "parent": null,
    "pos_mm": [
     234.0,
-    70.0,
+    -70.0,
     296.0
    ],
    "rot_deg": [
@@ -15486,7 +15581,7 @@
    "parent": null,
    "pos_mm": [
     230.5,
-    -20.0,
+    20.0,
     330.0
    ],
    "rot_deg": [
@@ -15510,7 +15605,7 @@
    "parent": null,
    "pos_mm": [
     230.5,
-    80.0,
+    -80.0,
     262.0
    ],
    "rot_deg": [
@@ -15534,7 +15629,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    160.0,
+    -160.0,
     180.0
    ],
    "rot_deg": [
@@ -15555,7 +15650,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    160.0,
+    -160.0,
     180.0
    ],
    "rot_deg": [
@@ -15580,7 +15675,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    160.0,
+    -160.0,
     180.0
    ],
    "rot_deg": [
@@ -15603,7 +15698,7 @@
    "parent": null,
    "pos_mm": [
     190.0,
-    160.0,
+    -160.0,
     222.0
    ],
    "rot_deg": [
@@ -15627,7 +15722,7 @@
    "parent": null,
    "pos_mm": [
     190.0,
-    123.6269,
+    -196.3731,
     159.0
    ],
    "rot_deg": [
@@ -15651,7 +15746,7 @@
    "parent": null,
    "pos_mm": [
     190.0,
-    196.3731,
+    -123.6269,
     159.0
    ],
    "rot_deg": [
@@ -16420,7 +16515,7 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    176.9706,
+    -143.0294,
     196.9706
    ],
    "rot_deg": [
@@ -16489,7 +16584,7 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    143.0294,
+    -176.9706,
     196.9706
    ],
    "rot_deg": [
@@ -16558,7 +16653,7 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    176.9706,
+    -143.0294,
     163.0294
    ],
    "rot_deg": [
@@ -16627,7 +16722,7 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    143.0294,
+    -176.9706,
     163.0294
    ],
    "rot_deg": [
@@ -16675,8 +16770,8 @@
    "parent": null,
    "pos_mm": [
     -24.0,
-    190.0,
-    290.0
+    -125.0,
+    250.0
    ],
    "rot_deg": [
     0.0,
@@ -16701,8 +16796,8 @@
    "parent": null,
    "pos_mm": [
     -24.0,
-    190.0,
-    360.0
+    -125.0,
+    376.0
    ],
    "rot_deg": [
     0.0,
@@ -16811,6 +16906,94 @@
    "cyl": null,
    "mates": [
     "FUEL.LEAKOFF.4.BANJO",
+    "FUEL.PUMP.RETBANJO"
+   ]
+  },
+  {
+   "id": "FUEL.PUMP.RETBANJO",
+   "node": "FUEL_PUMP_RETBANJO",
+   "bom_instance": null,
+   "part": "pump_ret_banjo",
+   "unit": "U-LEAKOFF",
+   "parent": null,
+   "pos_mm": [
+    134.0,
+    -134.8542,
+    233.9253
+   ],
+   "rot_deg": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "FUEL.LEAKRETURN"
+   ]
+  },
+  {
+   "id": "FUEL.PUMP.RETWASHER_LO",
+   "node": "FUEL_PUMP_RETWASHER_LO",
+   "bom_instance": null,
+   "part": "pump_ret_washer",
+   "unit": "U-LEAKOFF",
+   "parent": null,
+   "pos_mm": [
+    134.0,
+    -135.4881,
+    232.5659
+   ],
+   "rot_deg": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "FUEL.PUMP.RETWASHER_HI",
+   "node": "FUEL_PUMP_RETWASHER_HI",
+   "bom_instance": null,
+   "part": "pump_ret_washer",
+   "unit": "U-LEAKOFF",
+   "parent": null,
+   "pos_mm": [
+    134.0,
+    -130.628,
+    242.9884
+   ],
+   "rot_deg": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "FUEL.PUMP.RETBOLT",
+   "node": "FUEL_PUMP_RETBOLT",
+   "bom_instance": null,
+   "part": "pump_ret_bolt",
+   "unit": "U-LEAKOFF",
+   "parent": null,
+   "pos_mm": [
+    134.0,
+    -129.9941,
+    244.3479
+   ],
+   "rot_deg": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
     "FUEL.PUMP"
    ]
   },
@@ -18247,12 +18430,12 @@
    "unit": "U-DIPTUBE",
    "parent": null,
    "pos_mm": [
-    202.8,
-    -98.5,
+    -202.8,
+    98.5,
     160.0
    ],
    "rot_deg": [
-    90.0,
+    -90.0,
     0.0,
     0.0
    ],
@@ -19973,7 +20156,7 @@
    ],
    "explode_mm": [
     0,
-    120,
+    -120,
     120
    ],
    "procedure_status": "D",
@@ -19987,7 +20170,7 @@
    ],
    "explode_mm": [
     0,
-    60,
+    -60,
     150
    ],
    "procedure_status": "D",
@@ -20020,7 +20203,7 @@
    ],
    "explode_mm": [
     0,
-    160,
+    -160,
     0
    ],
    "procedure_status": "D",
@@ -20757,7 +20940,7 @@
    ],
    "explode_mm": [
     0,
-    -80,
+    80,
     60
    ],
    "procedure_status": "D",

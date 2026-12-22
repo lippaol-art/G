@@ -521,6 +521,22 @@ def helical_spring(d_mean: float, wire_d: float, free_len: float, n_active: floa
     return spring
 
 
+def bent_length(points, bend_r: float) -> float:
+    """Długość osi rury giętej jak w bent_tube (te same promienie i skrócenia odcinków) – bez budowania bryły."""
+    pts = [np.array(p, float) for p in points]
+    total, cur = 0.0, pts[0]
+    for i in range(1, len(pts) - 1):
+        a, p, b = pts[i - 1], pts[i], pts[i + 1]
+        ua, ub = (a - p) / np.linalg.norm(a - p), (b - p) / np.linalg.norm(b - p)
+        ang = math.acos(float(np.clip(ua @ ub, -1.0, 1.0)))
+        if ang > math.pi - 1e-4:
+            continue
+        t = min(bend_r / math.tan(ang / 2), 0.45 * np.linalg.norm(a - p), 0.45 * np.linalg.norm(b - p))
+        total += float(np.linalg.norm(p + ua * t - cur)) + t * math.tan(ang / 2) * (math.pi - ang)
+        cur = p + ub * t
+    return total + float(np.linalg.norm(pts[-1] - cur))
+
+
 def bent_tube(points, od: float, id_: float | None = None, bend_r: float | None = None) -> cq.Shape:
     """Rura gięta przez punkty 3D (narożniki zaokrąglone promieniem bend_r, domyślnie 2·od)."""
     pts = [np.array(p, float) for p in points]

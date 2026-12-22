@@ -37,9 +37,33 @@ camera.position.set(0.95, 0.75, 1.05);
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.15, 0);
 controls.enableDamping = true;
-scene.add(new THREE.HemisphereLight(0xdde6ff, 0x30343a, 1.1));
-const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(2, 3, 1.5); scene.add(sun);
-const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-2, 1, -2); scene.add(fill);
+// Oświetlenie „studio”: mapa odbić z pudła z panelami świetlnymi (liczona w przeglądarce, bez plików HDR) – metale odbijają
+// otoczenie zamiast czerni; mapowanie tonów ACES utrzymuje jasne odbicia w zakresie ekranu.
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+function studioEnvironment() {
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(12, 8, 12), new THREE.MeshBasicMaterial({ color: 0x23272d, side: THREE.BackSide }));
+  room.position.y = 2; env.add(room);
+  const panel = (w, h, pos, look, k) => {                                                     // k – jasność panelu (HDR > 1)
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(5, 2.5, [0, 5.6, 0], [0, 0, 0], 7);                                                  // softbox nad silnikiem
+  panel(1.6, 4, [-5.6, 2.5, 1.5], [0, 1, 0], 4);                                             // boczny lewy
+  panel(1.6, 4, [5.6, 2.5, -1.5], [0, 1, 0], 4.5);                                           // boczny prawy
+  panel(8, 0.8, [0, 3.2, 5.7], [0, 1, 0], 2.5);                                              // pas z przodu
+  panel(8, 0.8, [0, 3.2, -5.7], [0, 1, 0], 2.5);                                             // pas z tyłu
+  const gen = new THREE.PMREMGenerator(renderer);
+  const tex = gen.fromScene(env, 0.02).texture;
+  gen.dispose(); room.geometry.dispose();
+  return tex;
+}
+scene.environment = studioEnvironment();
+scene.environmentIntensity = 0.85;
+scene.add(new THREE.HemisphereLight(0xdde6ff, 0x30343a, 0.25));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(2, 3, 1.5); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-2, 1, -2); scene.add(fill);
 const grid = new THREE.GridHelper(2, 20, 0x3a4250, 0x2a3038); grid.position.y = -0.24; scene.add(grid);
 const engineGroup = new THREE.Group(); scene.add(engineGroup);
 const vehicleGroup = new THREE.Group(); vehicleGroup.visible = false; scene.add(vehicleGroup);

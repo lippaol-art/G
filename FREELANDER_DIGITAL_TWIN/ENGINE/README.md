@@ -19,12 +19,12 @@ Osobny podprojekt silnika. Systemy: 2 `ENG`, 3 `FUEL`, 4 `LUB`, 5 `COOL`, 6 `AIR
 | `sim/kinematics.py` | kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
 | `sim/out/kinematics_720.csv` | wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
 
-Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 209 siatek, 1,26 mln trójkątów w typach części,
-3,21 mln w scenie, GLB 7,8 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
+Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 212 siatek w typach części, 3,28 mln trójkątów
+w scenie, GLB 8,1 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
 z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
 `DOCUMENTATION/QA_STATUS.md` (generowane).
 
-## Co jest zamodelowane (209 typów części, 530 instancji, 126 zespołów demontażu)
+## Co jest zamodelowane (212 typów części, 534 instancje, 126 zespołów demontażu)
 
 * **Blok i dół silnika:** blok z kanałami olejowymi, zaślepkami i kołkami, 5 pokryw łożysk głównych (wycięcia pod
   noski panewek, gniazda języczków półpierścieni), 10 panewek głównych, 2 półpierścienie oporowe, wał korbowy
@@ -60,7 +60,7 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   przelot obudowa–blok), pokrywa tylna PEN100440L z osiowym króćcem wlotu i 4 żebrami, 5 śrub 4378449 (M6×25 – C).
   W bloku: 3 nadlewy z gwintami M8 i nadlew przelotu ⌀12 do płaszcza wodnego. Kształty pompy i pokrywy wg zdjęć
   w katalogu (C), położenie i wymiary – D (szczegóły w „Znane niepewności”).
-* **Złącza:** 160 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
+* **Złącza:** 161 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
   sprawdzany względem otworów (etap `probe`).
 
 **Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** płaszcz wodny głowicy, przewody i węże,
@@ -68,17 +68,17 @@ część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); kolektory, turbos
 czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
 tych zespołów usunięto, bo nie odpowiadały budowie części.
 
-**Statusy QA typów części: 207 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
+**Statusy QA typów części: 210 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
 i większość wymiarów części to założenia rekonstrukcyjne – nie ma legalnie dostępnych rysunków producenta.
 
 ## Kontrola złożenia (`check_interference.py`, ok. 10 min na 4 rdzeniach)
 
 | Etap | Co sprawdza | Ostatni wynik |
 |---|---|---|
-| `static` | wszystkie pary instancji (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji |
-| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (160 złączy) |
-| `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji |
-| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 214 par, 0 błędów; głowica: najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 16 uwag; blok: najcieńsza 3,95 mm (płaszcz – gniazdo tulei ustalającej głowicy), gwint M8 obudowy pompy – spływ oleju 4,61 mm |
+| `static` | wszystkie pary instancji (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji (1675 par) |
+| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (161 złączy) |
+| `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji (11 800 par) |
+| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 302 pary, 0 błędów; głowica: najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 20 uwag; blok: najcieńsza 3,95 mm (płaszcz – gniazdo tulei ustalającej głowicy), gwint M8 obudowy pompy – spływ oleju 4,61 mm |
 
 Sprężyna zaworu: najmniejsza długość pracy 29,0 mm, długość zblokowana 27,0 mm – zapas 2,0 mm.
 Raport ma skrót źródeł (`source_sha256`); test projektu odrzuca raport niezgodny z bieżącymi plikami.
@@ -155,12 +155,25 @@ przylgi (położenie liczone od szerokości bloku zamiast głowicy).
   ścianie – stąd oba kolektory po stronie +Y i zawory W-D-D-W-W-D-D-W (C – interpretacja rysunków rozstrzelonych,
   bez wymiarów). Wysokości i przekroje wylotów, rozmieszczenie 12 gwintów, kąty wtryskiwaczy (25° w stronę +Y)
   i świec (50° w stronę −Y) – D;
-* **sprzeczność do rozstrzygnięcia zdjęciami** (pytanie 14 w `DOCUMENTATION/QUESTIONS_FOR_OWNER.md`): rysunki
-  JLR (LB0041, LB0012A) pokazują króciec wylotu cieczy na **tylnej ścianie** głowicy przy krawędzi strony
-  kolektorów, ale w modelu tę okolicę zajmuje osłona tylnego paska napędu pompy wtryskowej (pompa po stronie +Y –
-  założenie D). Model ma króciec na ścianie +Y nad przylgą kolektorów (ODSTĘPSTWO od rysunków, D). Przeniesienie
-  pompy na stronę −Y usunęłoby sprzeczność, ale koliduje w modelu z rozrusznikiem i uchem do podnoszenia
-  (LB0012A poz. 23: tylna ściana przy krawędzi −Y) – decyzja wymaga zdjęć komory silnika;
+* **strona pompy wtryskowej – rozstrzygnięta (C), przebudowa w toku (2026-12-22).** Pompa stoi z **przodu** silnika
+  (−Y, od strony chłodnicy), turbosprężarka i oba kolektory z tyłu (+Y, od przegrody). Dowody: fragment fabrycznego
+  opisu systemu przytoczony na forum LandyZone („The fuel injection pump is a vane type pump, which is located on the
+  front of the engine”, „driven by a belt from a pulley on the camshaft”,
+  [wątek](https://www.landyzone.co.uk/land-rover/1999-freelander-2-0-di-power-loss.335373/)); opis położenia turbosprężarki
+  i zaworu EGR z tyłu silnika ([wątek](https://landyzone.co.uk/land-rover/need-some-knowledge-about-fl1.395710));
+  zdjęcie komory silnika od właściciela (prywatne, nie ma go w repozytorium). Pompa, tylny pasek i jego osłony są już
+  na stronie −Y;
+* **błąd wcześniejszej interpretacji rysunków:** rysunki JLR LB0041 („Engine Stripped”) i LB0042 („Engine Short”) nie
+  przedstawiają silnika L-Series: LB0041 ma 4 wyloty kanałów i 8 szpilek (uszczelka LKJ100790 ma 8 otworów), a tłoki na
+  LB0042 mają po 4 wybrania zaworów (silnik 16-zaworowy). Elementy ustawione na ich podstawie – króciec wylotu cieczy
+  i ucho do podnoszenia przy tylnym narożniku, bagnet przy przednim narożniku +Y – są **do poprawienia**. Dla tego
+  silnika obowiązują m.in. LB0104 (blok), LB0011 (głowica), LB0008a (pokrywy), LB0108 (kolektor dolotowy), LB0141
+  (wtryskiwacze), LB0038A (pompa cieczy z króćcem wylotu);
+* **stan przejściowy tego etapu:** wtryskiwacze są jeszcze po stronie +Y, więc przewody wtryskowe przechodzą nad
+  pokrywą wałka – według rysunku LB0141 i układu z pompą z przodu wtryskiwacze powinny być po stronie −Y, z krótkimi
+  przewodami. Osłona silnika ERR5558 jest prostopadłościanem i nie odpowiada osłonie w samochodzie właściciela
+  (napis „DIRECT INJECTION”, owalny znaczek, środkowy garb, wycięcie na wąż dolotu). Góra silnika jest przebudowywana
+  według zdjęcia i rysunku LB0008a;
 * momenty dokręcania, luzy, masy części: E.
 
 ## Przebudowa

@@ -99,11 +99,17 @@ RBELT_X0 = BLOCK_X1 + 14.0                         # przednia krawędź pasa tyl
 RBELT_X1 = RBELT_X0 + RBELT_W
 Z_RCAM = v("pump_gear_teeth")
 RP_RCAM = Z_RCAM * v("rear_belt_pitch") / (2 * math.pi)
-PUMP_AXIS = (160.0, 180.0)                         # (y, z) osi pompy wtryskowej – D
-RTENS_BOLT = (7.0, 268.0)                          # oś śruby napinacza mimośrodowego (tylna ściana głowicy) – D
+# Strona pompy: −Y, przeciwna kolektorom. Opis fabryczny cytowany na forum LandyZone („The fuel injection pump […] is
+# located on the front of the engine and driven by a belt from a pulley on the camshaft”) i wpisy o 2.0 Di z 1999 r.
+# („turbo and EGR […] at the back of the engine”, „plenum chamber that sits atop the engine […] continues down the back
+# as the inlet manifold”) – C. Pompa z przodu, kolektory z tyłu → pompa po stronie przeciwnej kolektorom. Dokładne
+# położenie osi – D (po zmianie strony: lustrzane odbicie dawnego położenia na +Y).
+PUMP_SIDE = -1
+PUMP_AXIS = (-160.0, 180.0)                        # (y, z) osi pompy wtryskowej – D
+RTENS_BOLT = (-7.0, 268.0)                         # oś śruby napinacza mimośrodowego (tylna ściana głowicy) – D
 RTENS_ECC = 6.0                                    # mimośród napinacza – D
 RTENS_R = 26.0                                     # rolka na łożysku cienkościennym 25×37×7 – D
-RTENS_PSI_NOM = -58.70                             # kąt mimośrodu dla pasa REAR_TEETH (dokładnie: parts_timing.RTENS_PSI)
+RTENS_PSI_NOM = -121.30                            # kąt mimośrodu dla pasa REAR_TEETH (dokładnie: parts_timing.RTENS_PSI)
 REAR_TEETH = 82                                    # liczba zębów pasa tylnego MVF100040 – D (najbliższa całkowita dla układu kół)
 
 # --- tył: płyta, uszczelniacz, koło zamachowe
@@ -115,6 +121,8 @@ RING_RP = RING_Z * RING_M / 2.0
 
 # --- położenie osprzętu (D)
 STARTER_AXIS = (-90.0, 131.0)                      # (y, z): |oś| = 158,9 ≈ r_p wieńca 147,5 + r_p zębnika (9 z., m 2,5) 11,25 – D
+                                                   # UWAGA: rozrusznik niezamodelowany (tylko otwór w płycie i 2 gwinty);
+                                                   # korpus w tym miejscu zachodziłby na pompę wtryskową (−Y) – do ustalenia
 ALT_AXIS = (150.0, 20.0)
 # Pompa cieczy: zespół współosiowy z pompą wspomagania – pompę wspomagania ustalają na obudowie pompy cieczy 2 kołki
 # ERR3286 („DOWEL, steering pump locating – included in water pump housing and bracket”, katalog – B); „water pump
@@ -131,7 +139,10 @@ WP_PORT = (-165.0, 195.0)                          # (x, z) przelotu cieczy obud
 WP_PORT_D = 12.0
 OILFILTER_POS = (-252.0, -117.0, 6.0)              # środek gniazda filtra (x, y czoła, z) na obudowie pompy, oś −Y – D
 OILCOOLER_AXIS = (-137.0, 52.0)                    # (y, z) osi płaszcza chłodnicy oleju PBC101260 – D
-TURBO_POS = (XC[2] + 10.0, -HW - 140.0, HEAD_Z0 + 5.0)
+# Turbosprężarka (jeszcze niezamodelowana): z tyłu silnika (strona kolektorów, +Y), przy końcu od skrzyni biegów (+X):
+# „The turbo is to the LH side of the engine” (LandyZone, 2.0 Di 1999 – C; „LH” odczytane jako lewa strona pojazdu =
+# strona skrzyni – D). Punkt orientacyjny – D.
+TURBO_POS = (XC[3] + 40.0, HW + 140.0, HEAD_Z0 - 40.0)
 
 # ----------------------------------------------------------------------------------------------
 # Wzory otworów (wspólne dla części i złączy)
@@ -224,9 +235,9 @@ EXH_STUDS = [(xc - cyl_sign(xc) * 7.5, PORT_Z["IN"] - 17.5) for xc in XC]
 EXH_SCREWS = [(-200.0, PORT_Z["EX"] + 14.0), (200.0, PORT_Z["EX"] + 14.0)]
 INL_SCREWS = [(x, PORT_Z["EX"] + 14.0) for x in (-110.0, -55.0, 55.0, 110.0)]
 INL_STUDS = [(x, PORT_Z["EX"] + 14.0) for x in (-81.0, 81.0)]
-# Króciec wylotu cieczy PEQ100710L. Rysunki JLR LB0041 i LB0012A pokazują go na TYLNYM CZOLE głowicy przy krawędzi strony
-# kolektorów (C); w tym modelu tylne czoło po tej stronie zajmuje napęd pompy wtryskowej (strona pompy – D,
-# niepotwierdzona), dlatego króciec leży na ścianie +Y nad przylgą kolektorów, przy tyle głowicy – ODSTĘPSTWO (D).
+# Króciec wylotu cieczy PEQ100710L: ściana boczna +Y nad przylgą kolektorów, przy tylnym końcu głowicy. Rysunek JLR głowicy
+# LB0012A – prostokątna przylga z 4 otworami na ścianie bocznej przy końcu głowicy; LB0041 – kolanko w tylnym narożu
+# strony kolektorów, króciec węża skierowany do tyłu (odczyt rysunków – C/D). Położenie i wymiary – D.
 WOUTLET_POS = (183.0, HEAD_HW, CAM_Z - 28.0)                                          # (x, y przylgi, z) środka kanału
 # x = 183: gwinty króćca omijają otwór i kieszeń wtryskiwacza nr 4, kanał – otwór śruby głowicy nr 10; z: nad przylgą kolektorów
 WOUTLET_PAD = (58.0, 56.0)                                                            # podkładka na ścianie głowicy (x, z)
@@ -293,10 +304,10 @@ RCOVER_INNER_X = (BLOCK_X1 + 4.0, BLOCK_X1 + 6.5)  # 228 … 230,5: płyta tylne
 RCOVER_LUG_FACE = BLOCK_X1 + 8.0                   # 232: czoła nadlewów pod zaczepy osłony tylnej zewnętrznej
 RCOVER_BACK_X = BLOCK_X1 + 38.0                    # 262: wewnętrzna powierzchnia ściany tylnej osłony zewnętrznej
 RCOVER_SKIRT_X = BLOCK_X1 + 9.5                    # 233,5: krawędź ścianek osłony zewnętrznej (uszczelka do 230,5)
-RCOVER_LUGS = [(-56.7, 337.7), (-28.6, 250.8), (54.4, 179.7), (160.7, 117.0), (218.5, 203.5)]   # FS106205L ×5 (zaczepy)
-RCOVER_TOWERS = [(70.0, 296.0)]          # FS106205L ×1 – kominek wewnątrz pętli paska (prawy górny róg osłony nie ma
-                                         # pod sobą materiału głowicy: korpus głowicy |y| ≤ 92 tylko do z = CAM_Z)
-RCOVER_INNER_SCREWS = [(-20.0, 330.0), (80.0, 262.0)]                                                   # FS106127ML ×2
+RCOVER_LUGS = [(56.7, 337.7), (28.6, 250.8), (-54.4, 179.7), (-160.7, 117.0), (-218.5, 203.5)]   # FS106205L ×5 (zaczepy)
+RCOVER_TOWERS = [(-70.0, 296.0)]         # FS106205L ×1 – kominek wewnątrz pętli paska (górny róg osłony od strony pompy
+                                         # nie ma pod sobą materiału głowicy: korpus głowicy |y| ≤ 92 tylko do z = CAM_Z)
+RCOVER_INNER_SCREWS = [(20.0, 330.0), (-80.0, 262.0)]                                                   # FS106127ML ×2
 RTENS_BOSS_X = BLOCK_X1 + 20.0                     # 244: czoło nadlewu śruby napinacza tylnego
 STARTER_BOLTS = [(-40.0, 111.0), (-84.0, 82.0)]   # FB112191L M12×95 – w tylnej ścianie bloku – D
 
@@ -328,7 +339,7 @@ TAP_M6_RLUG = 14.0         # FS106205L M6×20 (tył): oparcie 240 → koniec 220
 TAP_M6_RINNER = 12.0       # FS106127ML M6×12: oparcie 230,5 → koniec 218,5 (wkręcenie 9,5)
 TAP_M6_RTOWER = 17.0       # FS106205L M6×20: oparcie 234 → koniec 214 (wkręcenie 14)
 TAP_M10_RTENS = 16.0       # SS110201E M10×20: oparcie 252 → koniec 232 (wkręcenie 12)
-HEAD_REAR_PLUG = (-55.0, 256.0)   # DBM572L M14×1,5 + ALU1403L (katalog: „LH side” = strona skrzyni = tył) – położenie D
+HEAD_REAR_PLUG = (55.0, 256.0)    # DBM572L M14×1,5 + ALU1403L (katalog: „LH side” = strona skrzyni = tył) – położenie D
 
 
 # ---- Wtryskiwacze: kołnierz pod docisk, docisk widełkowy, postument śruby (D) ----

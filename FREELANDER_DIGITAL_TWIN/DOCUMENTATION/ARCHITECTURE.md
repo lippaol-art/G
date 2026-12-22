@@ -37,7 +37,7 @@ SOURCES/sources_catalog.json ──────────┘                  
 ## Układ współrzędnych silnika
 
 X = oś wału korbowego (−X przód/strona paska rozrządu, +X koło zamachowe), Z = oś cylindrów w górę, Y poprzecznie
-(+Y strona obu kolektorów – rysunki JLR, C; −Y strona świec żarowych i pompy cieczy). Początek: oś wału, środek długości bloku. Jednostka: mm. W GLB węzeł
+(+Y = tył komory silnika: oba kolektory i turbosprężarka; −Y = przód, od chłodnicy: pompa wtryskowa, świece żarowe, pompa cieczy – C). Początek: oś wału, środek długości bloku. Jednostka: mm. W GLB węzeł
 `ENGINE_L_SERIES` przelicza mm → m i Z-up → Y-up: (x, y, z) → (x, z, −y). Węzły instancji są jego dziećmi, więc
 przeglądarka ustawia pozycje bezpośrednio w mm układu silnika.
 
@@ -59,7 +59,7 @@ Materiały: klasa ze źródłem lub D; właściwości tylko dla potwierdzonego g
 ## Technologia i uzasadnienie
 
 * **CadQuery 2.x (OpenCascade)** – parametryczne bryły B-rep, eksport STEP (wymiana z CAD), tessellacja do GLB;
-* **glTF 2.0 / GLB** z instancjonowaniem (209 siatek dla 530 instancji, 1,26 mln trójkątów w typach części, 3,21 mln
+* **glTF 2.0 / GLB** z instancjonowaniem (212 siatek dla 534 instancji, 3,28 mln trójkątów
   w scenie); kompresja EXT_meshopt_compression (`ENGINE/cad/glb_meshopt.mjs`, meshoptimizer – MIT): 40,3 MB → 7,8 MB,
   pozycje float32 z błędem ≤ 0,002 mm (tolerancja siatki 0,02–0,08 mm), skrypt sprawdza wynik dekoderem przeglądarki;
 * **three.js 0.187 (MIT)** dołączony lokalnie – działa offline; przeglądarka bez kompilacji (ES modules + import map);

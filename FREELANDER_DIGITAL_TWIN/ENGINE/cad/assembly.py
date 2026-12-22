@@ -794,7 +794,7 @@ def _fuel():
     for c in (1, 2, 3, 4):
         part(f"hp_pipe_{c}", (lambda c=c: A.hp_pipe(c)), name_pl=f"Przewód wtryskowy cylindra {c}", name_en=f"HP fuel pipe cyl {c}", material="steel",
              system="FUEL", bom_note="Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
-             reason="⌀6×2 (D); trasa D (równa długość przewodów – założenie).", function_pl="Prowadzi paliwo pod wysokim ciśnieniem z pompy do wtryskiwacza.")
+             reason=f"⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi {A.HP_LEN:.0f} mm (założenie konstrukcyjne).", function_pl="Prowadzi paliwo pod wysokim ciśnieniem z pompy do wtryskiwacza.")
         inst(f"FUEL.HPPIPE.{c}", f"hp_pipe_{c}", "U-HPPIPES")
         for k, (o, d) in enumerate(A.hp_nut_frames(c)):
             inst(f"FUEL.HPPIPE.{c}.NUT{'PI'[k]}", "hp_union_nut", "U-HPPIPES", frame(o, d),
@@ -809,7 +809,24 @@ def _fuel():
         inst(f"FUEL.LEAKPIPE.{i}", f"leakoff_pipe_{i}", "U-LEAKOFF", mates=[f"FUEL.LEAKOFF.{i}.BANJO", f"FUEL.LEAKOFF.{i + 1}.BANJO"])
     part("leakoff_return_pipe", A.leakoff_return_pipe, name_pl="Rurka przelewu do pompy", name_en="Leak-off return pipe", part_no="MSP100840L",
          material="plastic", reason="Numer (B); trasa D.", function_pl="Odprowadza przelew z wtryskiwaczy do powrotu paliwa.")
-    inst("FUEL.LEAKRETURN", "leakoff_return_pipe", "U-LEAKOFF", mates=["FUEL.LEAKOFF.4.BANJO", "FUEL.PUMP"])
+    inst("FUEL.LEAKRETURN", "leakoff_return_pipe", "U-LEAKOFF", mates=["FUEL.LEAKOFF.4.BANJO", "FUEL.PUMP.RETBANJO"])
+    # oczko powrotu na króćcu przelewowym pompy: śruba drążona + 2 podkładki; rurka przelewu wchodzi w gniazdo oczka
+    note = "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie)."
+    part("pump_ret_banjo", A.pump_ret_banjo, name_pl="Oczko powrotu paliwa na pompie", name_en="Pump return banjo", material="steel",
+         system="FUEL", bom_note=note, reason="Kształt i wymiary – D.",
+         function_pl="Łączy przelew z wtryskiwaczy i przelew pompy z przewodem powrotnym do zbiornika (przewód niezamodelowany).")
+    part("pump_ret_washer", A.pump_ret_washer, name_pl="Podkładka miedziana ⌀12 śruby powrotu", name_en="Return banjo copper washer",
+         material="copper", system="FUEL", bom_note=note, reason="⌀12,4/⌀18×1,5 – D.", function_pl="Uszczelnia oczko powrotu z obu stron.")
+    part("pump_ret_bolt", A.pump_ret_bolt, probe=(4.8, -22.0, 0.0), name_pl="Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy)",
+         name_en="Pump return banjo bolt (overflow valve)", material="steel", system="FUEL", bom_note=note, reason="M12×1,5×22, sz. 17 – D.",
+         function_pl="Mocuje oczko powrotu; w pompach rozdzielaczowych pełni też rolę zaworu przelewowego (kanał przez śrubę).")
+    dy, dz = A.pump_port_dir()
+    ret = lambda r: (A.PUMP_RET_X, E.PUMP_AXIS[0] + r * dy, E.PUMP_AXIS[1] + r * dz)
+    r0, t, h = A.PUMP_PORT_TOP, A.RET_WASHER_T, A.RET_EYE_H
+    inst("FUEL.PUMP.RETBANJO", "pump_ret_banjo", "U-LEAKOFF", frame(ret(r0 + t), (0, dy, dz)), mates=["FUEL.LEAKRETURN"])
+    inst("FUEL.PUMP.RETWASHER_LO", "pump_ret_washer", "U-LEAKOFF", frame(ret(r0), (0, dy, dz)))
+    inst("FUEL.PUMP.RETWASHER_HI", "pump_ret_washer", "U-LEAKOFF", frame(ret(r0 + t + h), (0, dy, dz)))
+    inst("FUEL.PUMP.RETBOLT", "pump_ret_bolt", "U-LEAKOFF", head_frame(ret(r0 + 2 * t + h), (0, -dy, -dz)), mates=["FUEL.PUMP"])
     part("glow_plug", A.glow_plug, name_pl="Świeca żarowa M10×1", name_en="Glow plug", part_no="NCC100050L", material="steel",
          reason="Numer (B); M10×1, dł. 105 (zamiennik Kamoka KP024 – D); 4 świece (katalog: 3 lub 4 zależnie od nr silnika).",
          function_pl="Podgrzewa komorę spalania przy zimnym rozruchu.", params=["glow_plug_len"])
@@ -903,7 +920,8 @@ def _lube():
     inst("LUB.DIPSTICK", "dipstick", "U-DIPSTICK", mates=["LUB.DIPTUBE"])
     inst("LUB.DIPTUBE", "dipstick_tube", "U-DIPTUBE", mates=["ENG.BLOCK"])
     ds = fastener("FS108122", "wspornik rurki bagnetu do bloku")
-    inst("LUB.DIPTUBE.SCREW", ds, "U-DIPTUBE", head_frame((C.DIPSTICK_BRACKET[0], -98.5, C.DIPSTICK_BRACKET[1]), (0, 1, 0)),
+    inst("LUB.DIPTUBE.SCREW", ds, "U-DIPTUBE", head_frame((C.DIPSTICK_BRACKET[0], C.DIPSTICK_FACE + C.DIPSTICK_SIDE * 2.5,
+                                                          C.DIPSTICK_BRACKET[1]), (0, -C.DIPSTICK_SIDE, 0)),
          mates=["ENG.BLOCK", "LUB.DIPTUBE"])
     # chłodnica oleju i termostat silnika
     for key, fn, nm, pn, mat, fun in (
@@ -1083,11 +1101,11 @@ def _units():
     unit("U-CAMHUB-R", "Piasta tylna wałka ze śrubą", ["U-CAMGEAR-R"], explode=(80, 0, 0))
     unit("U-PUMPGEAR", "Koło pompy wtryskowej z nakrętką", ["U-TBELT-R"], explode=(100, 0, 0))
     unit("U-TCOVER-RI", "Osłona tylna wewnętrzna", ["U-CAMGEAR-R", "U-CAMHUB-R", "U-PUMPGEAR", "U-RTENSIONER"], explode=(70, 0, 0))
-    unit("U-HPPIPES", "Przewody wtryskowe z nakrętkami i obejmami", ["U-ENGINECOVER"], explode=(0, 120, 120))
-    unit("U-LEAKOFF", "Przewody przelewowe wtryskiwaczy", ["U-ENGINECOVER"], explode=(0, 60, 150))
+    unit("U-HPPIPES", "Przewody wtryskowe z nakrętkami i obejmami", ["U-ENGINECOVER"], explode=(0, E.PUMP_SIDE * 120, 120))
+    unit("U-LEAKOFF", "Przewody przelewowe wtryskiwaczy", ["U-ENGINECOVER"], explode=(0, E.PUMP_SIDE * 60, 150))
     unit("U-INJPUMP-SCREWS", "Śruby mocowania pompy wtryskowej", ["U-PUMPGEAR", "U-TCOVER-RI"], explode=(-60, 0, 0))
     unit("U-INJPUMP", "Pompa wtryskowa z elektrozaworem", ["U-INJPUMP-SCREWS", "U-PUMPGEAR", "U-HPPIPES", "U-LEAKOFF", "U-TCOVER-RI"],
-         explode=(0, 160, 0))
+         explode=(0, E.PUMP_SIDE * 160, 0))
     unit("U-GLOWHARNESS", "Wiązka świec żarowych z nakrętkami", explode=(0, -120, 60))
     for i in range(1, 5):
         unit(f"U-INJECTOR-{i}", f"Wtryskiwacz {i} z dociskiem i podkładką", ["U-HPPIPES", "U-LEAKOFF"], explode=(0, 40, 170))
@@ -1116,7 +1134,7 @@ def _units():
     unit("U-SUMP", "Miska olejowa", ["U-SUMP-SCREWS", "U-DIPSTICK", "U-DIPTUBE", "U-OILTEMP"], explode=(0, 0, -260))
     unit("U-STRAINER", "Smok z wspornikiem i śrubami", ["U-SUMP"], explode=(0, 0, -180))
     unit("U-DIPSTICK", "Bagnet", explode=(0, 0, 160))
-    unit("U-DIPTUBE", "Rurka bagnetu ze śrubą", ["U-DIPSTICK"], explode=(0, -80, 60))
+    unit("U-DIPTUBE", "Rurka bagnetu ze śrubą", ["U-DIPSTICK"], explode=(0, C.DIPSTICK_SIDE * 80, 60))
     unit("U-OILFILTER", "Filtr oleju", explode=(0, -120, 0))
     unit("U-FILTERADAPTOR", "Króciec filtra", ["U-OILFILTER"], explode=(0, -90, 0))
     unit("U-RELIEFVALVE", "Zawór redukcyjny ciśnienia oleju", explode=(0, -70, 0))

@@ -1,10 +1,10 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "233ea801dd9b330050ea1c1e933ab785a35a170e978fa3cc6d5b08f035a692b6",
- "generated_utc": "2026-12-22T16:05:30+00:00",
+ "source_sha256": "50b76af31f668c7cf9e91cd551e123beffa3058c14d9cc6cde930bfd42360b23",
+ "generated_utc": "2026-12-22T21:10:05+00:00",
  "counts": {
-  "part_types": 209,
-  "instances": 530
+  "part_types": 212,
+  "instances": 534
  },
  "invalid_shapes": [],
  "thresholds_mm3": {
@@ -24,18 +24,18 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1331,
-  "pairs_skipped_mates": 616,
+  "pairs_tested": 1675,
+  "pairs_skipped_mates": 619,
   "collisions": [],
   "errors": [],
   "seconds": 77
  },
  "probe": {
-  "fasteners": 160,
-  "pairs_tested": 587,
+  "fasteners": 161,
+  "pairs_tested": 646,
   "failures": [],
   "errors": [],
-  "seconds": 11
+  "seconds": 15
  },
  "moving": {
   "configurations": [
@@ -340,10 +340,10 @@
     "only": "ENG.PISTON.4"
    }
   ],
-  "pairs_tested": 9312,
+  "pairs_tested": 11800,
   "collisions": [],
   "errors": [],
-  "seconds": 390
+  "seconds": 414
  },
  "walls": {
   "min_mm": 1.5,
@@ -645,7 +645,7 @@
   "static",
   "walls"
  ],
- "seconds_total": 556,
+ "seconds_total": 595,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

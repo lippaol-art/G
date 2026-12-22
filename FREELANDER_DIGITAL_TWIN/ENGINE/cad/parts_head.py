@@ -268,10 +268,11 @@ def cyl_head():
     return L.drop_slivers(body)
 
 
-LIFT_Y = -80.0                         # ucho na tylnym czole przy krawędzi strony −Y (przeciwnej kolektorom – rysunek JLR
-                                       # LB0012A, poz. 23: C), poza obrysem tylnej osłony paska; wymiary D
+LIFT_Y = 80.0                          # ucho na tylnym czole przy krawędzi strony kolektorów (+Y), poza obrysem tylnej osłony
+                                       # paska pompy (osłona po stronie pompy, −Y). Rysunek JLR LB0041 pokazuje ucho nad
+                                       # kolankiem wylotu cieczy w tylnym narożu strony kolektorów – odczyt rysunku C/D; wymiary D
 LIFT_BOLTS = [(LIFT_Y, 315.0), (LIFT_Y, 343.0)]
-LIFT_EYE = (LIFT_Y - 6.0, 400.0, 20.0, 11.0)   # środek ucha (y, z), promień zewnętrzny, promień otworu – D
+LIFT_EYE = (LIFT_Y + 6.0, 400.0, 20.0, 11.0)   # środek ucha (y, z), promień zewnętrzny, promień otworu – D
 
 
 # ----------------------------------------------------------------------------------------------

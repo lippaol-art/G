@@ -4,8 +4,8 @@ Techniczna rekonstrukcja konkretnego egzemplarza: Freelander I, rok modelowy 199
 kierownica po lewej stronie (LHD), silnik 2.0 L-Series (20T2N), skrzynia manualna PG1, fabryczna klimatyzacja,
 ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka materiałowa szara.
 
-> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (209 typów części, 530 instancji – w tym
-> 160 złączy z gwintem, 126 zespołów demontażowych, kinematyka, kontrola kolizji: 0 kolizji w 60 położeniach wału),
+> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (212 typów części, 534 instancje – w tym
+> 161 złączy z gwintem, 126 zespołów demontażowych, kinematyka, kontrola kolizji: 0 kolizji w 60 położeniach wału),
 > lista części całego pojazdu z katalogu (2 770 pozycji w 28 systemach – lokalnie)
 > oraz przeglądarka 3D z demontażem. **Wszystkie bryły mają status D** (wymiary w większości założone), bo nie ma
 > legalnie dostępnej dokumentacji fabrycznej z wymiarami. Nadwozie, skrzynia, zawieszenie, hamulce, instalacja
@@ -49,7 +49,7 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 |---|---|
 | `DATABASE/` | dane źródłowe (JSON) i narzędzia: systemy, specyfikacja, materiały, ekstrakcja katalogu, baza SQLite |
 | `ENGINE/` | podprojekt silnika L-Series: parametry CAD, generator modelu, lista części silnika, symulacja kinematyki |
-| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (7,8 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (209 brył STEP) generowany lokalnie |
+| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (8,1 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (212 brył STEP) generowany lokalnie |
 | `GAME/` | przeglądarka/symulator (HTML + JavaScript, three.js w `vendor/`), serwer PowerShell |
 | `SOURCES/` | katalog źródeł (`sources_catalog.json`, 50 pozycji), skrypt pobierania, pliki z licencją pozwalającą na redystrybucję |
 | `REFERENCE_PHOTOS/` | zdjęcia referencyjne z Wikimedia Commons (wolne licencje, z atrybucją) |

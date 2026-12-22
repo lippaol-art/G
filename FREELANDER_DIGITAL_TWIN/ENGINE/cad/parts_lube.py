@@ -542,10 +542,11 @@ def dipstick_tube():
     funnel = L.revolve([(5.0, z - 6.0), (6.0, z - 6.0), (8.0, z + 2.0), (7.0, z + 2.0), (5.0, z - 3.0)], axis="Z").translate(Vec(x, y, 0))
     bx, bz = C.DIPSTICK_BRACKET
     t = 2.5
-    tab = L.box(bx - 8.0, bx + 8.0, -96.0 - t, -96.0, bz - 9.0, bz + 17.0)          # łapa pod śrubę (łeb poniżej taśmy)
-    strap = L.box(bx - 8.0, bx + 8.0, y + 6.0, -96.0 - t + 0.5, bz + 14.5, bz + 17.0)
+    sd, yf = C.DIPSTICK_SIDE, C.DIPSTICK_FACE
+    tab = L.box(bx - 8.0, bx + 8.0, *sorted((yf, yf + sd * t)), bz - 9.0, bz + 17.0)      # łapa pod śrubę (łeb poniżej taśmy)
+    strap = L.box(bx - 8.0, bx + 8.0, *sorted((yf + sd * (t - 0.5), y - sd * 6.0)), bz + 14.5, bz + 17.0)
     clip = L.tube("Z", 16.0, 12.0, 12.0, (x, y, bz + 10.0))
-    br = L.cut(L.fuse(tab, strap, clip), L.cyl("Y", 8.6, 10.0, (bx, -96.0 - t - 4.0, bz)))
+    br = L.cut(L.fuse(tab, strap, clip), L.cyl_between((bx, yf - sd * 4.0, bz), (bx, yf + sd * (t + 4.0), bz), 8.6))
     return L.fuse(tube, funnel, br)
 
 
