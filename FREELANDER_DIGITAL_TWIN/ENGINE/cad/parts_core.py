@@ -248,6 +248,23 @@ def gallery_ball_plug():
     return cq.Solid.makeSphere(MAIN_FEED_BALL_D / 2.0, Vec(0, 0, 0), angleDegrees1=-90, angleDegrees2=90)
 
 
+def _wpump_bosses():
+    """Nadlewy mocowania obudowy pompy cieczy ERR6249 i przelotu cieczy (bok −Y, przód) – czoło y = WP_PAD_FACE – D."""
+    out = [L.cyl("Y", 20.0, 10.0, (bx, E.WP_PAD_FACE, bz)) for (bx, bz) in E.WP_BOLTS]
+    px, pz = E.WP_PORT
+    out.append(L.cyl("Y", 26.0, 10.0, (px, E.WP_PAD_FACE, pz)))
+    return out
+
+
+def _wpump_cuts():
+    """Gwinty M8 śrub obudowy pompy cieczy i przelot ⌀12 do płaszcza wodnego (nazwy jak w kontroli ścianek)."""
+    t = {f"TAP.WP.{i}": L.tapped_hole_tool(8.0, 1.25, E.WP_BOLT_TAP, (bx, E.WP_PAD_FACE, bz), (0, 1, 0))
+         for i, (bx, bz) in enumerate(E.WP_BOLTS, 1)}
+    px, pz = E.WP_PORT
+    t["WPORT"] = L.hole_tool(E.WP_PORT_D, 14.0, (px, E.WP_PAD_FACE, pz), (0, 1, 0), point=False)
+    return t
+
+
 def water_jacket_tool():
     """Wnęka płaszcza wodnego (bez przelotów do zaślepek): obrys prostokąta z zaokrągleniami minus otoczki cylindrów
     i kolumny śrub głowicy."""
@@ -315,12 +332,18 @@ def block_wall_tools():
         t[f"TAP.COOLER.{i}"] = L.tapped_hole_tool(m, F.pitch(m), 18.0, (x, COOLER_BOSS_FACE, z), (0, 1, 0))
     py, pz = E.PUMP_AXIS
     t["FIP_HUB"] = L.cyl("X", 64.0, 30.0, (PUMP_EAR["x0"] - 2, py, pz))
+    t.update(_wpump_cuts())
     return t
 
 
+# pary sąsiednich wnęk poza płaszczem: gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy nr 1
+WP_WALL_PAIRS = [("TAP.WP.1", "DRAIN.1"), ("TAP.WP.2", "DRAIN.1"), ("TAP.WP.3", "HBOLT.1"), ("WPORT", "HBOLT.1")]
+
+
 def block_wall_pairs():
-    """Pary (płaszcz, wnęka), między którymi musi zostać ścianka."""
-    return [("JACKET", k) for k in block_wall_tools() if k != "JACKET"]
+    """Pary (płaszcz, wnęka) i pary sąsiednich wnęk, między którymi musi zostać ścianka. Przelot WPORT jest połączony
+    z płaszczem celowo (wlot cieczy z pompy)."""
+    return [("JACKET", k) for k in block_wall_tools() if k not in ("JACKET", "WPORT")] + WP_WALL_PAIRS
 
 
 def cyl_block():
@@ -344,6 +367,7 @@ def cyl_block():
     adds.append(L.yz_prism(ear, PUMP_EAR["x0"], PUMP_EAR["x1"]))
     tx, tz = TURBO_RET                                   # nadlew przylgi powrotu oleju z turbosprężarki (wnęka przycina wnętrze)
     adds.append(L.xz_prism(L.rect(tx, tz, 26.0, 2 * max(TURBO_RET_SCREWS_DZ) + 16.0, 8.0), TURBO_RET_FACE, -80.0))
+    adds += _wpump_bosses()
     adds += _lube_adds()
     adds += _timing_bosses()
     body = L.fuse(body, *adds)
@@ -427,6 +451,7 @@ def cyl_block():
     # boki: zaślepki rdzeni, chłodnica oleju, czujniki, bagnet, powrót oleju z turbo, kanał oleju z tyłu
     for (x, s) in CORE_PLUGS:
         cuts.append(L.hole_tool(35.0, 9.0, (x, s * 88.0, CORE_PLUG_Z), (0, -s, 0), point=False))
+    cuts += list(_wpump_cuts().values())
     for (x, z, m) in COOLER_BOSSES:
         cuts.append(L.tapped_hole_tool(m, F.pitch(m), 18.0, (x, COOLER_BOSS_FACE, z), (0, 1, 0)))
     cuts += _lube_cuts()

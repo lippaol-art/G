@@ -263,7 +263,9 @@ function bomBlock(b) {
 function showInstance(id) {
   const it = S.inst.get(id); if (!it) return;
   const d = it.def; const p = partOf(id); const u = S.units[d.unit];
-  const b = (d.part_no_override && S.bomByPn.get(d.part_no_override)) || (p.bom_id ? S.bomById.get(p.bom_id) : null);
+  const b = (d.part_no_override && S.bomByPn.get(d.part_no_override))
+    || (d.bom_instance ? S.bomById.get(d.bom_instance.split('#')[0]) : null)
+    || (p.bom_id ? S.bomById.get(p.bom_id) : null);
   const mat = S.bundle.materials.classes[p.material_class] || { name_pl: p.material_class };
   const removed = S.removed.has(d.unit);
   const blockR = blockersForRemoval(d.unit), blockI = blockersForInstall(d.unit);

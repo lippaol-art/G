@@ -2,19 +2,19 @@
  "schema": "fl-twin/engine-manifest/2",
  "engine": "L-Series 2.0 Di (20T2N) – Freelander I MY1999",
  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona dolotu – ZAŁOŻENIE). Początek: oś wału w środku długości.",
- "source_sha256": "d2e607b6d675d8c1ce77403e5431d2f79d40adbfa409037b9ca2306159e04319",
+ "source_sha256": "ff1fb5a48e8190dce123d2a353de2208d3f373cd0b69c796367749ac4a4597c3",
  "glb": "engine_l_series.glb",
- "glb_sha256": "d77065f1584921a8601eaf599a7fda08156a224d733eab5a023c4beb697bdc49",
- "glb_bytes": 7625448,
+ "glb_sha256": "99b0b35d512771e248c5cad3bb40f286b6a5eea1112ba751af019d4026c1c910",
+ "glb_bytes": 7775828,
  "glb_encoding": {
   "encoding": "EXT_meshopt_compression + KHR_mesh_quantization",
   "position_bits": 18,
   "normal_bits": 8,
-  "meshes": 200,
-  "triangles_encoded": 1193799,
+  "meshes": 209,
+  "triangles_encoded": 1218092,
   "max_position_error_mm": 0.001953125,
   "max_normal_error_deg": 1.17,
-  "raw_bytes": 39419044
+  "raw_bytes": 40279760
  },
  "glb_root_node": "ENGINE_L_SERIES",
  "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
@@ -72,7 +72,7 @@
  "pending_systems": [
   {
    "system": "COOL",
-   "note": "Pompa cieczy z obudową i pokrywą tylną, płaszcz wodny głowicy, przewody i węże – w opracowaniu (zamodelowane: płaszcz wodny bloku, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."
+   "note": "Płaszcz wodny głowicy, przewody i węże (górny, dolny, nagrzewnicy, odpowietrzenia), część wspornikowa obudowy pompy pod osprzęt – w opracowaniu (zamodelowane: płaszcz wodny bloku, zespół pompy cieczy z obudową, pokrywą, pierścieniami i śrubami, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."
   },
   {
    "system": "AIRX",
@@ -96,14 +96,14 @@
   "report": "interference_report.json"
  },
  "stats": {
-  "part_types": 200,
-  "instances": 513,
-  "units": 121,
-  "triangles_types": 1229369,
-  "triangles_instances": 3105477,
+  "part_types": 209,
+  "instances": 530,
+  "units": 126,
+  "triangles_types": 1261704,
+  "triangles_instances": 3212590,
   "qa_part_types": {
    "C": 2,
-   "D": 198
+   "D": 207
   }
  },
  "parts": {
@@ -140,8 +140,8 @@
     341.93,
     305.45
    ],
-   "volume_mm3": 9159289.487,
-   "triangles": 79525,
+   "volume_mm3": 9167478.978,
+   "triangles": 82124,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_block.step"
   },
@@ -6725,7 +6725,7 @@
    "key": "screw_4378449",
    "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M6×25 (4378449)",
    "name_en": "Screw M6x25 (4378449)",
-   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: pokrywy chłodnicy oleju.",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: pokrywy chłodnicy oleju; pokrywa pompy cieczy (przez kołnierz pompy do obudowy – interpretacja D).",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "4378449",
@@ -7080,6 +7080,313 @@
     "z0": -20,
     "z1": 0.0
    }
+  },
+  "wp_housing": {
+   "key": "wp_housing",
+   "name_pl": "Obudowa ze wspornikiem pompy cieczy (wersja z klimatyzacją)",
+   "name_en": "Housing & bracket, water pump (with A/C)",
+   "function_pl": "Mieści wkład pompy cieczy i kieruje ciecz z komory do płaszcza wodnego bloku; z przodu ustala i podtrzymuje pompę wspomagania (interpretacja fragmentu wpisu na forum: jej wałek napędza pompę cieczy przez sprzęgło noska – C/D).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR6249",
+   "bom_id": "FL-COOL-C0AFD",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "COOL",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "params": [],
+   "bbox_mm": [
+    65.0,
+    115.0,
+    116.71
+   ],
+   "volume_mm3": 307661.413,
+   "triangles": 9698,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/wp_housing.step"
+  },
+  "dowel_err3286": {
+   "key": "dowel_err3286",
+   "name_pl": "Kołek ustalający ⌀8.0×14.0 (ERR3286)",
+   "name_en": "Dowel 8.0x14.0",
+   "function_pl": "Ustala wzajemne położenie łączonych części (pasowanie). Pompa wspomagania – obudowa pompy cieczy (w komplecie z obudową ERR6249, B).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR3286",
+   "bom_id": "FL-FAST-4909D",
+   "bom_qty": "2",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D.",
+   "params": [],
+   "bbox_mm": [
+    8.0,
+    8.0,
+    14.0
+   ],
+   "volume_mm3": 695.121,
+   "triangles": 404,
+   "tessellation_tol_mm": 0.022,
+   "step": "step/dowel_err3286.step"
+  },
+  "wp_dring_port": {
+   "key": "wp_dring_port",
+   "name_pl": "Pierścień D przelotu obudowa pompy – blok (komplet PFQ10001L, 3/3)",
+   "name_en": "D-ring, water pump housing to block (PFQ10001L set)",
+   "function_pl": "Uszczelnia przelot cieczy z obudowy pompy do płaszcza wodnego bloku.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PFQ10001L",
+   "bom_id": "FL-SEAL-3F385",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer kompletu (B); liczba pierścieni w komplecie (3) i miejsca – interpretacja (D); przekrój po zaciśnięciu – D.",
+   "params": [],
+   "bbox_mm": [
+    19.8,
+    1.58,
+    19.8
+   ],
+   "volume_mm3": 178.372,
+   "triangles": 612,
+   "tessellation_tol_mm": 0.034,
+   "step": "step/wp_dring_port.step"
+  },
+  "screw_wpump_m8x20": {
+   "key": "screw_wpump_m8x20",
+   "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M8×20",
+   "name_en": "Screw M8x20",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: obudowa pompy cieczy do bloku.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "Numer katalogowy nieustalony – w wykazie części brak pozycji odpowiadającej temu złączu; wymiary dobrane do otworu w modelu (D).",
+   "system": "FAST",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel_dark",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE: stal ocynkowana kl. 8.8",
+   "qa_status": "D",
+   "qa_reason": "Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D).",
+   "params": [],
+   "bbox_mm": [
+    17.9,
+    17.9,
+    28.0
+   ],
+   "volume_mm3": 2183.047,
+   "triangles": 8042,
+   "tessellation_tol_mm": 0.045,
+   "step": "step/screw_wpump_m8x20.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -20,
+    "z1": 0.0
+   }
+  },
+  "wp_pump": {
+   "key": "wp_pump",
+   "name_pl": "Pompa cieczy (wkład z wirnikiem)",
+   "name_en": "Water pump",
+   "function_pl": "Wymusza obieg cieczy chłodzącej: wirnik zasysa ciecz osiowo z króćca pokrywy i tłoczy ją przez okna kołnierza do komory obudowy i płaszcza wodnego bloku. Napęd – przez nosek od wałka pompy wspomagania (interpretacja, C/D).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PEB102420L",
+   "bom_id": "FL-COOL-FEE3A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "COOL",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B). Kształt wg zdjęcia w katalogu (C): korpus misowy, kołnierz wielokątny z uszami, wirnik otwarty z 7 łopatkami; ⌀ wirnika 66 mm – C (opisy zamienników w wynikach wyszukiwania, strony sklepu nieodczytane; inne opisy podają 85,5 mm – rozbieżność nierozstrzygnięta); pozostałe wymiary, okna przepływu i nosek ze sprzęgłem – D. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "params": [],
+   "bbox_mm": [
+    88.0,
+    108.0,
+    116.71
+   ],
+   "volume_mm3": 150174.653,
+   "triangles": 5204,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/wp_pump.step"
+  },
+  "wp_nose_oring": {
+   "key": "wp_nose_oring",
+   "name_pl": "Pierścień O noska pompy cieczy (zaciśnięty)",
+   "name_en": "O-ring, water pump nose",
+   "function_pl": "Uszczelnia nosek pompy w przejściu przez ściankę czołową obudowy (oddziela ciecz od strony pompy wspomagania).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR6711",
+   "bom_id": "FL-SEAL-44504",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i opis „'O' ring, water pump nose” (B); wymiary po zaciśnięciu – D.",
+   "params": [],
+   "bbox_mm": [
+    2.8,
+    24.96,
+    24.96
+   ],
+   "volume_mm3": 431.934,
+   "triangles": 612,
+   "tessellation_tol_mm": 0.042,
+   "step": "step/wp_nose_oring.step"
+  },
+  "wp_dring_housing": {
+   "key": "wp_dring_housing",
+   "name_pl": "Pierścień D obudowa – kołnierz pompy (komplet PFQ10001L, 1/3)",
+   "name_en": "D-ring, water pump to housing (PFQ10001L set)",
+   "function_pl": "Uszczelnia styk kołnierza pompy z obudową.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PFQ10001L",
+   "bom_id": "FL-SEAL-3F385",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer kompletu (B); miejsce (rowek czołowy obudowy) – interpretacja (D); przekrój po zaciśnięciu – D.",
+   "params": [],
+   "bbox_mm": [
+    1.58,
+    88.6,
+    88.6
+   ],
+   "volume_mm3": 875.645,
+   "triangles": 612,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/wp_dring_housing.step"
+  },
+  "wp_cover": {
+   "key": "wp_cover",
+   "name_pl": "Pokrywa tylna pompy cieczy z króćcem wlotu",
+   "name_en": "Cover, rear, water pump",
+   "function_pl": "Zamyka komorę wirnika od tyłu i doprowadza ciecz do oka wirnika (króciec wlotu – przewód od termostatu/chłodnicy; przebieg przewodów – niezamodelowany).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PEN100440L",
+   "bom_id": "FL-COOL-787A2",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "COOL",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
+   "params": [],
+   "bbox_mm": [
+    40.8,
+    108.0,
+    116.71
+   ],
+   "volume_mm3": 48113.842,
+   "triangles": 3940,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/wp_cover.step"
+  },
+  "wp_dring_cover": {
+   "key": "wp_dring_cover",
+   "name_pl": "Pierścień D pokrywa – kołnierz pompy (komplet PFQ10001L, 2/3)",
+   "name_en": "D-ring, water pump cover (PFQ10001L set)",
+   "function_pl": "Uszczelnia styk pokrywy z kołnierzem pompy.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PFQ10001L",
+   "bom_id": "FL-SEAL-3F385",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 33,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer kompletu (B); miejsce (rowek czołowy pokrywy) – interpretacja (D); przekrój po zaciśnięciu – D.",
+   "params": [],
+   "bbox_mm": [
+    1.58,
+    88.6,
+    88.6
+   ],
+   "volume_mm3": 875.645,
+   "triangles": 612,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/wp_dring_cover.step"
   }
  },
  "instances": [
@@ -14135,7 +14442,7 @@
   {
    "id": "ENG.TSEAL.OUTER_LH_BOTTOM",
    "node": "ENG_TSEAL_OUTER_LH_BOTTOM",
-   "bom_instance": "FL-ENG-6002D#2",
+   "bom_instance": "FL-ENG-63EB1#1",
    "part": "seal_fcover_outer_lh_bottom",
    "unit": "U-TCOVER-L",
    "parent": null,
@@ -14360,7 +14667,7 @@
   {
    "id": "ENG.TCOVER.IL.SCREW1",
    "node": "ENG_TCOVER_IL_SCREW1",
-   "bom_instance": "FL-FAST-C09C3#6",
+   "bom_instance": "FL-FAST-36067#1",
    "part": "screw_fs106201pl",
    "unit": "U-TCOVER-IL-SCREWS",
    "parent": null,
@@ -14384,7 +14691,7 @@
   {
    "id": "ENG.TCOVER.IL.SCREW2",
    "node": "ENG_TCOVER_IL_SCREW2",
-   "bom_instance": "FL-FAST-C09C3#7",
+   "bom_instance": "FL-FAST-36067#2",
    "part": "screw_fs106201pl",
    "unit": "U-TCOVER-IL-SCREWS",
    "parent": null,
@@ -14506,7 +14813,7 @@
   {
    "id": "ENG.TCOVER.L.LUGSCREW1",
    "node": "ENG_TCOVER_L_LUGSCREW1",
-   "bom_instance": "FL-FAST-AC9D8#5",
+   "bom_instance": "FL-FAST-93AB4#1",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-L-SCREWS",
    "parent": null,
@@ -14530,7 +14837,7 @@
   {
    "id": "ENG.TCOVER.L.LUGSCREW2",
    "node": "ENG_TCOVER_L_LUGSCREW2",
-   "bom_instance": "FL-FAST-AC9D8#6",
+   "bom_instance": "FL-FAST-93AB4#2",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-L-SCREWS",
    "parent": null,
@@ -14554,7 +14861,7 @@
   {
    "id": "ENG.TCOVER.L.LUGSCREW3",
    "node": "ENG_TCOVER_L_LUGSCREW3",
-   "bom_instance": "FL-FAST-AC9D8#7",
+   "bom_instance": "FL-FAST-93AB4#3",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-L-SCREWS",
    "parent": null,
@@ -14676,7 +14983,7 @@
   {
    "id": "ENG.RCAMHUB.BOLT",
    "node": "ENG_RCAMHUB_BOLT",
-   "bom_instance": "FL-FAST-D7343#2",
+   "bom_instance": "FL-FAST-954D1#1",
    "part": "screw_fs112406",
    "unit": "U-CAMHUB-R",
    "parent": "ENG.CAM",
@@ -15018,7 +15325,7 @@
   {
    "id": "ENG.RCOVER.LUGSCREW1",
    "node": "ENG_RCOVER_LUGSCREW1",
-   "bom_instance": "FL-FAST-AC9D8#8",
+   "bom_instance": "FL-FAST-50C80#1",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15044,7 +15351,7 @@
   {
    "id": "ENG.RCOVER.LUGSCREW2",
    "node": "ENG_RCOVER_LUGSCREW2",
-   "bom_instance": "FL-FAST-AC9D8#9",
+   "bom_instance": "FL-FAST-50C80#2",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15070,7 +15377,7 @@
   {
    "id": "ENG.RCOVER.LUGSCREW3",
    "node": "ENG_RCOVER_LUGSCREW3",
-   "bom_instance": "FL-FAST-AC9D8#10",
+   "bom_instance": "FL-FAST-50C80#3",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15096,7 +15403,7 @@
   {
    "id": "ENG.RCOVER.LUGSCREW4",
    "node": "ENG_RCOVER_LUGSCREW4",
-   "bom_instance": "FL-FAST-AC9D8#11",
+   "bom_instance": "FL-FAST-50C80#4",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15122,7 +15429,7 @@
   {
    "id": "ENG.RCOVER.LUGSCREW5",
    "node": "ENG_RCOVER_LUGSCREW5",
-   "bom_instance": "FL-FAST-AC9D8#12",
+   "bom_instance": "FL-FAST-50C80#5",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15148,7 +15455,7 @@
   {
    "id": "ENG.RCOVER.TOWERSCREW1",
    "node": "ENG_RCOVER_TOWERSCREW1",
-   "bom_instance": "FL-FAST-AC9D8#13",
+   "bom_instance": "FL-FAST-50C80#6",
    "part": "screw_fs106205l",
    "unit": "U-TCOVER-R-SCREWS",
    "parent": null,
@@ -15173,7 +15480,7 @@
   {
    "id": "ENG.RCOVER.INNERSCREW1",
    "node": "ENG_RCOVER_INNERSCREW1",
-   "bom_instance": "FL-FAST-C7FA2#1",
+   "bom_instance": "FL-FAST-BF1B1#1",
    "part": "screw_fs106127ml",
    "unit": "U-TCOVER-RI",
    "parent": null,
@@ -15197,7 +15504,7 @@
   {
    "id": "ENG.RCOVER.INNERSCREW2",
    "node": "ENG_RCOVER_INNERSCREW2",
-   "bom_instance": "FL-FAST-C7FA2#2",
+   "bom_instance": "FL-FAST-BF1B1#2",
    "part": "screw_fs106127ml",
    "unit": "U-TCOVER-RI",
    "parent": null,
@@ -17297,7 +17604,7 @@
   {
    "id": "LUB.DRAINWASHER",
    "node": "LUB_DRAINWASHER",
-   "bom_instance": "FL-FAST-0FEF0#2",
+   "bom_instance": "FL-FAST-E6F25#1",
    "part": "sump_plug_washer",
    "unit": "U-DRAINPLUG",
    "parent": null,
@@ -17865,7 +18172,7 @@
   {
    "id": "LUB.PICKUP.BRACKETSCREW",
    "node": "LUB_PICKUP_BRACKETSCREW",
-   "bom_instance": "FL-FAST-C7FA2#3",
+   "bom_instance": "FL-FAST-C7FA2#1",
    "part": "screw_fs106127ml",
    "unit": "U-STRAINER",
    "parent": null,
@@ -18097,7 +18404,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW1",
    "node": "LUB_COOLER_CAPSCREW1",
-   "bom_instance": "FL-FAST-3384A#1",
+   "bom_instance": "FL-FAST-47569#1",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18122,7 +18429,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW2",
    "node": "LUB_COOLER_CAPSCREW2",
-   "bom_instance": "FL-FAST-3384A#2",
+   "bom_instance": "FL-FAST-47569#2",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18147,7 +18454,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW3",
    "node": "LUB_COOLER_CAPSCREW3",
-   "bom_instance": "FL-FAST-3384A#3",
+   "bom_instance": "FL-FAST-47569#3",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18172,7 +18479,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW4",
    "node": "LUB_COOLER_CAPSCREW4",
-   "bom_instance": "FL-FAST-3384A#4",
+   "bom_instance": "FL-FAST-47569#4",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18197,7 +18504,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW5",
    "node": "LUB_COOLER_CAPSCREW5",
-   "bom_instance": "FL-FAST-3384A#5",
+   "bom_instance": "FL-FAST-47569#5",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18222,7 +18529,7 @@
   {
    "id": "LUB.COOLER.CAPSCREW6",
    "node": "LUB_COOLER_CAPSCREW6",
-   "bom_instance": "FL-FAST-3384A#6",
+   "bom_instance": "FL-FAST-47569#6",
    "part": "screw_4378449",
    "unit": "U-OILCOOLER",
    "parent": null,
@@ -18295,7 +18602,7 @@
   {
    "id": "LUB.COOLER.SCREW3",
    "node": "LUB_COOLER_SCREW3",
-   "bom_instance": "FL-FAST-8B2D1#18",
+   "bom_instance": "FL-FAST-622A6#1",
    "part": "screw_fs108256",
    "unit": "U-OILCOOLER-SCREWS",
    "parent": null,
@@ -18795,6 +19102,414 @@
    "mates": [
     "ENG.HEAD",
     "COOL.OUTLET"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.HOUSING",
+   "node": "COOL_WPUMP_HOUSING",
+   "bom_instance": "FL-COOL-C0AFD#1",
+   "part": "wp_housing",
+   "unit": "U-WPHOUSING",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.BLOCK"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.DOWEL1",
+   "node": "COOL_WPUMP_DOWEL1",
+   "bom_instance": "FL-FAST-4909D#1",
+   "part": "dowel_err3286",
+   "unit": "U-WPHOUSING",
+   "parent": null,
+   "pos_mm": [
+    -213.0,
+    -121.6642,
+    195.7426
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.DOWEL2",
+   "node": "COOL_WPUMP_DOWEL2",
+   "bom_instance": "FL-FAST-4909D#2",
+   "part": "dowel_err3286",
+   "unit": "U-WPHOUSING",
+   "parent": null,
+   "pos_mm": [
+    -213.0,
+    -180.1401,
+    153.2574
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.DRING_PORT",
+   "node": "COOL_WPUMP_DRING_PORT",
+   "bom_instance": "FL-SEAL-3F385#1",
+   "part": "wp_dring_port",
+   "unit": "U-WPHOUSING",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.HOUSING",
+    "ENG.BLOCK"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.BOLT1",
+   "node": "COOL_WPUMP_BOLT1",
+   "bom_instance": null,
+   "part": "screw_wpump_m8x20",
+   "unit": "U-WPHOUSING-BOLTS",
+   "parent": null,
+   "pos_mm": [
+    -205.0,
+    -100.0,
+    120.0
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.BLOCK",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.BOLT2",
+   "node": "COOL_WPUMP_BOLT2",
+   "bom_instance": null,
+   "part": "screw_wpump_m8x20",
+   "unit": "U-WPHOUSING-BOLTS",
+   "parent": null,
+   "pos_mm": [
+    -200.0,
+    -100.0,
+    205.0
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.BLOCK",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.BOLT3",
+   "node": "COOL_WPUMP_BOLT3",
+   "bom_instance": null,
+   "part": "screw_wpump_m8x20",
+   "unit": "U-WPHOUSING-BOLTS",
+   "parent": null,
+   "pos_mm": [
+    -186.0,
+    -100.0,
+    165.0
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.BLOCK",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.PUMP",
+   "node": "COOL_WPUMP_PUMP",
+   "bom_instance": "FL-COOL-FEE3A#1",
+   "part": "wp_pump",
+   "unit": "U-WPUMP",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.ORING",
+   "node": "COOL_WPUMP_ORING",
+   "bom_instance": "FL-SEAL-44504#1",
+   "part": "wp_nose_oring",
+   "unit": "U-WPUMP",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.DRING_HOUSING",
+   "node": "COOL_WPUMP_DRING_HOUSING",
+   "bom_instance": "FL-SEAL-3F385#2",
+   "part": "wp_dring_housing",
+   "unit": "U-WPUMP",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.HOUSING",
+    "COOL.WPUMP.PUMP"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.COVER",
+   "node": "COOL_WPUMP_COVER",
+   "bom_instance": "FL-COOL-787A2#1",
+   "part": "wp_cover",
+   "unit": "U-WPCOVER",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.PUMP"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.DRING_COVER",
+   "node": "COOL_WPUMP_DRING_COVER",
+   "bom_instance": "FL-SEAL-3F385#3",
+   "part": "wp_dring_cover",
+   "unit": "U-WPCOVER",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.SCREW1",
+   "node": "COOL_WPUMP_SCREW1",
+   "bom_instance": "FL-FAST-3384A#1",
+   "part": "screw_4378449",
+   "unit": "U-WPCOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -140.0,
+    -127.3131,
+    216.3571
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.SCREW2",
+   "node": "COOL_WPUMP_SCREW2",
+   "bom_instance": "FL-FAST-3384A#2",
+   "part": "screw_4378449",
+   "unit": "U-WPCOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -140.0,
+    -175.7404,
+    208.6869
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.SCREW3",
+   "node": "COOL_WPUMP_SCREW3",
+   "bom_instance": "FL-FAST-3384A#3",
+   "part": "screw_4378449",
+   "unit": "U-WPCOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -140.0,
+    -198.0,
+    165.0
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.SCREW4",
+   "node": "COOL_WPUMP_SCREW4",
+   "bom_instance": "FL-FAST-3384A#4",
+   "part": "screw_4378449",
+   "unit": "U-WPCOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -140.0,
+    -175.7404,
+    121.3131
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
+   ]
+  },
+  {
+   "id": "COOL.WPUMP.SCREW5",
+   "node": "COOL_WPUMP_SCREW5",
+   "bom_instance": "FL-FAST-3384A#5",
+   "part": "screw_4378449",
+   "unit": "U-WPCOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -140.0,
+    -127.3131,
+    113.6429
+   ],
+   "rot_deg": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "COOL.WPUMP.COVER",
+    "COOL.WPUMP.PUMP",
+    "COOL.WPUMP.HOUSING"
    ]
   }
  ],
@@ -20148,6 +20863,73 @@
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
   },
+  "U-WPCOVER-SCREWS": {
+   "id": "U-WPCOVER-SCREWS",
+   "name_pl": "Śruby pokrywy pompy cieczy",
+   "requires_removed": [],
+   "explode_mm": [
+    70,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-WPCOVER": {
+   "id": "U-WPCOVER",
+   "name_pl": "Pokrywa tylna pompy cieczy z pierścieniem D",
+   "requires_removed": [
+    "U-WPCOVER-SCREWS"
+   ],
+   "explode_mm": [
+    130,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-WPUMP": {
+   "id": "U-WPUMP",
+   "name_pl": "Pompa cieczy (wkład) z pierścieniami",
+   "requires_removed": [
+    "U-WPCOVER"
+   ],
+   "explode_mm": [
+    200,
+    0,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu, D); w pojeździe dostęp ogranicza pompa wspomagania i alternator (fragment wpisu na forum, C) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych (E)."
+  },
+  "U-WPHOUSING-BOLTS": {
+   "id": "U-WPHOUSING-BOLTS",
+   "name_pl": "Śruby obudowy pompy cieczy",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    -70,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-WPHOUSING": {
+   "id": "U-WPHOUSING",
+   "name_pl": "Obudowa pompy cieczy z kołkami i pierścieniem przelotu",
+   "requires_removed": [
+    "U-WPHOUSING-BOLTS",
+    "U-WPUMP"
+   ],
+   "explode_mm": [
+    0,
+    -170,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
   "U-OILCOOLER-SCREWS": {
    "id": "U-OILCOOLER-SCREWS",
    "name_pl": "Śruby chłodnicy oleju",
@@ -20531,7 +21313,8 @@
    "id": "U-COREPLUGS-LH",
    "name_pl": "Zaślepki rdzeni – strona lewa",
    "requires_removed": [
-    "U-OILCOOLER"
+    "U-OILCOOLER",
+    "U-WPHOUSING"
    ],
    "explode_mm": [
     0,

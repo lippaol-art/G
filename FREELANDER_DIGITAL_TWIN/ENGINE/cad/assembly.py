@@ -43,8 +43,9 @@ UNITS: dict[str, dict] = {}
 
 # systemy jeszcze niezamodelowane szczegółowo – świadomie POMINIĘTE w złożeniu (bez brył zastępczych)
 PENDING = [
-    ("COOL", "Pompa cieczy z obudową i pokrywą tylną, płaszcz wodny głowicy, przewody i węże – w opracowaniu "
-             "(zamodelowane: płaszcz wodny bloku, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."),
+    ("COOL", "Płaszcz wodny głowicy, przewody i węże (górny, dolny, nagrzewnicy, odpowietrzenia), część wspornikowa obudowy pompy "
+             "pod osprzęt – w opracowaniu (zamodelowane: płaszcz wodny bloku, zespół pompy cieczy z obudową, pokrywą, pierścieniami "
+             "i śrubami, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."),
     ("AIRX", "Kolektory dolotowy i wydechowy, turbosprężarka, przewody oleju turbiny – w opracowaniu."),
     ("ELEC", "Alternator z pompą podciśnienia, rozrusznik, czujniki (położenia wału, temperatury cieczy) – w opracowaniu."),
     ("ENG", "Napęd osprzętu (pasek wieloklinowy, napinacz), pompa wspomagania, sprężarka klimatyzacji, łapy silnika – w opracowaniu."),
@@ -601,7 +602,8 @@ def _timing():
          material="rubber", reason="Część LHG100760L; wymiary – D.", function_pl="Element sprężysto-tłumiący tłumika.")
     inst("ENG.CAMGEAR.DAMPER.RUBBER", "cam_gear_damper_rubber", "U-CAMGEAR-DAMPER", parent=cam, role="child", mates=["ENG.CAMGEAR.DAMPER"])
     cgb = fastener("FS112406", "koło wałka do wałka (przód) i piasta tylna do wałka")
-    inst("ENG.CAMGEAR.BOLT", cgb, "U-CAMGEAR", head_frame((T.CAMGEAR_BOLT_FACE, 0, 0), (1, 0, 0)), parent=cam, role="child", mates=[cam, "ENG.CAMGEAR"])
+    inst("ENG.CAMGEAR.BOLT", cgb, "U-CAMGEAR", head_frame((T.CAMGEAR_BOLT_FACE, 0, 0), (1, 0, 0)), parent=cam, role="child", mates=[cam, "ENG.CAMGEAR"],
+         bom_use="front camshaft gear securing")
     dsc = fastener("SYG10006L", "tłumik do koła wałka", kind="hex", d=6.0, length=16.0, full_thread=True,
                    status_note="Rodzina SYG niedekodowalna – M6×16 dobrane do gwintu w kole (D).")
     for i, (y, z) in enumerate(E.CAMGEAR_DAMPER_SCREWS, 1):
@@ -662,21 +664,24 @@ def _timing():
         part(skey, fn, name_pl=f"Uszczelka osłony rozrządu ({desc})", name_en=f"Front timing cover seal, {desc}", part_no=pn, material="rubber",
              reason="Numer i odcinek (B, katalog); przekrój i przebieg – D.", function_pl="Uszczelnia styk osłony rozrządu z silnikiem / drugą osłoną.")
         u = next(val for k_, val in seal_unit.items() if skey.startswith("seal_fcover_" + k_))
-        inst("ENG.TSEAL." + skey[len("seal_fcover_"):].upper(), skey, u)
+        inst("ENG.TSEAL." + skey[len("seal_fcover_"):].upper(), skey, u, bom_use=desc)      # LJQ101020: dwie pozycje katalogu
     s201 = fastener("FS106201PL", "osłony rozrządu wewnętrzne")
     for i, (y, z) in enumerate(E.FCOVER_INNER_UPPER_SCREWS, 1):
-        inst(f"ENG.TCOVER.IU.SCREW{i}", s201, "U-TCOVER-IU-SCREWS", head_frame((T.IC0, y, z), (1, 0, 0)), mates=["ENG.HEAD", "ENG.TCOVER.INNER_UPPER"])
+        inst(f"ENG.TCOVER.IU.SCREW{i}", s201, "U-TCOVER-IU-SCREWS", head_frame((T.IC0, y, z), (1, 0, 0)), mates=["ENG.HEAD", "ENG.TCOVER.INNER_UPPER"],
+             bom_use="inner timing cover securing > upper")
     for i, (y, z) in enumerate(E.FCOVER_INNER_LOWER_SCREWS, 1):
-        inst(f"ENG.TCOVER.IL.SCREW{i}", s201, "U-TCOVER-IL-SCREWS", head_frame((T.IC0, y, z), (1, 0, 0)), mates=["ENG.BLOCK", "ENG.TCOVER.INNER_LOWER"])
+        inst(f"ENG.TCOVER.IL.SCREW{i}", s201, "U-TCOVER-IL-SCREWS", head_frame((T.IC0, y, z), (1, 0, 0)), mates=["ENG.BLOCK", "ENG.TCOVER.INNER_LOWER"],
+             bom_use="inner timing cover securing > lower")
     s205 = fastener("FS106205L", "osłony rozrządu zewnętrzne (przód i tył)")
     for i, (y, z) in enumerate(E.FCOVER_UPPER_LUGS, 1):
-        inst(f"ENG.TCOVER.U.LUGSCREW{i}", s205, "U-TCOVER-U-SCREWS", head_frame((-257.0, y, z), (1, 0, 0)), mates=["ENG.HEAD", "ENG.TCOVER.OUTER_UPPER"])
+        inst(f"ENG.TCOVER.U.LUGSCREW{i}", s205, "U-TCOVER-U-SCREWS", head_frame((-257.0, y, z), (1, 0, 0)), mates=["ENG.HEAD", "ENG.TCOVER.OUTER_UPPER"],
+             bom_use="outer cover securing > upper")
     for i, (y, z) in enumerate(E.FCOVER_UPPER_TOWERS, 1):
         inst(f"ENG.TCOVER.U.TOWERSCREW{i}", s205, "U-TCOVER-U-SCREWS", head_frame((-251.0, y, z), (1, 0, 0)),
-             mates=["ENG.HEAD", "ENG.TCOVER.OUTER_UPPER", "ENG.TCOVER.INNER_UPPER"])
+             mates=["ENG.HEAD", "ENG.TCOVER.OUTER_UPPER", "ENG.TCOVER.INNER_UPPER"], bom_use="outer cover securing > upper")
     for i, (y, z) in enumerate(E.FCOVER_LOWER_LUGS, 1):
         inst(f"ENG.TCOVER.L.LUGSCREW{i}", s205, "U-TCOVER-L-SCREWS", head_frame((-257.0, y, z), (1, 0, 0)),
-             mates=["LUB.PUMP.HOUSING", "ENG.TCOVER.OUTER_LOWER"])
+             mates=["LUB.PUMP.HOUSING", "ENG.TCOVER.OUTER_LOWER"], bom_use="outer cover securing > lower")
     s065 = fastener("FB106065L", "osłona rozrządu zewnętrzna dolna (kominki)")
     for i, (y, z) in enumerate(E.FCOVER_LOWER_TOWERS, 1):
         inst(f"ENG.TCOVER.L.TOWERSCREW{i}", s065, "U-TCOVER-L-SCREWS", head_frame((-251.0, y, z), (1, 0, 0)),
@@ -685,7 +690,8 @@ def _timing():
     part("rear_cam_hub", T.rear_cam_hub, name_pl="Piasta tylnego koła wałka", name_en="Rear camshaft gear hub", part_no="LHC100380", material="steel",
          reason="Numer (B); wymiary – D.", function_pl="Osadza tylne koło wałka (regulacja kąta pompy w wycięciach łukowych).")
     inst("ENG.RCAMHUB", "rear_cam_hub", "U-CAMHUB-R", parent=cam, role="child", mates=[cam])
-    inst("ENG.RCAMHUB.BOLT", cgb, "U-CAMHUB-R", head_frame((T.RHUB_BOLT_FACE, 0, 0), (-1, 0, 0)), parent=cam, role="child", mates=[cam, "ENG.RCAMHUB"])
+    inst("ENG.RCAMHUB.BOLT", cgb, "U-CAMHUB-R", head_frame((T.RHUB_BOLT_FACE, 0, 0), (-1, 0, 0)), parent=cam, role="child", mates=[cam, "ENG.RCAMHUB"],
+         bom_use="hub to camshaft")
     part("rear_cam_gear", T.rear_cam_gear, name_pl="Koło wałka napędu pompy (30 z.)", name_en="Rear camshaft gear", part_no="LXX100010L", material="steel",
          reason="Numer (B); 30 zębów – D.", function_pl="Napędza tylny pasek pompy wtryskowej.")
     inst("ENG.RCAMGEAR", "rear_cam_gear", "U-CAMGEAR-R", parent=cam, role="child")
@@ -721,14 +727,14 @@ def _timing():
     inst("ENG.REAR_COVER_SEAL", "rear_cover_seal", "U-TCOVER-R")
     for i, (y, z) in enumerate(E.RCOVER_LUGS, 1):
         inst(f"ENG.RCOVER.LUGSCREW{i}", s205, "U-TCOVER-R-SCREWS", head_frame((240.0, y, z), (-1, 0, 0)),
-             mates=["ENG.HEAD", "ENG.BLOCK", "ENG.REAR_COVER_OUTER", "FUEL.PUMP"])
+             mates=["ENG.HEAD", "ENG.BLOCK", "ENG.REAR_COVER_OUTER", "FUEL.PUMP"], bom_use="rear timing belt & gear | screw > outer cover securing")
     for i, (y, z) in enumerate(E.RCOVER_TOWERS, 1):
         inst(f"ENG.RCOVER.TOWERSCREW{i}", s205, "U-TCOVER-R-SCREWS", head_frame((234.0, y, z), (-1, 0, 0)),
-             mates=["ENG.HEAD", "ENG.REAR_COVER_OUTER", "ENG.REAR_COVER_INNER"])
+             mates=["ENG.HEAD", "ENG.REAR_COVER_OUTER", "ENG.REAR_COVER_INNER"], bom_use="rear timing belt & gear | screw > outer cover securing")
     s127 = fastener("FS106127ML", "osłona tylna wewnętrzna do głowicy; wspornik smoka do pokrywy łożyska")
     for i, (y, z) in enumerate(E.RCOVER_INNER_SCREWS, 1):
         inst(f"ENG.RCOVER.INNERSCREW{i}", s127, "U-TCOVER-RI", head_frame((E.RCOVER_INNER_X[1], y, z), (-1, 0, 0)),
-             mates=["ENG.HEAD", "ENG.REAR_COVER_INNER"])
+             mates=["ENG.HEAD", "ENG.REAR_COVER_INNER"], bom_use="inner cover securing")
 
 
 def _fuel():
@@ -868,7 +874,7 @@ def _lube():
     part("sump_plug_washer", P.sump_plug_washer, name_pl="Podkładka korka spustowego (aluminium)", name_en="Sump plug washer", part_no="ALU1403L",
          material="aluminium", reason="Numer (B); wymiary – D.", function_pl="Uszczelnia korek spustowy.")
     inst("LUB.DRAINPLUG", "sump_drain_plug", "U-DRAINPLUG", mates=["LUB.SUMP"])
-    inst("LUB.DRAINWASHER", "sump_plug_washer", "U-DRAINPLUG")
+    inst("LUB.DRAINWASHER", "sump_plug_washer", "U-DRAINPLUG", bom_use="washer, sump plug")
     part("oil_temp_sensor", P.oil_temp_sensor, name_pl="Czujnik temperatury oleju", name_en="Oil temperature sensor", part_no="ERR6397", material="steel",
          reason="Numer (B); położenie w misce i gwint – ZAŁOŻENIE (D, nie potwierdzono w źródłach).", function_pl="Sygnał temperatury oleju dla sterownika silnika.")
     inst("LUB.OILTEMP", "oil_temp_sensor", "U-OILTEMP", mates=["LUB.SUMP"])
@@ -892,7 +898,7 @@ def _lube():
         inst(f"LUB.PICKUP.SCREW{i}", pf, "U-STRAINER", head_frame((x, y, E.SKIRT_Z - P.PU_FLANGE_T), (0, 0, 1)), mates=["ENG.BLOCK", "LUB.PICKUP"])
     bx, by, bz = P.PU_BRACKET_SCREW
     inst("LUB.PICKUP.BRACKETSCREW", "screw_fs106127ml", "U-STRAINER", head_frame((bx, by, bz - 2.5), (0, 0, 1)),
-         mates=["ENG.MAINCAP.1", "LUB.PICKUP.BRACKET"])
+         mates=["ENG.MAINCAP.1", "LUB.PICKUP.BRACKET"], bom_use="pick up pipe bracket")
     inst("LUB.DIPSTICK", "dipstick", "U-DIPSTICK", mates=["LUB.DIPTUBE"])
     inst("LUB.DIPTUBE", "dipstick_tube", "U-DIPTUBE", mates=["ENG.BLOCK"])
     ds = fastener("FS108122", "wspornik rurki bagnetu do bloku")
@@ -919,10 +925,12 @@ def _lube():
              mates=["LUB.COOLER", f"LUB.COOLER.CAP_{nm}"])
     for i, (pn, p, d) in enumerate(P.cooler_cap_screw_frames(), 1):
         key = fastener(pn, "pokrywy chłodnicy oleju")
-        inst(f"LUB.COOLER.CAPSCREW{i}", key, "U-OILCOOLER", head_frame(p, d), mates=["LUB.COOLER", "LUB.COOLER.CAP_RH", "LUB.COOLER.CAP_LH"])
+        inst(f"LUB.COOLER.CAPSCREW{i}", key, "U-OILCOOLER", head_frame(p, d), mates=["LUB.COOLER", "LUB.COOLER.CAP_RH", "LUB.COOLER.CAP_LH"],
+             bom_use="oil cooler end cap")          # 4378449 jest w katalogu dwa razy: pokrywa pompy cieczy (5), pokrywy chłodnicy (6)
     for i, (pn, (x, y, z)) in enumerate(P.cooler_screw_frames(), 1):
         key = fastener(pn, "chłodnica oleju do bloku" if pn != "FS108256" else "miska olejowa do bloku; chłodnica oleju (dolna)")
-        inst(f"LUB.COOLER.SCREW{i}", key, "U-OILCOOLER-SCREWS", head_frame((x, y, z), (0, 1, 0)), mates=["ENG.BLOCK", "LUB.COOLER"])
+        inst(f"LUB.COOLER.SCREW{i}", key, "U-OILCOOLER-SCREWS", head_frame((x, y, z), (0, 1, 0)), mates=["ENG.BLOCK", "LUB.COOLER"],
+             **({"bom_use": "oil cooler securing"} if pn == "FS108256" else {}))
     for nm, pts, pn, fun in (("a", P.CO_PIPE_A, "ERR7141L", "Doprowadza olej z pompy do chłodnicy."),
                              ("b", P.CO_PIPE_B, "ERR7140L", "Odprowadza olej z chłodnicy do bloku.")):
         part(f"cooler_pipe_{nm}", (lambda pts=pts: P.cooler_pipe(pts)), name_pl=f"Rura olejowa chłodnicy ({'silnik → chłodnica' if nm == 'a' else 'chłodnica → silnik'})",
@@ -972,6 +980,69 @@ def _cool():
     ws = fastener("FS108207L", "króciec wylotu cieczy do głowicy")
     for i, (p, d) in enumerate(W.outlet_screw_frames(), 1):
         inst(f"COOL.OUTLET.SCREW{i}", ws, "U-WOUTLET-SCREWS", head_frame(p, d), mates=["ENG.HEAD", "COOL.OUTLET"])
+    _wpump()
+
+
+def _wpump():
+    """Zespół pompy cieczy: skład i numery – katalog (B); położenie, wymiary, przepływ – ZAŁOŻENIE (D)."""
+    pos = ("Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu "
+           "i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the "
+           "power steering pump” – C.")
+    part("wp_housing", W.wp_housing, name_pl="Obudowa ze wspornikiem pompy cieczy (wersja z klimatyzacją)",
+         name_en="Housing & bracket, water pump (with A/C)", part_no="ERR6249", material="aluminium",
+         reason="Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy "
+                "wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część "
+                "wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. " + pos,
+         function_pl="Mieści wkład pompy cieczy i kieruje ciecz z komory do płaszcza wodnego bloku; z przodu ustala i podtrzymuje "
+                     "pompę wspomagania (interpretacja fragmentu wpisu na forum: jej wałek napędza pompę cieczy przez sprzęgło noska – C/D).")
+    inst("COOL.WPUMP.HOUSING", "wp_housing", "U-WPHOUSING", mates=["ENG.BLOCK"])
+    dowel_part("dowel_err3286", "ERR3286", W.WP_DOWEL[0], W.WP_DOWEL[1],
+               use="Pompa wspomagania – obudowa pompy cieczy (w komplecie z obudową ERR6249, B).")
+    for i, (p, d) in enumerate(W.wp_dowel_frames(), 1):
+        inst(f"COOL.WPUMP.DOWEL{i}", "dowel_err3286", "U-WPHOUSING", frame(p, d), mates=["COOL.WPUMP.HOUSING"])
+    part("wp_dring_port", W.wp_dring_port, name_pl="Pierścień D przelotu obudowa pompy – blok (komplet PFQ10001L, 3/3)",
+         name_en="D-ring, water pump housing to block (PFQ10001L set)", part_no="PFQ10001L", material="rubber",
+         reason="Numer kompletu (B); liczba pierścieni w komplecie (3) i miejsca – interpretacja (D); przekrój po zaciśnięciu – D.",
+         function_pl="Uszczelnia przelot cieczy z obudowy pompy do płaszcza wodnego bloku.")
+    inst("COOL.WPUMP.DRING_PORT", "wp_dring_port", "U-WPHOUSING", mates=["COOL.WPUMP.HOUSING", "ENG.BLOCK"])
+    hb = fastener(None, "obudowa pompy cieczy do bloku", d=8, length=20, key="screw_wpump_m8x20")
+    for i, (p, d) in enumerate(W.wp_housing_bolt_frames(), 1):
+        inst(f"COOL.WPUMP.BOLT{i}", hb, "U-WPHOUSING-BOLTS", head_frame(p, d), mates=["ENG.BLOCK", "COOL.WPUMP.HOUSING"])
+    part("wp_pump", W.wp_pump, name_pl="Pompa cieczy (wkład z wirnikiem)", name_en="Water pump", part_no="PEB102420L",
+         material="aluminium",
+         reason="Numer (B). Kształt wg zdjęcia w katalogu (C): korpus misowy, kołnierz wielokątny z uszami, wirnik otwarty z 7 "
+                "łopatkami; ⌀ wirnika 66 mm – C (opisy zamienników w wynikach wyszukiwania, strony sklepu nieodczytane; inne opisy "
+                "podają 85,5 mm – rozbieżność nierozstrzygnięta); "
+                "pozostałe wymiary, okna przepływu i nosek ze sprzęgłem – D. " + pos,
+         function_pl="Wymusza obieg cieczy chłodzącej: wirnik zasysa ciecz osiowo z króćca pokrywy i tłoczy ją przez okna kołnierza "
+                     "do komory obudowy i płaszcza wodnego bloku. Napęd – przez nosek od wałka pompy wspomagania (interpretacja, C/D).")
+    inst("COOL.WPUMP.PUMP", "wp_pump", "U-WPUMP", mates=["COOL.WPUMP.HOUSING"])
+    part("wp_nose_oring", W.wp_nose_oring, name_pl="Pierścień O noska pompy cieczy (zaciśnięty)", name_en="O-ring, water pump nose",
+         part_no="ERR6711", material="rubber",
+         reason="Numer i opis „'O' ring, water pump nose” (B); wymiary po zaciśnięciu – D.",
+         function_pl="Uszczelnia nosek pompy w przejściu przez ściankę czołową obudowy (oddziela ciecz od strony pompy wspomagania).")
+    inst("COOL.WPUMP.ORING", "wp_nose_oring", "U-WPUMP", mates=["COOL.WPUMP.PUMP", "COOL.WPUMP.HOUSING"])
+    part("wp_dring_housing", W.wp_dring_housing, name_pl="Pierścień D obudowa – kołnierz pompy (komplet PFQ10001L, 1/3)",
+         name_en="D-ring, water pump to housing (PFQ10001L set)", part_no="PFQ10001L", material="rubber",
+         reason="Numer kompletu (B); miejsce (rowek czołowy obudowy) – interpretacja (D); przekrój po zaciśnięciu – D.",
+         function_pl="Uszczelnia styk kołnierza pompy z obudową.")
+    inst("COOL.WPUMP.DRING_HOUSING", "wp_dring_housing", "U-WPUMP", mates=["COOL.WPUMP.HOUSING", "COOL.WPUMP.PUMP"])
+    part("wp_cover", W.wp_cover, name_pl="Pokrywa tylna pompy cieczy z króćcem wlotu", name_en="Cover, rear, water pump",
+         part_no="PEN100440L", material="aluminium",
+         reason="Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, "
+                "osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. " + pos,
+         function_pl="Zamyka komorę wirnika od tyłu i doprowadza ciecz do oka wirnika (króciec wlotu – przewód od termostatu/"
+                     "chłodnicy; przebieg przewodów – niezamodelowany).")
+    inst("COOL.WPUMP.COVER", "wp_cover", "U-WPCOVER", mates=["COOL.WPUMP.PUMP"])
+    part("wp_dring_cover", W.wp_dring_cover, name_pl="Pierścień D pokrywa – kołnierz pompy (komplet PFQ10001L, 2/3)",
+         name_en="D-ring, water pump cover (PFQ10001L set)", part_no="PFQ10001L", material="rubber",
+         reason="Numer kompletu (B); miejsce (rowek czołowy pokrywy) – interpretacja (D); przekrój po zaciśnięciu – D.",
+         function_pl="Uszczelnia styk pokrywy z kołnierzem pompy.")
+    inst("COOL.WPUMP.DRING_COVER", "wp_dring_cover", "U-WPCOVER", mates=["COOL.WPUMP.COVER", "COOL.WPUMP.PUMP"])
+    cs = fastener("4378449", "pokrywa pompy cieczy (przez kołnierz pompy do obudowy – interpretacja D)")
+    for i, (p, d) in enumerate(W.wp_cover_screw_frames(), 1):
+        inst(f"COOL.WPUMP.SCREW{i}", cs, "U-WPCOVER-SCREWS", head_frame(p, d),
+             mates=["COOL.WPUMP.COVER", "COOL.WPUMP.PUMP", "COOL.WPUMP.HOUSING"], bom_use="cover to water pump")
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1053,6 +1124,14 @@ def _units():
     unit("U-COOLERPIPES", "Rury olejowe chłodnicy", explode=(0, -100, -40))
     unit("U-WOUTLET-SCREWS", "Śruby króćca wylotu cieczy", explode=(0, 70, 0))
     unit("U-WOUTLET", "Króciec wylotu cieczy z uszczelką", ["U-WOUTLET-SCREWS"], explode=(0, 150, 0))
+    unit("U-WPCOVER-SCREWS", "Śruby pokrywy pompy cieczy", explode=(70, 0, 0))
+    unit("U-WPCOVER", "Pokrywa tylna pompy cieczy z pierścieniem D", ["U-WPCOVER-SCREWS"], explode=(130, 0, 0))
+    unit("U-WPUMP", "Pompa cieczy (wkład) z pierścieniami", ["U-WPCOVER"], explode=(200, 0, 0),
+         note="Kolejność logiczna (geometria modelu, D); w pojeździe dostęp ogranicza pompa wspomagania i alternator (fragment wpisu na forum, C) – "
+              "do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych (E).")
+    unit("U-WPHOUSING-BOLTS", "Śruby obudowy pompy cieczy", explode=(0, -70, 0))
+    unit("U-WPHOUSING", "Obudowa pompy cieczy z kołkami i pierścieniem przelotu", ["U-WPHOUSING-BOLTS", "U-WPUMP"],
+         explode=(0, -170, 0))
     unit("U-OILCOOLER-SCREWS", "Śruby chłodnicy oleju", explode=(0, -50, 0))
     unit("U-OILCOOLER", "Chłodnica oleju z pokrywami i termostatem", ["U-OILCOOLER-SCREWS", "U-COOLERPIPES"], explode=(0, -160, 0))
     unit("U-OILPUMP-BOLTS", "Śruby pompy oleju", ["U-TCOVER-IL"], explode=(-60, 0, 0))
@@ -1073,7 +1152,7 @@ def _units():
     unit("U-REARSEAL", "Obudowa tylnego uszczelniacza ze śrubami", ["U-FLYWHEEL"], explode=(100, 0, 0))
     unit("U-REARPLUGS", "Zaślepki tylne bloku (rdzeń, kanał olejowy)", ["U-BACKPLATE"], explode=(80, 0, 0))
     unit("U-COREPLUGS-RH", "Zaślepki rdzeni – strona prawa", explode=(0, 80, 0))
-    unit("U-COREPLUGS-LH", "Zaślepki rdzeni – strona lewa", ["U-OILCOOLER"], explode=(0, -80, 0))
+    unit("U-COREPLUGS-LH", "Zaślepki rdzeni – strona lewa", ["U-OILCOOLER", "U-WPHOUSING"], explode=(0, -80, 0))
     unit("U-CRANK", "Wał korbowy", ["U-MAINCAPS", "U-FLYWHEEL", "U-CRANKGEAR", "U-CRANKKEY", "U-DAMPER", "U-OILPUMP", "U-REARSEAL"] +
          [f"U-PISTON-{c}" for c in range(1, 5)], explode=(0, 0, -320))
     unit("U-MAINSHELL-U", "Panewki główne górne", ["U-CRANK"], explode=(0, 0, -200))

@@ -245,6 +245,33 @@ def test_every_3d_instance_links_to_bom_item_with_geometry_status(manifest):
         assert it["qa_status"] != "E", inst["id"]
 
 
+def test_fastener_bom_items_not_overused(manifest):
+    """Pozycja katalogu ze złączem (system FAST) nie ma więcej egzemplarzy 3D niż jej ilość w katalogu. Wykrywa błędne
+    powiązania numerów występujących w kilku pozycjach (np. 4378449: pokrywa pompy cieczy ×5 i pokrywy chłodnicy
+    oleju ×6). Wyjątek: śruby i kołki pokryw łożysk głównych – katalog 8, model 10 (rozbieżność opisana
+    w ENGINE/README.md, „Znane niepewności”)."""
+    from collections import Counter
+
+    from conftest import load
+
+    eb = load("GAME/data/twin_bundle.json")["engine_bom"]
+    items = {it["id"]: it for it in (eb["items"] if isinstance(eb, dict) else eb)}
+    used = Counter(i["bom_instance"].split("#")[0] for i in manifest["instances"] if i["bom_instance"])
+    known = {"BDU1934L", "12H4547"}
+    over = []
+    for bom_id, n in used.items():
+        it = items[bom_id]
+        if it["system"] != "FAST" or known & {q["no"] for q in it["part_numbers"]}:
+            continue
+        try:
+            qty = int(it["qty"])
+        except (TypeError, ValueError):
+            continue
+        if n > qty:
+            over.append((bom_id, it["name_en"], n, qty))
+    assert not over, over
+
+
 def test_fastener_probes_and_materials(manifest):
     """Złącza mają opis rdzenia trzpienia do kontroli (promień > 0, zakres osiowy zaczyna się pod powierzchnią oporową;
     nad nią sięga tylko u szpilek, których część wystająca przechodzi przez mocowane części); klasy materiałów znane."""

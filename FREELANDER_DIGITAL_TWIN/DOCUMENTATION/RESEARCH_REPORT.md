@@ -68,11 +68,11 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Lista części pojazdu z katalogu: 2 770 pozycji, 28 systemów, deterministyczne ID `FL-<SYSTEM>-<HEX>`, dopasowanie do egzemplarza z uzasadnieniem | lokalnie (`DATABASE/build/`), w repo narzędzia i liczby; dopasowanie: 2 548 pasuje, 192 opcja niepotwierdzona, 13 niejednoznaczne źródło, 9 wymaga numeru silnika, 8 wymaga VIN |
 | Lista części silnika: 341 pozycji z numerami oryginalnymi i stronami katalogu | `ENGINE/data/engine_bom_l_series.json` |
 | Specyfikacja ze statusami i źródłami | `DATABASE/data/specs.json` → [SPECIFICATIONS.md](SPECIFICATIONS.md) |
-| Model parametryczny silnika: 200 typów części (bryły STEP generowane lokalnie), 513 instancji (152 złącza z gwintem helikalnym), 121 zespołów demontażowych z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **198 typów status D, 2 status C** |
+| Model parametryczny silnika: 209 typów części (bryły STEP generowane lokalnie), 530 instancji (160 złączy z gwintem helikalnym), 126 zespołów demontażowych z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **207 typów status D, 2 status C** |
 | Baza SQLite (systemy, źródła, specyfikacja, BOM, numery, części CAD, zespoły, zależności, instancje, parametry) | `DATABASE/build/freelander.sqlite` (generowana) |
 | Przeglądarka/symulator 3D dla Windows | `START_WINDOWS.bat` → `GAME/` |
 | Symulacja kinematyki 720° (tłoki, prędkości, wznios zaworów) | `ENGINE/sim/` – status D (długość korbowodu i krzywki założone) |
-| Testy: 43 (dane, CAD, powiązania BOM ↔ 3D, ponowny import STEP, raport kolizji aktualny i czysty, kodowanie GLB, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka – 14 sprawdzeń) | `TESTS/` – wszystkie przechodzą |
+| Testy: 44 (dane, CAD, powiązania BOM ↔ 3D i ilości złączy względem katalogu, ponowny import STEP, raport kolizji aktualny i czysty, kodowanie GLB, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka – 14 sprawdzeń) | `TESTS/` – wszystkie przechodzą |
 
 ## 6. Czego brakuje (brak geometrii – status E)
 

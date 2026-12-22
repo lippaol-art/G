@@ -263,6 +263,16 @@ def instance_records(parts):
         if err > 1e-6:
             errors.append(f"{i['id']}: rozkład na kąty Eulera – błąd {err:.2e}")
         bom_id = parts[i["part"]]["bom_id"]
+        extra = dict(i["extra"])
+        use = extra.pop("bom_use", None)
+        if use:                                    # numer występuje w kilku pozycjach katalogu – wybór po opisie użycia
+            pn = parts[i["part"]]["part_no"]
+            hits = [it for it in engine_bom if pn in {q["no"] for q in it["part_numbers"]}
+                    and use.lower() in f"{it['section']} | {it.get('name_en') or ''}".lower()]
+            if len(hits) != 1:
+                errors.append(f"{i['id']}: opis użycia {use!r} wskazuje {len(hits)} pozycji BOM z numerem {pn}")
+            else:
+                bom_id = hits[0]["id"]
         bom_inst = None
         if bom_id:
             counts[bom_id] += 1
@@ -270,7 +280,7 @@ def instance_records(parts):
         d = {"id": i["id"], "node": node_name(i["id"]), "bom_instance": bom_inst, "part": i["part"], "unit": i["unit"],
              "parent": i["parent"], "pos_mm": pos, "rot_deg": rot, "role": i["role"], "cyl": i["cyl"],
              "mates": i["mates"]}
-        d.update(i["extra"])
+        d.update(extra)
         if i["role"] == "spin" and "spin_ratio" not in d:
             errors.append(f"{i['id']}: rola spin bez spin_ratio")
         if i["role"] in ("valve", "tappet", "valve_spring") and "valve_kind" not in d:

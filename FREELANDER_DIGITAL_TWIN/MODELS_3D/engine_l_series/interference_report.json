@@ -1,10 +1,10 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "d2e607b6d675d8c1ce77403e5431d2f79d40adbfa409037b9ca2306159e04319",
- "generated_utc": "2026-12-22T13:38:42+00:00",
+ "source_sha256": "ff1fb5a48e8190dce123d2a353de2208d3f373cd0b69c796367749ac4a4597c3",
+ "generated_utc": "2026-12-22T14:30:24+00:00",
  "counts": {
-  "part_types": 200,
-  "instances": 513
+  "part_types": 209,
+  "instances": 530
  },
  "invalid_shapes": [],
  "thresholds_mm3": {
@@ -24,18 +24,18 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1303,
-  "pairs_skipped_mates": 582,
+  "pairs_tested": 1327,
+  "pairs_skipped_mates": 616,
   "collisions": [],
   "errors": [],
-  "seconds": 55
+  "seconds": 63
  },
  "probe": {
-  "fasteners": 152,
-  "pairs_tested": 556,
+  "fasteners": 160,
+  "pairs_tested": 585,
   "failures": [],
   "errors": [],
-  "seconds": 9
+  "seconds": 10
  },
  "moving": {
   "configurations": [
@@ -343,12 +343,12 @@
   "pairs_tested": 9264,
   "collisions": [],
   "errors": [],
-  "seconds": 317
+  "seconds": 313
  },
  "walls": {
   "min_mm": 1.5,
   "warn_mm": 2.5,
-  "pairs_tested": 207,
+  "pairs_tested": 214,
   "failures": [],
   "warnings": [
    {
@@ -567,6 +567,13 @@
    },
    {
     "group": "blok",
+    "a": "TAP.WP.2",
+    "b": "DRAIN.1",
+    "wall_mm": 4.608,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
     "a": "JACKET",
     "b": "EXTERIOR",
     "wall_mm": 5.0,
@@ -599,13 +606,6 @@
     "b": "BORE.4",
     "wall_mm": 5.75,
     "status": "OK"
-   },
-   {
-    "group": "blok",
-    "a": "JACKET",
-    "b": "CKP",
-    "wall_mm": 6.103,
-    "status": "OK"
    }
   ],
   "seconds": 8,
@@ -617,7 +617,7 @@
   "static",
   "walls"
  ],
- "seconds_total": 448,
+ "seconds_total": 457,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

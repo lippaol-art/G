@@ -6,14 +6,14 @@ Zasada: status części = najsłabszy status wymiarów użytych do jej geometrii
 
 ## Model CAD silnika L-Series
 
-Typy części: **200**, instancje w złożeniu: **513**, zespoły demontażowe: **121**.
+Typy części: **209**, instancje w złożeniu: **530**, zespoły demontażowe: **126**.
 
 | Status | Typów części |
 |---|---|
 | A | 0 |
 | B | 0 |
 | C | 2 |
-| D | 198 |
+| D | 207 |
 | E | 0 |
 
 | Część (CAD) | Nazwa | Nr części | Status | Uzasadnienie | Materiał (status) | Funkcja (status) |
@@ -218,6 +218,15 @@ Typy części: **200**, instancje w złożeniu: **513**, zespoły demontażowe: 
 | `outlet_elbow` | Króciec wylotu cieczy (kolano) z głowicy | PEQ100710L | **D** | Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); kształt wg zdjęcia sprzedawcy (kołnierz z 4 otworami, uszczelka profilowa, boczny króciec węża, 3 nadlewy gwintowane) – proporcje C/D, wymiary D; kierunek króćca (−X) i gwinty nadlewów M10×1 – ZAŁOŻENIE. | aluminium (D) | C |
 | `outlet_seal` | Uszczelka króćca wylotu cieczy | PES100130L | **D** | Numer (B); profil 2,4 × 1,6 w rowku kołnierza (po zaciśnięciu) – D. | rubber (D) | C |
 | `screw_fs108207l` | Śruba z łbem sześciokątnym z kołnierzem M8×20 (FS108207L) | FS108207L | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
+| `wp_housing` | Obudowa ze wspornikiem pompy cieczy (wersja z klimatyzacją) | ERR6249 | **D** | Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C. | aluminium (D) | C |
+| `dowel_err3286` | Kołek ustalający ⌀8.0×14.0 (ERR3286) | ERR3286 | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
+| `wp_dring_port` | Pierścień D przelotu obudowa pompy – blok (komplet PFQ10001L, 3/3) | PFQ10001L | **D** | Numer kompletu (B); liczba pierścieni w komplecie (3) i miejsca – interpretacja (D); przekrój po zaciśnięciu – D. | rubber (D) | C |
+| `screw_wpump_m8x20` | Śruba z łbem sześciokątnym z kołnierzem M8×20 | — | **D** | Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
+| `wp_pump` | Pompa cieczy (wkład z wirnikiem) | PEB102420L | **D** | Numer (B). Kształt wg zdjęcia w katalogu (C): korpus misowy, kołnierz wielokątny z uszami, wirnik otwarty z 7 łopatkami; ⌀ wirnika 66 mm – C (opisy zamienników w wynikach wyszukiwania, strony sklepu nieodczytane; inne opisy podają 85,5 mm – rozbieżność nierozstrzygnięta); pozostałe wymiary, okna przepływu i nosek ze sprzęgłem – D. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C. | aluminium (D) | C |
+| `wp_nose_oring` | Pierścień O noska pompy cieczy (zaciśnięty) | ERR6711 | **D** | Numer i opis „'O' ring, water pump nose” (B); wymiary po zaciśnięciu – D. | rubber (D) | C |
+| `wp_dring_housing` | Pierścień D obudowa – kołnierz pompy (komplet PFQ10001L, 1/3) | PFQ10001L | **D** | Numer kompletu (B); miejsce (rowek czołowy obudowy) – interpretacja (D); przekrój po zaciśnięciu – D. | rubber (D) | C |
+| `wp_cover` | Pokrywa tylna pompy cieczy z króćcem wlotu | PEN100440L | **D** | Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. Położenie na bloku (przód, strona wydechu, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C. | aluminium (D) | C |
+| `wp_dring_cover` | Pierścień D pokrywa – kołnierz pompy (komplet PFQ10001L, 2/3) | PFQ10001L | **D** | Numer kompletu (B); miejsce (rowek czołowy pokrywy) – interpretacja (D); przekrój po zaciśnięciu – D. | rubber (D) | C |
 
 Procedury demontażu: wszystkie **D** – kolejność wynika z geometrii modelu i logiki konstrukcji; wymaga weryfikacji z instrukcją LRL0157ENG. Momenty dokręcania: **E** (brak danych).
 
@@ -236,8 +245,8 @@ Pozycji: **341**. Dopasowanie do egzemplarza:
 | Status QA | Pozycji |
 |---|---|
 | C | 2 |
-| D | 161 |
-| E | 178 |
+| D | 176 |
+| E | 163 |
 
 ## Lista części całego pojazdu (lokalna – nie jest publikowana w repozytorium)
 
@@ -274,4 +283,4 @@ Pozycji: **2770** w 28 systemach. Pochodzi z katalogu Rimmer Bros (prawa autorsk
 | 27 | Elementy mocujące (FAST) | 643 | 624 | 0 | 4 | 12 | 3 |
 | 28 | Uszczelki, łożyska, tuleje i drobne elementy (SEAL) | 192 | 192 | 0 | 0 | 0 | 0 |
 
-Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 163) mają status **D**.
+Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 178) mają status **D**.

@@ -115,7 +115,19 @@ RING_RP = RING_Z * RING_M / 2.0
 # --- położenie osprzętu (D)
 STARTER_AXIS = (-90.0, 131.0)                      # (y, z): |oś| = 158,9 ≈ r_p wieńca 147,5 + r_p zębnika (9 z., m 2,5) 11,25 – D
 ALT_AXIS = (150.0, 20.0)
-WPUMP_AXIS = (-118.0, 120.0)
+# Pompa cieczy: zespół współosiowy z pompą wspomagania – pompę wspomagania ustalają na obudowie pompy cieczy 2 kołki
+# ERR3286 („DOWEL, steering pump locating – included in water pump housing and bracket”, katalog – B); „water pump
+# hidden behind the power steering pump” (fragment wpisu na forum w wynikach wyszukiwania; strona niedostępna – C). Położenie na bloku – ZAŁOŻENIE (D): oś równoległa do wału, przód
+# silnika po stronie wydechu, w wolnej przestrzeni nad chłodnicą oleju (sprawdzone kontrolą kolizji); wylot do płaszcza
+# wodnego bloku między kolumną śruby głowicy nr 1 a zaślepką rdzenia cylindra 1.
+WPUMP_AXIS = (-144.0, 165.0)                       # (y, z) osi pompy cieczy i pompy wspomagania – D
+WP_X_PAS = -214.0                                  # czoło przednie obudowy (przylga pompy wspomagania) – D
+WP_X_REAR = -150.0                                 # czoło tylne obudowy (przylga kołnierza pompy cieczy) – D
+WP_PAD_FACE = -90.0                                # przylga obudowy na nadlewach bloku (y) – D
+WP_BOLTS = [(-205.0, 120.0), (-200.0, 205.0), (-186.0, 165.0)]   # (x, z) śrub M8 obudowa → blok (oś +Y) – D
+WP_BOLT_TAP = 13.0                                 # głębokość gwintu M8 w bloku (żeliwo: wkręcenie 10 mm) – D
+WP_PORT = (-165.0, 195.0)                          # (x, z) przelotu cieczy obudowa → płaszcz bloku – D
+WP_PORT_D = 12.0
 OILFILTER_POS = (-252.0, -117.0, 6.0)              # środek gniazda filtra (x, y czoła, z) na obudowie pompy, oś −Y – D
 OILCOOLER_AXIS = (-137.0, 52.0)                    # (y, z) osi płaszcza chłodnicy oleju PBC101260 – D
 TURBO_POS = (XC[2] + 10.0, -HW - 140.0, HEAD_Z0 + 5.0)

@@ -32,7 +32,9 @@ suwmiarka). Proszę nie podawać danych osobowych – VIN i numer silnika wystar
 
 ## Zdjęcia (do rekonstrukcji kolejnych systemów)
 
-12. Komora silnika z góry (z osłoną i bez), strona rozrządu, strona wydechu, silnik od spodu.
+12. Komora silnika z góry (z osłoną i bez), strona rozrządu, strona wydechu, silnik od spodu. Szczególnie: okolica
+    pompy wspomagania i pompy cieczy (położenie pompy cieczy w modelu jest założeniem – D), króciec wylotu cieczy na
+    głowicy, przód silnika z prowadzeniem paska osprzętu (bez tablic rejestracyjnych i numeru VIN w kadrze).
 13. Tabliczka znamionowa, numer silnika, wnętrze (fotele, deska), bagażnik, koła, opony, szyberdach.
 14. Podwozie: zawieszenie przednie i tylne, wał napędowy, tylny most (jeśli samochód będzie na podnośniku).
 

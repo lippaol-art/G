@@ -4,8 +4,8 @@ Techniczna rekonstrukcja konkretnego egzemplarza: Freelander I, rok modelowy 199
 kierownica po lewej stronie (LHD), silnik 2.0 L-Series (20T2N), skrzynia manualna PG1, fabryczna klimatyzacja,
 ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka materiałowa szara.
 
-> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (200 typów części, 513 instancji – w tym
-> 152 złącza z gwintem, 121 zespołów demontażowych, kinematyka, kontrola kolizji: 0 kolizji w 60 położeniach wału),
+> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (209 typów części, 530 instancji – w tym
+> 160 złączy z gwintem, 126 zespołów demontażowych, kinematyka, kontrola kolizji: 0 kolizji w 60 położeniach wału),
 > lista części całego pojazdu z katalogu (2 770 pozycji w 28 systemach – lokalnie)
 > oraz przeglądarka 3D z demontażem. **Wszystkie bryły mają status D** (wymiary w większości założone), bo nie ma
 > legalnie dostępnej dokumentacji fabrycznej z wymiarami. Nadwozie, skrzynia, zawieszenie, hamulce, instalacja
@@ -17,8 +17,8 @@ ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka mater
 
 ![Przeglądarka – widok rozstrzelony, kolory statusu QA](DOCUMENTATION/img/viewer_exploded_status.png)
 
-Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): kolektory, turbosprężarka, pompa cieczy
-i obieg chłodzenia, alternator, rozrusznik, napęd osprzętu – lista w [ENGINE/README.md](ENGINE/README.md).
+Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): kolektory, turbosprężarka, płaszcz wodny
+głowicy i węże chłodzenia, alternator, rozrusznik, napęd osprzętu – lista w [ENGINE/README.md](ENGINE/README.md).
 
 ## Uruchomienie na Windows (bez instalacji)
 
@@ -49,7 +49,7 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 |---|---|
 | `DATABASE/` | dane źródłowe (JSON) i narzędzia: systemy, specyfikacja, materiały, ekstrakcja katalogu, baza SQLite |
 | `ENGINE/` | podprojekt silnika L-Series: parametry CAD, generator modelu, lista części silnika, symulacja kinematyki |
-| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (7,6 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (200 brył STEP) generowany lokalnie |
+| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (7,8 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (209 brył STEP) generowany lokalnie |
 | `GAME/` | przeglądarka/symulator (HTML + JavaScript, three.js w `vendor/`), serwer PowerShell |
 | `SOURCES/` | katalog źródeł (`sources_catalog.json`, 50 pozycji), skrypt pobierania, pliki z licencją pozwalającą na redystrybucję |
 | `REFERENCE_PHOTOS/` | zdjęcia referencyjne z Wikimedia Commons (wolne licencje, z atrybucją) |
@@ -63,7 +63,7 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 pip install cadquery trimesh numpy scipy pdfplumber pytest
 python SOURCES/fetch_sources.py --only rimmer_catalog   # katalog części (lokalnie, nie jest publikowany)
 python DATABASE/tools/build_all.py                       # katalog → BOM → CAD → baza → dokumentacja
-python -m pytest TESTS                                   # 43 testy (test przeglądarki wymaga Node.js + playwright)
+python -m pytest TESTS                                   # 44 testy (test przeglądarki wymaga Node.js + playwright)
 ```
 
 ## Zasady

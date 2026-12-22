@@ -9,22 +9,22 @@ Osobny podprojekt silnika. Systemy: 2 `ENG`, 3 `FUEL`, 4 `LUB`, 5 `COOL`, 6 `AIR
 | `cad/params_l_series.json` | 89 parametrów wymiarowych: 10 B, 18 C, 61 D – każdy z polem `status` i `source` |
 | `cad/engine_layout.py` | układ współrzędnych silnika i wymiary pochodne wspólne dla części (osie, płaszczyzny, rozstawy) |
 | `cad/cadlib.py`, `cad/fasteners.py` | biblioteka brył: gwinty helikalne, sprężyny, otwory gwintowane, śruby/nakrętki/kołki |
-| `cad/parts_core.py`, `parts_recip.py`, `parts_head.py`, `parts_timing.py`, `parts_aux.py`, `parts_lube.py` | bryły części (blok i wał, tłoki i korbowody, głowica i rozrząd zaworowy, rozrząd paskowy, układ wtryskowy, smarowanie) |
+| `cad/parts_core.py`, `parts_recip.py`, `parts_head.py`, `parts_timing.py`, `parts_aux.py`, `parts_lube.py`, `parts_cool.py` | bryły części (blok i wał, tłoki i korbowody, głowica i rozrząd zaworowy, rozrząd paskowy, układ wtryskowy, smarowanie, chłodzenie) |
 | `cad/assembly.py` | **jedno źródło** złożenia: typy części (numer, materiał, status QA, uzasadnienie, funkcja), instancje z położeniem, zespoły demontażu z zależnościami, rola w ruchu |
 | `cad/check_interference.py` | kontrola złożenia → `MODELS_3D/engine_l_series/interference_report.json` |
 | `cad/build_engine.py` | GLB z hierarchią węzłów + manifest; z `--step` także lokalne pliki STEP (poza repozytorium); objętości z całkowania o dokładności 10⁻⁶ (domyślne `Volume()` myliło się do 10⁻³ przy powierzchniach B-spline) |
-| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 39,4 → 7,6 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne ≤ 1,2°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
+| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 40,3 → 7,8 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne ≤ 1,2°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
 | `cad/vendor/meshopt_encoder.mjs` | koder meshoptimizer 1.3.0 (MIT, licencja w `LICENSE_meshoptimizer.md`) |
 | `data/engine_bom_l_series.json` | 341 pozycji listy części silnika z katalogu Rimmer (numery LR, ilości, strona, dopasowanie do MY1999) |
 | `sim/kinematics.py` | kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
 | `sim/out/kinematics_720.csv` | wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
 
-Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 200 siatek, 1,23 mln trójkątów w typach części,
-3,11 mln w scenie, GLB 7,6 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
+Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 209 siatek, 1,26 mln trójkątów w typach części,
+3,21 mln w scenie, GLB 7,8 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
 z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
 `DOCUMENTATION/QA_STATUS.md` (generowane).
 
-## Co jest zamodelowane (200 typów części, 513 instancji, 121 zespołów demontażu)
+## Co jest zamodelowane (209 typów części, 530 instancji, 126 zespołów demontażu)
 
 * **Blok i dół silnika:** blok z kanałami olejowymi, zaślepkami i kołkami, 5 pokryw łożysk głównych (wycięcia pod
   noski panewek, gniazda języczków półpierścieni), 10 panewek głównych, 2 półpierścienie oporowe, wał korbowy
@@ -50,15 +50,22 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   czujnika położenia wału, przeloty do 6 zaślepek bocznych i zaślepki tylnej), króciec wylotu cieczy PEQ100710L
   z uszczelką profilową PES100130L i 4 śrubami FS108207L (M8×20), termostat cieczy w pokrywie chłodnicy oleju.
   Kształt króćca wg zdjęcia sprzedawcy części, wymiary D.
-* **Złącza:** 152 instancje śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
+  **Zespół pompy cieczy** (skład i numery – katalog, B): obudowa ze wspornikiem ERR6249 (wersja z klimatyzacją)
+  z 2 kołkami ERR3286 ustalającymi pompę wspomagania i 3 śrubami M8×20 do bloku (bez numeru w katalogu – D),
+  wkład pompy PEB102420L (kołnierz z 5 uszami i 4 oknami przepływu, korpus łożyskowania z noskiem, wirnik ⌀66 mm
+  z 7 łopatkami), pierścień O noska ERR6711, komplet pierścieni D PFQ10001L (obudowa–kołnierz, kołnierz–pokrywa,
+  przelot obudowa–blok), pokrywa tylna PEN100440L z osiowym króćcem wlotu i 4 żebrami, 5 śrub 4378449 (M6×25 – C).
+  W bloku: 3 nadlewy z gwintami M8 i nadlew przelotu ⌀12 do płaszcza wodnego. Kształty pompy i pokrywy wg zdjęć
+  w katalogu (C), położenie i wymiary – D (szczegóły w „Znane niepewności”).
+* **Złącza:** 160 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
   sprawdzany względem otworów (etap `probe`).
 
-**Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** pompa cieczy z obudową i pokrywą,
-płaszcz wodny głowicy, przewody i węże (COOL); kolektory, turbosprężarka (AIRX); alternator z pompą podciśnienia, rozrusznik,
+**Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** płaszcz wodny głowicy, przewody i węże,
+część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); kolektory, turbosprężarka (AIRX); alternator z pompą podciśnienia, rozrusznik,
 czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
 tych zespołów usunięto, bo nie odpowiadały budowie części.
 
-**Statusy QA typów części: 198 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
+**Statusy QA typów części: 207 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
 i większość wymiarów części to założenia rekonstrukcyjne – nie ma legalnie dostępnych rysunków producenta.
 
 ## Kontrola złożenia (`check_interference.py`, ok. 10 min na 4 rdzeniach)
@@ -66,9 +73,9 @@ i większość wymiarów części to założenia rekonstrukcyjne – nie ma lega
 | Etap | Co sprawdza | Ostatni wynik |
 |---|---|---|
 | `static` | wszystkie pary instancji (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji |
-| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (152 złącza) |
+| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (160 złączy) |
 | `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji |
-| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym; błąd < 1,5 mm, uwaga < 2,5 mm | 207 par, 0 błędów; głowica: najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 16 uwag; blok: najcieńsza 3,95 mm (płaszcz – gniazdo tulei ustalającej głowicy) |
+| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 214 par, 0 błędów; głowica: najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 16 uwag; blok: najcieńsza 3,95 mm (płaszcz – gniazdo tulei ustalającej głowicy), gwint M8 obudowy pompy – spływ oleju 4,61 mm |
 
 Sprężyna zaworu: najmniejsza długość pracy 29,0 mm, długość zblokowana 27,0 mm – zapas 2,0 mm.
 Raport ma skrót źródeł (`source_sha256`); test projektu odrzuca raport niezgodny z bieżącymi plikami.
@@ -109,12 +116,26 @@ względem numeru (M6×16 założone → M6×25 wg sprzedawcy, nadlewy gwintowane
     zasila każdy wtryskiwacz osobnym przewodem. Interpretacja (niepotwierdzona): pozycje mogą dotyczyć innego
     silnika; model ma 4 przewody wysokiego ciśnienia bez numeru katalogowego;
   * LPY100100 („adaptor, oil drain”, str. 22) – funkcja i miejsce montażu nieustalone, część nie jest zamodelowana;
-* pompa cieczy – napęd i położenie na bloku niepotwierdzone. Katalog (B): pompa PEB102420L z pierścieniami
-  PFQ10001L i ERR6711 („'O' ring, water pump nose”), pokrywa tylna PEN100440L na 5 śrubach 4378449, obudowa
-  ze wspornikiem ERR6249 (z klimatyzacją; bez – ERR6641L) z 2 kołkami ustalającymi pompę wspomagania ERR3286.
-  Sprzedawcy opisują ERR6711 jako pierścień pompy wody silnika 2.0 L-Series i zespołów pompa wspomagania/pompa wody
-  Td5 ([LR Direct](https://www.lrdirect.com/err6711-ring-sealmng)) – C. Interpretacja (niepotwierdzona): pompa
-  wspomagania osadzona na wspólnej obudowie z pompą cieczy i ją napędza. Brak zdjęcia lub rysunku z położeniem;
+* pompa cieczy – zamodelowana jako interpretacja (D). Pewne (B, katalog): numery i skład zespołu – pompa
+  PEB102420L, komplet pierścieni D PFQ10001L, pierścień noska ERR6711 („'O' ring, water pump nose”), pokrywa tylna
+  PEN100440L na 5 śrubach 4378449, obudowa ze wspornikiem ERR6249 (z klimatyzacją; bez – ERR6641L) z 2 kołkami
+  ERR3286 („dowel, steering pump locating”, w komplecie z obudową). Źródła wtórne (C): sprzedawcy opisują ERR6711
+  jako pierścień pompy wody silnika 2.0 L-Series i zespołów pompa wspomagania/pompa wody Td5
+  ([LR Direct](https://www.lrdirect.com/err6711-ring-sealmng)); ⌀ wirnika 66 mm podają opisy części zamiennych
+  widoczne w wynikach wyszukiwania (strony sklepu zwracały HTTP 403 – nie odczytano ich), inne opisy podają 85,5 mm
+  – rozbieżność nierozstrzygnięta; fragmenty wpisów na forach w wynikach wyszukiwania (strony niedostępne): pompa
+  cieczy „ukryta za pompą wspomagania”, dostęp wymaga zdjęcia alternatora, za kołem pasowym pompy wspomagania jest
+  5 śrub. Założenia (D): położenie na bloku (przód, strona wydechu, oś równoległa do wału – w wolnej przestrzeni
+  modelu), napęd od wałka pompy wspomagania przez sprzęgło noska, przepływ (króciec pokrywy → wirnik → okna
+  kołnierza → komora obudowy → przelot ⌀12 do płaszcza bloku), liczba i miejsca pierścieni D, 3 śruby M8×20 obudowy
+  (katalog nie wymienia mocowania obudowy do bloku), 5 gwintów M8 pod pompę wspomagania, wszystkie wymiary. Część
+  wspornikowa obudowy (ramię pod osprzęt) – kształt nieznany, niezamodelowana. Położenie zespołu zmienia się
+  parametrami `WPUMP_AXIS` i `WP_*` w `engine_layout.py` (np. po otrzymaniu zdjęć komory silnika);
+* numery występujące w kilku pozycjach katalogu (np. 4378449: pokrywa pompy cieczy ×5 i pokrywy chłodnicy oleju ×6;
+  FS106205L: osłony rozrządu przód górna ×4, przód dolna ×3, tył ×6) – egzemplarz modelu jest przypisany do właściwej
+  pozycji opisem użycia (`bom_use` w `assembly.py`; przy niejednoznacznym opisie budowa kończy się błędem). Test
+  `test_fastener_bom_items_not_overused` sprawdza, że żadna pozycja złącza nie ma więcej egzemplarzy niż ilość
+  w katalogu (wyjątek: śruby i kołki pokryw łożysk głównych – wyżej);
 * części zależne od numeru silnika (punkt zmiany 17N000186/17N000187): pasek 114 zębów (LHN100610) lub 112 zębów
   (LHN100760), 3 lub 4 świece żarowe, śruba napinacza M8 lub M10. Model pokazuje wariant od 17N000187 (4 świece,
   pasek LHN100760) – to założenie (D);
