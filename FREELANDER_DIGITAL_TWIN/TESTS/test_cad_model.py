@@ -1,8 +1,10 @@
-"""Model CAD silnika: manifest ↔ GLB ↔ STEP, zależności demontażu, kinematyka, fazy rozrządu na geometrii."""
+"""Model CAD silnika: manifest ↔ źródła ↔ GLB ↔ STEP, raport kolizji, zależności demontażu, kinematyka, fazy rozrządu."""
 import hashlib
 import json
 import math
+import shutil
 import struct
+import subprocess
 
 import numpy as np
 import pytest
@@ -21,6 +23,31 @@ def glb_json(path):
     return json.loads(data[20:20 + clen])
 
 
+def load_glb_scene(manifest, tmp_path):
+    """Scena trimesh z GLB modelu; GLB skompresowany (EXT_meshopt_compression) najpierw rozpakowuje
+    ENGINE/cad/glb_meshopt.mjs --decode tym samym dekoderem, którego używa przeglądarka."""
+    trimesh = pytest.importorskip("trimesh")
+    glb = OUT / manifest["glb"]
+    if "EXT_meshopt_compression" in glb_json(glb).get("extensionsUsed", []):
+        node = shutil.which("node")
+        if not node:
+            pytest.skip("GLB skompresowany, a Node.js niedostępny")
+        plain = tmp_path / "plain.glb"
+        subprocess.run([node, str(ROOT / "ENGINE" / "cad" / "glb_meshopt.mjs"), "--decode", str(glb), str(plain)], check=True)
+        glb = plain
+    return trimesh.load(str(glb), force="scene")
+
+
+def test_glb_encoding_declared(manifest):
+    """Kodowanie GLB opisane w manifeście zgadza się z plikiem; kompresja nie psuje dokładności (≤ 0,002 mm)."""
+    enc, g = manifest["glb_encoding"], glb_json(OUT / manifest["glb"])
+    if "EXT_meshopt_compression" in enc["encoding"]:
+        assert {"EXT_meshopt_compression", "KHR_mesh_quantization"} <= set(g["extensionsRequired"])
+        assert enc["max_position_error_mm"] <= 0.002 and enc["meshes"] == len(g["meshes"]) == manifest["stats"]["part_types"]
+    else:
+        assert "EXT_meshopt_compression" not in g.get("extensionsUsed", [])
+
+
 def test_manifest_instances_consistent(manifest):
     parts, units = manifest["parts"], manifest["units"]
     seen, nodes = set(), set()
@@ -33,7 +60,32 @@ def test_manifest_instances_consistent(manifest):
         assert i["unit"] in units, i["id"]
         if i["parent"]:
             assert i["parent"] in seen, f"{i['id']}: rodzic po dziecku"
-    assert len(manifest["instances"]) == 191 and len(parts) == 56 and len(units) == 73
+    st = manifest["stats"]
+    assert (len(manifest["instances"]), len(parts), len(units)) == (st["instances"], st["part_types"], st["units"])
+    assert len(manifest["instances"]) >= 500 and len(parts) >= 190 and len(units) >= 110
+
+
+def test_manifest_matches_current_sources(manifest):
+    """Manifest (i GLB) wygenerowano z bieżących plików CAD/parametrów – inaczej trzeba uruchomić build_engine.py."""
+    pytest.importorskip("cadquery")
+    import sys
+    sys.path.insert(0, str(ROOT / "ENGINE" / "cad"))
+    import assembly
+    assert manifest["source_sha256"] == assembly.source_hash()
+
+
+def test_interference_report_current_and_clean(manifest):
+    """Raport kontroli kolizji dotyczy tych samych źródeł co manifest i nie zawiera kolizji, błędów ani zbyt cienkich ścianek."""
+    rep = json.loads((OUT / "interference_report.json").read_text(encoding="utf-8"))
+    assert rep["source_sha256"] == manifest["source_sha256"]
+    assert rep["passed"] is True
+    assert set(rep["stages"]) >= {"static", "probe", "moving", "walls"}
+    assert not rep["invalid_shapes"]
+    for stage, key in (("static", "collisions"), ("static", "errors"), ("probe", "failures"), ("probe", "errors"),
+                       ("moving", "collisions"), ("moving", "errors"), ("walls", "failures")):
+        assert rep[stage][key] == [], (stage, key, rep[stage][key][:3])
+    assert rep["valve_spring"]["ok"] and rep["valve_spring"]["coil_bind_margin_mm"] > 0.5
+    assert manifest["interference"]["passed"] is True
 
 
 def test_glb_matches_manifest(manifest):
@@ -59,7 +111,7 @@ def test_part_types_have_bom_link_or_reason(manifest):
         assert p["qa_status"] != "A", f"{key}: status A bez dowodu wymiarowego"
         assert p["function_pl"], key
         if not p["bom_id"]:
-            assert key in ("main_cap", "gudgeon_pin"), key   # w katalogu tylko w zespołach (blok / tłok)
+            assert p["bom_note"], f"{key}: brak powiązania z katalogiem i brak wyjaśnienia (bom_note)"
 
 
 def test_every_part_has_known_system(manifest, systems):
@@ -138,10 +190,9 @@ def test_valve_events(manifest):
         assert lift(k, "inlet", c, tdc + 360) > 0 and lift(k, "exhaust", c, tdc + 360) > 0   # GMP wymiany: przekrycie
 
 
-def test_cam_lobes_match_valve_animation(manifest):
+def test_cam_lobes_match_valve_animation(manifest, tmp_path):
     """Na siatce GLB wałka: najniższy punkt krzywki nad każdym zaworem = oś − r_b − wznios(θ) (popychacz pod wałkiem)."""
-    trimesh = pytest.importorskip("trimesh")
-    sc = trimesh.load(str(OUT / manifest["glb"]), force="scene")
+    sc = load_glb_scene(manifest, tmp_path)
     k = manifest["kinematics"]
     cam = next(i for i in manifest["instances"] if i["role"] == "cam")
     m_world, gname = sc.graph.get(cam["node"])
@@ -160,13 +211,21 @@ def test_cam_lobes_match_valve_animation(manifest):
 
 
 def test_step_files_reimport(manifest):
-    """Każdy plik STEP daje się wczytać, a objętość i gabaryt zgadzają się z manifestem."""
+    """Każdy plik STEP daje się wczytać, a objętość i gabaryt zgadzają się z manifestem (pliki STEP generuje lokalnie
+    `build_engine.py --step`; nie są w repozytorium)."""
     cq = pytest.importorskip("cadquery")
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    if not (OUT / "step").is_dir() or not any((OUT / "step").glob("*.step")):
+        pytest.skip("brak lokalnych plików STEP (uruchom build_engine.py --step)")
     for key, p in manifest["parts"].items():
         path = OUT / p["step"]
         assert path.is_file(), path
-        shape = cq.importers.importStep(str(path)).val()
-        assert abs(shape.Volume() - p["volume_mm3"]) <= max(1.0, 1e-4 * p["volume_mm3"]), key
+        objs = cq.importers.importStep(str(path)).vals()
+        shape = objs[0] if len(objs) == 1 else cq.Compound.makeCompound(objs)
+        props = GProp_GProps()                       # całkowanie dokładne (jak w build_engine.precise_volume)
+        BRepGProp.VolumeProperties_s(shape.wrapped, props, 1e-6, False)
+        assert abs(props.Mass() - p["volume_mm3"]) <= max(0.01, 1e-5 * p["volume_mm3"]), (key, props.Mass(), p["volume_mm3"])
         bb = shape.BoundingBox()
         assert np.allclose([bb.xlen, bb.ylen, bb.zlen], p["bbox_mm"], atol=0.05), key
 
@@ -184,3 +243,17 @@ def test_every_3d_instance_links_to_bom_item_with_geometry_status(manifest):
         it = items[inst["bom_instance"].split("#")[0]]
         assert inst["part"] in (it.get("cad_parts") or []), inst["id"]
         assert it["qa_status"] != "E", inst["id"]
+
+
+def test_fastener_probes_and_materials(manifest):
+    """Złącza mają opis rdzenia trzpienia do kontroli (promień > 0, zakres osiowy zaczyna się pod powierzchnią oporową;
+    nad nią sięga tylko u szpilek, których część wystająca przechodzi przez mocowane części); klasy materiałów znane."""
+    mats = json.loads((ROOT / "DATABASE" / "data" / "materials.json").read_text(encoding="utf-8"))
+    known = set(mats["classes"])
+    for key, p in manifest["parts"].items():
+        assert p["material_class"] in known, (key, p["material_class"])
+        pr = p.get("fastener_core_probe_mm")
+        if pr:
+            assert pr["r"] > 0 and pr["z0"] < min(pr["z1"], 0.0), key
+            if pr["z1"] > 0.0:                       # część wystająca sprawdzana tylko u szpilek (brak łba)
+                assert "stud" in p["name_en"].lower(), key

@@ -59,7 +59,9 @@ Materiały: klasa ze źródłem lub D; właściwości tylko dla potwierdzonego g
 ## Technologia i uzasadnienie
 
 * **CadQuery 2.x (OpenCascade)** – parametryczne bryły B-rep, eksport STEP (wymiana z CAD), tessellacja do GLB;
-* **glTF 2.0 / GLB** z instancjonowaniem (56 siatek dla 191 instancji, 2,8 MB);
+* **glTF 2.0 / GLB** z instancjonowaniem (197 siatek dla 507 instancji, 1,21 mln trójkątów w typach części, 3,04 mln
+  w scenie); kompresja EXT_meshopt_compression (`ENGINE/cad/glb_meshopt.mjs`, meshoptimizer – MIT): 38,3 MB → 7,4 MB,
+  pozycje float32 z błędem ≤ 0,002 mm (tolerancja siatki 0,02–0,08 mm), skrypt sprawdza wynik dekoderem przeglądarki;
 * **three.js 0.187 (MIT)** dołączony lokalnie – działa offline; przeglądarka bez kompilacji (ES modules + import map);
 * **SQLite** – zapytania relacyjne (np. które pozycje BOM mają geometrię, widok `v_qa_summary`);
 * **Windows:** `START_WINDOWS.bat` → PowerShell `HttpListener` (wbudowany w Windows) – bez instalacji;

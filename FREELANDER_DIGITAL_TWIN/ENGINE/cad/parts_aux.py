@@ -95,6 +95,18 @@ def _rot_x(shape, deg):
     return shape.rotate(Vec(0, 0, 0), Vec(1, 0, 0), deg)
 
 
+PUMP_SHAFT_X0, PUMP_SHAFT_R = 222.0, 10.0
+
+
+def pump_drive_shaft():
+    """Wałek napędowy pompy (część zespołu ERR5634E; obraca się z kołem MVE100100): czop ⌀20, stożek 228…248,
+    wpust czółenkowy, gwint M12×1,5 – wymiary D. Układ: oś pompy = oś X (jak pompa)."""
+    shaft = L.revolve([(0.0, PUMP_SHAFT_X0), (PUMP_SHAFT_R, PUMP_SHAFT_X0), (PUMP_SHAFT_R, 228.0), (8.5, 248.0), (0.0, 248.0)], axis="X")
+    thread = L.axis_to(L.thread_solid(12.0, 1.5, 10.0, z0=0.0), (1, 0, 0)).translate(Vec(248.0, 0, 0))
+    key = L.box(232.0, 246.0, -1.5, 1.5, 7.0, 10.5)                         # wpust czółenkowy koła pompy
+    return L.fuse(shaft, thread, key)
+
+
 def injection_pump():
     """ERR5634E – pompa wtryskowa (bez koła MVE100100 i elektrozaworu MAM100020L): kołnierz z 3 otworami łukowymi
     (regulacja kąta wtrysku), piasta ⌀62 w otworze ucha bloku, wałek ze stożkiem, wpustem czółenkowym i gwintem M12×1,5,
@@ -105,10 +117,8 @@ def injection_pump():
     lobes = [(PUMP_SCREW_R * math.cos(math.radians(a)), PUMP_SCREW_R * math.sin(math.radians(a)), 11.0) for a in PUMP_SCREW_A]
     flange = L.yz_prism(L.circle_hull([(0.0, 0.0, 50.0)] + lobes), x0f, x1f)
     flange = L.cut(flange, *[L.yz_prism(_arc_slot(PUMP_SCREW_R, 8.6, a - 6.0, a + 6.0), x0f - 1, x1f + 1) for a in PUMP_SCREW_A])
-    hub = L.revolve([(0.0, x1f - 1.0), (31.0, x1f - 1.0), (31.0, 224.0), (29.5, 226.0), (10.0, 226.0), (10.0, 228.0), (8.5, 248.0),
-                     (0.0, 248.0)], axis="X")
-    thread = L.axis_to(L.thread_solid(12.0, 1.5, 10.0, z0=0.0), (1, 0, 0)).translate(Vec(248.0, 0, 0))
-    key = L.box(232.0, 246.0, -1.5, 1.5, 7.0, 10.5)                         # wpust czółenkowy koła pompy
+    hub = L.revolve([(0.0, x1f - 1.0), (31.0, x1f - 1.0), (31.0, 224.0), (29.5, 226.0), (0.0, 226.0)], axis="X")
+    hub = L.cut(hub, L.cyl("X", 2 * (PUMP_SHAFT_R + 0.3), 6.0, (PUMP_SHAFT_X0 - 0.5, 0, 0)))   # wyjście wałka (uszczelniacz – w zespole)
     body = L.revolve([(0.0, PUMP_BODY_X[0]), (49.0, PUMP_BODY_X[0]), (52.0, PUMP_BODY_X[0] + 3.0), (52.0, PUMP_BODY_X[1] - 4.0),
                       (48.0, PUMP_BODY_X[1]), (30.0, PUMP_BODY_X[1]), (30.0, x0f), (0.0, x0f)], axis="X")
     ribs = [_rot_x(L.yz_prism(L.rect(0.0, 0.0, 6.0, 112.0), 120.0, PUMP_BODY_X[1] - 4.0), a) for a in (30.0, 150.0)]
@@ -137,7 +147,7 @@ def injection_pump():
     sol_boss = L.cyl("Z", 30.0, 14.0, (PUMP_SOL_X, 0.0, PUMP_SOL_Z - 14.0))
     ports = [_rot_x(L.cyl("Z", 22.0, 12.0, (PUMP_FEED_X, 0.0, 46.0)), PUMP_PORT_ROT),
              _rot_x(L.cyl("Z", 20.0, 12.0, (PUMP_RET_X, 0.0, 46.0)), PUMP_PORT_ROT)]
-    out = L.fuse(flange, hub, thread, key, body, *ribs, adv, *adv_caps, adv_web, *adv_screws, actuator, head, head_flange,
+    out = L.fuse(flange, hub, body, *ribs, adv, *adv_caps, adv_web, *adv_screws, actuator, head, head_flange,
                  *head_screws, *outlets, plug, sol_boss, *ports)
     cuts = [L.cyl("X", 2.0, 14.0, (PUMP_OUTLET_X - 1.0, *pump_outlet(c))) for c in FIRING]
     cuts.append(L.cyl("Z", 19.0, 12.0, (PUMP_SOL_X, 0.0, PUMP_SOL_Z - 10.5)))            # gniazdo M19 elektrozaworu
@@ -169,13 +179,16 @@ LEAK_SEAT_T = LEAK_EYE_T[1] + 1.5     # oparcie łba śruby drążonej przelewu
 LEAK_STUB_R = (7.0, 16.0)
 
 
+INJ_NOZZLE_T = 14.0     # koniec trzonka rozpylacza ⌀7 / czoło nakrętki ⌀17 (od końcówki wzdłuż osi) – D
+
+
 def injector(flylead=False):
     """Wtryskiwacz dwusprężynowy w oprawie (układ lokalny): rozpylacz ⌀7, korpus rozpylacza z nakrętką ⌀17,
     oprawa ⌀21, kołnierz ⌀26 pod widły docisku, sześciokąt 22, króciec M12×1,5 (+X), gwint M8×1 przelewu na wierzchu.
     flylead=True – czujnik wzniosu iglicy z przewodem i złączem."""
     c0, c1 = E.INJ_COLLAR_T
     top = E.INJ_TOP_T
-    prof = [(0.0, 0.0), (2.2, 0.0), (3.5, 1.3), (3.5, 6.0), (8.5, 6.0), (8.5, 61.0), (10.5, 61.0), (10.5, c0), (13.0, c0),
+    prof = [(0.0, 0.0), (2.2, 0.0), (3.5, 1.3), (3.5, INJ_NOZZLE_T), (8.5, INJ_NOZZLE_T), (8.5, 61.0), (10.5, 61.0), (10.5, c0), (13.0, c0),
             (13.0, c1), (10.5, c1), (10.5, top - 1.0), (9.5, top), (0.0, top)]
     body = L.revolve(prof)
     groove = L.revolve([(8.0, 33.5), (8.6, 33.5), (8.6, 34.5), (8.0, 34.5)])            # styk korpusu rozpylacza i nakrętki
@@ -199,8 +212,9 @@ def injector(flylead=False):
 
 
 def injector_washer():
-    """ERR4621 – podkładka uszczelniająca wtryskiwacza (lokalnie t 4…6): ⌀17,1 / ⌀7,6 × 2."""
-    return L.revolve([(3.8, 4.0), (8.4, 4.0), (8.55, 4.3), (8.55, 5.7), (8.4, 6.0), (3.8, 6.0)])
+    """ERR4621 – podkładka uszczelniająca wtryskiwacza (lokalnie t 12…14, pod nakrętką rozpylacza): ⌀17,1 / ⌀7,6 × 2."""
+    t0, t1 = INJ_NOZZLE_T - 2.0, INJ_NOZZLE_T
+    return L.revolve([(3.8, t0), (8.4, t0), (8.55, t0 + 0.3), (8.55, t1 - 0.3), (8.4, t1), (3.8, t1)])
 
 
 def leakoff_banjo(minus_x=True, plus_x=True):

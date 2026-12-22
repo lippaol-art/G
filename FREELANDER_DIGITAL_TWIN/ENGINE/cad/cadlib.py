@@ -307,18 +307,23 @@ def thread_solid(d: float, P: float, length: float, z0: float = 0.0, tip_chamfer
     r0 = r_min - ov
     hb = 0.75 * P / 2.0 + ov * math.tan(math.radians(30.0))
     hc = P / 16.0
-    prof = cq.Workplane("XZ").polyline([(r0, -hb), (r_maj, -hc), (r_maj, hc), (r0, hb)]).close()
-    L = length + 2 * P
-    helix = cq.Wire.makeHelix(pitch=P, height=L, radius=r0)
-    th = prof.sweep(cq.Workplane().add(helix), isFrenet=True).val().translate(Vec(0, 0, -P))
-    core = cq.Solid.makeCylinder(r_min, L + 2 * P, Vec(0, 0, -2 * P))
-    full = core.fuse(th)
     c0 = (r_maj - r_min + 0.05) if tip_chamfer else 0.0
     c1 = (r_maj - r_min + 0.05) if run_out else 0.0
     env_pts = [(0.0, 0.0), (r_maj + 0.02 - c0, 0.0), (r_maj + 0.02, c0), (r_maj + 0.02, length - c1),
                (r_maj + 0.02 - c1, length), (0.0, length)]
     env = revolve(env_pts)
-    return full.intersect(env).clean().translate(Vec(0, 0, z0))
+    # Przy niektórych długościach operacje boolowskie OCCT dają bryłę niepoprawną (np. M10×1,5 o długości 24 i 30 mm);
+    # wtedy przesuwa się fazę linii śrubowej (o 1/2, 1/4, 3/4 zwoju) – kształt gwintu bez zmian, inny kąt początku.
+    for extra in (0.0, 0.5, 0.25, 0.75):
+        Lh = length + (2.0 + extra) * P
+        helix = cq.Wire.makeHelix(pitch=P, height=Lh, radius=r0)
+        prof = cq.Workplane("XZ").polyline([(r0, -hb), (r_maj, -hc), (r_maj, hc), (r0, hb)]).close()
+        th = prof.sweep(cq.Workplane().add(helix), isFrenet=True).val().translate(Vec(0, 0, -(1.0 + extra) * P))
+        core = cq.Solid.makeCylinder(r_min, Lh + 2 * P, Vec(0, 0, -(2.0 + extra) * P))
+        res = core.fuse(th).intersect(env).clean()
+        if res.isValid():
+            break
+    return res.translate(Vec(0, 0, z0))
 
 
 # ----------------------------------------------------------------------------------------------
@@ -486,9 +491,11 @@ def spur_ring_outline(z: int, m: float, n_per: int = 10, alpha_deg: float = 20.0
 
 def helical_spring(d_mean: float, wire_d: float, free_len: float, n_active: float, n_end: float = 1.0,
                    ground: bool = True, n_pts_per_turn: int = 24) -> cq.Shape:
-    """Sprężyna śrubowa walcowa: końce zwinięte do przylegania (n_end zwoju) i szlifowane (płaskie)."""
+    """Sprężyna śrubowa walcowa: końce zwinięte do przylegania (n_end zwoju) i szlifowane (płaskie).
+    free_len – długość całkowita gotowej sprężyny (po szlifowaniu końców o 0,25·d drutu z każdej strony)."""
     n_tot = n_active + 2 * n_end
-    pitch_a = (free_len - (2 * n_end + 1) * wire_d) / n_active
+    raw_len = free_len + (0.5 * wire_d if ground else 0.0)   # linia śrubowa przed szlifowaniem
+    pitch_a = (raw_len - (2 * n_end + 1) * wire_d) / n_active
     pts = []
     N = int(n_tot * n_pts_per_turn)
     for k in range(N + 1):

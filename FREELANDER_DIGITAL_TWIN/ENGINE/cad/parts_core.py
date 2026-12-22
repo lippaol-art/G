@@ -26,6 +26,9 @@ CAP_HALF_W = 58.0                         # połowa szerokości pokrywy łożysk
 BULK_T = 22.0                             # grubość ściany łożyskowej / pokrywy (D)
 GALLERY = (-91.0, 62.0)                   # główny kanał olejowy ⌀10 (y, z) w żebrze zewnętrznym ściany −Y – D
 MAIN_FEED_D = 6.0                         # wiercenia zasilania łożysk głównych: od żebra przez kanał do szczytu gniazda
+GALLERY_RIB_R = 12.0                      # promień żebra kanału głównego (sięga y −103; chłodnica oleju tuż obok) – D
+FEED_SEAT_DEPTH = 6.7                     # głębokość pogłębienia ⌀8 pod kulkę: dno 0,3 mm nad kanałem ⌀10 (przy 7,0 – styczne,
+                                          # krawędź zdegenerowana); kulka oparta na krawędzi otworu ⌀6, 0,05 mm pod powierzchnią
 MAIN_FEED_BALL_D = 8.0                    # kulka zaślepiająca wejście wiercenia (część bloku LCF104180, nie w katalogu) – D
 CAP_BOLT_TAP = 28.0                       # głębokość gwintu śrub pokryw łożysk (pozostawia ≥ 2,5 mm do wierceń zasilania) – D
 CKP_YZ = (40.0, 117.9)                    # oś czujnika położenia wału (y, z): r = 124,5 = promień otworów wieńca
@@ -121,7 +124,7 @@ def _lube_adds():
     """Nadlewy układu smarowania na bloku (D)."""
     out = []
     gy, gz = GALLERY
-    rib = L.cyl("X", 24.0, E.BLOCK_X1 - E.BLOCK_X0, (E.BLOCK_X0, gy, gz))           # żebro kanału głównego
+    rib = L.cyl("X", 2 * GALLERY_RIB_R, E.BLOCK_X1 - E.BLOCK_X0, (E.BLOCK_X0, gy, gz))   # żebro kanału głównego
     out.append(rib.intersect(L.box(E.BLOCK_X0 - 1, E.BLOCK_X1 + 1, -200, -82.0, gz - 20, gz + 20)))
     out.append(L.cyl("Y", 20.0, 15.0, (COOLER_RETURN_PORT[0], COOLER_RETURN_FACE, COOLER_RETURN_PORT[1])))   # nadlew gniazda powrotu
     o = tuple(-c for c in DIPSTICK_DIR)
@@ -209,13 +212,13 @@ def main_feed_line():
     by, bz = 0.0, RHOUSE
     n = math.hypot(gy - by, gz - bz)
     u = ((gy - by) / n, (gz - bz) / n)
-    return (by, bz), u, n + 12.0                      # żebro: walec R12 wokół osi kanału
+    return (by, bz), u, n + GALLERY_RIB_R             # żebro: walec R12 wokół osi kanału
 
 
 def main_feed_ball_pos(x):
     (by, bz), u, t_exit = main_feed_line()
     rb = MAIN_FEED_BALL_D / 2.0
-    t_seat = t_exit - 7.0                             # dno pogłębienia ⌀8 (kulka 0,35 mm pod powierzchnią)
+    t_seat = t_exit - FEED_SEAT_DEPTH                 # dno pogłębienia ⌀8
     t_c = t_seat + math.sqrt(rb ** 2 - (MAIN_FEED_D / 2.0) ** 2)
     return (x, by + u[0] * t_c, bz + u[1] * t_c)
 
@@ -265,6 +268,7 @@ def cyl_block():
     for xc in E.XC:                                      # fazka wejściowa gładzi
         cuts.append(L.revolve([(0, D - 1.0), (v("bore") / 2, D - 1.0), (v("bore") / 2 + 1.0, D + 0.01), (0, D + 0.01)]).translate(Vec(xc, 0, 0)))
     cuts.append(L.cyl("X", 2 * RHOUSE, X1 - X0 - E.END_WALL + 2, (X0 + E.END_WALL - 1, 0, 0)))
+    cuts += [_tang_notch(x, True) for x in E.MAIN_X]                                  # wycięcia pod noski panewek
     cuts.append(L.cyl("X", FRONT_WALL_HOLE_D, E.END_WALL + 2, (X0 - 1, 0, 0)))          # przejście czopu uszczelniacza ⌀45
     cuts.append(L.cyl("X", 104.0, E.END_WALL + 2, (X1 - E.END_WALL - 1, 0, 0)))
     # płaszczyzna bloku: śruby głowicy, tuleje ustalające, otwory wodne, zasilanie oleju, spływy
@@ -281,7 +285,7 @@ def cyl_block():
     (by, bz), u, t_exit = main_feed_line()                                                 # zasilanie łożysk głównych
     for x in E.MAIN_X:
         cuts.append(L.cyl_between((x, by - 2.0 * u[0], bz - 2.0 * u[1]), (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_D))
-        cuts.append(L.cyl_between((x, by + u[0] * (t_exit - 7.0), bz + u[1] * (t_exit - 7.0)),
+        cuts.append(L.cyl_between((x, by + u[0] * (t_exit - FEED_SEAT_DEPTH), bz + u[1] * (t_exit - FEED_SEAT_DEPTH)),
                                   (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_BALL_D))
     for x in (X0 + 12.0, X1 - 12.0):
         for y in (-70.0, 70.0):
@@ -322,7 +326,7 @@ def cyl_block():
     py, pz = E.PUMP_AXIS
     cuts.append(L.cyl("X", 64.0, 30.0, (PUMP_EAR["x0"] - 2, py, pz)))
     for a in (90, 210, 330):
-        cuts.append(L.tapped_hole_tool(8.0, 1.25, 16.0, (PUMP_EAR["x0"], py + 42 * math.cos(math.radians(a)),
+        cuts.append(L.tapped_hole_tool(8.0, 1.25, 19.5, (PUMP_EAR["x0"], py + 42 * math.cos(math.radians(a)),
                                                            pz + 42 * math.sin(math.radians(a))), (1, 0, 0)))
     # boki: zaślepki rdzeni, chłodnica oleju, czujniki, bagnet, powrót oleju z turbo, kanał oleju z tyłu
     for (x, s) in CORE_PLUGS:
@@ -354,6 +358,7 @@ PICKUP_BRACKET_TAP = (0.0, -25.0)          # (x, y) lokalnie: gwint M6 śruby ws
 
 def main_cap(thrust=False, pickup_tap=False):
     """Układ lokalny: oś wału = oś X, środek pokrywy w 0; pokrywa poniżej płaszczyzny podziału z = 0.
+    thrust – pokrywa środkowa: na obu czołach wycięcia pod języczki półpierścieni oporowych (półpierścienie leżą na czołach);
     pickup_tap – pokrywa nr 1 (przednia) z gwintem M6 pod wspornik rury smoka."""
     W, H, r = CAP_HALF_W, E.MAINCAP_H, RHOUSE
     m = (0.0, -r)
@@ -370,21 +375,40 @@ def main_cap(thrust=False, pickup_tap=False):
         pockets.append(L.hole_tool(14.1, 6.0, (0, y, 0.0), (0, 0, -1), point=False))
         pockets.append(L.hole_tool(22.0, 0.8, (0, y, -H), (0, 0, 1), point=False))
     pockets.append(L.hole_tool(6.0, 10.0, (0, 0, -r), (0, 0, -1)))                     # otwór smarowania (dół panewki)
+    pockets.append(_tang_notch(0.0, False))                                              # wycięcie pod nosek panewki
     if pickup_tap:
         pockets.append(L.tapped_hole_tool(6.0, 1.0, 10.0, (PICKUP_BRACKET_TAP[0], PICKUP_BRACKET_TAP[1], -H), (0, 0, 1)))
     if thrust:
-        for x0, x1 in ((BULK_T / 2 - 2.3, BULK_T / 2 + 1), (-BULK_T / 2 - 1, -BULK_T / 2 + 2.3)):
-            pockets.append(L.half_tube_x(r - 0.5, 46.4, x0, x1, upper=False))
+        for sgn in (-1.0, 1.0):                          # gniazda języczków półpierścieni (blokada obrotu)
+            xa = sgn * BULK_T / 2
+            pockets.append(L.box(min(xa, xa - sgn * (THRUST_TAB[0] + 0.3)), max(xa, xa - sgn * (THRUST_TAB[0] + 0.3)),
+                                 -THRUST_TAB[1] / 2 - 0.3, THRUST_TAB[1] / 2 + 0.3, -THRUST_TAB_Z[1] - 0.3, -THRUST_TAB_Z[0] + 0.3))
     cap = L.cut(cap, *pockets)
     return L.try_chamfer(cap, "|X", 0.8)
 
 
+SHELL_W = 20.0
+SHELL_TANG_X = (SHELL_W / 2 - 5.5, SHELL_W / 2 - 1.5)   # nosek ustalający (x 4,5…8,5) – wycięcia w bloku i pokrywach
+BRG_CLEAR = 0.02                                       # luz promieniowy łożyska (film olejowy, luz średnicowy 0,04) – D
+
+
+def _tang_notch(x, upper):
+    """Wycięcie pod nosek panewki w gnieździe (blok: upper=True, pokrywa: False), strona −Y."""
+    z0, z1 = (0.0, 3.4) if upper else (-3.4, 0.0)
+    return L.box(x + SHELL_TANG_X[0] - 0.3, x + SHELL_TANG_X[1] + 0.3, -RHOUSE - 1.6, -RHOUSE + 0.2, z0, z1)
+
+
 def main_shell(upper=True):
-    """Półpanewka łożyska głównego: górna (w bloku, z rowkiem i otworem olejowym) lub dolna (w pokrywie)."""
-    w = 20.0
-    sh = L.half_tube_x(RJ, RHOUSE, -w / 2, w / 2, upper=upper)
-    tang = L.box(w / 2 - 4.5, w / 2 - 0.5, -RHOUSE - 1.2, -RHOUSE + 0.5, 0.0, 3.0) if upper else \
-        L.box(w / 2 - 4.5, w / 2 - 0.5, -RHOUSE - 1.2, -RHOUSE + 0.5, -3.0, 0.0)
+    """Półpanewka łożyska głównego: górna (w bloku, z rowkiem i otworem olejowym) lub dolna (w pokrywie).
+    Średnica wewnętrzna = czop + 0,04 (luz olejowy, D); krawędzie wewnętrzne fazowane 0,8 × 45° (omija promienie
+    przejścia czop–ramię wału)."""
+    w = SHELL_W
+    sh = L.half_tube_x(RJ + BRG_CLEAR, RHOUSE, -w / 2, w / 2, upper=upper)
+    for xe, sgn in ((-w / 2, 1.0), (w / 2, -1.0)):
+        sh = L.cut(sh, L.revolve([(0.0, xe - sgn * 0.01), (RJ + BRG_CLEAR + 0.8, xe - sgn * 0.01), (0.0, xe + sgn * (RJ + 0.8))],
+                                 axis="X"))
+    zt = (0.0, 3.0) if upper else (-3.0, 0.0)
+    tang = L.box(SHELL_TANG_X[0], SHELL_TANG_X[1], -RHOUSE - 1.2, -RHOUSE + 0.5, *zt)
     sh = L.fuse(sh, tang)
     if upper:
         groove = L.half_tube_x(RJ - 1, RJ + 0.9, -2.0, 2.0, upper=True)
@@ -393,10 +417,17 @@ def main_shell(upper=True):
     return sh
 
 
+THRUST_T = 2.3      # grubość półpierścienia oporowego (D); półpierścienie leżą na czołach pokrywy środkowej
+THRUST_TAB = (1.5, 6.0)          # języczek: wysięg poza tylne czoło, szerokość (D)
+THRUST_TAB_Z = (36.0, 42.0)      # zakres promieniowy języczka (w osi symetrii półpierścienia)
+
+
 def thrust_washer():
-    """Półpierścień oporowy (górny), grubość 2,3 mm, z dwoma rowkami olejowymi; układ lokalny jak panewka."""
-    t = 2.3
+    """Półpierścień oporowy (górny), grubość 2,3 mm, z dwoma rowkami olejowymi na czole x = 0 (strona wału)
+    i języczkiem ustalającym na czole tylnym (x = t) – wchodzi w wycięcie pokrywy."""
+    t = THRUST_T
     ring = L.half_tube_x(RHOUSE - 0.5 + 0.6, 46.0, 0.0, t, upper=True)
+    ring = L.fuse(ring, L.box(t - 0.5, t + THRUST_TAB[0], -THRUST_TAB[1] / 2, THRUST_TAB[1] / 2, *THRUST_TAB_Z))
     grooves = []
     for a in (55.0, 125.0):
         c = (0.0, 40.0 * math.cos(math.radians(a)), 40.0 * math.sin(math.radians(a)))
@@ -470,7 +501,8 @@ def crankshaft():
     cuts.append(L.box(x_shoulder - 0.5, E.BLOCK_X0 + 2.0, -30, 30, 19.0, 30).fuse(
         L.box(x_shoulder - 0.5, E.BLOCK_X0 + 2.0, -30, 30, -30, -19.0)))                        # płaski napęd wirnika pompy
     cuts.append(L.box(E.BELT_X1 - 1.0, E.BELT_X0 + 3.0, -2.5, 2.5, 17.5 - 3.0, 18.0))            # rowek wpustu
-    cuts.append(L.hole_tool(12.5, 38.0, (x_nose, 0, 0), (1, 0, 0), csink=14.6))                # gwint M14×1,5 śruby koła (D)
+    cuts.append(L.hole_tool(12.5, 44.0, (x_nose, 0, 0), (1, 0, 0), csink=14.6))                # gwint M14×1,5 śruby koła (D);
+    # pełna średnica wiercenia do x = −294: koniec śruby (−298) 4 mm przed dnem
     cuts.append(L.revolve([(0, x_nose - 0.1), (16.0 + 0.1, x_nose - 0.1), (16.0 + 0.1, x_nose + 1.0)], axis="X"))
     # tył: czop uszczelniacza i kołnierz koła zamachowego
     x_rear = E.MAIN_X[4] + JW / 2
@@ -479,7 +511,7 @@ def crankshaft():
     parts.append(L.revolve([(0, 234.0), (50.0, 234.0), (50.0, E.REAR_X - 1.0), (49.0, E.REAR_X), (0, E.REAR_X)], axis="X"))
     for (y, z) in E.FLYWHEEL_BOLTS:
         cuts.append(L.tapped_hole_tool(10.0, 1.0, 18.0, (E.REAR_X, y, z), (-1, 0, 0)))
-    cuts.append(L.hole_tool(8.0, 8.0, (E.REAR_X, 0.0, 30.0), (-1, 0, 0), point=False))         # kołek ustalający 12H1301L
+    cuts.append(L.hole_tool(8.0, 8.0, (E.REAR_X, *E.FLYWHEEL_DOWEL), (-1, 0, 0), point=False))  # kołek ustalający 12H1301L
     cuts.append(L.hole_tool(15.0, 16.0, (E.REAR_X, 0, 0), (-1, 0, 0), point=False))            # gniazdo łożyska pilotującego
     crank = L.fuse(*parts)
     return L.cut(crank, *cuts)
@@ -507,7 +539,7 @@ def flywheel():
     cuts = []
     for (y, z) in E.FLYWHEEL_BOLTS:
         cuts.append(L.hole_tool(10.5, 24.0, (-1.0, y, z), (1, 0, 0), point=False))
-    cuts.append(L.hole_tool(8.0, 8.0, (-0.01, 0.0, 30.0), (1, 0, 0), point=False))
+    cuts.append(L.hole_tool(8.0, 8.0, (-0.01, *E.FLYWHEEL_DOWEL), (1, 0, 0), point=False))
     for (y, z) in E.CLUTCH_DOWELS:
         cuts.append(L.hole_tool(8.0, 9.0, (FW_T, y, z), (-1, 0, 0), point=False))
     for k in range(6):                                    # gwinty śrub docisku sprzęgła (śruby – zestaw sprzęgła)

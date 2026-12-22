@@ -44,6 +44,8 @@ GASKET_T = v("head_gasket_t")
 HEAD_Z0 = DECK + GASKET_T                          # płaszczyzna dolna głowicy
 VALVE_Z = HEAD_Z0 + v("valve_recess")              # płaszczyzna czoła grzybków (zagłębione w głowicy; zawór zamknięty)
 TAPPET_Z = VALVE_Z + v("inlet_valve_len")          # płaszczyzna styku popychacz–trzonek
+VALVE_FACE_Z = {"IN": VALVE_Z, "EX": TAPPET_Z - v("exhaust_valve_len")}   # czoła grzybków: końce trzonków obu zaworów w TAPPET_Z
+                                                   # (zawór wydechowy krótszy o 0,3 mm → czoło 0,3 mm wyżej) – D
 TAPPET_H = v("tappet_h")
 CAM_Z = TAPPET_Z + TAPPET_H + v("cam_base_r")      # oś wałka rozrządu (= płaszczyzna podziału głowica/nośnik)
 HEAD_H = v("head_h")
@@ -142,7 +144,8 @@ SUMP_BOLTS = ([(x, -SUMP_BOLT_Y) for x in _lin(BLOCK_X0 + 18, BLOCK_X1 - 18, 6)]
 END_WALL = 16.0                                    # grubość ścian czołowych bloku (D)
 MAINCAP_BOLT_Y = 45.0
 MAINCAP_H = 44.0
-CAMCOVER_BOLTS = [(x, s * 34.0) for s in (-1, 1) for x in _lin(BLOCK_X0 + 20, BLOCK_X1 - 20, 6)]   # 12 (B: liczba)
+CAMCOVER_BOLTS = [(x, s * 33.5) for s in (-1, 1) for x in _lin(BLOCK_X0 + 20, BLOCK_X1 - 20, 6)]   # 12 (B: liczba)
+# y = ±33,5: oczko uszczelki (r 6,3) mieści się na listwie nośnika |y| 30…40; wiertło gwintu M6 ≥ 1 mm od tunelu wałka
 CARRIER_HW = 40.0
 CAM_JOURNAL_W = 18.0
 CAM_TUNNEL_HW = 30.0
@@ -150,7 +153,8 @@ CAMCOVER_H = 40.0
 GUIDE_Z0, GUIDE_Z1 = 253.0, SPRING_SEAT_Z + 11.0
 CARRIER_BOLTS = [(MAIN_X[k], s * 25.0) for k in (0, 1, 3, 4) for s in (-1, 1)]       # 8 (B: liczba) – układ D
 CARRIER_DOWELS = [(MAIN_X[2], 25.0), (MAIN_X[2], -25.0)]
-ENGCOVER_SCREWS = [(XC[0] - 30.0, 0.0), (XC[3] + 10.0, 26.0), (XC[3] + 10.0, -26.0)]  # 3 (B: liczba) – położenie D
+ENGCOVER_SCREWS = [(XC[0] - 44.0, 0.0), (XC[3] + 10.0, 26.0), (XC[3] + 10.0, -26.0)]  # 3 (B: liczba) – położenie D
+# (przedni wkręt 43,5 mm od osi wlewu: przelotka korka ⌀64 + nadlew ⌀16 + 2 mm luzu)
 # (y, z) na czole bloku; liczba i rozmiary – katalog (B), rozmieszczenie – D
 OILPUMP_BOLTS_M6 = [(-84.0, 34.0), (-84.0, -22.0), (-56.0, -60.0), (-20.0, -62.0), (56.0, -60.0), (84.0, -22.0), (84.0, 34.0)]
 # (−20, −62): poza osią, bo w osi (x −217, y 0) wchodzi od dołu gwint przedniej środkowej śruby miski – D
@@ -159,23 +163,28 @@ OILPUMP_BOLT_M10 = (40.0, 72.0)
 OILPUMP_DOWELS = [(76.0, 60.0), (-76.0, 60.0)]                                       # RH (+Y), LH (−Y) – D
 REARSEAL_R = 64.0
 REARSEAL_SCREWS = [(REARSEAL_R * math.cos(math.radians(a)), REARSEAL_R * math.sin(math.radians(a))) for a in (-90, -18, 54, 126, 198)]
-FLYWHEEL_BOLT_PCD = 75.0
+FLYWHEEL_BOLT_PCD = 66.0   # D: śruby (gwintowane do r = 37,5) nie mogą przebić bieżni uszczelniacza tylnego ⌀80 (min. ścianka 2,5 mm)
 FLYWHEEL_BOLTS = [(FLYWHEEL_BOLT_PCD / 2 * math.cos(math.radians(30 + 60 * k)), FLYWHEEL_BOLT_PCD / 2 * math.sin(math.radians(30 + 60 * k)))
                   for k in range(6)]
+FLYWHEEL_DOWEL = (FLYWHEEL_BOLT_PCD / 2, 0.0)     # kołek 12H1301L na okręgu śrub, między śrubami 1 i 6 (D)
 CLUTCH_DOWELS = [(108.0 * math.cos(math.radians(90 + 120 * k)), 108.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
 CAMGEAR_DAMPER_SCREWS = [(25.0 * math.cos(math.radians(90 + 120 * k)), 25.0 * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
 RHUB_SCREWS = [(24.0 * math.cos(math.radians(45 + 90 * k)), 24.0 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
 WOUTLET_POS = (BLOCK_X1 - 36.0, HEAD_HW, HEAD_Z0 + 92.0)                              # króciec wylotu cieczy (+Y, tył)
 WOUTLET_SCREWS = [(-20.0, -20.0), (20.0, -20.0), (20.0, 20.0), (-20.0, 20.0)]           # (x, z) względem WOUTLET_POS
 PORT_Z = HEAD_Z0 + 40.0                                                               # oś wylotów kanałów
-PORT_DX = 4.0                                                                        # odsunięcie kanału od osi zaworu (omija wtryskiwacz)
+PORT_DX = 4.0                                                                        # odsunięcie kanału dolotowego od osi zaworu (omija wtryskiwacz)
+PORT_DX_EX = 0.0                                                                     # kanał wydechowy prosto (ścianka do śruby głowicy)
 PORT_D = 27.0
 EXH_STUDS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
 EXH_SCREWS = [(MAIN_X[0], PORT_Z), (MAIN_X[4], PORT_Z)]
 INL_SCREWS = [(MAIN_X[1], PORT_Z - 24.0), (MAIN_X[1], PORT_Z + 24.0), (MAIN_X[3], PORT_Z - 24.0), (MAIN_X[3], PORT_Z + 24.0)]
 INL_STUDS = [(MAIN_X[2], PORT_Z - 24.0), (MAIN_X[2], PORT_Z + 24.0)]
-INJ_TIP = lambda xc: (xc, 5.0, HEAD_Z0 - 1.5)                                         # noqa: E731  końcówka rozpylacza
-GLOW_TIP = lambda xc: (xc + 6.0, -18.0, HEAD_Z0 - 2.0)                                # noqa: E731
+# końcówka rozpylacza: rozpylacz ⌀7 przechodzi między gniazdami zaworów (ścianki ≥ 1,5 mm przy płaszczyźnie głowicy)
+INJ_TIP_DX, INJ_TIP_Y = -1.5, 14.0       # D: dobrane kontrolą ścianek głowicy (≥ 1,9 mm do gniazd zaworów)
+INJ_TIP = lambda xc: (xc + INJ_TIP_DX, INJ_TIP_Y, HEAD_Z0 - 1.5)                      # noqa: E731
+GLOW_TIP_DX, GLOW_TIP_Y = 3.0, -19.0     # D: ścianka do gniazda zaworu dolotowego ≥ 3 mm
+GLOW_TIP = lambda xc: (xc + GLOW_TIP_DX, GLOW_TIP_Y, HEAD_Z0 - 2.0)                   # noqa: E731
 
 
 def inj_point(xc, t):
@@ -266,7 +275,7 @@ INJ_PEDESTAL_Z = 371.0      # czoło postumentu śruby i stopki docisku (półka
 INJ_CLAMP_DX = -24.0        # śruba docisku: x = xc − 24 (między widłami a kolumną śruby głowicy xc − 46,5)
 INJ_HEEL_DX = -31.0         # stopka docisku: x = xc − 33 … xc − 29
 INJ_PED_X = (-34.0, -19.5)  # zakres X postumentu względem osi cylindra
-INJ_CLAMP_Y = 62.4
+INJ_CLAMP_Y = 71.4          # = 62,4 + (INJ_TIP_Y − 5): docisk przesuwa się razem z wtryskiwaczem
 
 
 def inj_clamp_screw(xc):

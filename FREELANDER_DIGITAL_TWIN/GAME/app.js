@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // GLB skompresowany (EXT_meshopt_compression)
 
 const DEG = Math.PI / 180;
 const STATUS_HEX = { A: 0x1a9850, B: 0x66bd63, C: 0xe6c84a, D: 0xf46d43, E: 0xd73027 };
@@ -101,29 +102,45 @@ function unitRemovalProgress(uid) {
   return S.removed.has(uid) ? 1 : 0;
 }
 
+// wektor w układzie silnika → układ rodzica węzła (rodzic może się obracać, np. wał korbowy)
+const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
+function toParentFrame(node, x, y, z) {
+  _v.set(x, y, z); _q.identity();
+  const chain = []; for (let n = node.parent; n && n !== S.root; n = n.parent) chain.push(n);
+  for (let k = chain.length - 1; k >= 0; k--) _q.multiply(chain[k].quaternion);
+  return _v.applyQuaternion(_q.invert());
+}
+
 function updateTransforms() {
   const th = S.crankDeg * DEG, R = S.kin.crank_radius_mm, L = S.kin.conrod_length_mm;
-  for (const [id, it] of S.inst) {
+  for (const [id, it] of S.inst) {           // kolejność manifestu: rodzic przed dzieckiem
     const d = it.def; let [x, y, z] = d.pos_mm; let rx = d.rot_deg[0] * DEG; const ry = d.rot_deg[1] * DEG, rz = d.rot_deg[2] * DEG;
+    let sz = 1;
     switch (d.role) {
-      case 'crank': case 'crank_child': rx = th; break;
+      case 'crank': rx += th; break;
+      case 'cam': rx += th / 2; break;
+      case 'spin': rx += th * d.spin_ratio; break;      // rolki, koło pompy wtryskowej, wirnik zewnętrzny pompy oleju
       case 'piston': z = pistonZ(d.cyl, S.crankDeg); break;
       case 'conrod': { const t = th + cylPhase(d.cyl) * DEG; y = -R * Math.sin(t); z = R * Math.cos(t); rx = -Math.asin(R * Math.sin(t) / L); break; }
-      case 'cam': case 'cam_child': case 'cam_child_offset': rx = th / 2; break;
-      case 'idler': rx = th * 0.9; break;
       case 'valve': case 'tappet': z -= valveLift(d, S.crankDeg); break;
-      default: break;
+      case 'valve_spring': sz = (S.kin.spring_installed_l_mm - valveLift(d, S.crankDeg)) / S.kin.spring_installed_l_mm; break;
+      default: break;                             // 'child' – ruch rodzica (hierarchia węzłów), 'static'
     }
     // przesunięcia rozstrzelenia/demontażu: tylko węzły nadrzędne zespołu (dzieci tego samego zespołu jadą z rodzicem)
     const u = S.units[d.unit]; const ev = u.explode_mm;
-    if (it.own && S.explode > 0) { x += ev[0] * S.explode; y += ev[1] * S.explode; z += ev[2] * S.explode; }
+    let ox = 0, oy = 0, oz = 0;
+    if (it.own && S.explode > 0) { ox += ev[0] * S.explode; oy += ev[1] * S.explode; oz += ev[2] * S.explode; }
     const p = unitRemovalProgress(d.unit);
     if (it.own && p > 0) {
       const v = (Math.abs(ev[0]) + Math.abs(ev[1]) + Math.abs(ev[2]) > 0) ? ev : [0, 0, 300];
-      x += v[0] * 1.8 * p; y += v[1] * 1.8 * p; z += v[2] * 1.8 * p;
+      ox += v[0] * 1.8 * p; oy += v[1] * 1.8 * p; oz += v[2] * 1.8 * p;
+    }
+    if (ox || oy || oz) {
+      if (d.parent) { const o = toParentFrame(it.node, ox, oy, oz); x += o.x; y += o.y; z += o.z; } else { x += ox; y += oy; z += oz; }
     }
     it.node.position.set(x, y, z);
     it.node.rotation.set(rx, ry, rz, 'ZYX');
+    it.node.scale.set(1, 1, sz);
     it.node.visible = !(S.removed.has(d.unit) && !S.anim.has(d.unit));
     // ukrycie systemu / izolacja zespołu przez warstwy (nie ucina dzieci z innych zespołów)
     const hide = S.hiddenSystems.has(it.system) || (S.isolated && d.unit !== S.isolated);
@@ -259,6 +276,9 @@ function showInstance(id) {
       <tr><td>Typ części (CAD)</td><td>${esc(p.key)} · <span class="muted">${esc(p.step)}</span></td></tr>
       <tr><td>Numer części</td><td>${esc(pn || '— (brak w katalogu)')}</td></tr>
       <tr><td>Status QA</td><td>${badge(p.qa_status)} ${esc(p.qa_reason)}</td></tr>
+      ${p.bom_note ? `<tr><td>Uwaga (katalog)</td><td class="muted">${esc(p.bom_note)}</td></tr>` : ''}
+      ${d.mates && d.mates.length ? `<tr><td>Łączy / współpracuje z</td><td>${d.mates.map((m) => `<a href="#" data-inst="${esc(m)}">${esc(m.replace(/^ENG\./, ''))}</a>`).join(', ')}</td></tr>` : ''}
+      <tr><td>Ruch</td><td class="muted">${esc((S.kin.roles && S.kin.roles[d.role]) || d.role)}${d.role === 'spin' ? ` (spin_ratio ${(+d.spin_ratio).toFixed(4)})` : ''}</td></tr>
     </table>
     <h3>Pozycja BOM</h3>${bomBlock(b)}
     <h3>Geometria (model)</h3><table>
@@ -288,6 +308,7 @@ function showInstance(id) {
   $('#actRemove').onclick = async () => { const r = await removeUnit(d.unit); if (!r.ok) toast(r.reason, true); showInstance(id); };
   $('#actInstall').onclick = async () => { const r = await installUnit(d.unit); if (!r.ok) toast(r.reason, true); showInstance(id); };
   $('#actIsolate').onclick = () => isolateUnit(d.unit);
+  $('#info').querySelectorAll('a[data-inst]').forEach((a) => a.onclick = (e) => { e.preventDefault(); if (S.inst.has(a.dataset.inst)) select(a.dataset.inst); });
   $('#info').querySelectorAll('a[data-unit]').forEach((a) => a.onclick = (e) => {
     e.preventDefault(); const first = [...S.inst.values()].find((x) => x.def.unit === a.dataset.unit); if (first) select(first.def.id);
   });
@@ -359,7 +380,13 @@ function buildBom() {
   $('#bomList').querySelectorAll('.item').forEach((el) => el.onclick = () => showBom(all.find((b) => b.id === el.dataset.bom)));
 }
 function buildSpecs() {
-  $('#specList').innerHTML = S.bundle.specs.map((s) => {
+  const pend = (S.bundle.engine.pending_systems || []).map((p) => `<div class="item" style="display:block">${badge('E')} <b>Model 3D – w opracowaniu (${esc(p.system)})</b>
+      <div class="muted">${esc(p.note)}</div></div>`).join('');
+  const intf = S.bundle.engine.interference;
+  const intfHtml = intf ? `<div class="item" style="display:block"><b>Kontrola kolizji modelu</b>: ${esc(intf.status)}${intf.passed !== undefined
+      ? ` – ${intf.passed ? 'brak kolizji' : 'WYKRYTO KOLIZJE'} (statyczne ${intf.static_collisions}, rdzenie śrub ${intf.probe_failures}, w ruchu ${intf.moving_collisions})` : ''}
+      <div class="muted">Spójność geometrii modelu rekonstrukcyjnego – nie dowód zgodności z rysunkami producenta.</div></div>` : '';
+  $('#specList').innerHTML = intfHtml + pend + S.bundle.specs.map((s) => {
     const v = Array.isArray(s.value) ? s.value.join(', ') : (s.value === null ? 'brak danych' : s.value);
     return `<div class="item" style="display:block">${badge(s.confidence)} <b>${esc(s.label || s.id)}</b>: ${esc(v)} ${esc(s.unit || '')}
       <div class="muted">${esc((s.sources || []).join(', '))}${s.note ? ' — ' + esc(s.note) : ''}</div></div>`;
@@ -495,7 +522,7 @@ async function init() {
     for (const pn of b.part_numbers) if (!S.bomByPn.has(pn.no)) S.bomByPn.set(pn.no, b);
   }
   if (S.catalog) for (const b of S.catalog.items) if (!S.bomById.has(b.id)) S.bomById.set(b.id, b);
-  const gltf = await new GLTFLoader().loadAsync('../MODELS_3D/engine_l_series/' + S.bundle.engine.glb);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('../MODELS_3D/engine_l_series/' + S.bundle.engine.glb);
   engineGroup.add(gltf.scene);
   S.root = gltf.scene.getObjectByName(S.bundle.engine.glb_root_node);
   const missing = [];
@@ -521,7 +548,7 @@ async function init() {
   S.ghost = true; $('#ghost').classList.add('on'); applyColors();
   buildVehicle(); buildPartTree(); buildSystems(); buildBom(); buildSpecs(); updateClip();
   window.__twin = { ready: true, S, select, removeUnit, installUnit, fullDisassembly, fullAssembly, setVehicle,
-                    blockersForRemoval, blockersForInstall, missingNodes: missing, valveLift, pistonZ };
+                    blockersForRemoval, blockersForInstall, missingNodes: missing, valveLift, pistonZ, camera, controls };
   requestAnimationFrame(frame);
 }
 init().catch((e) => { console.error(e); toast('Błąd ładowania: ' + e.message + ' – uruchom przez START_WINDOWS.bat (serwer lokalny).', true, 60000); });

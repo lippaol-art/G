@@ -29,6 +29,8 @@ RING_RADIAL = 3.4
 PIN_D, PIN_L = v("pin_d"), v("pin_l")
 RBE = v("crankpin_d") / 2.0 + v("bearing_shell_t")        # gniazdo stopy korbowodu
 ROD_W = v("rod_width")
+SHELL_W = ROD_W - 3.0                  # szerokość panewki stopy korbowodu
+TANG_X = (SHELL_W / 2 - 4.0, SHELL_W / 2 - 0.5)
 ROD_BOLT_Y = RBE + 1.0 + v("rod_bolt_d") / 2.0
 SHOULDER_Z = 22.0
 CAP_Z = -22.0
@@ -63,9 +65,11 @@ def piston():
         bosses.append(b.intersect(L.cyl("Z", 2 * (R_SKIRT - 0.4), 60.0, (0, 0, -30.0))))
     body = L.fuse(body, *bosses)
     cuts = [L.cyl("X", PIN_D, 2 * R_SKIRT + 4, (-R_SKIRT - 2, 0, 0))]
+    for (z0, w) in GROOVES:                               # rowki pierścieni po dodaniu piast (pełny obwód)
+        cuts.append(L.tube("Z", 2 * R_LAND + 2.0, 2 * (R_LAND - RING_RADIAL - 0.4), w, (0, 0, z0)))
     for s in (-1, 1):
         xg = s * (PIN_L / 2 + 0.2)
-        cuts.append(L.cyl("X", PIN_D + 3.2, 1.25, (xg if s > 0 else xg - 1.25, 0, 0)))
+        cuts.append(L.cyl("X", PIN_D + 1.3, 1.25, (xg if s > 0 else xg - 1.25, 0, 0)))   # rowek: drut wystaje 0,6 mm do otworu
         cuts.append(L.cyl("X", 36.0, 3.0, (s * (R_SKIRT - 1.0) if s > 0 else -R_SKIRT - 2.0, 0, 0)))
     for k in range(8):                                    # otwory spływu oleju w rowku pierścienia zgarniającego
         a = math.radians(22.5 + 45 * k)
@@ -107,8 +111,9 @@ def gudgeon_pin():
 
 
 def pin_circlip():
-    """Pierścień osadczy drutowy (LFN10006L): drut ⌀1,2, średnica podziałowa 30 mm, przerwa z zagiętymi końcami."""
-    rm, rw = (PIN_D + 2.0) / 2.0, 0.6
+    """Pierścień osadczy drutowy (LFN10006L): drut ⌀1,2 na średnicy otworu sworznia (połowa przekroju w rowku, połowa
+    wystaje i zatrzymuje sworzeń), przerwa z zagiętymi końcami – wymiary D."""
+    rm, rw = PIN_D / 2.0, 0.6
     ring = L.revolve([("A", (rm - rw, 0.0), (rm, rw), (rm + rw, 0.0)), ("A", (rm + rw, 0.0), (rm, -rw), (rm - rw, 0.0))],
                      axis="X", angle=330.0)
     ring = ring.rotate(Vec(0, 0, 0), Vec(1, 0, 0), 105.0)
@@ -141,6 +146,7 @@ def conrod():
         cuts.append(L.cyl("Z", v("rod_bolt_d") + 0.2, SHOULDER_Z + 6, (0, y, -1.0)))
         cuts.append(L.hole_tool(17.0, 0.6, (0, y, SHOULDER_Z), (0, 0, -1), point=False))
     cuts.append(L.box(-W2 - 1, W2 + 1, -RBE - 30, RBE + 30, -50.0, 0.0))
+    cuts.append(L.box(TANG_X[0] - 0.3, TANG_X[1] + 0.3, -RBE - 1.6, -RBE + 0.2, 0.0, 3.4))   # wycięcie pod nosek panewki
     return L.try_chamfer(L.cut(rod, *cuts), "|X", 0.6)
 
 
@@ -156,7 +162,9 @@ def conrod_cap():
     for y in (-ROD_BOLT_Y, ROD_BOLT_Y):
         cuts.append(L.cyl("Z", v("rod_bolt_d") + 0.2, -CAP_Z + 4, (0, y, CAP_Z - 2.0)))
         cuts.append(L.hole_tool(18.0, 0.6, (0, y, CAP_Z), (0, 0, 1), point=False))
+        cuts.append(L.cyl("Z", 19.0, 16.0, (0, y, CAP_Z - 16.0)))         # odciążenie łuku pokrywy pod nakrętką (⌀17,2)
     cuts.append(L.box(-W2 - 1, W2 + 1, -RBE - 30, RBE + 30, 0.0, 40.0))
+    cuts.append(L.box(TANG_X[0] - 0.3, TANG_X[1] + 0.3, RBE - 0.2, RBE + 1.6, -3.4, 0.0))     # nosek panewki dolnej
     return L.try_chamfer(L.cut(cap, *cuts), "|X", 0.6)
 
 
@@ -167,9 +175,11 @@ def small_end_bush():
 
 
 def bigend_shell():
-    w = ROD_W - 3.0
-    sh = L.half_tube_x(v("crankpin_d") / 2, RBE, -w / 2, w / 2, upper=True)
-    tang = L.box(w / 2 - 4.0, w / 2 - 0.5, -RBE - 1.2, -RBE + 0.5, 0.0, 3.0)
+    """Półpanewka stopy korbowodu (górna w korbowodzie; dolna = ta sama bryła obrócona o 180° wokół X, w pokrywie).
+    Średnica wewnętrzna = czop + 0,04 (luz olejowy, D)."""
+    w = SHELL_W
+    sh = L.half_tube_x(v("crankpin_d") / 2 + 0.02, RBE, -w / 2, w / 2, upper=True)
+    tang = L.box(TANG_X[0], TANG_X[1], -RBE - 1.2, -RBE + 0.5, 0.0, 3.0)
     return L.fuse(sh, tang)
 
 

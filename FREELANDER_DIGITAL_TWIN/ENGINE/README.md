@@ -6,34 +6,77 @@ Osobny podprojekt silnika. Systemy: 2 `ENG`, 3 `FUEL`, 4 `LUB`, 5 `COOL`, 6 `AIR
 
 | Plik | Zawartość |
 |---|---|
-| `cad/params_l_series.json` | 58 parametrów wymiarowych: 9 B, 3 C, 46 D – każdy z polem `status` i `source` |
-| `cad/build_engine.py` | Generator CadQuery: 56 typów części → STEP, GLB (191 instancji), manifest z zespołami demontażu |
+| `cad/params_l_series.json` | 89 parametrów wymiarowych: 10 B, 18 C, 61 D – każdy z polem `status` i `source` |
+| `cad/engine_layout.py` | układ współrzędnych silnika i wymiary pochodne wspólne dla części (osie, płaszczyzny, rozstawy) |
+| `cad/cadlib.py`, `cad/fasteners.py` | biblioteka brył: gwinty helikalne, sprężyny, otwory gwintowane, śruby/nakrętki/kołki |
+| `cad/parts_core.py`, `parts_recip.py`, `parts_head.py`, `parts_timing.py`, `parts_aux.py`, `parts_lube.py` | bryły części (blok i wał, tłoki i korbowody, głowica i rozrząd zaworowy, rozrząd paskowy, układ wtryskowy, smarowanie) |
+| `cad/assembly.py` | **jedno źródło** złożenia: typy części (numer, materiał, status QA, uzasadnienie, funkcja), instancje z położeniem, zespoły demontażu z zależnościami, rola w ruchu |
+| `cad/check_interference.py` | kontrola złożenia → `MODELS_3D/engine_l_series/interference_report.json` |
+| `cad/build_engine.py` | GLB z hierarchią węzłów + manifest; z `--step` także lokalne pliki STEP (poza repozytorium); objętości z całkowania o dokładności 10⁻⁶ (domyślne `Volume()` myliło się do 10⁻³ przy powierzchniach B-spline) |
+| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 38,3 → 7,4 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne ≤ 1,2°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
+| `cad/vendor/meshopt_encoder.mjs` | koder meshoptimizer 1.3.0 (MIT, licencja w `LICENSE_meshoptimizer.md`) |
 | `data/engine_bom_l_series.json` | 341 pozycji listy części silnika z katalogu Rimmer (numery LR, ilości, strona, dopasowanie do MY1999) |
-| `sim/kinematics.py` | Kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
-| `sim/out/kinematics_720.csv` | Wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
+| `sim/kinematics.py` | kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
+| `sim/out/kinematics_720.csv` | wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
 
-Wynik CAD: `MODELS_3D/engine_l_series/` (`step/*.step`, `engine_l_series.glb`, `manifest.json`).
-Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`, `DOCUMENTATION/QA_STATUS.md` (generowane).
+Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 197 siatek, 1,21 mln trójkątów w typach części,
+3,04 mln w scenie, GLB 7,4 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
+z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
+`DOCUMENTATION/QA_STATUS.md` (generowane).
 
-## Co jest zamodelowane (56 typów części, 191 instancji)
+## Co jest zamodelowane (197 typów części, 507 instancji, 119 zespołów demontażu)
 
-* **Blok i dół silnika:** blok, 5 pokryw łożysk głównych, 10 połówek panewek głównych, wał korbowy, koło zamachowe,
-  miska olejowa, smok olejowy.
-* **Tłoki i korbowody (×4):** tłok, 3 pierścienie, sworzeń, 2 pierścienie osadcze, korbowód z pokrywą, tulejka
-  główki, 2 połówki panewek, 2 śruby i 2 nakrętki.
-* **Głowica:** głowica z nośnikiem wałka, uszczelka, 10 śrub, wałek rozrządu, 8 popychaczy hydraulicznych,
-  4 + 4 zawory, 8 sprężyn, 8 talerzyków, 16 połówek klinów, 8 prowadnic, 4 + 4 gniazda zaworów, pokrywa wałka,
-  osłona wygłuszająca silnika.
-* **Rozrząd:** przedni – koło wału, koło wałka, napinacz, rolka, pasek, koło pasowe z tłumikiem, 2 osłony; tylny
-  (napęd pompy wtryskowej) – koło wałka, koło pompy, pasek.
-* **Osprzęt w postaci obwiedni lub uproszczonych brył:** pompa wtryskowa, 4 wtryskiwacze, 4 świece żarowe,
-  turbosprężarka, kolektor dolotowy i wydechowy, pompa oleju, filtr oleju, pompa wody, alternator z pompą
-  podciśnienia, rozrusznik.
+* **Blok i dół silnika:** blok z kanałami olejowymi, zaślepkami i kołkami, 5 pokryw łożysk głównych (wycięcia pod
+  noski panewek, gniazda języczków półpierścieni), 10 panewek głównych, 2 półpierścienie oporowe, wał korbowy
+  (promienie przejścia czopów, przeciwciężary, wiercenia), koło zamachowe z wieńcem, płyta tylna, obudowa
+  tylnego uszczelniacza.
+* **Tłoki i korbowody (×4):** tłok z komorą spalania, wybraniami zaworów i świecy, rowkami pierścieni i otworami
+  spływu oleju, 3 pierścienie, sworzeń, 2 pierścienie osadcze, korbowód i pokrywa (wycięcia pod noski panewek),
+  tulejka główki, 2 panewki, 2 śruby, 2 nakrętki; dysze chłodzenia tłoków ze śrubami drążonymi.
+* **Głowica i rozrząd zaworowy:** głowica (kanały z gardzielami, gniazda popychaczy, prowadnice, gniazda
+  wstawiane, otwory wtryskiwaczy i świec), uszczelka 1,20 mm, 10 śrub, nośnik wałka, wałek z krzywkami
+  i uszczelniaczami, 8 popychaczy, 8 zaworów, 8 sprężyn, talerzyki, 16 klinów, uszczelniacze trzonków, pokrywa
+  wałka z uszczelką (pętle wokół śrub), korek wlewu, osłona silnika.
+* **Rozrząd paskowy:** przód – koło wału z wpustem, koło wałka z tłumikiem, napinacz ze sprężyną skrętną, rolka
+  prowadząca, pasek, koło pasowe z tłumikiem, osłony; tył (napęd pompy) – piasta i koło wałka, koło pompy,
+  napinacz, pasek, osłony.
+* **Układ wtryskowy:** pompa rozdzielaczowa z elektrozaworem i **osobnym, obracającym się wałkiem napędowym**,
+  4 wtryskiwacze z dociskami i podkładkami, przewody wtryskowe z nakrętkami i obejmami, przewody przelewowe,
+  4 świece żarowe z wiązką.
+* **Smarowanie:** pompa oleju (obudowa, wirniki), miska, smok, bagnet z rurką, filtr i króciec, zawór redukcyjny,
+  termostat oleju, włącznik ciśnienia, chłodnica oleju z rurami, czujnik temperatury, dławik zasilania głowicy.
+* **Złącza:** 148 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
+  sprawdzany względem otworów (etap `probe`).
 
-Pełna lista z numerami części: zakładka „Części” w przeglądarce lub `DOCUMENTATION/QA_STATUS.md`.
+**Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** pompa cieczy, obudowa termostatu,
+płaszcz wodny i przewody (COOL); kolektory, turbosprężarka (AIRX); alternator z pompą podciśnienia, rozrusznik,
+czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
+tych zespołów usunięto, bo nie odpowiadały budowie części.
 
-**Wszystkie bryły mają status D**: proporcje zgodne z typem silnika, ale wymiary poza średnicą cylindra i skokiem
-(B) to założenia. Obwiednie osprzętu nie odwzorowują budowy wewnętrznej.
+**Statusy QA typów części: 195 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
+i większość wymiarów części to założenia rekonstrukcyjne – nie ma legalnie dostępnych rysunków producenta.
+
+## Kontrola złożenia (`check_interference.py`, ok. 10 min na 4 rdzeniach)
+
+| Etap | Co sprawdza | Ostatni wynik |
+|---|---|---|
+| `static` | wszystkie pary instancji (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji |
+| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (148 złączy) |
+| `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji |
+| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub); błąd < 1,5 mm, uwaga < 2,5 mm | 0 błędów; najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 16 uwag |
+
+Sprężyna zaworu: najmniejsza długość pracy 29,0 mm, długość zblokowana 27,0 mm – zapas 2,0 mm.
+Raport ma skrót źródeł (`source_sha256`); test projektu odrzuca raport niezgodny z bieżącymi plikami.
+Brak kolizji oznacza spójność modelu rekonstrukcyjnego, **nie** zgodność z rysunkami producenta.
+
+Błędy konstrukcyjne znalezione tą kontrolą i poprawione w modelu (wszystkie wartości nadal D):
+przeciwciężary wału uderzały w płaszcz tłoka w DMP (promień 80 → 72 mm), gniazda zaworów nachodziły na siebie
+i na otwór wtryskiwacza (ścianka gniazda 3,5 → 2,0 mm, końcówka wtryskiwacza przesunięta), kanały przebijały
+gniazda sprężyn zaworów (nowy przebieg kanału z gardzielą), śruby koła zamachowego wychodziły w bieżnię
+uszczelniacza (średnica podziałowa 75 → 66 mm), kołek koła zamachowego trafiał w otwór śruby, noski panewek nie
+miały wycięć, uszczelka pokrywy wałka była przebita śrubami, półpierścienie oporowe dawały luz osiowy 2,6 mm
+(teraz 0,2 mm), wpust pompy był na nieruchomym korpusie, sprężyna napinacza wystawała pod łeb śruby, dno
+pogłębienia pod kulkę zaślepiającą było styczne do kanału olejowego.
 
 ## Kinematyka (sprawdzona testami)
 
@@ -42,6 +85,8 @@ Pełna lista z numerami części: zakładka „Części” w przeglądarce lub `
 * kolejność zapłonu 1-3-4-2 (C), czopy [0, 180, 180, 0]°;
 * wzniosy zaworów wynikają z geometrii krzywki (popychacz płaski); test sprawdza na siatce GLB, że nosek krzywki
   naciska zawór zgodnie z animacją. Czas otwarcia z geometrii: 4·acos(8,5/17,5) = 243,76° OWK (D);
+* przeglądarka obraca też koła i rolki rozrządu, wałek pompy wtryskowej (½ prędkości wału) i ściska sprężyny
+  zaworów zgodnie ze wzniosem;
 * średnia prędkość tłoka przy 4000 obr/min: 2 × 0,0889 m × 4000/60 s⁻¹ = 11,85 m/s.
 
 ## Znane niepewności
@@ -50,15 +95,18 @@ Pełna lista z numerami części: zakładka „Części” w przeglądarce lub `
 * napęd pompy wody – niepotwierdzony w źródłach projektu;
 * części zależne od numeru silnika (punkt zmiany 17N000186/17N000187): pasek 114 zębów (LHN100610) lub 112 zębów
   (LHN100760), 3 lub 4 świece żarowe, śruba napinacza M8 lub M10. Model pokazuje wariant od 17N000187 (4 świece,
-  pasek LHN100760) – to założenie (D), przyjęte tylko po to, by nie łączyć części z dwóch wariantów; rozstrzygnie je
-  numer silnika (pytanie 2);
+  pasek LHN100760) – to założenie (D);
+* położenie końcówki wtryskiwacza i świecy, ścianka gniazd zaworów, przebieg kanałów, średnica podziałowa śrub
+  koła zamachowego, promień przeciwciężarów i luz osiowy wału zostały dobrane tak, by złożenie było spójne
+  (kontrola powyżej) – to założenia D, nie wymiary fabryczne;
 * momenty dokręcania, luzy, masy części: E.
 
 ## Przebudowa
 
 ```
-python ENGINE/cad/build_engine.py            # STEP + GLB + manifest (ok. 9 s)
-python ENGINE/cad/build_engine.py --no-step  # tylko GLB + manifest
+python ENGINE/cad/check_interference.py      # kontrola złożenia → raport (ok. 10 min, 4 procesy)
+python ENGINE/cad/build_engine.py            # GLB + manifest (bryły z pamięci podręcznej BREP)
+python ENGINE/cad/build_engine.py --step     # dodatkowo lokalne pliki STEP (MODELS_3D/engine_l_series/step/)
 python ENGINE/sim/kinematics.py --rpm 4000 --plot
-python DATABASE/tools/build_all.py           # cały łańcuch: katalog → BOM → CAD → baza → dokumentacja
+python DATABASE/tools/build_all.py           # cały łańcuch: katalog → BOM → kontrola → CAD → baza → dokumentacja
 ```

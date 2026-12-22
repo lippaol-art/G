@@ -68,11 +68,11 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Lista części pojazdu z katalogu: 2 770 pozycji, 28 systemów, deterministyczne ID `FL-<SYSTEM>-<HEX>`, dopasowanie do egzemplarza z uzasadnieniem | lokalnie (`DATABASE/build/`), w repo narzędzia i liczby; dopasowanie: 2 548 pasuje, 192 opcja niepotwierdzona, 13 niejednoznaczne źródło, 9 wymaga numeru silnika, 8 wymaga VIN |
 | Lista części silnika: 341 pozycji z numerami oryginalnymi i stronami katalogu | `ENGINE/data/engine_bom_l_series.json` |
 | Specyfikacja ze statusami i źródłami | `DATABASE/data/specs.json` → [SPECIFICATIONS.md](SPECIFICATIONS.md) |
-| Model parametryczny silnika: 56 typów części (bryły STEP), 191 instancji, 73 zespoły demontażowe z zależnościami, kinematyka | `MODELS_3D/engine_l_series/` – **wszystko status D** |
+| Model parametryczny silnika: 197 typów części (bryły STEP generowane lokalnie), 507 instancji (148 złączy z gwintem helikalnym), 119 zespołów demontażowych z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych i grubości ścianek głowicy | `MODELS_3D/engine_l_series/` – **195 typów status D, 2 status C** |
 | Baza SQLite (systemy, źródła, specyfikacja, BOM, numery, części CAD, zespoły, zależności, instancje, parametry) | `DATABASE/build/freelander.sqlite` (generowana) |
 | Przeglądarka/symulator 3D dla Windows | `START_WINDOWS.bat` → `GAME/` |
 | Symulacja kinematyki 720° (tłoki, prędkości, wznios zaworów) | `ENGINE/sim/` – status D (długość korbowodu i krzywki założone) |
-| Testy: 39 (dane, CAD, powiązania BOM ↔ 3D, ponowny import STEP, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka) | `TESTS/` – wszystkie przechodzą |
+| Testy: 43 (dane, CAD, powiązania BOM ↔ 3D, ponowny import STEP, raport kolizji aktualny i czysty, kodowanie GLB, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka – 14 sprawdzeń) | `TESTS/` – wszystkie przechodzą |
 
 ## 6. Czego brakuje (brak geometrii – status E)
 

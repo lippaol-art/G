@@ -309,8 +309,10 @@ def tensioner_spring():
     coil = coil.translate(Vec(0, 0, wire / 2))
     start = Vec(SPRING_R, 0.0, wire / 2)
     end = helix.positionAt(1.0) + Vec(0, 0, wire / 2)
+    # noga przednia kończy się 0,3 mm przed zewnętrznym czołem dna miseczki (nie wystaje pod łeb śruby osi wahacza)
+    z_front = (CUP_X[1] - 2.0) - (CUP_X[0] + 0.3)
     legs = [L.cyl("Z", 0.92 * wire, 3.0 + wire / 2, (start.x, start.y, -3.0)),
-            L.cyl("Z", 0.92 * wire, 4.0 + wire / 2, (end.x, end.y, end.z - wire / 2))]
+            L.cyl("Z", 0.92 * wire, z_front - (end.z - wire / 2), (end.x, end.y, end.z - wire / 2))]
     spr = L.fuse(coil, *legs)
     # lokalne +Z → −X silnika; początek → (CUP_X[1] − 2, P)
     return L.axis_to(spr, (-1, 0, 0)).translate(Vec(CUP_X[1] - 2.0, P[0], P[1]))

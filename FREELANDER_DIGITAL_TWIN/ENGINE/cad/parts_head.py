@@ -26,21 +26,28 @@ VALVES = [(c, kind, xc + (E.VX if kind == "IN" else -E.VX)) for c, xc in enumera
 VD = {"IN": (v("inlet_valve_d"), v("inlet_valve_stem_d"), v("inlet_valve_len")),
       "EX": (v("exhaust_valve_d"), v("exhaust_valve_stem_d"), v("exhaust_valve_len"))}
 INSERT_H = 7.0
-INSERT_WALL = 3.5
+INSERT_WALL = 2.0          # D: ścianka gniazda wstawianego; przy 3,5 mm gniazda dolotu i wydechu nachodziły na siebie
+                           # (rozstaw zaworów 41 mm ograniczony gniazdami popychaczy ⌀33 i łożyskami wałka)
 GUIDE_OD = 12.0
 TAPPET_BORE = v("tappet_d")
 BRIDGE_TOP = CAMZ + 22.0
 SEAL_BORE = 42.0
 
 
+PORT_BEND_Z = 17.0     # koniec odcinka pionowego nad czołem zaworu (VALVE_Z +) – D
+PORT_MID_Z = 21.0      # oś kanału przy y = ±34 (VALVE_Z +): kanał przechodzi pod gniazdem sprężyny (ścianka ≥ 3 mm) – D
+
+
 def _port_path(xv, side):
-    """Oś kanału: pionowo nad gniazdem, łuk, wylot poziomy na ścianie bocznej (side = +1 dolot, −1 wydech)."""
-    xo = xv + side * E.PORT_DX if side > 0 else xv - E.PORT_DX
-    return [(xv, 0.0, E.VALVE_Z + 1.0), (xv, 0.0, E.VALVE_Z + 16.0), (xo, side * 34.0, E.PORT_Z), (xo, side * (HW + 6.0), E.PORT_Z)]
+    """Oś kanału: pionowo nad gniazdem, łuk, prawie poziomo pod gniazdem sprężyny zaworu, wznios do wylotu na ścianie
+    bocznej (side = +1 dolot, −1 wydech)."""
+    xo = port_exit_x(xv, side)
+    return [(xv, 0.0, E.VALVE_Z + 1.0), (xv, 0.0, E.VALVE_Z + PORT_BEND_Z), (xo, side * 34.0, E.VALVE_Z + PORT_MID_Z),
+            (xo, side * (HW + 6.0), E.PORT_Z)]
 
 
 def port_exit_x(xv, side):
-    return xv + E.PORT_DX if side > 0 else xv - E.PORT_DX
+    return xv + E.PORT_DX if side > 0 else xv - E.PORT_DX_EX
 
 
 # ----------------------------------------------------------------------------------------------
@@ -104,6 +111,52 @@ def _timing_taps():
 # ----------------------------------------------------------------------------------------------
 # Głowica
 # ----------------------------------------------------------------------------------------------
+def head_cavity_tools():
+    """Narzędzia wnęk głowicy (nazwane): gniazda popychaczy, prowadnic, gniazd zaworów, kanały, otwory wtryskiwaczy,
+    świec i śrub. Używane przez cyl_head() i przez kontrolę minimalnych grubości ścianek (check_interference: walls)."""
+    t = {}
+    for c, kind, xv in VALVES:
+        dh, ds, lv = VD[kind]
+        side = 1 if kind == "IN" else -1
+        t[f"TAPPET.{c}.{kind}"] = L.cyl("Z", TAPPET_BORE, CAMZ + 1 - E.SPRING_SEAT_Z, (xv, 0, E.SPRING_SEAT_Z))
+        t[f"GUIDE.{c}.{kind}"] = L.cyl("Z", GUIDE_OD, E.SPRING_SEAT_Z + 0.5 - E.GUIDE_Z0, (xv, 0, E.GUIDE_Z0))
+        t[f"INSERT.{c}.{kind}"] = L.cyl("Z", dh + 2 * INSERT_WALL, INSERT_H + 1, (xv, 0, Z0 - 1))
+        # gardziel nad gniazdem (⌀ o 1 mm większa od kanału: współosiowe walce o równej średnicy psują sumę brył OCC)
+        throat = L.cyl("Z", E.PORT_D + 1.0, E.GUIDE_Z0 + 2.0 - (E.VALVE_Z + 1.0), (xv, 0, E.VALVE_Z + 1.0))
+        t[f"PORT.{c}.{kind}"] = L.fuse(L.bent_tube(_port_path(xv, side), E.PORT_D, bend_r=18.0), throat)
+    for c, xc in enumerate(E.XC, start=1):           # otwory wtryskiwaczy (stopniowane) i świec żarowych
+        t[f"INJ.{c}"] = L.fuse(
+            L.cyl_between(E.inj_point(xc, -3.0), E.inj_point(xc, 14.0), 7.5),             # rozpylacz ⌀7 między gniazdami zaworów
+            L.cyl_between(E.inj_point(xc, 12.0), E.inj_point(xc, 62.0), 17.2),            # nakrętka rozpylacza; dno = gniazdo podkładki
+            L.cyl_between(E.inj_point(xc, 60.0), E.inj_point(xc, 175.0), 21.5),
+            L.cyl_between(E.inj_point(xc, E.INJ_BOSS_T), E.inj_point(xc, 190.0), 34.0))   # kieszeń kołnierza i docisku
+        t[f"GLOW.{c}"] = L.fuse(
+            L.cyl_between(E.glow_point(xc, -3.0), E.glow_point(xc, 22.0), 5.6),
+            L.cyl_between(E.glow_point(xc, 21.0), E.glow_point(xc, 35.0), 9.0),
+            L.cyl_between(E.glow_point(xc, 34.0), E.glow_point(xc, 140.0), 12.5),
+            L.cyl_between(E.glow_point(xc, 86.0), E.glow_point(xc, 140.0), 20.0))         # pogłębienie: klucz do sześciokąta, zacisk
+    for i, (x, y) in enumerate(E.HEAD_BOLTS, start=1):
+        t[f"HBOLT.{i}"] = L.cyl("Z", 12.2, E.HEAD_BOLT_SEAT_Z - Z0 + 2, (x, y, Z0 - 1))
+    return t
+
+
+def head_wall_pairs():
+    """Pary wnęk, między którymi musi zostać ścianka (minimum w check_interference). Pomija pary połączone z założenia
+    (kanał–prowadnica–gniazdo tego samego zaworu)."""
+    pairs = []
+    for c, xc in enumerate(E.XC, start=1):
+        near_bolts = [f"HBOLT.{i}" for i, (x, y) in enumerate(E.HEAD_BOLTS, start=1) if abs(x - xc) < 60.0]
+        for kind in ("IN", "EX"):
+            for other in (f"PORT.{c}.{kind}", f"INSERT.{c}.{kind}", f"GUIDE.{c}.{kind}", f"TAPPET.{c}.{kind}"):
+                pairs += [(f"INJ.{c}", other), (f"GLOW.{c}", other)]
+            pairs.append((f"PORT.{c}.{kind}", f"TAPPET.{c}.{kind}"))
+            pairs += [(f"PORT.{c}.{kind}", b) for b in near_bolts]
+        pairs += [(f"INJ.{c}", f"GLOW.{c}"), (f"INSERT.{c}.IN", f"INSERT.{c}.EX"), (f"PORT.{c}.IN", f"INSERT.{c}.EX"),
+                  (f"PORT.{c}.EX", f"INSERT.{c}.IN")]
+        pairs += [(f"INJ.{c}", b) for b in near_bolts] + [(f"GLOW.{c}", b) for b in near_bolts]
+    return pairs
+
+
 def cyl_head():
     top = CAMZ
     body = L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0, 2 * HW, 8.0), Z0, top)
@@ -133,24 +186,8 @@ def cyl_head():
     for xs in (X0, X1):
         d = 1 if xs == X0 else -1
         cuts.append(L.hole_tool(SEAL_BORE, 8.0, (xs, 0, CAMZ), (d, 0, 0), point=False))
-    for c, kind, xv in VALVES:
-        dh, ds, lv = VD[kind]
-        side = 1 if kind == "IN" else -1
-        cuts.append(L.cyl("Z", TAPPET_BORE, CAMZ + 1 - E.SPRING_SEAT_Z, (xv, 0, E.SPRING_SEAT_Z)))
-        cuts.append(L.cyl("Z", GUIDE_OD, E.SPRING_SEAT_Z + 0.5 - E.GUIDE_Z0, (xv, 0, E.GUIDE_Z0)))
-        cuts.append(L.cyl("Z", dh + 2 * INSERT_WALL, INSERT_H + 1, (xv, 0, Z0 - 1)))
-        cuts.append(L.bent_tube(_port_path(xv, side), E.PORT_D, bend_r=18.0))
-    for xc in E.XC:                                   # otwory wtryskiwaczy (stopniowane) i świec żarowych
-        cuts.append(L.cyl_between(E.inj_point(xc, -3.0), E.inj_point(xc, 6.0), 7.5))
-        cuts.append(L.cyl_between(E.inj_point(xc, 4.0), E.inj_point(xc, 62.0), 17.2))
-        cuts.append(L.cyl_between(E.inj_point(xc, 60.0), E.inj_point(xc, 175.0), 21.5))
-        cuts.append(L.cyl_between(E.inj_point(xc, E.INJ_BOSS_T), E.inj_point(xc, 190.0), 34.0))   # kieszeń kołnierza i docisku
-        cuts.append(L.cyl_between(E.glow_point(xc, -3.0), E.glow_point(xc, 22.0), 5.6))
-        cuts.append(L.cyl_between(E.glow_point(xc, 21.0), E.glow_point(xc, 35.0), 9.0))
-        cuts.append(L.cyl_between(E.glow_point(xc, 34.0), E.glow_point(xc, 140.0), 12.5))
-        cuts.append(L.cyl_between(E.glow_point(xc, 86.0), E.glow_point(xc, 140.0), 20.0))   # pogłębienie: klucz do sześciokąta, zacisk
+    cuts += list(head_cavity_tools().values())
     for (x, y) in E.HEAD_BOLTS:
-        cuts.append(L.cyl("Z", 12.2, E.HEAD_BOLT_SEAT_Z - Z0 + 2, (x, y, Z0 - 1)))
         cuts.append(L.hole_tool(24.0, 0.8, (x, y, E.HEAD_BOLT_SEAT_Z), (0, 0, -1), point=False))
     for (x, y) in E.HEAD_DOWELS:
         cuts.append(L.hole_tool(14.1, 8.0, (x, y, Z0), (0, 0, 1), point=False))
@@ -195,6 +232,10 @@ LIFT_EYE = (LIFT_Y - 6.0, 400.0, 20.0, 11.0)   # środek ucha (y, z), promień z
 # ----------------------------------------------------------------------------------------------
 # Nośnik wałka rozrządu
 # ----------------------------------------------------------------------------------------------
+CARRIER_BOLT_SEAT = BRIDGE_TOP - 0.6     # oparcie łbów FB106075L (M6×35 → koniec 354,35; gwint w głowicy do 349,95)
+CAMCOVER_TAP = 18.0                      # FB106105L M6×50: oparcie 436,05 → koniec 386,05 (dno gwintu 383,65)
+
+
 def cam_carrier():
     hw, t = E.CARRIER_HW, E.CAM_TUNNEL_HW
     rails = [L.box(X0, X1, t, hw, CAMZ, E.HEAD_TOP), L.box(X0, X1, -hw, -t, CAMZ, E.HEAD_TOP)]
@@ -207,11 +248,11 @@ def cam_carrier():
         cuts.append(L.hole_tool(SEAL_BORE, 8.0, (xs, 0, CAMZ), (1 if xs == X0 else -1, 0, 0), point=False))
     for (x, y) in E.CARRIER_BOLTS:
         cuts.append(L.hole_tool(6.6, BRIDGE_TOP - CAMZ + 2, (x, y, BRIDGE_TOP), (0, 0, -1), point=False))
-        cuts.append(L.hole_tool(13.0, 0.6, (x, y, BRIDGE_TOP), (0, 0, -1), point=False))
+        cuts.append(L.cyl("Z", 17.0, E.HEAD_TOP + 1.0 - CARRIER_BOLT_SEAT, (x, y, CARRIER_BOLT_SEAT)))   # gniazdo łba + dostęp klucza
     for (x, y) in E.CARRIER_DOWELS:
         cuts.append(L.hole_tool(8.0, 6.0, (x, y, CAMZ), (0, 0, 1), point=False))
     for (x, y) in E.CAMCOVER_BOLTS:
-        cuts.append(L.tapped_hole_tool(6.0, 1.0, 15.0, (x, y, E.HEAD_TOP), (0, 0, -1)))
+        cuts.append(L.tapped_hole_tool(6.0, 1.0, CAMCOVER_TAP, (x, y, E.HEAD_TOP), (0, 0, -1)))
     cuts.append(L.box(X0 + 14.0, X1 - 14.0, -t, t, BRIDGE_TOP, E.HEAD_TOP + 1))
     return L.cut(body, *cuts)
 
@@ -257,6 +298,17 @@ def camshaft():
     return L.cut(cam, *cuts)
 
 
+def cam_seal():
+    """Uszczelniacz wałka (zestaw LZB100271) 30 × 42 × 7 – wymiary D: obudowa stalowa w gumie, warga z pierścieniem
+    sprężynującym, warga przeciwpyłowa. Układ lokalny: oś +Z w głąb głowicy, z = 0 – czoło zewnętrzne."""
+    # przekrój „U” otwarty w stronę oleju: noga zewnętrzna (wcisk w gniazdo ⌀42), warga główna z pierścieniem
+    # sprężynującym (drut ⌀1,2) w rowku, warga przeciwpyłowa przy czole; obudowa stalowa zatopiona w gumie (niewidoczna)
+    rub = L.revolve([(16.2, 0.0), (21.0, 0.0), (21.0, 7.0), (19.6, 7.0), (19.6, 1.8), (16.8, 1.8), (16.8, 5.0), (16.0, 5.6),
+                     (15.0, 5.4), (15.0, 4.6), (15.6, 3.6), (15.6, 2.2), (15.0, 1.2), (15.0, 0.6)])
+    spring = L.revolve([("A", (16.75, 4.2), (17.35, 4.8), (17.95, 4.2)), ("A", (17.95, 4.2), (17.35, 3.6), (16.75, 4.2))])
+    return L.fuse(rub, spring)
+
+
 # ----------------------------------------------------------------------------------------------
 # Zawory i elementy zaworowe
 # ----------------------------------------------------------------------------------------------
@@ -277,7 +329,7 @@ def valve(kind):
 def valve_seat(kind):
     """Gniazdo wstawiane: układ lokalny – oś zaworu, z = 0 w płaszczyźnie dolnej głowicy."""
     R = VD[kind][0] / 2.0
-    zc = E.VALVE_Z - Z0 + 1.5                         # początek przylgni stożkowej zaworu
+    zc = E.VALVE_FACE_Z[kind] - Z0 + 1.5              # początek przylgni stożkowej zaworu (czoło grzybka danego rodzaju)
     ro = R + INSERT_WALL
     prof = [(R + 0.4, 0.0), (ro - 0.4, 0.0), (ro, 0.4), (ro, INSERT_H), (0.85 * R, INSERT_H), (0.85 * R, zc + 3.4),
             (R - 2.6, zc + 2.6), (R + 0.4, zc - 0.4)]
@@ -297,17 +349,25 @@ def stem_seal():
     return L.fuse(rub, spring)
 
 
-def valve_spring():
-    """Sprężyna (LGL100430L) w długości montażowej (z = 0 – gniazdo); przeglądarka skaluje ją z wzniosem."""
+def valve_spring(length=None):
+    """Sprężyna (LGL100430L) w długości montażowej (z = 0 – gniazdo); przeglądarka skaluje ją z wzniosem.
+    length – długość po ściśnięciu (kontrola kolizji przy otwartym zaworze); domyślnie długość montażowa."""
     wire, od = v("spring_wire"), v("spring_od")
-    Lfree, Lins = v("spring_free_l"), v("spring_installed_l")
-    del Lfree
-    return L.helical_spring(od - wire, wire, Lins, v("spring_coils"), n_end=1.0)
+    return L.helical_spring(od - wire, wire, length or v("spring_installed_l"), v("spring_coils"), n_end=1.0)
+
+
+def spring_solid_length():
+    """Długość sprężyny zwiniętej do przylegania (zwoje czynne + 2 × zwój końcowy, końce szlifowane o 0,25·d)."""
+    return (v("spring_coils") + 2.0) * v("spring_wire") - 0.5 * v("spring_wire")
 
 
 def spring_cap():
     """Talerzyk (LJC100130L): układ lokalny – oś zaworu, z = 0 w płaszczyźnie oporu sprężyny."""
-    return L.revolve([(5.1, 0.0), (11.6, 0.0), (11.6, 1.6), (13.6, 2.2), (13.6, 3.6), (11.0, 6.6), (6.2, 6.6), (6.2, 6.4), (5.1, 0.0)][:-1])
+    # czop ⌀22,4 wchodzi w sprężynę (wewn. ⌀22,8), kołnierz ⌀30,4 opiera cały zwój (⌀22,8…30), zwężenie ⌀29 poniżej
+    # spódnicy popychacza (wewn. ⌀29,76); otwór stożkowy o tym samym kącie co klin (1 : 7,6)
+    rk = 5.1 + 6.6 / 7.6
+    return L.revolve([(5.1, -1.8), (11.0, -1.8), (11.2, -1.6), (11.2, 0.0), (15.2, 0.0), (15.2, 1.0), (14.5, 1.6), (14.5, 3.0),
+                      (11.0, 6.6), (rk, 6.6), (5.1, 0.0)])
 
 
 def valve_collet(ds):
@@ -336,6 +396,30 @@ def tappet():
 # Pokrywa wałka, uszczelka, korek wlewu, osłona silnika, ucho
 # ----------------------------------------------------------------------------------------------
 FILLER = (-140.0, 0.0)
+FILLER_NECK_TOP = E.HEAD_TOP + E.CAMCOVER_H + 14.0      # czoło szyjki wlewu (uszczelka korka)
+BAYONET_Z = (FILLER_NECK_TOP - 12.6, FILLER_NECK_TOP - 7.6)   # rowek obwodowy zamka bagnetowego (zaczepy korka: −11,4 … −8,4)
+ENGCOVER_Z0 = E.HEAD_TOP + E.CAMCOVER_H + 4.0
+ENGCOVER_TOP = E.HEAD_TOP + E.CAMCOVER_H + 34.0
+ENGCOVER_SCREW_SEAT = E.HEAD_TOP + E.CAMCOVER_H + 13.0   # dno pogłębienia ⌀13 (oparcie łba wkrętu SN106165L)
+
+
+GASKET_DEPTH = 2.5
+# (połowa szerokości pasa względem obrysu stopy pokrywy: zewn., wewn.; promienie oczka wokół śruby: zewn., wewn.)
+GASKET_GROOVE = dict(out=2.0, inn=5.0, eye_ro=6.5, eye_ri=4.2, y_in=30.3)
+GASKET_BEAD = dict(out=2.2, inn=4.8, eye_ro=6.3, eye_ri=4.4, y_in=30.5)
+
+
+def _gasket_shape(g, z0, z1):
+    """Pas wzdłuż obrysu stopy pokrywy + pętle (oczka otwarte od wnętrza) wokół śrub: linia uszczelnienia obiega
+    otwór śruby od zewnątrz; część oczka nad tunelem wałka (|y| < y_in, brak powierzchni nośnej) – pominięta."""
+    hw = E.CARRIER_HW
+    lx, ly = X1 - X0 - 6.0, 2 * hw
+    band = L.xy_prism(L.rect((X0 + X1) / 2, 0.0, lx - 2 * g["out"], ly - 2 * g["out"], 8.0), z0, z1).cut(
+        L.xy_prism(L.rect((X0 + X1) / 2, 0.0, lx - 2 * g["inn"], ly - 2 * g["inn"], 5.0), z0 - 1.0, z1 + 1.0))
+    eyes = [L.cyl("Z", 2 * g["eye_ro"], z1 - z0, (x, y, z0)) for (x, y) in E.CAMCOVER_BOLTS]
+    holes = [L.cyl("Z", 2 * g["eye_ri"], z1 - z0 + 2.0, (x, y, z0 - 1.0)) for (x, y) in E.CAMCOVER_BOLTS]
+    inner = [L.box(x - g["eye_ro"] - 1.0, x + g["eye_ro"] + 1.0, -g["y_in"], g["y_in"], z0 - 1.0, z1 + 1.0) for (x, y) in E.CAMCOVER_BOLTS]
+    return L.cut(L.fuse(band, *eyes), *holes, *inner)
 
 
 def cam_cover():
@@ -344,37 +428,39 @@ def cam_cover():
     H = E.CAMCOVER_H
     foot = L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 6.0, 2 * hw, 10.0)
     outer = L.try_fillet(L.xy_prism(foot, zt, zt + H), ">Z", 9.0)
-    inner = L.try_fillet(L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 13.0, 2 * hw - 7.0, 7.0), zt - 1.0, zt + H - 3.5), ">Z", 6.0)
-    shell = L.cut(outer, inner)
+    inner = L.try_fillet(L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 13.0, 2 * hw - 7.0, 7.0), zt + 4.0, zt + H - 3.5), ">Z", 6.0)
+    inner_foot = L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 20.0, 2 * hw - 14.0, 5.0), zt - 1.0, zt + 4.5)   # stopa 7 mm
+    shell = L.cut(outer, inner, inner_foot)
     adds = []
     for (x, y) in E.CAMCOVER_BOLTS:
         adds.append(L.cyl("Z", 16.0, 35.0, (x, y, zt)))
     for (x, y) in E.ENGCOVER_SCREWS:
         adds.append(L.cyl("Z", 14.0, H + 6.0, (x, y, zt + 4.0)))
-    adds.append(L.cyl("Z", 46.0, H + 8.0, (FILLER[0], FILLER[1], zt + 6.0)))
+    adds.append(L.cyl("Z", 46.0, FILLER_NECK_TOP - (zt + 6.0), (FILLER[0], FILLER[1], zt + 6.0)))
     for y in (-14.0, 14.0):                              # żebra wzdłużne
         adds.append(L.box(X0 + 40.0, X1 - 40.0, y - 2.0, y + 2.0, zt + H - 4.0, zt + H + 2.0))
     adds.append(L.cyl_between((X1 - 60.0, -hw + 6.0, zt + 24.0), (X1 - 60.0, -hw - 22.0, zt + 24.0), 16.0))   # króciec odpowietrzenia
     shell = L.fuse(shell, *adds)
     cuts = []
     for (x, y) in E.CAMCOVER_BOLTS:
-        cuts.append(L.cyl("Z", 7.0, 40.0, (x, y, zt - 1.0)))
+        cuts.append(L.cyl("Z", 6.6, 40.0, (x, y, zt - 1.0)))
         cuts.append(L.hole_tool(15.0, 0.6, (x, y, zt + 35.0), (0, 0, -1), point=False))
     for (x, y) in E.ENGCOVER_SCREWS:
         cuts.append(L.tapped_hole_tool(6.0, 1.0, 14.0, (x, y, zt + H + 10.0), (0, 0, -1)))
     cuts.append(L.cyl("Z", 33.0, H + 20.0, (FILLER[0], FILLER[1], zt)))
+    fx, fy = FILLER                                      # zamek bagnetowy: rowek obwodowy + 2 wejścia pionowe (±Y)
+    cuts.append(L.cyl("Z", 37.0, BAYONET_Z[1] - BAYONET_Z[0], (fx, fy, BAYONET_Z[0])))
+    for y0, y1 in ((fy + 12.0, fy + 18.5), (fy - 18.5, fy - 12.0)):
+        cuts.append(L.box(fx - 4.6, fx + 4.6, y0, y1, BAYONET_Z[0], FILLER_NECK_TOP + 1.0))
     cuts.append(L.cyl_between((X1 - 60.0, -hw + 2.0, zt + 24.0), (X1 - 60.0, -hw - 23.0, zt + 24.0), 10.0))
-    cuts.append(L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 6.0 - 4.0, 2 * hw - 4.0, 8.0), zt - 1.0, zt + 2.5).cut(
-        L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 6.0 - 10.0, 2 * hw - 10.0, 5.0), zt - 2.0, zt + 3.0)))   # rowek uszczelki
+    cuts.append(_gasket_shape(GASKET_GROOVE, zt - 1.0, zt + GASKET_DEPTH))      # rowek uszczelki (z oczkami wokół śrub)
     return L.cut(shell, *cuts)
 
 
 def cam_cover_gasket():
-    hw = E.CARRIER_HW
-    zt = E.HEAD_TOP
-    ring = L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 6.0 - 4.4, 2 * hw - 4.4, 8.0), zt, zt + 3.2).cut(
-        L.xy_prism(L.rect((X0 + X1) / 2, 0.0, X1 - X0 - 6.0 - 9.6, 2 * hw - 9.6, 5.0), zt - 1.0, zt + 4.0))
-    return ring
+    """Uszczelka pokrywy (gumowa, w rowku pokrywy) – kształt w stanie zamontowanym: wysokość = głębokość rowka 2,5 mm,
+    szerokość 2,6 w rowku 3,0; oczka wokół 12 śrub (śruby przechodzą przez środek oczek). Przekrój – D."""
+    return _gasket_shape(GASKET_BEAD, E.HEAD_TOP, E.HEAD_TOP + GASKET_DEPTH)
 
 
 def oil_filler_cap():
@@ -390,7 +476,7 @@ def oil_filler_cap():
 
 def engine_cover():
     """Osłona wygłuszająca (ERR5558) – skorupa 3 mm nad pokrywą wałka i wtryskiwaczami (kształt D)."""
-    z0, z1 = E.HEAD_TOP + E.CAMCOVER_H + 4.0, E.HEAD_TOP + E.CAMCOVER_H + 34.0
+    z0, z1 = ENGCOVER_Z0, ENGCOVER_TOP
     foot = L.rect((X0 + X1) / 2 - 5.0, 20.0, X1 - X0 - 20.0, 170.0, 30.0)
     outer = L.try_fillet(L.xy_prism(foot, z0, z1), ">Z", 16.0)
     inner = L.try_fillet(L.xy_prism(L.rect((X0 + X1) / 2 - 5.0, 20.0, X1 - X0 - 26.0, 164.0, 27.0), z0 - 1.0, z1 - 3.0), ">Z", 13.0)
@@ -401,7 +487,7 @@ def engine_cover():
         adds.append(L.box(x - 18.0, x + 18.0, 60.0, 64.0, z1 - 1.0, z1 + 1.5))
     shell = L.fuse(shell, *adds)
     cuts = [L.cyl("Z", 6.6, 60.0, (x, y, E.HEAD_TOP + E.CAMCOVER_H)) for (x, y) in E.ENGCOVER_SCREWS]
-    cuts += [L.hole_tool(13.0, z1 - (E.HEAD_TOP + E.CAMCOVER_H + 13.0), (x, y, z1), (0, 0, -1), point=False) for (x, y) in E.ENGCOVER_SCREWS]
+    cuts += [L.hole_tool(13.0, z1 - ENGCOVER_SCREW_SEAT, (x, y, z1), (0, 0, -1), point=False) for (x, y) in E.ENGCOVER_SCREWS]
     cuts.append(L.cyl("Z", 58.0, 60.0, (FILLER[0], FILLER[1], z0 - 5.0)))
     return L.cut(shell, *cuts)
 

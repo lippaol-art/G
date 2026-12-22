@@ -204,8 +204,9 @@ def main():
         "params": params["params"],
         "materials": materials,
         "sources": [{k: s.get(k) for k in ("id", "kind", "name", "url", "license", "status", "downloaded", "committed")} for s in src_list],
-        "engine": {k: manifest[k] for k in ("engine", "frame", "glb", "glb_root_node", "glb_root_transform", "kinematics", "parts",
-                                            "instances", "units")},
+        "engine": {**{k: manifest[k] for k in ("engine", "frame", "glb", "glb_root_node", "glb_root_transform", "kinematics", "parts",
+                                               "instances", "units")},
+                   **{k: manifest.get(k) for k in ("source_sha256", "pending_systems", "interference", "stats")}},
         "engine_bom": engine_items,
         "full_catalog_available": bool(catalog),
         "stats": {

@@ -419,9 +419,9 @@
       "source": "ZAŁOŻENIE: grubość ramienia wału"
     },
     "counterweight_r": {
-      "value": 80.0,
+      "value": 72.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: promień zewnętrzny przeciwciężaru"
+      "source": "ZAŁOŻENIE: promień zewnętrzny przeciwciężaru; ograniczony luzem do płaszcza tłoka w DMP: L − R − 26 = 145 − 44,45 − 26 = 74,55 mm → luz 2,55 mm"
     },
     "rod_width": {
       "value": 24.0,
@@ -464,9 +464,9 @@
       "source": "ZAŁOŻENIE: pochylenie świecy żarowej (strona wydechu)"
     },
     "thrust_journal_w": {
-      "value": 27.2,
+      "value": 26.8,
       "status": "D",
-      "source": "ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × podkładka 2,3 + luz"
+      "source": "ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × półpierścień 2,3 + luz osiowy 0,2 (typowa wartość, niepotwierdzona dla L-Series)"
     }
   }
 }

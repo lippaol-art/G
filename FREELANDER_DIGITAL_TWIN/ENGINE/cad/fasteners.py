@@ -248,6 +248,38 @@ def torx_flange_bolt(d, length, P, A, B, head_h, flange_d, flange_t, thread_len)
     return out
 
 
+def socket_plug(d, length, P=None, s_hex=None):
+    """Korek gwintowany z gniazdem sześciokątnym, wkręcany na płasko (typ DIN 908 bez kołnierza): z = 0 – czoło zewnętrzne
+    (zlicowane lub zagłębione), korpus z gwintem wzdłuż −Z (z = 0 … −length), gniazdo sześciokątne od czoła."""
+    key = ("PLUG", d, length, P, s_hex)
+    if key in _CACHE:
+        return _CACHE[key]
+    P = pitch(d, P)
+    s_hex = s_hex or round(0.5 * d)
+    body = L.fuse(L.thread_solid(d, P, length - 0.6, z0=-length, run_out=False),
+                  L.revolve([(0, -0.7), (d / 2 - 0.35 * P, -0.7), (d / 2 - 0.35 * P - 0.5, 0.0), (0, 0.0)]))
+    sock = L.prism(L.plane("XY"), L.poly(L.hex_outline(s_hex)), 0.55 * length, z0=-0.55 * length + 0.01)
+    cone = L.revolve([(0, -0.55 * length - s_hex * 0.3), (s_hex / L.SQ3 + 0.01, -0.55 * length + 0.02), (0, -0.55 * length + 0.02)])
+    out = L.cut(body, sock, cone)
+    _CACHE[key] = out
+    return out
+
+
+def crank_pulley_bolt(d=14.0, length=47.0, P=1.5, washer_d=50.0, washer_t=5.0):
+    """Śruba koła pasowego wału z podkładką oporową (LFH100160L – wymiary D): podkładka ⌀50 × 5 (z = 0 … 5, z = 0 –
+    oparcie na czole piasty tłumika), na niej śruba z łbem z kołnierzem M14×1,5 (gwint na całej długości)."""
+    key = ("CPB", d, length, P, washer_d, washer_t)
+    if key in _CACHE:
+        return _CACHE[key]
+    ri = d / 2 + 0.25
+    w = L.revolve([(ri + 0.4, 0.0), (washer_d / 2 - 0.6, 0.0), (washer_d / 2, 0.6), (washer_d / 2, washer_t - 0.6),
+                   (washer_d / 2 - 0.6, washer_t), (ri, washer_t), (ri, 0.4)])
+    bolt = flange_screw(d, length, P=P, full_thread=True).translate(Vec(0, 0, washer_t))
+    out = L.fuse(w, bolt)
+    _CACHE[key] = out
+    return out
+
+
 # ----------------------------------------------------------------------------------------------
 # Dekoder numerów części Land Rover (śruby i nakrętki znormalizowane)
 # ----------------------------------------------------------------------------------------------

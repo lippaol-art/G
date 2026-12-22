@@ -55,8 +55,8 @@ Pojazd: Land Rover Freelander I (L314), MY1999, 5-drzwiowy, LHD, 2.0 L-Series di
 | `eng.coolant_capacity` | Pojemność układu chłodzenia | 7.2 | l | **C** | SRC-AUTODATA-5181 |  |
 | `eng.conrod_length` | Rozstaw osi otworów korbowodu | — | mm | **E** |  | Nie znaleziono. Źródło SRC-MOTORCAR-LSERIES twierdzi, że Td5 ma te same korbowody – ślad do dalszych poszukiwań. W symulacji użyto ZAŁOŻENIA 145 mm (status D) – patrz ENGINE/README.md. |
 | `eng.bore_spacing` | Rozstaw cylindrów | — | mm | **E** |  | Brak danych. W modelu CAD ZAŁOŻENIE 93 mm (status D). |
-| `eng.main_journal_dia` | Średnica czopów głównych | — | mm | **E** |  |  |
-| `eng.crankpin_dia` | Średnica czopów korbowych | — | mm | **E** |  |  |
+| `eng.main_journal_dia` | Średnica czopów głównych | 62.0 | mm | **C** | SRC-TD5-JOURNALS, SRC-WIKI-LSERIES | Wartość dla Td5 (61,9875–62,0125 mm); wg Wikipedii (L-series) Td5 ma te same wymiary wału korbowego co L-Series – przeniesienie pośrednie (C). Strony źródłowe za bramką weryfikacyjną – dane z podsumowań wyników wyszukiwania. |
+| `eng.crankpin_dia` | Średnica czopów korbowych | 54.0 | mm | **C** | SRC-TD5-JOURNALS, SRC-WIKI-LSERIES | Wartość dla Td5 (53,99–54,01 mm); przeniesienie na L-Series jak wyżej (C). |
 | `trans.gearbox` | Skrzynia biegów | Rover PG1, 5-biegowa manualna | — | **B** | SRC-RIMMER-CAT-2017:p7, SRC-CARSALES-1999DI |  |
 | `trans.ratios` | Przełożenia PG1 (1/2/3/4/5/R) | 3.25, 1.894, 1.222, 0.848, 0.649, 3.0 | :1 | **C** | SRC-LRMAN | Strona nie wskazuje silnika; przełożenia całkowite na tej stronie odpowiadają przekładni głównej 4.200 (K1.8) – zgodność z L-Series niepotwierdzona. |
 | `trans.final_drive` | Przełożenie główne (w skrzyni) – L-Series | 3.647 | :1 | **D** | SRC-LANDYZONE-FD | Pojedynczy wpis na forum. |
@@ -72,7 +72,7 @@ Pojazd: Land Rover Freelander I (L314), MY1999, 5-drzwiowy, LHD, 2.0 L-Series di
 | `hvac.compressor` | Sprężarka klimatyzacji | Denso, zmienna wydajność, 7 tłoczków, tarcza skośna (do MY2004); olej ND-8 | — | **C** | SRC-LRMAN |  |
 | `body.sunroof` | Szyberdach | fabryczny szyberdach 5-drzwiowy (sekcja '5 Door Sunroof') | — | **B** | SRC-RIMMER-CAT-2017:p121 | Producent mechanizmu (Webasto/Inalfa/inny) – brak danych (E). Egzemplarz: uszkodzony – opis usterki potrzebny. |
 
-Liczba wpisów wg statusu: A: 0, B: 18, C: 29, D: 2, E: 4
+Liczba wpisów wg statusu: A: 0, B: 18, C: 31, D: 2, E: 2
 
 ## Parametry modelu CAD silnika
 
@@ -103,19 +103,17 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `ring_count` | 3 | **C** | Typowo 3 pierścienie w dieslu; zestaw LFP101751L – liczba pierścieni w zestawie niepotwierdzona |
 | `ring_widths` | 2.5, 2.0, 3.0 | **D** | ZAŁOŻENIE |
 | `main_journals` | 5 | **D** | ZAŁOŻENIE: 5 łożysk głównych. Uwaga: katalog s.21 podaje 8 śrub pokryw (BDU1934L) i 8 kołków (12H4547) – układ pokryw niepotwierdzony |
-| `main_journal_d` | 60.0 | **D** | ZAŁOŻENIE (specs.json:eng.main_journal_dia = brak danych) |
-| `crankpin_d` | 50.0 | **D** | ZAŁOŻENIE (specs.json:eng.crankpin_dia = brak danych) |
+| `main_journal_d` | 62.0 | **C** | Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio) |
+| `crankpin_d` | 54.0 | **C** | Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio) |
 | `journal_w` | 24.0 | **D** | ZAŁOŻENIE |
 | `bearing_shell_t` | 1.8 | **D** | ZAŁOŻENIE |
 | `block_skirt_z` | -70.0 | **D** | ZAŁOŻENIE: dolna płaszczyzna bloku |
 | `block_width` | 190.0 | **D** | ZAŁOŻENIE |
 | `block_end_margin` | 38.0 | **D** | ZAŁOŻENIE: odległość skrajnej osi cylindra od czoła bloku poza połową rozstawu |
 | `head_h` | 165.0 | **D** | ZAŁOŻENIE: głowica + nośnik wałka |
-| `valve_len` | 100.0 | **D** | ZAŁOŻENIE |
-| `valve_stem_d` | 7.0 | **D** | ZAŁOŻENIE |
-| `inlet_valve_d` | 36.0 | **D** | ZAŁOŻENIE |
-| `exhaust_valve_d` | 32.0 | **D** | ZAŁOŻENIE |
-| `valve_x_offset` | 15.0 | **D** | ZAŁOŻENIE: zawory w jednym rzędzie wzdłuż osi X (brak dźwigienek w katalogu → popychacze szklankowe bezpośrednio pod wałkiem; wydechowy z przodu cylindra) |
+| `inlet_valve_d` | 37.2 | **C** | SRC-XREF-VALVES: AE V94018 (OE LGH100990L) – grzybek 37,2 mm |
+| `exhaust_valve_d` | 32.5 | **C** | SRC-XREF-VALVES: FAI EV100980 i Freccia R6120/RNT (OE LGH100980) – grzybek 32,5 mm (AE V94019: 32,6) |
+| `valve_x_offset` | 20.5 | **D** | ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm |
 | `valve_lift` | 9.0 | **D** | ZAŁOŻENIE |
 | `tappet_d` | 33.0 | **D** | ZAŁOŻENIE |
 | `tappet_h` | 26.0 | **D** | ZAŁOŻENIE |
@@ -130,13 +128,46 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `inlet_peak_deg` | -250 | **D** | ZAŁOŻENIE: maks. wznios zaworu dolotowego 110° po GMP wymiany (względem GMP sprężania) |
 | `exhaust_peak_deg` | 250 | **D** | ZAŁOŻENIE: maks. wznios zaworu wydechowego 110° przed GMP wymiany |
 | `event_duration_deg` | 240 | **D** | ZAŁOŻENIE: czas otwarcia zaworu (kąt OWK) |
-| `crank_gear_d` | 54.0 | **D** | ZAŁOŻENIE |
 | `cam_gear_ratio` | 2.0 | **B** | Silnik 4-suwowy: wałek rozrządu obraca się z połową prędkości wału |
 | `flywheel_d` | 280.0 | **D** | ZAŁOŻENIE |
 | `flywheel_t` | 32.0 | **D** | ZAŁOŻENIE |
 | `damper_d` | 150.0 | **D** | ZAŁOŻENIE |
-| `head_bolt_d` | 11.0 | **D** | ZAŁOŻENIE |
-| `head_bolt_l` | 170.0 | **D** | ZAŁOŻENIE |
+| `head_bolt_d` | 11.0 | **C** | SRC-XREF-HEADBOLT: Reinz 14-32007-01 (OE LDG100040L ×10) – gwint M11×1,5, łeb Torx zewnętrzny |
+| `head_bolt_l` | 225.0 | **C** | SRC-XREF-HEADBOLT: Reinz 14-32007-01 – 225 mm; Elring 022.490 – 230 mm (rozbieżność między źródłami) |
 | `sump_depth` | 150.0 | **D** | ZAŁOŻENIE |
+| `inlet_valve_stem_d` | 6.92 | **C** | SRC-XREF-VALVES: AE V94018 – trzonek 6,92 mm (jedno źródło) |
+| `exhaust_valve_stem_d` | 7.0 | **C** | SRC-XREF-VALVES: FAI EV100980, Freccia R6120/RNT – trzonek 7 mm |
+| `inlet_valve_len` | 87.0 | **C** | SRC-XREF-VALVES: AE V94018 – długość 87 mm |
+| `exhaust_valve_len` | 86.7 | **C** | SRC-XREF-VALVES: FAI EV100980, Freccia R6120/RNT – długość 86,7 mm |
+| `valve_seat_angle_deg` | 45.0 | **C** | SRC-XREF-VALVES: kąt przylgni 45° (FAI EV100980, AE V94018) |
+| `valve_recess` | 0.8 | **D** | ZAŁOŻENIE: zagłębienie grzybka względem płaszczyzny głowicy |
+| `head_bolt_pitch` | 1.5 | **C** | SRC-XREF-HEADBOLT: Reinz 14-32007-01 – skok 1,5 mm |
+| `head_bolt_thread_l` | 45.0 | **D** | ZAŁOŻENIE: długość gwintu śruby głowicy |
+| `glow_plug_thread` | M10x1 | **D** | SRC-XREF-GLOWPLUG: Kamoka KP024 – M10×1, dł. 105 mm, głębokość wkręcania 32 mm, klucz 10, ⌀ grzałki 5; powiązanie KP024 ↔ NCC100050 z poprzedniej sesji – w tej sesji niepotwierdzone |
+| `glow_plug_len` | 105.0 | **D** | SRC-XREF-GLOWPLUG (jw.) |
+| `glow_plug_terminal` | M4 | **C** | Katalog Rimmer s.44: nakrętka przewodu świecy NH104041L (rodzina NH1 04… = M4 – dekoder, D) – zgodne z zaciskiem M4 |
+| `front_belt_pitch` | 9.525 | **C** | SRC-XREF-BELT: Contitech CT1041 (OE LHN100760, 20T2N) – 112 zębów, podziałka 9,525 mm, szerokość 30 mm |
+| `front_belt_teeth` | 112 | **B** | Katalog Rimmer s.22: LHN100760 = 112 zębów (od nr silnika 17N000187); LHN100610 = 114 zębów (do 17N000186) |
+| `front_belt_width` | 30.0 | **C** | SRC-XREF-BELT: Contitech CT1041 (112 z.), Febi 100236/Hutchinson 114 HTDP 30 (114 z.) – 30 mm |
+| `crank_gear_teeth` | 22 | **D** | ZAŁOŻENIE: liczba zębów koła wału nieznana (LHH100670 – brak danych). 22/44 z.: długość obwiedni samych kół = 2·368 + π·(33,35 + 66,71) + 33,36²/368 ≈ 1053,3 mm < 112 × 9,525 = 1066,8 mm; resztę pokrywa ugięcie pasa przez rolkę i napinacz (23/46 z. dawałoby ≈ 1067,9 mm > 1066,8 – niemożliwe) |
+| `rear_belt_pitch` | 9.525 | **D** | ZAŁOŻENIE: jak pasek przedni (MVF100040 – brak danych) |
+| `rear_belt_width` | 20.0 | **D** | ZAŁOŻENIE |
+| `pump_gear_teeth` | 30 | **D** | ZAŁOŻENIE: koło pompy = koło tylne wałka (pompa obraca się z prędkością wałka – B) |
+| `oil_filter_h` | 81.0 | **D** | SRC-XREF-OILFILTER: Knecht/Mahle OC312 – wysokość 81 mm; powiązanie ERR5542 ↔ OC312 niepotwierdzone |
+| `oil_filter_od` | 93.2 | **D** | SRC-XREF-OILFILTER: OC312 – średnica 93,2 mm |
+| `oil_filter_thread` | 13/16-16 UNF | **D** | SRC-XREF-OILFILTER: OC312 – gwint 13/16"-16 UNF-2B |
+| `spring_installed_l` | 38.0 | **D** | ZAŁOŻENIE: długość sprężyny zaworu po zamontowaniu (zawór zamknięty) |
+| `cam_journal_d` | 36.0 | **D** | ZAŁOŻENIE |
+| `crank_web_t` | 20.0 | **D** | ZAŁOŻENIE: grubość ramienia wału |
+| `counterweight_r` | 72.0 | **D** | ZAŁOŻENIE: promień zewnętrzny przeciwciężaru; ograniczony luzem do płaszcza tłoka w DMP: L − R − 26 = 145 − 44,45 − 26 = 74,55 mm → luz 2,55 mm |
+| `rod_width` | 24.0 | **D** | ZAŁOŻENIE: szerokość stopy korbowodu |
+| `rod_bolt_d` | 9.0 | **D** | ZAŁOŻENIE: gwint śruby korbowodu M9×1 |
+| `flywheel_ring_teeth` | 118 | **D** | ZAŁOŻENIE: liczba zębów wieńca (DAM8566L – brak danych) |
+| `flywheel_ring_module` | 2.5 | **D** | ZAŁOŻENIE |
+| `injector_tilt_deg` | 25.0 | **D** | ZAŁOŻENIE: pochylenie wtryskiwacza w stronę dolotu (omija otwory popychaczy) |
+| `injector_len` | 168.0 | **D** | ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza |
+| `head_bolt_seat_h` | 140.0 | **D** | ZAŁOŻENIE: wysokość gniazd śrub głowicy nad płaszczyzną dolną głowicy (przy dł. śruby 225 mm – C) |
+| `glow_plug_tilt_deg` | 50.0 | **D** | ZAŁOŻENIE: pochylenie świecy żarowej (strona wydechu) |
+| `thrust_journal_w` | 26.8 | **D** | ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × półpierścień 2,3 + luz osiowy 0,2 (typowa wartość, niepotwierdzona dla L-Series) |
 
-Parametry CAD wg statusu: A: 0, B: 9, C: 3, D: 46, E: 0
+Parametry CAD wg statusu: A: 0, B: 10, C: 18, D: 61, E: 0

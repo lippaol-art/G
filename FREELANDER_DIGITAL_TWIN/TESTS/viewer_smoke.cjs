@@ -9,6 +9,9 @@ const fs = require('fs');
 const net = require('net');
 
 const ROOT = path.resolve(__dirname, '..');
+// oczekiwane liczby z manifestu modelu (nie wpisane na sztywno – zmieniają się przy rozbudowie modelu)
+const MAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'MODELS_3D', 'engine_l_series', 'manifest.json'), 'utf8'));
+const N_INST = MAN.stats.instances, N_UNITS = MAN.stats.units, N_REMOVABLE = N_UNITS - 1;   // blok zostaje
 const ART = path.join(ROOT, 'TESTS', 'artifacts');
 const IMG = path.join(ROOT, 'DOCUMENTATION', 'img');
 
@@ -48,8 +51,8 @@ async function waitHttp(url, ms) {
       inst: window.__twin.S.inst.size, units: Object.keys(window.__twin.S.units).length,
       missing: window.__twin.missingNodes.length, catalog: !!window.__twin.S.catalog,
     }));
-    check('model: 191 instancji powiązanych z węzłami GLB', base.inst === 191 && base.missing === 0, JSON.stringify(base));
-    check('73 jednostki demontażowe', base.units === 73, String(base.units));
+    check(`model: ${N_INST} instancji powiązanych z węzłami GLB`, base.inst === N_INST && base.missing === 0, JSON.stringify(base));
+    check(`${N_UNITS} jednostek demontażowych`, base.units === N_UNITS, String(base.units));
     await page.screenshot({ path: path.join(ART, 'viewer_default.png') });
 
     // panel informacji
@@ -60,7 +63,7 @@ async function waitHttp(url, ms) {
     check('panel: status QA D i źródło BOM (str. katalogu)', /Status QA\s*D/.test(info) && info.includes('SRC-RIMMER-CAT-2017'));
 
     // wtryskiwacz 1 – numer z przewodem (nadpisanie instancji)
-    await page.evaluate(() => window.__twin.select('ENG.INJECTOR.1'));
+    await page.evaluate(() => window.__twin.select('FUEL.INJECTOR.1'));
     const inj = await page.locator('#info').innerText();
     check('panel: wtryskiwacz 1 = MSC100610', inj.includes('MSC100610'));
 
@@ -94,18 +97,40 @@ async function waitHttp(url, ms) {
       const violations = seq.filter((u) => t.S.units[u].requires_removed.some((r) => !(pos.has(r) && pos.get(r) < pos.get(u))));
       return { n: seq.length, removed: t.S.removed.size, violations };
     });
-    check('pełny demontaż: 72 zespoły (bez bloku)', dis.n === 72 && dis.removed === 72, JSON.stringify(dis));
+    check(`pełny demontaż: ${N_REMOVABLE} zespołów (bez bloku)`, dis.n === N_REMOVABLE && dis.removed === N_REMOVABLE, JSON.stringify(dis));
     check('kolejność demontażu zgodna z zależnościami', dis.violations.length === 0, dis.violations.join(','));
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(ART, 'viewer_disassembled.png') });
     const asm = await page.evaluate(async () => { const t = window.__twin; const seq = await t.fullAssembly(0); return { n: seq.length, removed: t.S.removed.size }; });
-    check('pełny montaż: 72 zespoły, nic nie zostało zdemontowane', asm.n === 72 && asm.removed === 0, JSON.stringify(asm));
+    check(`pełny montaż: ${N_REMOVABLE} zespołów, nic nie zostało zdemontowane`, asm.n === N_REMOVABLE && asm.removed === 0, JSON.stringify(asm));
 
     // kontekst pojazdu
     await page.evaluate(() => window.__twin.setVehicle(true));
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(ART, 'viewer_vehicle_context.png') });
     await page.evaluate(() => window.__twin.setVehicle(false));
+
+    // zrzuty do dokumentacji: osobna strona w rozdzielczości 2×, sam obszar widoku 3D, JPEG
+    const ctx2 = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
+    const doc = await ctx2.newPage();
+    doc.on('console', (m) => { if (m.type() === 'error') errors.push('(doc) ' + m.text()); });
+    doc.on('pageerror', (e) => errors.push('(doc) pageerror: ' + e.message));
+    await doc.goto(url);
+    await doc.waitForFunction(() => window.__twin && window.__twin.ready, null, { timeout: 90000 });
+    await doc.click('#ghost');                                  // przezroczystość bloku i głowicy: wyłączona
+    await doc.waitForTimeout(600);
+    const shot = async (name) => doc.screenshot({ path: path.join(IMG, name), type: 'jpeg', quality: 85, clip: await doc.locator('#c').boundingBox() });
+    await shot('viewer_engine_solid.jpg');
+    const off = await doc.evaluate(async () => {
+      const t = window.__twin; const res = [];
+      for (const u of ['U-ENGINECOVER-SCREWS', 'U-FILLERCAP', 'U-ENGINECOVER', 'U-CAMCOVER-BOLTS', 'U-CAMCOVER']) res.push((await t.removeUnit(u, 0)).ok);
+      t.camera.position.set(0.06, 0.66, 0.24); t.controls.target.set(-0.09, 0.37, 0.0); t.controls.update();
+      return res;
+    });
+    check('dokumentacja: pokrywa wałka zdjęta zgodnie z zależnościami', off.every(Boolean), JSON.stringify(off));
+    await doc.waitForTimeout(800);
+    await shot('viewer_head_detail.jpg');
+    await ctx2.close();
 
     check('brak błędów konsoli', errors.length === 0, errors.join(' || ').slice(0, 500));
   } catch (e) {

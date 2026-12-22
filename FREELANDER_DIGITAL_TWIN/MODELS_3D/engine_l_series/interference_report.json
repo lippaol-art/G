@@ -1,0 +1,537 @@
+{
+ "schema": "fl-twin/interference-report/1",
+ "source_sha256": "0f0467b474e6e76d2ae761881dda4a0054da7a48dcfc8abae81ee0a9eb4a4b91",
+ "generated_utc": "2026-12-22T03:09:58+00:00",
+ "counts": {
+  "part_types": 197,
+  "instances": 507
+ },
+ "invalid_shapes": [],
+ "thresholds_mm3": {
+  "static_moving": 0.5,
+  "probe": 0.05
+ },
+ "wall_thresholds_mm": [
+  1.5,
+  2.5
+ ],
+ "valve_spring": {
+  "installed_l_mm": 38.0,
+  "min_working_l_mm": 29.0,
+  "solid_l_mm": 27.0,
+  "coil_bind_margin_mm": 2.0,
+  "ok": true
+ },
+ "static": {
+  "theta_deg": 0.0,
+  "pairs_tested": 1289,
+  "pairs_skipped_mates": 573,
+  "collisions": [],
+  "errors": [],
+  "seconds": 55
+ },
+ "probe": {
+  "fasteners": 148,
+  "pairs_tested": 541,
+  "failures": [],
+  "errors": [],
+  "seconds": 9
+ },
+ "moving": {
+  "configurations": [
+   {
+    "theta_deg": 0.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 30.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 60.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 90.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 120.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 150.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 180.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 210.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 240.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 270.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 300.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 330.0,
+    "active_groups": 32,
+    "only": null
+   },
+   {
+    "theta_deg": 360.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 390.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 420.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 450.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 480.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 510.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 540.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 570.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 600.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 630.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 660.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 690.0,
+    "active_groups": 17,
+    "only": null
+   },
+   {
+    "theta_deg": 345.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 350.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 353.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 356.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 360.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 364.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 367.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 370.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 375.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.1"
+   },
+   {
+    "theta_deg": 165.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 170.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 173.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 176.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 180.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 184.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 187.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 190.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 195.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.2"
+   },
+   {
+    "theta_deg": 525.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 530.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 533.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 536.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 540.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 544.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 547.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 550.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 555.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.3"
+   },
+   {
+    "theta_deg": 705.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 710.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 713.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 716.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 0.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 4.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 7.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 10.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   },
+   {
+    "theta_deg": 15.0,
+    "active_groups": 2,
+    "only": "ENG.PISTON.4"
+   }
+  ],
+  "pairs_tested": 9264,
+  "collisions": [],
+  "errors": [],
+  "seconds": 317
+ },
+ "walls": {
+  "min_mm": 1.5,
+  "warn_mm": 2.5,
+  "pairs_tested": 152,
+  "failures": [],
+  "warnings": [
+   {
+    "a": "INJ.1",
+    "b": "INSERT.1.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.2",
+    "b": "INSERT.2.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.3",
+    "b": "INSERT.3.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.4",
+    "b": "INSERT.4.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.1",
+    "b": "INSERT.1.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.2",
+    "b": "INSERT.2.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.3",
+    "b": "INSERT.3.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.4",
+    "b": "INSERT.4.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.1.IN",
+    "b": "INSERT.1.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.2.IN",
+    "b": "INSERT.2.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.3.IN",
+    "b": "INSERT.3.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.4.IN",
+    "b": "INSERT.4.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "PORT.1.IN",
+    "b": "HBOLT.4",
+    "wall_mm": 2.4,
+    "status": "UWAGA"
+   },
+   {
+    "a": "PORT.2.IN",
+    "b": "HBOLT.6",
+    "wall_mm": 2.4,
+    "status": "UWAGA"
+   },
+   {
+    "a": "PORT.3.IN",
+    "b": "HBOLT.8",
+    "wall_mm": 2.4,
+    "status": "UWAGA"
+   },
+   {
+    "a": "PORT.4.IN",
+    "b": "HBOLT.10",
+    "wall_mm": 2.4,
+    "status": "UWAGA"
+   }
+  ],
+  "thinnest": [
+   {
+    "a": "INJ.1",
+    "b": "INSERT.1.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.2",
+    "b": "INSERT.2.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.3",
+    "b": "INSERT.3.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.4",
+    "b": "INSERT.4.EX",
+    "wall_mm": 1.876,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.1",
+    "b": "INSERT.1.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.2",
+    "b": "INSERT.2.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.3",
+    "b": "INSERT.3.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INJ.4",
+    "b": "INSERT.4.IN",
+    "wall_mm": 1.988,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.1.IN",
+    "b": "INSERT.1.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.2.IN",
+    "b": "INSERT.2.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.3.IN",
+    "b": "INSERT.3.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "a": "INSERT.4.IN",
+    "b": "INSERT.4.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   }
+  ],
+  "seconds": 7,
+  "note": "Wnęki głowicy bez płaszcza wodnego (niezamodelowany) – ścianki do płaszcza nie są sprawdzane."
+ },
+ "stages": [
+  "moving",
+  "probe",
+  "static",
+  "walls"
+ ],
+ "seconds_total": 398,
+ "passed": true,
+ "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
+}
