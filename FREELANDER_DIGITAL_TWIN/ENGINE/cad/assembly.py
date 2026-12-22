@@ -34,6 +34,7 @@ import parts_head as H
 import parts_lube as P
 import parts_recip as R
 import parts_timing as T
+import parts_cool as W
 from engine_layout import v
 
 PARTS: dict[str, dict] = {}
@@ -42,7 +43,8 @@ UNITS: dict[str, dict] = {}
 
 # systemy jeszcze niezamodelowane szczegółowo – świadomie POMINIĘTE w złożeniu (bez brył zastępczych)
 PENDING = [
-    ("COOL", "Pompa cieczy, obudowa termostatu i króćce, płaszcz wodny bloku i głowicy, przewody – w opracowaniu."),
+    ("COOL", "Pompa cieczy z obudową i pokrywą tylną, płaszcz wodny głowicy, przewody i węże – w opracowaniu "
+             "(zamodelowane: płaszcz wodny bloku, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."),
     ("AIRX", "Kolektory dolotowy i wydechowy, turbosprężarka, przewody oleju turbiny – w opracowaniu."),
     ("ELEC", "Alternator z pompą podciśnienia, rozrusznik, czujniki (położenia wału, temperatury cieczy) – w opracowaniu."),
     ("ENG", "Napęd osprzętu (pasek wieloklinowy, napinacz), pompa wspomagania, sprężarka klimatyzacji, łapy silnika – w opracowaniu."),
@@ -242,7 +244,8 @@ def _core():
     part("cyl_block", C.cyl_block, name_pl="Blok cylindrów", name_en="Cylinder block", part_no="LCF104180", material="cast_iron",
          material_status="C", material_source="Wikipedia: Rover L-series engine (infobox: Block = cast iron)",
          reason="Średnica cylindrów 84,5 mm (B); skok 88,9 mm (B); skrzynia korbowa z obwiedni ruchu korbowodów i przeciwwag "
-                "(+3,5 mm); kanały oleju, gniazda i otwory złączy – układ i wymiary D.",
+                "(+3,5 mm); kanały oleju, gniazda i otwory złączy – układ i wymiary D. Płaszcz wodny (cylindry syjamskie, "
+                "kolumny śrub głowicy, przeloty do 7 zaślepek rdzeni) – kształt i wymiary D, ścianki sprawdzane automatycznie.",
          function_pl="Korpus silnika: cylindry, gniazda łożysk głównych, kanały olejowe; przenosi siły spalania; baza montażowa.",
          params=["bore", "bore_spacing", "main_journals"])
     inst("ENG.BLOCK", "cyl_block", "U-BLOCK")
@@ -915,7 +918,7 @@ def _lube():
         inst(f"LUB.COOLER.ORING_{nm}", "oring_lue100110", "U-OILCOOLER", frame((lo, P.CO_Y, P.CO_Z), (1, 0, 0)),
              mates=["LUB.COOLER", f"LUB.COOLER.CAP_{nm}"])
     for i, (pn, p, d) in enumerate(P.cooler_cap_screw_frames(), 1):
-        key = fastener(pn, "pokrywy chłodnicy oleju", d=6.0, length=16.0, status_note="Numer 4378449 niedekodowalny – M6×16 przyjęte (D).")
+        key = fastener(pn, "pokrywy chłodnicy oleju")
         inst(f"LUB.COOLER.CAPSCREW{i}", key, "U-OILCOOLER", head_frame(p, d), mates=["LUB.COOLER", "LUB.COOLER.CAP_RH", "LUB.COOLER.CAP_LH"])
     for i, (pn, (x, y, z)) in enumerate(P.cooler_screw_frames(), 1):
         key = fastener(pn, "chłodnica oleju do bloku" if pn != "FS108256" else "miska olejowa do bloku; chłodnica oleju (dolna)")
@@ -947,6 +950,28 @@ def _lube():
     for c, (x, y, z) in enumerate(C.JET_POS, 1):
         inst(f"LUB.JET.{c}", "cooling_jet", f"U-JET-{c}", Tm(x, y, z))
         inst(f"LUB.JET.{c}.BOLT", jb, f"U-JET-{c}", frame((x, y + 9.0, z), (0, 1, 0)), mates=["ENG.BLOCK", f"LUB.JET.{c}"])
+
+
+
+# ----------------------------------------------------------------------------------------------
+# Układ chłodzenia (części silnika)
+# ----------------------------------------------------------------------------------------------
+def _cool():
+    part("outlet_elbow", W.outlet_elbow, name_pl="Króciec wylotu cieczy (kolano) z głowicy", name_en="Engine outlet elbow",
+         part_no="PEQ100710L", material="aluminium",
+         reason="Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); kształt wg zdjęcia sprzedawcy (kołnierz z 4 "
+                "otworami, uszczelka profilowa, boczny króciec węża, 3 nadlewy gwintowane) – proporcje C/D, wymiary D; kierunek "
+                "króćca (−X) i gwinty nadlewów M10×1 – ZAŁOŻENIE.",
+         function_pl="Odprowadza ciecz chłodzącą z płaszcza głowicy do przewodu górnego chłodnicy; nadlewy – czujniki/odpowietrzenie.")
+    inst("COOL.OUTLET", "outlet_elbow", "U-WOUTLET", mates=["ENG.HEAD"])
+    part("outlet_seal", W.outlet_seal, name_pl="Uszczelka króćca wylotu cieczy", name_en="Seal, outlet elbow to head",
+         part_no="PES100130L", material="rubber",
+         reason="Numer (B); profil 2,4 × 1,6 w rowku kołnierza (po zaciśnięciu) – D.",
+         function_pl="Uszczelnia połączenie króćca z głowicą.")
+    inst("COOL.OUTLET.SEAL", "outlet_seal", "U-WOUTLET", mates=["COOL.OUTLET", "ENG.HEAD"])
+    ws = fastener("FS108207L", "króciec wylotu cieczy do głowicy")
+    for i, (p, d) in enumerate(W.outlet_screw_frames(), 1):
+        inst(f"COOL.OUTLET.SCREW{i}", ws, "U-WOUTLET-SCREWS", head_frame(p, d), mates=["ENG.HEAD", "COOL.OUTLET"])
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1009,7 +1034,7 @@ def _units():
     unit("U-LIFTBRACKET", "Ucho do podnoszenia ze śrubami", ["U-TCOVER-R"], explode=(80, 0, 40))
     unit("U-HEAD", "Głowica cylindrów (z gniazdami, prowadnicami, zaślepkami)",
          [f"U-HEADBOLT-{k:02d}" for k in range(1, 11)] + ["U-TBELT-F", "U-TBELT-R", "U-TCOVER-IU", "U-TCOVER-RI", "U-LIFTBRACKET",
-                                                           "U-GLOWHARNESS", "U-RTENSIONER"] + [f"U-INJECTOR-{i}" for i in range(1, 5)],
+                                                           "U-GLOWHARNESS", "U-RTENSIONER", "U-WOUTLET"] + [f"U-INJECTOR-{i}" for i in range(1, 5)],
          explode=(0, 0, 330))
     unit("U-HEADGASKET", "Uszczelka pod głowicę", ["U-HEAD"], explode=(0, 0, 250))
     unit("U-RESTRICTOR", "Dławik zasilania oleju głowicy", ["U-HEADGASKET"], explode=(0, 0, 200))
@@ -1026,6 +1051,8 @@ def _units():
     unit("U-OILTHERMOSTAT", "Termostat oleju z korkiem", explode=(0, -70, 0))
     unit("U-OILPRESSSWITCH", "Włącznik ciśnienia oleju", explode=(0, -70, 0))
     unit("U-COOLERPIPES", "Rury olejowe chłodnicy", explode=(0, -100, -40))
+    unit("U-WOUTLET-SCREWS", "Śruby króćca wylotu cieczy", explode=(0, 70, 0))
+    unit("U-WOUTLET", "Króciec wylotu cieczy z uszczelką", ["U-WOUTLET-SCREWS"], explode=(0, 150, 0))
     unit("U-OILCOOLER-SCREWS", "Śruby chłodnicy oleju", explode=(0, -50, 0))
     unit("U-OILCOOLER", "Chłodnica oleju z pokrywami i termostatem", ["U-OILCOOLER-SCREWS", "U-COOLERPIPES"], explode=(0, -160, 0))
     unit("U-OILPUMP-BOLTS", "Śruby pompy oleju", ["U-TCOVER-IL"], explode=(-60, 0, 0))
@@ -1067,6 +1094,7 @@ def build():
     _timing()
     _fuel()
     _lube()
+    _cool()
     _units()
     _finish_fastener_functions()
     ids = set()

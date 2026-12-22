@@ -286,9 +286,11 @@ def crank_pulley_bolt(d=14.0, length=47.0, P=1.5, washer_d=50.0, washer_t=5.0):
 LR_RULES = {
     "FS": ("Śruba z kołnierzem, gwint na całej długości", 1, "C",
            "Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, "
-           "FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25"),
+           "FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; "
+           "Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm)"),
     "FB": ("Śruba z kołnierzem, częściowo gwintowana", 5, "C",
-           "Katalog Rimmer s.22: FB106081L = M6 × 40 mm, FB110091L = M10 × 45 mm (cyfry długości × 5)"),
+           "Katalog Rimmer s.22: FB106081L = M6 × 40 mm, FB110091L = M10 × 45 mm (cyfry długości × 5); Rimmer Bros "
+           "(odczyt 2026-12-22): FB110101 = M10 × 50, FB110186 = M10 × 90 – zgodne z regułą"),
     "BH": ("Śruba z łbem sześciokątnym, częściowo gwintowana", 5, "D", "analogia do rodziny FB (długość × 5) – niepotwierdzona"),
     "FC": ("Śruba z kołnierzem", 5, "D", "analogia do rodziny FB – niepotwierdzona"),
     "FT": ("Śruba z kołnierzem", 1, "D", "analogia do rodziny FS – niepotwierdzona"),
@@ -303,8 +305,18 @@ LR_RULES = {
 }
 
 
+# Numery spoza dekodowalnych rodzin – wymiary z opisu pozycji u sprzedawcy części (C)
+LR_KNOWN = {
+    "4378449": {"family": "FS", "desc": "Śruba z łbem sześciokątnym z kołnierzem", "d": 6, "length": 25, "status": "C",
+                "evidence": "Rimmer Bros, pozycja 4378449: „Setscrew Flanged Head M6 x 25” (rimmerbros.com/Item--i-4378449, "
+                            "odczyt 2026-12-22)"},
+}
+
+
 def decode_lr(pn: str):
     """Zwraca {'family','desc','d','length','status','evidence'} albo None (numer spoza znanych rodzin)."""
+    if pn in LR_KNOWN:
+        return dict(LR_KNOWN[pn])
     m = re.match(r"^(FS|FB|BH|FC|FT|SS|SN|GG|TE|FN|NH|WA|WC)1(\d{2})(\d{2})?(\d)?", pn)
     if not m:
         return None

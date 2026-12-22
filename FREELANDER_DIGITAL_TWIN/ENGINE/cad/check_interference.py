@@ -8,8 +8,9 @@ Etapy:
             niż gwint otworu, otwory przesunięte względem śrub i śruby przechodzące przez inne części;
   moving  – części ruchome w kątach wału 0…690° co 30° (wał, tłoki, korbowody i rolki – 0…330°) oraz zawory przy GMP
             przepłukania każdego cylindra (−15…+15°) względem tłoków;
-  walls   – minimalne grubości ścianek wewnątrz głowicy między wnękami (kanały, gniazda zaworów, gniazda popychaczy,
-            prowadnice, otwory wtryskiwaczy, świec i śrub) – odległość brył narzędzi przyciętych do głowicy;
+  walls   – minimalne grubości ścianek: (1) wewnątrz głowicy między wnękami (kanały, gniazda zaworów, gniazda popychaczy,
+            prowadnice, otwory wtryskiwaczy, świec i śrub) – bryły narzędzi przycięte do głowicy; (2) w bloku między
+            płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i powierzchnią zewnętrzną;
             błąd < WALL_MIN, ostrzeżenie < WALL_WARN.
 Pary zadeklarowane w `mates` (gwint, wcisk, styk zamierzony, pasek–koło) nie są liczone jako kolizje w etapach static
 i moving; etap probe sprawdza rdzenie złączy względem WSZYSTKICH części.
@@ -39,13 +40,14 @@ from OCP.gp import gp_Trsf
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assembly as A          # noqa: E402
 import engine_layout as E     # noqa: E402
+import parts_core as C        # noqa: E402
 import parts_head as H        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REPORT = ROOT / "MODELS_3D/engine_l_series/interference_report.json"
 TOL_VOL = 0.5
 TOL_PROBE = 0.05
-WALL_MIN, WALL_WARN = 1.5, 2.5     # mm – minimalna / ostrzegawcza grubość ścianki między wnękami głowicy (D)
+WALL_MIN, WALL_WARN = 1.5, 2.5     # mm – minimalna / ostrzegawcza grubość ścianki między wnękami głowicy i bloku (D)
 
 SHAPES: dict[str, cq.Shape] = {}
 LBOX: dict[str, np.ndarray] = {}           # 8 narożników prostopadłościanu otaczającego (układ lokalny)
@@ -386,22 +388,34 @@ def main():
         for c in col[:60]:
             log(f"  KOLIZJA θ={c['theta']} {c['a']} × {c['b']}: {c['vol_mm3']} mm³ {c['box']}")
 
-    # ---------------- walls (ścianki głowicy)
+    # ---------------- walls (ścianki głowicy i bloku)
     if "walls" in stages:
         t = time.time()
         clip = cq.Solid.makeBox(E.BLOCK_X1 - E.BLOCK_X0 + 100, 400, E.CAM_Z + 200 - E.HEAD_Z0,
                                 cq.Vector(E.BLOCK_X0 - 50, -200, E.HEAD_Z0))
         tools = {k: v.intersect(clip) for k, v in H.head_cavity_tools().items()}
         rows = []
+
+        def _row(group, ka, kb, d):
+            return dict(group=group, a=ka, b=kb, wall_mm=round(d, 3),
+                        status="BŁĄD" if d < WALL_MIN else ("UWAGA" if d < WALL_WARN else "OK"))
+
         for ka, kb in H.head_wall_pairs():
-            d = tools[ka].distance(tools[kb])
-            rows.append(dict(a=ka, b=kb, wall_mm=round(d, 3), status="BŁĄD" if d < WALL_MIN else ("UWAGA" if d < WALL_WARN else "OK")))
+            rows.append(_row("głowica", ka, kb, tools[ka].distance(tools[kb])))
+        btools = C.block_wall_tools()
+        for ka, kb in C.block_wall_pairs():
+            rows.append(_row("blok", ka, kb, btools[ka].distance(btools[kb])))
         rows.sort(key=lambda r_: r_["wall_mm"])
         report["walls"] = {"min_mm": WALL_MIN, "warn_mm": WALL_WARN, "pairs_tested": len(rows),
                            "failures": [r_ for r_ in rows if r_["status"] == "BŁĄD"],
                            "warnings": [r_ for r_ in rows if r_["status"] == "UWAGA"],
-                           "thinnest": rows[:12], "seconds": round(time.time() - t),
-                           "note": "Wnęki głowicy bez płaszcza wodnego (niezamodelowany) – ścianki do płaszcza nie są sprawdzane."}
+                           "thinnest": rows[:12],
+                           "thinnest_block": [r_ for r_ in rows if r_["group"] == "blok"][:8],
+                           "seconds": round(time.time() - t),
+                           "note": "Głowica: płaszcz wodny niezamodelowany – ścianki do płaszcza głowicy nie są sprawdzane. Blok: "
+                                   "płaszcz wodny (D) względem cylindrów, gwintów, kanałów oleju, gniazd i obrysu zewnętrznego "
+                                   "bez nadlewów (zachowawczo); gniazda zaślepek rdzeni i otwory wodne płyty połączone z "
+                                   "płaszczem celowo – pominięte."}
         log(f"walls: {len(rows)} par, najcieńsza {rows[0]['wall_mm']} mm ({rows[0]['a']} – {rows[0]['b']}); "
             f"błędy {len(report['walls']['failures'])}, ostrzeżenia {len(report['walls']['warnings'])} ({time.time() - t:.0f} s)")
 

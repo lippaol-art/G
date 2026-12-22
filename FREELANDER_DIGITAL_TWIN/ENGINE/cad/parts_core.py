@@ -36,7 +36,8 @@ CKP_YZ = (40.0, 117.9)                    # oś czujnika położenia wału (y, z
 CKP_BORE = (18.5, 25.0)                   # otwór korpusu czujnika w bloku: średnica, głębokość – D
 GEARBOX_BOLTS = [(-88.0, 40.0), (88.0, 40.0), (-80.0, 205.0), (0.0, -62.0)]   # M12 obudowy sprzęgła – D
 # (górna prawa śruba obudowy sprzęgła pominięta: w tym miejscu leży tylna osłona paska pompy – konflikt założeń D)
-COOLER_BOSSES = [(-110.0, 95.0, 10), (90.0, 95.0, 10), (-10.0, 95.0, 8)]   # (x, z, M) na ścianie −Y – D (nad skrzynią korbową)
+COOLER_BOSSES = [(-108.0, 95.0, 10), (78.0, 95.0, 10), (-10.0, 95.0, 8)]   # (x, z, M) na ścianie −Y – D (nad skrzynią korbową);
+# łapy odsunięte od końców chłodnicy tak, by łby M10 nie zachodziły na nadlewy śrub pokryw (M6×25, gwint 18 mm)
 CORE_PLUGS = [(x, s) for s in (-1, 1) for x in (E.XC[0], E.XC[1], E.XC[3])]     # 6 szt. (B: liczba) – położenie D
 CORE_PLUG_Z = 165.0
 JET_POS = [(xc - 14.0, -78.0, 92.0) for xc in E.XC]          # dysze chłodzenia tłoków: czoło nadlewu (y) i oś śruby – D
@@ -47,7 +48,26 @@ JET_TILT = math.radians(25.0)
 JET_N_LOCAL = (0.0, math.sin(JET_TILT), math.cos(JET_TILT))
 JET_TIP_LOCAL = (0.0, 34.0, -5.0)          # wylot dyszy (układ lokalny dyszy: przylga oczka y = 0, oś śruby w 0, wnętrze +Y)
 JET_D_LOCAL = tuple(t - 8.0 * n for t, n in zip(JET_TIP_LOCAL, JET_N_LOCAL))   # początek prostego odcinka końcówki
-BACKPLATE_DOWELS = [(-72.0, -52.0), (72.0, -52.0)]                              # CAM7824L (y, z) – D
+BACKPLATE_DOWELS = [(-72.0, -52.0), (72.0, -52.0)]
+# Płaszcz wodny bloku (D): wnęka wokół zespołu cylindrów (syjamskich – bez przepływu między tulejami) od z 120 do
+# płyty górnej (DECK − 8); ścianka tulei 5,75 mm (r 48 wokół osi cylindra), ścianka zewnętrzna 5 mm (|y| 77 przy ścianie
+# ±82), kolumny śrub głowicy r 11 (ścianka ≥ 5,5 mm do gwintu M11) połączone ze ścianą zewnętrzną, dno 10 mm nad
+# wnęką skrzyni korbowej (z 110). Wlot cieczy od pompy – z pompą (w opracowaniu).
+# Końce x ±194: ≥ 4 mm do gwintów osłon/napinacza z przodu i do gniazda czujnika położenia wału z tyłu.
+JACKET_X = (-194.0, 194.0)
+JACKET_Y = 77.0
+JACKET_Z = (120.0, E.DECK - 8.0)
+JACKET_CORNER_R = 20.0
+JACKET_BORE_R = 48.0
+JACKET_COLUMN_R = 11.0
+CORE_OPEN_D = 26.0                        # przelot od gniazda zaślepki rdzenia do płaszcza (otwór po rdzeniu)
+REAR_PASSAGE_D = 22.0                     # kanał od płaszcza do tylnej zaślepki rdzenia ERR6164
+CKP_KEEP_R = CKP_BORE[0] / 2.0 + 3.5      # nadlew odlewu wokół gniazda czujnika położenia wału wewnątrz płaszcza (ścianka 3,5)
+# Powrót oleju z turbosprężarki (D): otwór ⌀14 z przylgi y −100 do wnęki skrzyni korbowej między ścianami łożysk 4–5
+# (x 160 – z dala od dyszy chłodzenia tłoka 4 i kanału olejowego), 2 gwinty M6 kołnierza przewodu na nadlewie płaskim.
+TURBO_RET = (160.0, 100.0)                # (x, z)
+TURBO_RET_FACE = -100.0
+TURBO_RET_SCREWS_DZ = (-17.0, 17.0)                              # CAM7824L (y, z) – D
 GEARBOX_DOWELS_LOW = [(-84.0, -60.0), (84.0, -60.0)]                            # BDU1649L – D (otwór ⌀14 nad płaszczyzną miski)
 GEARBOX_DOWELS_UP = [(-78.0, 150.0), (78.0, 150.0)]                             # FRC2482 – D
 BACKPLATE_CSK = [(-62.0, -60.0), (62.0, -60.0), (-80.0, 110.0), (80.0, 110.0)]  # CDU1346L ×4 – D
@@ -228,6 +248,81 @@ def gallery_ball_plug():
     return cq.Solid.makeSphere(MAIN_FEED_BALL_D / 2.0, Vec(0, 0, 0), angleDegrees1=-90, angleDegrees2=90)
 
 
+def water_jacket_tool():
+    """Wnęka płaszcza wodnego (bez przelotów do zaślepek): obrys prostokąta z zaokrągleniami minus otoczki cylindrów
+    i kolumny śrub głowicy."""
+    x0, x1 = JACKET_X
+    z0, z1 = JACKET_Z
+    outer = L.xy_prism(L.rect((x0 + x1) / 2, 0.0, x1 - x0, 2 * JACKET_Y, JACKET_CORNER_R), z0, z1)
+    keep = [L.cyl("Z", 2 * JACKET_BORE_R, z1 - z0 + 2.0, (xc, 0.0, z0 - 1.0)) for xc in E.XC]
+    keep += [L.cyl("Z", 2 * JACKET_COLUMN_R, z1 - z0 + 2.0, (x, y, z0 - 1.0)) for (x, y) in E.HEAD_BOLTS]
+    # kolumny śrub głowicy połączone ze ścianą zewnętrzną (bez cienkiego rdzenia między kolumną a ścianą)
+    keep += [L.box(x - JACKET_COLUMN_R, x + JACKET_COLUMN_R, min(y, math.copysign(90.0, y)), max(y, math.copysign(90.0, y)),
+                   z0 - 1.0, z1 + 1.0) for (x, y) in E.HEAD_BOLTS]
+    keep.append(L.cyl("X", 2 * CKP_KEEP_R, E.BLOCK_X1 - 186.0, (186.0, *CKP_YZ)))
+    return L.cut(outer, *keep)
+
+
+def water_jacket_openings():
+    """Przeloty płaszcza: do 6 gniazd zaślepek bocznych (⌀26) i kanał do tylnej zaślepki (⌀22)."""
+    out = []
+    for (x, s) in CORE_PLUGS:
+        out.append(L.cyl("Y", CORE_OPEN_D, 8.0, (x, 72.0 if s > 0 else -80.0, CORE_PLUG_Z)))
+    out.append(L.cyl("X", REAR_PASSAGE_D, 26.0, (190.0, *REAR_CORE_PLUG)))
+    return out
+
+
+def block_wall_tools():
+    """Nazwane narzędzia wnęk bloku sąsiadujących z płaszczem wodnym – do kontroli minimalnej grubości ścianki
+    (check_interference: walls). Te same wywołania i wymiary co w cyl_block(); EXTERIOR – otoczenie obrysu bloku bez
+    nadlewów (wynik zachowawczy: nadlewy tylko pogrubiają ściankę). Gniazda zaślepek rdzeni i otwory wodne płyty są
+    połączone z płaszczem celowo – nie są sprawdzane."""
+    X0, X1, D, Z0 = E.BLOCK_X0, E.BLOCK_X1, E.DECK, E.SKIRT_Z
+    t = {"JACKET": water_jacket_tool()}
+    t["EXTERIOR"] = L.cut(L.box(X0 - 40.0, X1 + 40.0, -150.0, 150.0, 100.0, D + 20.0), L.yz_prism(_block_profile(), X0, X1))
+    cav = [L.yz_prism(_cavity_profile(), E.MAIN_X[k] + BULK_T / 2, E.MAIN_X[k + 1] - BULK_T / 2) for k in range(4)]
+    t["CRANKCASE"] = L.fuse(*cav)
+    for c, xc in enumerate(E.XC, 1):
+        t[f"BORE.{c}"] = L.cyl("Z", v("bore"), D - 70.0 + 1.0, (xc, 0.0, 70.0))
+    for i, (x, y) in enumerate(E.HEAD_BOLTS, 1):
+        t[f"HBOLT.{i}"] = L.tapped_hole_tool(v("head_bolt_d"), v("head_bolt_pitch"), 98.0, (x, y, D), (0, 0, -1))
+    for i, (x, y) in enumerate(E.HEAD_DOWELS, 1):
+        t[f"HDOWEL.{i}"] = L.hole_tool(14.1, 8.0, (x, y, D), (0, 0, -1), point=False)
+    k = 0
+    for x in (X0 + 12.0, X1 - 12.0):
+        for y in (-70.0, 70.0):
+            k += 1
+            t[f"DRAIN.{k}"] = L.hole_tool(13.0, 40.0, (x, y, D), (0, 0, -1))
+    fx, fy = E.HEAD_OIL_FEED
+    t["HEADFEED"] = L.fuse(L.hole_tool(11.0, 6.0, (fx, fy, D), (0, 0, -1), point=False),
+                           L.cyl_between((fx, fy, D - 5.0), (fx, GALLERY[0] + 1.5, GALLERY[1]), 8.0))
+    t["GALLERY"] = L.hole_tool(10.0, X1 - X0 + 2.0, (X1 + 1.0, *GALLERY), (-1, 0, 0), point=False)
+    t["CKP"] = L.fuse(L.hole_tool(CKP_BORE[0], CKP_BORE[1], (X1, *CKP_YZ), (-1, 0, 0)),
+                      L.tapped_hole_tool(6.0, 1.0, 12.0, (X1, CKP_YZ[0] + 16.0, CKP_YZ[1]), (-1, 0, 0)))
+    tx, tz = TURBO_RET
+    t["TURBO_RET"] = L.hole_tool(14.0, 22.0, (tx, TURBO_RET_FACE, tz), (0, 1, 0), point=False)
+    for i, dz in enumerate(TURBO_RET_SCREWS_DZ, 1):
+        t[f"TAP.TURBO.{i}"] = L.tapped_hole_tool(6.0, 1.0, 12.0, (tx, TURBO_RET_FACE, tz + dz), (0, 1, 0))
+    for i, (y, z) in enumerate(BACKPLATE_DOWELS + GEARBOX_DOWELS_UP, 1):
+        t[f"DOWEL.R{i}"] = L.hole_tool(10.0, 10.0, (X1, y, z), (-1, 0, 0), point=False)
+    for i, (y, z) in enumerate(GEARBOX_BOLTS, 1):
+        t[f"GBBOLT.{i}"] = L.tapped_hole_tool(12.0, 1.75, 24.0, (X1, y, z), (-1, 0, 0))
+    for i, (y, z) in enumerate(BACKPLATE_CSK, 1):
+        t[f"BPLATE.{i}"] = L.tapped_hole_tool(8.0, 1.25, 14.0, (X1, y, z), (-1, 0, 0))
+    for i, tool in enumerate(_timing_taps(), 1):
+        t[f"TAP.TIMING.{i}"] = tool
+    for i, (x, z, m) in enumerate(COOLER_BOSSES, 1):
+        t[f"TAP.COOLER.{i}"] = L.tapped_hole_tool(m, F.pitch(m), 18.0, (x, COOLER_BOSS_FACE, z), (0, 1, 0))
+    py, pz = E.PUMP_AXIS
+    t["FIP_HUB"] = L.cyl("X", 64.0, 30.0, (PUMP_EAR["x0"] - 2, py, pz))
+    return t
+
+
+def block_wall_pairs():
+    """Pary (płaszcz, wnęka), między którymi musi zostać ścianka."""
+    return [("JACKET", k) for k in block_wall_tools() if k != "JACKET"]
+
+
 def cyl_block():
     X0, X1, D, Z0 = E.BLOCK_X0, E.BLOCK_X1, E.DECK, E.SKIRT_Z
     body = L.yz_prism(_block_profile(), X0, X1)
@@ -247,7 +342,8 @@ def cyl_block():
     py, pz = E.PUMP_AXIS
     ear = L.circle_hull([(60.0, 150.0, 18.0), (60.0, 205.0, 18.0), (py, pz, 46.0)] + [(y, z, 8.0) for (y, z) in EAR_LUGS])
     adds.append(L.yz_prism(ear, PUMP_EAR["x0"], PUMP_EAR["x1"]))
-    adds.append(L.cyl("Y", 24.0, 10.0, (E.XC[3] - 20.0, -92.0, 120.0)))   # nadlew powrotu oleju z turbosprężarki
+    tx, tz = TURBO_RET                                   # nadlew przylgi powrotu oleju z turbosprężarki (wnęka przycina wnętrze)
+    adds.append(L.xz_prism(L.rect(tx, tz, 26.0, 2 * max(TURBO_RET_SCREWS_DZ) + 16.0, 8.0), TURBO_RET_FACE, -80.0))
     adds += _lube_adds()
     adds += _timing_bosses()
     body = L.fuse(body, *adds)
@@ -334,9 +430,9 @@ def cyl_block():
     for (x, z, m) in COOLER_BOSSES:
         cuts.append(L.tapped_hole_tool(m, F.pitch(m), 18.0, (x, COOLER_BOSS_FACE, z), (0, 1, 0)))
     cuts += _lube_cuts()
-    cuts.append(L.hole_tool(14.0, 20.0, (E.XC[3] - 20.0, -102.0, 120.0), (0, 1, 0)))           # powrót oleju z turbo
-    for dz in (-17.0, 17.0):
-        cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (E.XC[3] - 20.0, -102.0, 120.0 + dz), (0, 1, 0)))
+    cuts.append(L.hole_tool(14.0, 22.0, (tx, TURBO_RET_FACE, tz), (0, 1, 0), point=False))    # powrót oleju z turbo → skrzynia
+    for dz in TURBO_RET_SCREWS_DZ:
+        cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (tx, TURBO_RET_FACE, tz + dz), (0, 1, 0)))
     cuts.append(L.hole_tool(10.0, X1 - X0 + 2.0, (X1 + 1.0, *GALLERY), (-1, 0, 0), point=False))  # główny kanał olejowy (przelotowy)
     for (x, y, z) in JET_POS:                                                                  # gwinty śrub dysz chłodzenia
         cuts.append(L.tapped_hole_tool(8.0, 1.25, 10.0, (x, y, z), (0, -1, 0)))
@@ -345,6 +441,7 @@ def cyl_block():
         n = JET_N_LOCAL
         cuts.append(L.cyl_between(_pt(d, n, -4.0), _pt(d, n, 20.0), 11.0))                    # wybranie tulei pod natrysk
     body = L.cut(body, *cuts)
+    body = L.cut(body, water_jacket_tool(), *water_jacket_openings())          # płaszcz wodny z przelotami (D)
     # nadlewy pod dysze chłodzenia (wewnątrz skrzyni)
     pads = [L.cyl("Y", 20.0, 3.0, (x, y - 3.0, z)).cut(L.cyl("Y", 6.8, 6.0, (x, y - 4.0, z))) for (x, y, z) in JET_POS]
     return L.fuse(body, *pads)

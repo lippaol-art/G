@@ -1,10 +1,10 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "0f0467b474e6e76d2ae761881dda4a0054da7a48dcfc8abae81ee0a9eb4a4b91",
- "generated_utc": "2026-12-22T03:09:58+00:00",
+ "source_sha256": "d2e607b6d675d8c1ce77403e5431d2f79d40adbfa409037b9ca2306159e04319",
+ "generated_utc": "2026-12-22T13:38:42+00:00",
  "counts": {
-  "part_types": 197,
-  "instances": 507
+  "part_types": 200,
+  "instances": 513
  },
  "invalid_shapes": [],
  "thresholds_mm3": {
@@ -24,15 +24,15 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1289,
-  "pairs_skipped_mates": 573,
+  "pairs_tested": 1303,
+  "pairs_skipped_mates": 582,
   "collisions": [],
   "errors": [],
   "seconds": 55
  },
  "probe": {
-  "fasteners": 148,
-  "pairs_tested": 541,
+  "fasteners": 152,
+  "pairs_tested": 556,
   "failures": [],
   "errors": [],
   "seconds": 9
@@ -348,100 +348,116 @@
  "walls": {
   "min_mm": 1.5,
   "warn_mm": 2.5,
-  "pairs_tested": 152,
+  "pairs_tested": 207,
   "failures": [],
   "warnings": [
    {
+    "group": "głowica",
     "a": "INJ.1",
     "b": "INSERT.1.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.2",
     "b": "INSERT.2.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.3",
     "b": "INSERT.3.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.4",
     "b": "INSERT.4.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.1",
     "b": "INSERT.1.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.2",
     "b": "INSERT.2.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.3",
     "b": "INSERT.3.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.4",
     "b": "INSERT.4.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.1.IN",
     "b": "INSERT.1.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.2.IN",
     "b": "INSERT.2.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.3.IN",
     "b": "INSERT.3.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.4.IN",
     "b": "INSERT.4.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "PORT.1.IN",
     "b": "HBOLT.4",
     "wall_mm": 2.4,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "PORT.2.IN",
     "b": "HBOLT.6",
     "wall_mm": 2.4,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "PORT.3.IN",
     "b": "HBOLT.8",
     "wall_mm": 2.4,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "PORT.4.IN",
     "b": "HBOLT.10",
     "wall_mm": 2.4,
@@ -450,80 +466,150 @@
   ],
   "thinnest": [
    {
+    "group": "głowica",
     "a": "INJ.1",
     "b": "INSERT.1.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.2",
     "b": "INSERT.2.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.3",
     "b": "INSERT.3.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.4",
     "b": "INSERT.4.EX",
     "wall_mm": 1.876,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.1",
     "b": "INSERT.1.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.2",
     "b": "INSERT.2.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.3",
     "b": "INSERT.3.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INJ.4",
     "b": "INSERT.4.IN",
     "wall_mm": 1.988,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.1.IN",
     "b": "INSERT.1.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.2.IN",
     "b": "INSERT.2.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.3.IN",
     "b": "INSERT.3.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    },
    {
+    "group": "głowica",
     "a": "INSERT.4.IN",
     "b": "INSERT.4.EX",
     "wall_mm": 2.15,
     "status": "UWAGA"
    }
   ],
-  "seconds": 7,
-  "note": "Wnęki głowicy bez płaszcza wodnego (niezamodelowany) – ścianki do płaszcza nie są sprawdzane."
+  "thinnest_block": [
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "HDOWEL.1",
+    "wall_mm": 3.95,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "HDOWEL.2",
+    "wall_mm": 3.95,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "EXTERIOR",
+    "wall_mm": 5.0,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "BORE.1",
+    "wall_mm": 5.75,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "BORE.2",
+    "wall_mm": 5.75,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "BORE.3",
+    "wall_mm": 5.75,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "BORE.4",
+    "wall_mm": 5.75,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "JACKET",
+    "b": "CKP",
+    "wall_mm": 6.103,
+    "status": "OK"
+   }
+  ],
+  "seconds": 8,
+  "note": "Głowica: płaszcz wodny niezamodelowany – ścianki do płaszcza głowicy nie są sprawdzane. Blok: płaszcz wodny (D) względem cylindrów, gwintów, kanałów oleju, gniazd i obrysu zewnętrznego bez nadlewów (zachowawczo); gniazda zaślepek rdzeni i otwory wodne płyty połączone z płaszczem celowo – pominięte."
  },
  "stages": [
   "moving",
@@ -531,7 +617,7 @@
   "static",
   "walls"
  ],
- "seconds_total": 398,
+ "seconds_total": 448,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

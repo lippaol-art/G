@@ -570,6 +570,8 @@ CO_R = 32.0
 CO_RING_W = 6.0
 CO_EAR_A = (60.0, 180.0, 300.0)       # ucha śrub pokryw (φ od +Y ku +Z)
 CO_EAR_R = 40.0
+CO_EAR_BOSS_L = 18.0                  # nadlewy gwintowane śrub pokryw: śruba 4378449 = M6×25 (C) – 6 mm kołnierz pokrywy
+                                      # + 19 mm w nadlewie (koniec wystaje 1 mm z przelotowego gwintu) – długość nadlewu D
 CO_PORTS_X = (-128.0, 85.0)           # króćce olejowe (dół płaszcza): wlot (ERR7141L), wylot (ERR7140L)
 CO_PORT_FACE_Z = CO_Z - CO_R - 8.0    # czoło króćców (z = 12)
 CAP_L = 40.0
@@ -592,7 +594,8 @@ def _cooler_lug(x, zc, d_hole, spot):
 
 
 def oil_cooler():
-    """PBC101260 – chłodnica oleju: płaszcz ⌀64 × 2 (olej), dna sitowe, pierścienie końcowe z 3 uchami M6,
+    """PBC101260 – chłodnica oleju: płaszcz ⌀64 × 2 (olej), dna sitowe, pierścienie końcowe z 3 uchami i nadlewami
+    gwintowanymi M6 (przelotowe, 18 mm – pod śruby 4378449 M6×25),
     2 łapy górne (M10) i 1 dolna (M8) do nadlewów bloku, 2 króćce olejowe z gniazdami oringów."""
     x0, x1 = CO_X
     shell = L.tube("X", 2 * CO_R, 2 * CO_R - 4.0, x1 - x0, (x0, CO_Y, CO_Z))
@@ -606,11 +609,19 @@ def oil_cooler():
     for (x, z, m) in C.COOLER_BOSSES:
         lugs.append(_cooler_lug(x, z, 10.5 if m == 10 else 8.5, 24.0 if m == 10 else 20.0))
     bosses = [L.cyl("Z", 22.0, CO_Z - CO_R + 0.5 - CO_PORT_FACE_Z, (x, CO_Y, CO_PORT_FACE_Z)) for x in CO_PORTS_X]
-    body = L.fuse(shell, *sheets, *rings, *lugs, *bosses)
+    ears = []
+    for xa, d in ((x0, 1.0), (x1, -1.0)):                     # nadlewy gwintowane śrub pokryw z żeberkami do płaszcza
+        lo, hi = sorted((xa, xa + d * CO_EAR_BOSS_L))
+        for (py, pz) in _ear_pts():
+            a = math.atan2(pz - CO_Z, py - CO_Y)
+            web = L.circle_hull([(CO_Y + (CO_R - 1.5) * math.cos(a), CO_Z + (CO_R - 1.5) * math.sin(a), 2.5), (py, pz, 2.5)])
+            ears += [L.cyl("X", 14.0, hi - lo, (lo, py, pz)), L.yz_prism(web, lo, hi)]
+    body = L.fuse(shell, *sheets, *rings, *lugs, *bosses, *ears)
     cuts = [L.hole_tool(10.2, 14.0, (x, CO_Y, CO_PORT_FACE_Z), (0, 0, 1), point=False) for x in CO_PORTS_X]
     for xa, d in ((x0, 1), (x1, -1)):
         for (py, pz) in _ear_pts():
-            cuts.append(L.tapped_hole_tool(6.0, 1.0, CO_RING_W, (xa, py, pz), (d, 0, 0)))
+            cuts.append(L.cyl("X", 6.0 - 1.0, CO_EAR_BOSS_L + 2.0, (xa - 1.0 if d > 0 else xa - CO_EAR_BOSS_L - 1.0, py, pz)))
+            cuts.append(L.hole_tool(5.0, 0.5, (xa, py, pz), (d, 0, 0), csink=6.5, point=False))   # fazka 90° wejścia gwintu
     return L.cut(body, *cuts)
 
 
