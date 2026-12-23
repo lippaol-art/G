@@ -53,13 +53,18 @@ BACKPLATE_DOWELS = [(-72.0, -52.0), (72.0, -52.0)]
 # płyty górnej (DECK − 8); ścianka tulei 5,75 mm (r 48 wokół osi cylindra), ścianka zewnętrzna 5 mm (|y| 77 przy ścianie
 # ±82), kolumny śrub głowicy r 11 (ścianka ≥ 5,5 mm do gwintu M11) połączone ze ścianą zewnętrzną, dno 10 mm nad
 # wnęką skrzyni korbowej (z 110). Wlot cieczy od pompy – z pompą (w opracowaniu).
-# Końce x ±194: ≥ 4 mm do gwintów osłon/napinacza z przodu i do gniazda czujnika położenia wału z tyłu.
-JACKET_X = (-194.0, 194.0)
+# Końce x ±192: ≥ 3,5 mm do wiercenia zasilania oleju głowicy (x −199,2) z przodu i do gniazda czujnika położenia wału z tyłu.
+JACKET_X = (-192.0, 192.0)
 JACKET_Y = 77.0
 JACKET_Z = (120.0, E.DECK - 8.0)
 JACKET_CORNER_R = 20.0
 JACKET_BORE_R = 48.0
 JACKET_COLUMN_R = 11.0
+JACKET_DRAIN_HW = 22.0                    # poszerzone kolumny przy śrubach −Y nr 2–4: pionowe spływy oleju ⌀8 (ścianka ≥ 2,8)
+JACKET_DRAIN_Y = -54.0
+DRAIN_F_Z = 104.0                         # spływy −Y: od płaszczyzny bloku do wnęki skrzyni korbowej (strop z 110)
+DRAIN_R_Z = 36.0                          # spływy narożne +Y: do komory przedniej/tylnej (strop z 40)
+HEADFEED_D = 7.0                          # wiercenie zasilania oleju głowicy: od gniazda dławika do kanału głównego – D
 CORE_OPEN_D = 26.0                        # przelot od gniazda zaślepki rdzenia do płaszcza (otwór po rdzeniu)
 REAR_PASSAGE_D = 22.0                     # kanał od płaszcza do tylnej zaślepki rdzenia ERR6164
 CKP_KEEP_R = CKP_BORE[0] / 2.0 + 3.5      # nadlew odlewu wokół gniazda czujnika położenia wału wewnątrz płaszcza (ścianka 3,5)
@@ -102,9 +107,10 @@ PICKUP_SCREWS = [(-190.0, -1.0), (-190.0, 31.0)]               # FS106181ML (M6�
 SUCTION_Z = -58.0                         # poziomy kanał ssawny: od czoła bloku do gniazda smoka
 SPILL_YZ = (-68.0, -35.0)                 # spust zaworu redukcyjnego pompy do skrzyni korbowej
 # Obrys poprzeczny bloku (połówka, (y, z)): dół (kołnierz miski) ±100, wybrzuszenie ±104 na wysokości osi wału (ściana
-# ≥ 5,3 mm wokół wnęki skrzyni korbowej), ściany ±93 z kanałem olejowym, ściany cylindrów ±82, kołnierz płaszczyzny ±95 – D
+# ≥ 5,3 mm wokół wnęki skrzyni korbowej), ściany ±93 z kanałem olejowym, ściany cylindrów ±82 do płaszczyzny głowicy (obrys
+# uszczelki ±76 – C) – D
 BLOCK_HALF = [(E.SKIRT_HW, E.SKIRT_Z), (E.SKIRT_HW, -50.0), (104.0, -36.0), (104.0, 2.0), (93.0, 26.0), (93.0, 98.0),
-              (82.0, 112.0), (82.0, E.DECK - 14.0), (95.0, E.DECK - 12.0), (95.0, E.DECK)]
+              (82.0, 112.0), (82.0, E.DECK)]
 
 
 def wall_y(z):
@@ -115,21 +121,18 @@ def wall_y(z):
     raise ValueError(z)
 
 
-# Bagnet: przedni koniec bloku po stronie kolektorów (+Y) – rysunek JLR LB0042 („Short Engine”): rurka bagnetu przy
-# przednim narożu ściany bocznej (C); oś i wymiary – D (lustrzane odbicie dawnego położenia z tyłu po stronie −Y, które
-# zajęło ucho pompy wtryskowej).
-DIPSTICK_SIDE = 1
-DIPSTICK_X = -202.8                       # przednia komora x −208…−197 (pręt schodzi 2° ku tyłowi: przy z −70 x = −200,0 –
-                                          # środek między przednią ścianą miski x −203 a ścianą łożyskową x −197)
-DIPSTICK_TILT = math.radians(20.0)        # odchylenie osi otworu bagnetu od pionu (ku środkowi silnika)
-DIPSTICK_P0 = (DIPSTICK_X, DIPSTICK_SIDE * wall_y(11.0), 11.0)   # przecięcie osi z zewnętrzną powierzchnią ściany
-_dd = (math.tan(math.radians(2.0)) * math.cos(DIPSTICK_TILT), -DIPSTICK_SIDE * math.sin(DIPSTICK_TILT), -math.cos(DIPSTICK_TILT))
-DIPSTICK_DIR = tuple(c / math.sqrt(sum(q * q for q in _dd)) for c in _dd)   # w głąb: 20° ku środkowi, 2° do tyłu
-                                                                          # (pręt omija przednią ścianę miski)
+# Bagnet: uchwyt wystaje z przodu silnika (−Y) po stronie rozrządu – zdjęcie komory silnika właściciela i zdjęcie silnika
+# L-Series w Wikimedia Commons (uchwyt tuż za alternatorem) – C; rurka wygięta w S ze wspornikiem pod górnym końcem – rysunek
+# JLR EABYDA1A (C). Wejście do bloku i trasa – D: komora przednia (x −208…−197, jedyne miejsce bez ruchu korbowodów), wejście
+# 30° od pionu, między filtrem oleju a pokrywą chłodnicy, przed rurą ERR7141L.
+DIPSTICK_SIDE = -1
+DIPSTICK_X = -200.5                       # środek między przednią ścianą miski (x −203) a ścianą łożyskową (x −197)
+DIPSTICK_TILT = math.radians(30.0)        # odchylenie osi otworu bagnetu od pionu (ku środkowi silnika)
+DIPSTICK_P0 = (DIPSTICK_X, DIPSTICK_SIDE * wall_y(2.0), 2.0)     # przecięcie osi z zewnętrzną powierzchnią ściany
+DIPSTICK_DIR = (0.0, -DIPSTICK_SIDE * math.sin(DIPSTICK_TILT), -math.cos(DIPSTICK_TILT))   # w głąb bloku
+DIPSTICK_TUBE_D = 10.0                    # rurka ERR5646L ⌀10 × 1 – D
 FRONT_CHAMBER_HW = 80.0                   # połowa szerokości komory przedniej i tylnej (x między ścianą czołową a łożyskową)
 DIPSTICK_PASS_L = (abs(DIPSTICK_P0[1]) - FRONT_CHAMBER_HW) / abs(DIPSTICK_DIR[1]) + 12.0   # wiercenie do wnętrza komory przedniej
-DIPSTICK_FACE = DIPSTICK_SIDE * 96.0      # czoło nadlewu wspornika rurki (y)
-DIPSTICK_BRACKET = (DIPSTICK_X, 160.0)    # (x, z) nadlew M8 wspornika rurki (FS108122)
 COOLER_RETURN_PORT = (160.0, 62.0)        # (x, z) gniazdo rury ERR7140L (z chłodnicy do kanału głównego)
 COOLER_RETURN_FACE = -105.0               # czoło nadlewu gniazda (poza żebrem kanału głównego, które sięga y −103)
 INLET_KIDNEY = (29.0, 38.0, -70.0, 70.0)  # wnęka ssawna pompy w czole bloku: r_wewn, r_zewn, φ0, φ1 [°] (φ od +Y ku +Z)
@@ -156,9 +159,7 @@ def _lube_adds():
     out.append(rib.intersect(L.box(E.BLOCK_X0 - 1, E.BLOCK_X1 + 1, -200, -82.0, gz - 20, gz + 20)))
     out.append(L.cyl("Y", 20.0, 15.0, (COOLER_RETURN_PORT[0], COOLER_RETURN_FACE, COOLER_RETURN_PORT[1])))   # nadlew gniazda powrotu
     o = tuple(-c for c in DIPSTICK_DIR)
-    out.append(L.cyl_between(_pt(DIPSTICK_P0, DIPSTICK_DIR, 5.0), _pt(DIPSTICK_P0, o, 18.0), 20.0))   # nadlew rurki bagnetu
-    out.append(L.cyl_between((DIPSTICK_BRACKET[0], DIPSTICK_FACE, DIPSTICK_BRACKET[1]),
-                             (DIPSTICK_BRACKET[0], DIPSTICK_FACE - DIPSTICK_SIDE * 16.0, DIPSTICK_BRACKET[1]), 18.0))   # nadlew wspornika
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, DIPSTICK_DIR, 8.0), _pt(DIPSTICK_P0, o, 14.0), 18.0))   # nadlew rurki bagnetu
     return out
 
 
@@ -183,9 +184,8 @@ def _lube_cuts():
         out.append(L.tapped_hole_tool(6.0, 1.0, 16.0, (x, y, E.SKIRT_Z), (0, 0, 1)))
     out.append(L.cyl("X", 8.0, E.END_WALL + 2.0, (X0 - 1.0, *SPILL_YZ)))             # spust zaworu redukcyjnego
     o = tuple(-c for c in DIPSTICK_DIR)
-    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 18.5), _pt(DIPSTICK_P0, o, 4.0), 12.2))       # gniazdo rurki bagnetu
-    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 4.5), _pt(DIPSTICK_P0, DIPSTICK_DIR, DIPSTICK_PASS_L), 7.5))   # przejście pręta
-    out.append(L.tapped_hole_tool(8.0, 1.25, 14.0, (DIPSTICK_BRACKET[0], DIPSTICK_FACE, DIPSTICK_BRACKET[1]), (0, -DIPSTICK_SIDE, 0)))
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 15.0), DIPSTICK_P0, DIPSTICK_TUBE_D + 0.2))    # gniazdo rurki bagnetu
+    out.append(L.cyl_between(_pt(DIPSTICK_P0, o, 0.5), _pt(DIPSTICK_P0, DIPSTICK_DIR, DIPSTICK_PASS_L), 7.5))   # przejście pręta
     out.append(L.hole_tool(10.2, 18.0, (COOLER_RETURN_PORT[0], COOLER_RETURN_FACE, COOLER_RETURN_PORT[1]), (0, 1, 0), point=False))
     return out
 
@@ -285,6 +285,7 @@ def water_jacket_tool():
     # kolumny śrub głowicy połączone ze ścianą zewnętrzną (bez cienkiego rdzenia między kolumną a ścianą)
     keep += [L.box(x - JACKET_COLUMN_R, x + JACKET_COLUMN_R, min(y, math.copysign(90.0, y)), max(y, math.copysign(90.0, y)),
                    z0 - 1.0, z1 + 1.0) for (x, y) in E.HEAD_BOLTS]
+    keep += [L.box(x - JACKET_DRAIN_HW, x + JACKET_DRAIN_HW, -90.0, JACKET_DRAIN_Y, z0 - 1.0, z1 + 1.0) for x in E.HG_FRONT_X]
     keep.append(L.cyl("X", 2 * CKP_KEEP_R, E.BLOCK_X1 - 186.0, (186.0, *CKP_YZ)))
     return L.cut(outer, *keep)
 
@@ -296,6 +297,28 @@ def water_jacket_openings():
         out.append(L.cyl("Y", CORE_OPEN_D, 8.0, (x, 72.0 if s > 0 else -80.0, CORE_PLUG_Z)))
     out.append(L.cyl("X", REAR_PASSAGE_D, 26.0, (190.0, *REAR_CORE_PLUG)))
     return out
+
+
+def deck_tools():
+    """Otwory płaszczyzny bloku pod głowicę wg otworów uszczelki: woda (WATER.n – przez płytę górną do płaszcza), spływy oleju
+    (DRAIN.Fn – do skrzyni korbowej, DRAIN.Rn – do komory przedniej/tylnej) i zasilanie oleju głowicy (HEADFEED)."""
+    D = E.DECK
+    t = {}
+    n = 0
+    for (x, y, d) in E.HG_HOLES:
+        n += 1
+        t[f"WATER.{n}"] = L.cyl("Z", d, D - JACKET_Z[1] + 2.0, (x, y, JACKET_Z[1] - 1.0))
+    for (x, y, ln, w) in E.HG_SLOTS:
+        n += 1
+        t[f"WATER.{n}"] = L.xy_prism(L.slot(*E.hg_slot(x, y, ln, w)), JACKET_Z[1] - 1.0, D + 1.0)
+    for i, (x, y) in enumerate(E.DRAINS_F, 1):
+        t[f"DRAIN.F{i}"] = L.cyl("Z", E.DRAIN_D, D + 1.0 - DRAIN_F_Z, (x, y, DRAIN_F_Z))
+    for i, (x, y) in enumerate(E.DRAINS_R, 1):
+        t[f"DRAIN.R{i}"] = L.cyl("Z", E.DRAIN_D, D + 1.0 - DRAIN_R_Z, (x, y, DRAIN_R_Z))
+    fx, fy = E.HEAD_OIL_FEED
+    t["HEADFEED"] = L.fuse(L.hole_tool(11.0, 6.0, (fx, fy, D), (0, 0, -1), point=False),          # gniazdo dławika
+                           L.cyl_between((fx, fy, D - 5.0), (fx, GALLERY[0] + 1.5, GALLERY[1]), HEADFEED_D))   # do kanału głównego
+    return t
 
 
 def block_wall_tools():
@@ -314,14 +337,7 @@ def block_wall_tools():
         t[f"HBOLT.{i}"] = L.tapped_hole_tool(v("head_bolt_d"), v("head_bolt_pitch"), 98.0, (x, y, D), (0, 0, -1))
     for i, (x, y) in enumerate(E.HEAD_DOWELS, 1):
         t[f"HDOWEL.{i}"] = L.hole_tool(14.1, 8.0, (x, y, D), (0, 0, -1), point=False)
-    k = 0
-    for x in (X0 + 12.0, X1 - 12.0):
-        for y in (-70.0, 70.0):
-            k += 1
-            t[f"DRAIN.{k}"] = L.hole_tool(13.0, 40.0, (x, y, D), (0, 0, -1))
-    fx, fy = E.HEAD_OIL_FEED
-    t["HEADFEED"] = L.fuse(L.hole_tool(11.0, 6.0, (fx, fy, D), (0, 0, -1), point=False),
-                           L.cyl_between((fx, fy, D - 5.0), (fx, GALLERY[0] + 1.5, GALLERY[1]), 8.0))
+    t.update(deck_tools())
     t["GALLERY"] = L.hole_tool(10.0, X1 - X0 + 2.0, (X1 + 1.0, *GALLERY), (-1, 0, 0), point=False)
     t["CKP"] = L.fuse(L.hole_tool(CKP_BORE[0], CKP_BORE[1], (X1, *CKP_YZ), (-1, 0, 0)),
                       L.tapped_hole_tool(6.0, 1.0, 12.0, (X1, CKP_YZ[0] + 16.0, CKP_YZ[1]), (-1, 0, 0)))
@@ -345,14 +361,29 @@ def block_wall_tools():
     return t
 
 
-# pary sąsiednich wnęk poza płaszczem: gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy nr 1
-WP_WALL_PAIRS = [("TAP.WP.1", "DRAIN.1"), ("TAP.WP.2", "DRAIN.1"), ("TAP.WP.3", "HBOLT.1"), ("WPORT", "HBOLT.1")]
+# pary sąsiednich wnęk poza płaszczem: gwinty obudowy pompy cieczy, spływy oleju, zasilanie głowicy, otwory wodne płyty
+WP_WALL_PAIRS = [("TAP.WP.1", "HEADFEED"), ("TAP.WP.2", "HEADFEED"), ("TAP.WP.3", "HEADFEED"), ("TAP.WP.3", "HBOLT.1"),
+                 ("WPORT", "HBOLT.1")]
+
+
+def _deck_pairs():
+    """Pary otworów płaszczyzny bloku bliższych niż 30 mm (osie): śruby głowicy, woda, spływy, zasilanie, gładzie."""
+    pos = {f"HBOLT.{i}": p for i, p in enumerate(E.HEAD_BOLTS, 1)}
+    pos.update({f"WATER.{i}": (h[0], h[1]) for i, h in enumerate(list(E.HG_HOLES) + list(E.HG_SLOTS), 1)})
+    pos.update({f"DRAIN.F{i}": p for i, p in enumerate(E.DRAINS_F, 1)})
+    pos.update({f"DRAIN.R{i}": p for i, p in enumerate(E.DRAINS_R, 1)})
+    pos["HEADFEED"] = E.HEAD_OIL_FEED
+    ks = sorted(pos)
+    out = [(a, b) for i, a in enumerate(ks) for b in ks[i + 1:] if math.dist(pos[a], pos[b]) < 30.0]
+    out += [(k, f"BORE.{c}") for k in ks for c, xc in enumerate(E.XC, 1) if math.dist(pos[k], (xc, 0.0)) < 75.0]
+    return out + [("DRAIN.R2", "CKP"), ("HEADFEED", "HDOWEL.1")]
 
 
 def block_wall_pairs():
-    """Pary (płaszcz, wnęka) i pary sąsiednich wnęk, między którymi musi zostać ścianka. Przelot WPORT jest połączony
-    z płaszczem celowo (wlot cieczy z pompy)."""
-    return [("JACKET", k) for k in block_wall_tools() if k not in ("JACKET", "WPORT")] + WP_WALL_PAIRS
+    """Pary (płaszcz, wnęka) i pary sąsiednich wnęk, między którymi musi zostać ścianka. Przelot WPORT i otwory WATER są
+    połączone z płaszczem celowo."""
+    skip = ("JACKET", "WPORT")
+    return [("JACKET", k) for k in block_wall_tools() if k not in skip and not k.startswith("WATER.")] + WP_WALL_PAIRS + _deck_pairs()
 
 
 def cyl_block():
@@ -363,7 +394,7 @@ def cyl_block():
     adds = []
     for x in E.MAIN_X:                                   # żebra na ścianach bocznych (wysokość ścian łożyskowych)
         for s in (-1, 1):
-            rib = [(s * 89, Z0 + 13), (s * 94, Z0 + 13), (s * 94, 96), (s * 86, 112), (s * 86, D - 15), (s * 81, D - 15),
+            rib = [(s * 89, Z0 + 13), (s * 94, Z0 + 13), (s * 94, 96), (s * 86, 112), (s * 86, D - 12), (s * 81, D - 5),
                    (s * 81, 112), (s * 89, 98)]
             adds.append(L.yz_prism(rib, x - 4.0, x + 4.0))
     for (x, z, m) in COOLER_BOSSES:                      # nadlewy mocowania chłodnicy oleju (−Y): czoło y = −100
@@ -407,20 +438,12 @@ def cyl_block():
         cuts.append(L.tapped_hole_tool(v("head_bolt_d"), v("head_bolt_pitch"), 98.0, (x, y, D), (0, 0, -1)))
     for (x, y) in E.HEAD_DOWELS:
         cuts.append(L.hole_tool(14.1, 8.0, (x, y, D), (0, 0, -1), point=False))
-    for xc in E.XC:
-        for a in (70, 90, 110, 250, 270, 290):
-            cuts.append(L.hole_tool(9.0, 24.0, (xc + 54 * math.cos(math.radians(a)), 54 * math.sin(math.radians(a)), D), (0, 0, -1)))
-    fx, fy = E.HEAD_OIL_FEED                                                               # zasilanie oleju głowicy:
-    cuts.append(L.hole_tool(11.0, 6.0, (fx, fy, D), (0, 0, -1), point=False))                # gniazdo dławika
-    cuts.append(L.cyl_between((fx, fy, D - 5.0), (fx, GALLERY[0] + 1.5, GALLERY[1]), 8.0))   # wiercenie ukośne do kanału
+    cuts += list(deck_tools().values())                                                    # woda, spływy, zasilanie oleju głowicy
     (by, bz), u, t_exit = main_feed_line()                                                 # zasilanie łożysk głównych
     for x in E.MAIN_X:
         cuts.append(L.cyl_between((x, by - 2.0 * u[0], bz - 2.0 * u[1]), (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_D))
         cuts.append(L.cyl_between((x, by + u[0] * (t_exit - FEED_SEAT_DEPTH), bz + u[1] * (t_exit - FEED_SEAT_DEPTH)),
                                   (x, by + u[0] * (t_exit + 2.0), bz + u[1] * (t_exit + 2.0)), MAIN_FEED_BALL_D))
-    for x in (X0 + 12.0, X1 - 12.0):
-        for y in (-70.0, 70.0):
-            cuts.append(L.hole_tool(13.0, 40.0, (x, y, D), (0, 0, -1)))                                  # spływ oleju
     # kołnierz miski: 17 otworów M8
     for (x, y) in E.SUMP_BOLTS:
         cuts.append(L.tapped_hole_tool(8.0, 1.25, 20.0, (x, y, Z0), (0, 0, 1)))

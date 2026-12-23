@@ -123,9 +123,13 @@ async function waitHttp(url, ms) {
     await doc.waitForTimeout(600);
     const shot = async (name) => doc.screenshot({ path: path.join(IMG, name), type: 'jpeg', quality: 85, clip: await doc.locator('#c').boundingBox() });
     await shot('viewer_engine_solid.jpg');
+    // góra silnika z góry i z przodu – ujęcie jak na zdjęciu komory silnika właściciela
+    await doc.evaluate(() => { const t = window.__twin; t.camera.position.set(0.03, 1.30, 0.62); t.controls.target.set(0.03, 0.40, 0.02); t.controls.update(); });
+    await doc.waitForTimeout(600);
+    await shot('viewer_engine_top.jpg');
     const off = await doc.evaluate(async () => {
       const t = window.__twin; const res = [];
-      for (const u of ['U-ENGINECOVER-SCREWS', 'U-FILLERCAP', 'U-ENGINECOVER', 'U-CAMCOVER-BOLTS', 'U-CAMCOVER']) res.push((await t.removeUnit(u, 0)).ok);
+      for (const u of ['U-ENGINECOVER-SCREWS', 'U-ENGINECOVER', 'U-INTAKEHOSE', 'U-DUCT-SCREWS', 'U-DUCT', 'U-BREATHER', 'U-FILLERCAP', 'U-CAMCOVER-BOLTS', 'U-CAMCOVER']) res.push((await t.removeUnit(u, 0)).ok);
       t.camera.position.set(0.06, 0.66, 0.24); t.controls.target.set(-0.09, 0.37, 0.0); t.controls.update();
       return res;
     });

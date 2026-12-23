@@ -525,41 +525,54 @@ def _dip_pt(s):
     return C._pt(C.DIPSTICK_P0, tuple(-c for c in C.DIPSTICK_DIR), s)
 
 
-DIP_TUBE_Z_BEND = 100.0
-_s_bend = (DIP_TUBE_Z_BEND - C.DIPSTICK_P0[2]) / math.cos(C.DIPSTICK_TILT)
-DIP_B = _dip_pt(_s_bend)
-DIP_TOP_Z = 385.0
-DIP_C = (DIP_B[0], DIP_B[1], DIP_TOP_Z)
-DIP_TUBE_PTS = [_dip_pt(4.5), DIP_B, (DIP_C[0], DIP_C[1], DIP_C[2] - 5.5)]      # rurka kończy się w lejku (lejek od z − 6)
+# Trasa rurki (D): z przedniej ściany bloku łukiem na zewnątrz wokół pompy cieczy (kształt „S” z rysunku JLR EABYDA1A – C),
+# dalej pionowo do otworu w osłonie silnika (żółty uchwyt widoczny w otworze – zdjęcie właściciela).
+DIP_TOP = (-126.0, -177.0, 430.0)
+DIP_BEND_R = 30.0
+DIP_TUBE_PTS = [_dip_pt(0.5), _dip_pt((45.0 - C.DIPSTICK_P0[2]) / math.cos(C.DIPSTICK_TILT)), (C.DIPSTICK_X, -214.0, 140.0),
+                (C.DIPSTICK_X, -214.0, 215.0), (DIP_TOP[0], DIP_TOP[1], 340.0), DIP_TOP]
 DIP_TIP_Z = -172.0
 DIP_TIP = C._pt(C.DIPSTICK_P0, C.DIPSTICK_DIR, (C.DIPSTICK_P0[2] - DIP_TIP_Z) / math.cos(C.DIPSTICK_TILT))
+DIP_PLATE_T = 3.0
+DIP_ARM_X, DIP_ARM_Z = -118.0, 362.0          # ramię wspornika: lewo od pętli przewodu cyl. 2, nad wiązką świec
 
 
 def dipstick_tube():
-    """ERR5646L – rurka bagnetu ⌀12 × 1 z lejkiem i wspornikiem (śruba FS108122 do nadlewu bloku)."""
-    tube = L.bent_tube(DIP_TUBE_PTS, 12.0, 10.0, bend_r=30.0)
-    x, y, z = DIP_C
-    funnel = L.revolve([(5.0, z - 6.0), (6.0, z - 6.0), (8.0, z + 2.0), (7.0, z + 2.0), (5.0, z - 3.0)], axis="Z").translate(Vec(x, y, 0))
-    bx, bz = C.DIPSTICK_BRACKET
-    t = 2.5
-    sd, yf = C.DIPSTICK_SIDE, C.DIPSTICK_FACE
-    tab = L.box(bx - 8.0, bx + 8.0, *sorted((yf, yf + sd * t)), bz - 9.0, bz + 17.0)      # łapa pod śrubę (łeb poniżej taśmy)
-    strap = L.box(bx - 8.0, bx + 8.0, *sorted((yf + sd * (t - 0.5), y - sd * 6.0)), bz + 14.5, bz + 17.0)
-    clip = L.tube("Z", 16.0, 12.0, 12.0, (x, y, bz + 10.0))
-    br = L.cut(L.fuse(tab, strap, clip), L.cyl_between((bx, yf - sd * 4.0, bz), (bx, yf + sd * (t + 4.0), bz), 8.6))
-    return L.fuse(tube, funnel, br)
+    """ERR5646L – rurka bagnetu ⌀10 × 1 z rozszerzonym końcem i przylutowanym wspornikiem (śruba FS108122 do kolumny śruby
+    głowicy; wspornik przy górnym końcu – rysunek EABYDA1A, kształt i wymiary D)."""
+    od = C.DIPSTICK_TUBE_D
+    tube = L.bent_tube(DIP_TUBE_PTS, od, od - 2.0, bend_r=DIP_BEND_R)
+    x, y, z = DIP_TOP
+    lip = L.revolve([(od / 2 - 1.0, z - 4.0), (od / 2, z - 4.0), (od / 2 + 1.2, z - 1.0), (od / 2 + 1.2, z), (od / 2 - 1.0, z)]).translate(Vec(x, y, 0))
+    bx, yf, bz = E.DIP_BRACKET
+    t = DIP_PLATE_T
+    ax, az = DIP_ARM_X, DIP_ARM_Z
+    foot = L.xz_prism(L.circle_hull([(bx, bz, 11.0), (bx - 4.0, bz + 14.0, 9.0)]), yf - t, yf)
+    web = L.xz_prism([(bx - 11.0, bz + 6.0), (bx + 5.0, bz + 14.0), (ax + 7.0, az), (ax - 7.0, az), (ax - 7.0, az - 12.0)], yf - t, yf)
+    arm = L.xy_prism([(ax - 7.0, yf), (ax + 7.0, yf), (ax + 7.0, y + 14.0), (x + 7.0, y - 3.0), (x - 7.0, y - 3.0), (x - 7.0, y + 14.0),
+                      (ax - 7.0, y + 28.0)], az - t, az)
+    clip = L.cyl("Z", od + 5.0, 10.0, (x, y, az - 6.0))
+    bracket = L.cut(L.fuse(foot, web, arm, clip), L.cyl("Z", od - 1.0, 20.0, (x, y, az - 10.0)), L.cyl("Y", 8.6, t + 2.0, (bx, yf - t - 1.0, bz)))
+    return L.fuse(tube, lip, bracket)
 
 
 def dipstick():
-    """ERR6219 – bagnet: uchwyt (pętla) z korkiem, pręt ⌀4 prowadzony w rurce, końcówka płaska ze znacznikami."""
-    x, y, z = DIP_C
-    rod = L.bent_tube([(x, y, z + 6.0), DIP_C, DIP_B, _dip_pt(4.5), DIP_TIP], 4.0, None, bend_r=30.0)
-    # korek gumowy: walcowy w rurce (⌀9,2), stożkowy w lejku (luz 0,3 do stożka lejka), łeb ⌀17 oparty na brzegu lejka
-    cap = L.revolve([(0, z - 8.0), (4.6, z - 8.0), (4.6, z - 3.3), (6.7, z + 2.0), (8.5, z + 2.0), (8.5, z + 12.0), (0, z + 12.0)],
-                    axis="Z").translate(Vec(x, y, 0))
-    loop = cq.Solid.makeTorus(15.0, 3.5, pnt=Vec(x, y, z + 12.0 + 15.0), dir=Vec(1, 0, 0))
+    """ERR6219 – bagnet: pręt ⌀4 prowadzony w rurce, końcówka ze znacznikami (uchwyt: dipstick_handle)."""
+    x, y, z = DIP_TOP
+    rod = L.bent_tube([(x, y, z + 4.0)] + [DIP_TOP] + DIP_TUBE_PTS[-2:0:-1] + [_dip_pt(0.5), DIP_TIP], 4.0, None, bend_r=DIP_BEND_R)
     tip = L.cyl_between(C._pt(DIP_TIP, C.DIPSTICK_DIR, -40.0), DIP_TIP, 5.0)
-    return L.fuse(rod, cap, loop, tip)
+    return L.fuse(rod, tip)
+
+
+def dipstick_handle():
+    """ERR6219 – żółty uchwyt bagnetu z okrągłą tarczą (kształt wg zdjęcia właściciela; rysunek EABYDA1A pokazuje uchwyt
+    prostokątny – rozbieżność nierozstrzygnięta), osadzony na pręcie."""
+    x, y, z = DIP_TOP
+    r = C.DIPSTICK_TUBE_D / 2
+    grip = L.revolve([(0.0, z - 9.0), (r - 1.4, z - 9.0), (r - 1.2, z - 8.0), (r - 1.2, z), (r + 2.6, z), (r + 2.6, z + 9.0), (4.5, z + 11.0),
+                      (4.5, z + 15.0), (13.5, z + 16.0), (15.5, z + 17.5), (15.5, z + 21.0), (14.0, z + 23.0), (0.0, z + 23.0)]).translate(Vec(x, y, 0))
+    ribs = L.box(x - 13.0, x + 13.0, y - 1.5, y + 1.5, z + 10.0, z + 17.0)
+    return L.cut(L.fuse(grip, ribs), L.cyl("Z", 4.0, 13.0, (x, y, z - 9.0)))
 
 
 # ----------------------------------------------------------------------------------------------
@@ -695,7 +708,7 @@ def engine_thermostat():
 
 
 # Trasy rur (D): pod chłodnicą, z dala od wybrzuszenia bloku (y −104 przy z −36…2); gięcie R20
-CO_PIPE_A = [(FEED_PORT_X[0] + 2.0, *THERMO_YZ), (-192.0, *THERMO_YZ), (-192.0, -132.0, -10.0),
+CO_PIPE_A = [(FEED_PORT_X[0] + 2.0, *THERMO_YZ), (-192.0, *THERMO_YZ), (-176.0, -128.0, -10.0),   # skośnie za rurką bagnetu (x −200)
              (CO_PORTS_X[0], CO_Y, -10.0), (CO_PORTS_X[0], CO_Y, CO_PORT_FACE_Z + 10.0)]
 _RX, _RZ = C.COOLER_RETURN_PORT
 CO_PIPE_B = [(CO_PORTS_X[1], CO_Y, CO_PORT_FACE_Z + 10.0), (CO_PORTS_X[1], CO_Y, -10.0), (_RX, -128.0, -10.0),

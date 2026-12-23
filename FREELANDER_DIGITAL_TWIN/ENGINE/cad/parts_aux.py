@@ -7,9 +7,8 @@ Numery części i liczby sztuk – katalog części (status B). Przyporządkowan
 
 Układy lokalne (część zbudowana lokalnie, wstawiana przez world(shape, pos, eul) – eul = obroty kolejno wokół X, Y, Z [°]):
 * pompa wtryskowa i jej elektrozawór: oś X silnika, początek na osi pompy → pos = (0, *E.PUMP_AXIS);
-* wtryskiwacz, podkładka, końcówka przelewu, śruba drążona: oś +Z = oś wtryskiwacza, początek = końcówka rozpylacza
-  → pos = E.INJ_TIP(xc), eul = INJ_EUL; króciec zasilania w kierunku +X;
-* docisk wtryskiwacza: układ silnika dla xc = 0 → pos = (xc, 0, 0);
+* wtryskiwacz, podkładka, docisk, końcówka przelewu: oś +Z = oś wtryskiwacza, początek = końcówka rozpylacza, −Y = na
+  zewnątrz silnika → pos = E.INJ_TIP(xc), eul = INJ_EUL; zasilanie osiowo od góry (rysunek JLR LB0141);
 * świeca żarowa, nakrętka zacisku: oś +Z, początek = końcówka grzałki → pos = E.GLOW_TIP(xc), eul = GLOW_EUL.
 Pozostałe części (przewody, wiązka, zaciski przewodów) – bezpośrednio w układzie silnika.
 """
@@ -26,8 +25,8 @@ import engine_layout as E
 import fasteners as F
 
 Vec = cq.Vector
-S25, C25 = math.sin(E.INJ_TILT), math.cos(E.INJ_TILT)
-INJ_DIR = (0.0, S25, C25)
+INJ_S, INJ_C = math.sin(E.INJ_TILT), math.cos(E.INJ_TILT)
+INJ_DIR = (0.0, E.INJ_SIDE * INJ_S, INJ_C)
 GLOW_DIR = (0.0, -math.sin(E.GLOW_TILT), math.cos(E.GLOW_TILT))
 INJ_EUL = L.euler_for_z(INJ_DIR)
 GLOW_EUL = L.euler_for_z(GLOW_DIR)
@@ -47,7 +46,7 @@ def inj_pt(xc, p):
     """Punkt z układu lokalnego wtryskiwacza → układ silnika."""
     x, y, z = p
     tx, ty, tz = E.INJ_TIP(xc)
-    return (tx + x, ty + y * C25 + z * S25, tz - y * S25 + z * C25)
+    return (tx + x, ty + y * INJ_C + E.INJ_SIDE * z * INJ_S, tz - E.INJ_SIDE * y * INJ_S + z * INJ_C)
 
 
 def glow_pt(xc, p):
@@ -77,7 +76,7 @@ PUMP_FLANGE_X = (190.0, 202.0)        # kołnierz na czole ucha bloku x = 202 (p
 PUMP_BODY_X = (95.0, 178.0)          # korpus; szyjka ⌀60 x 178…190 (miejsce na łby śrub kołnierza)
 PUMP_HEAD_X = (40.0, 95.0)            # głowica rozdzielacza
 PUMP_OUTLET_R = 24.0
-PUMP_OUTLET_A = (45.0, 315.0, 225.0, 135.0)   # kolejne wyjścia wg obrotu wałka → cylindry wg kolejności zapłonu 1-3-4-2
+PUMP_OUTLET_A = (225.0, 135.0, 45.0, 315.0)   # kolejne wyjścia wg obrotu wałka → cylindry wg kolejności zapłonu 1-3-4-2 (D)
 PUMP_OUTLET_X = 16.0                  # czoło króćców zaworów tłoczących
 # Elementy niesymetryczne budowane dla pompy po stronie +Y i odbijane (płaszczyzna XZ) dla E.PUMP_SIDE = −1:
 PUMP_ACT_ROT = -45.0                  # obudowa nastawnika dawki: obrót wokół osi pompy (na zewnątrz, od bloku)
@@ -87,6 +86,7 @@ PUMP_SCREW_R, PUMP_SCREW_A = 42.0, (90.0, 210.0, 330.0)
 PUMP_ADV_Z = -38.0                     # oś przestawiacza wtrysku pod osią pompy: pokrywy ⌀48 → dół z = 118 (4,4 mm nad
                                        # pokrywą chłodnicy oleju) – D
 PUMP_SOL_X, PUMP_SOL_Z = 68.0, 44.0   # elektrozawór odcięcia: oś pionowa, czoło gniazda
+PUMP_PORT_TOP = 58.0                  # czoło króćców zasilania i przelewu (promień od osi pompy)
 
 
 def _side(shape):
@@ -190,169 +190,149 @@ PUMP_SCREWS = [(PUMP_FLANGE_X[0], E.PUMP_AXIS[0] + PUMP_SCREW_R * math.cos(math.
 
 # ==============================================================================================
 # Wtryskiwacze: MSC100620 ×3, MSC100610 ×1 (z czujnikiem wzniosu iglicy – cylinder 1: ZAŁOŻENIE)
+# Układ z rysunku JLR LB0141 (C): zasilanie osiowo od góry, boczny przelew na zewnątrz, wybranie pod widły docisku.
 # ==============================================================================================
-INJ_STUB = (8.0, 26.0)                # króciec M12×1,5: od x = 8 do 26 (lokalnie), oś na wysokości INJ_INLET_T
-LEAK_WASHER_T = (E.INJ_TOP_T, E.INJ_TOP_T + 1.5)
-LEAK_EYE_T = (LEAK_WASHER_T[1], LEAK_WASHER_T[1] + 8.0)
-LEAK_SEAT_T = LEAK_EYE_T[1] + 1.5     # oparcie łba śruby drążonej przelewu
+INJ_NOZZLE_T = E.INJ_SEAT_T + E.INJ_WASHER_T     # koniec trzonka rozpylacza ⌀7 / czoło nakrętki ⌀17 (od końcówki wzdłuż osi) – D
+INJ_END_T = float(E.v("injector_len"))           # koniec stożka przyłącza
+INJ_THREAD_T = (150.0, E.INJ_TOP_T)              # gwint M12×1,5 przyłącza
+LEAK_FACE = -12.5                                # czoło nadlewu przelewu (y lokalne, na zewnątrz) – D
+LEAK_WASHER_H = 1.5
+LEAK_EYE_Y = (LEAK_FACE - LEAK_WASHER_H - 8.0, LEAK_FACE - LEAK_WASHER_H)    # oczko 8 mm między podkładkami
+LEAK_SEAT_Y = LEAK_EYE_Y[0] - LEAK_WASHER_H      # oparcie łba śruby drążonej (na zewnątrz)
 LEAK_STUB_R = (7.0, 16.0)
-
-
-INJ_NOZZLE_T = 14.0     # koniec trzonka rozpylacza ⌀7 / czoło nakrętki ⌀17 (od końcówki wzdłuż osi) – D
+LEAK_SIDE = 160.0                                    # króciec boczny: lekko w górę, rurka mija kolumnę śruby głowicy – D
+LEAK_DIRS = {1: (90.0,), 2: (LEAK_SIDE, 90.0), 3: (LEAK_SIDE, 90.0, -48.0), 4: (LEAK_SIDE,)}   # króćce końcówek [°]: 0 = +X, 90 = w górę
 
 
 def injector(flylead=False):
-    """Wtryskiwacz dwusprężynowy w oprawie (układ lokalny): rozpylacz ⌀7, korpus rozpylacza z nakrętką ⌀17,
-    oprawa ⌀21, kołnierz ⌀26 pod widły docisku, sześciokąt 22, króciec M12×1,5 (+X), gwint M8×1 przelewu na wierzchu.
-    flylead=True – czujnik wzniosu iglicy z przewodem i złączem."""
-    c0, c1 = E.INJ_COLLAR_T
-    top = E.INJ_TOP_T
-    prof = [(0.0, 0.0), (2.2, 0.0), (3.5, 1.3), (3.5, INJ_NOZZLE_T), (8.5, INJ_NOZZLE_T), (8.5, 61.0), (10.5, 61.0), (10.5, c0), (13.0, c0),
-            (13.0, c1), (10.5, c1), (10.5, top - 1.0), (9.5, top), (0.0, top)]
-    body = L.revolve(prof)
-    groove = L.revolve([(8.0, 33.5), (8.6, 33.5), (8.6, 34.5), (8.0, 34.5)])            # styk korpusu rozpylacza i nakrętki
-    hexa = L.xy_prism(L.poly(L.hex_outline(22.0, 0.0, 0.0, 30.0)), 157.0, 166.0)
-    hexa = hexa.intersect(L.revolve([(0, 157.0), (12.0, 157.0), (12.9, 157.9), (12.9, 165.1), (12.0, 166.0), (0, 166.0)]))
-    zi = E.INJ_INLET_T
-    stub = L.cyl("X", 12.0, INJ_STUB[1] - 4.0 - INJ_STUB[0], (INJ_STUB[0], 0.0, zi))
-    cone = L.revolve([(0.0, 0.0), (6.0, 0.0), (4.0, 4.0), (0.0, 4.0)], axis="X").translate(Vec(INJ_STUB[1] - 4.0, 0, zi))
-    boss = L.cyl("X", 16.0, 5.0, (6.0, 0.0, zi))
-    out = L.fuse(L.cut(body, groove), hexa, stub, cone, boss)
-    holes = [L.cyl("X", 2.0, INJ_STUB[1] - 4.0, (6.0, 0.0, zi)),                         # kanał zasilania
-             L.hole_tool(7.0, 12.0, (0.0, 0.0, top), (0, 0, -1)),                      # otwór M8×1 przelewu (wiertło 7)
-             L.cyl("Z", 1.6, 30.0, (0.0, 0.0, top - 40.0))]
+    """Wtryskiwacz dwusprężynowy w oprawie (układ lokalny): rozpylacz ⌀7, nakrętka rozpylacza ⌀17, oprawa ⌀20 z dwoma
+    ścięciami pod widły docisku, boczny przelew M8×1 (−Y), osiowe przyłącze M12×1,5 ze stożkiem u góry (LB0141 – C;
+    wymiary D). flylead=True – z króćcem czujnika wzniosu iglicy (MSC100610; przewód z wtyczką: injector_lead)."""
+    t0, t1 = INJ_THREAD_T
+    body = L.revolve([(0.0, 0.0), (2.2, 0.0), (3.5, 1.3), (3.5, INJ_NOZZLE_T), (8.0, INJ_NOZZLE_T), (8.5, INJ_NOZZLE_T + 0.5),
+                      (8.5, E.INJ_NUT_T), (9.4, E.INJ_NUT_T), (10.0, E.INJ_NUT_T + 0.6), (10.0, 126.0), (9.0, 127.0), (9.0, 146.0),
+                      (6.6, t0 - 0.5), (5.0, t0), (5.0, t0 + 0.5), (0.0, t0 + 0.5)])
+    groove = L.revolve([(8.0, INJ_NOZZLE_T + 14.0), (8.6, INJ_NOZZLE_T + 14.0), (8.6, INJ_NOZZLE_T + 15.0), (8.0, INJ_NOZZLE_T + 15.0)])
+    knurl = [L.box(-0.5, 0.5, 8.1, 9.0, 40.0, E.INJ_NUT_T - 2.0).rotate(Vec(0, 0, 0), Vec(0, 0, 1), a) for a in range(0, 360, 30)]
+    n0, n1 = E.INJ_NOTCH_T
+    notch = [L.box(x0, x1, -12.0, 12.0, n0, n1) for (x0, x1) in ((7.5, 12.0), (-12.0, -7.5))]
+    thread = L.thread_solid(12.0, 1.5, t1 - t0 - 0.5, z0=t0 + 0.5)
+    cone = L.revolve([(0.0, t1 - 0.5), (5.0, t1 - 0.5), (5.0, t1), (3.2, INJ_END_T), (0.0, INJ_END_T)])
+    zl = E.INJ_LEAK_T
+    boss = L.revolve([(0.0, 0.0), (7.0, 0.0), (7.0, 4.5), (8.0, 6.5), (0.0, 6.5)], axis="Y").translate(Vec(0.0, LEAK_FACE, zl))
+    out = L.fuse(L.cut(body, groove, *knurl, *notch), thread, cone, boss)
+    holes = [L.cyl("Z", 2.0, 34.0, (0.0, 0.0, INJ_END_T - 33.0)),                         # kanał zasilania
+             L.hole_tool(7.0, 9.5, (0.0, LEAK_FACE, zl), (0, 1, 0), point=False)]        # otwór M8×1 przelewu (wiertło 7)
     out = L.cut(out, *holes)
     if flylead:
-        sensor = L.cyl("Y", 10.0, 9.0, (0.0, -19.0, 166.0))
-        lead = L.bent_tube([(0.0, -17.0, 166.0), (0.0, -30.0, 166.0), (-30.0, -30.0, 166.0)], 4.5, bend_r=7.0)
-        plug = L.box(-42.0, -29.0, -36.0, -24.0, 160.0, 172.0)
-        out = L.fuse(out, sensor, lead, plug)
+        out = L.fuse(out, L.cyl_between((-5.0, -5.0, LEAD_Z), LEAD_P0, 9.0))
     return out
 
 
+LEAD_Z = 141.0                                      # czujnik wzniosu iglicy: skośnie na zewnątrz, między końcówką przelewu a uchem pokrywy wałka
+LEAD_P0 = (-12.0, -12.0, LEAD_Z)
+LEAD_PLUG = (-36.0, -38.0, LEAD_Z + 17.0, LEAD_Z + 37.0)      # oś wtyczki (x, y) i zakres z
+
+
+def injector_lead():
+    """Przewód czujnika wzniosu iglicy z wtyczką dwustykową (część wtryskiwacza MSC100610; układ wtryskiwacza) – kształt D."""
+    px, py, z0, z1 = LEAD_PLUG
+    cable = L.bent_tube([LEAD_P0, (-21.0, -21.0, LEAD_Z + 6.5), (px, py, z0 + 3.0)], 4.5, bend_r=7.0)      # nad blokiem ucha głowicy
+    boot = L.revolve([(0.0, 0.0), (3.1, 0.0), (4.6, 5.0), (0.0, 5.0)]).translate(Vec(px, py, z0 - 1.0))
+    body = L.xy_prism(L.rect(px, py, 19.0, 11.0, 3.0), z0 + 3.0, z1)
+    collar = L.xy_prism(L.rect(px, py, 20.0, 12.0, 3.4), z0 + 9.0, z0 + 11.0)
+    latch = L.box(px - 3.0, px + 3.0, py - 6.0, py - 5.0, z0 + 11.0, z1 - 1.0)
+    out = L.fuse(body, collar, latch, boot, cable)
+    socket = L.xy_prism(L.rect(px, py, 14.6, 7.0, 2.0), z1 - 11.0, z1 + 1.0)
+    grips = [L.box(gx - 0.4, gx + 0.4, py - 3.5, py + 3.5, z0 + 4.0 + 1.6 * k, z0 + 4.8 + 1.6 * k) for gx in (px - 9.5, px + 9.5) for k in range(3)]
+    out = L.cut(out, socket, *grips)
+    pins = [L.cyl("Z", 1.6, 9.5, (px + s * 3.2, py, z1 - 11.5)) for s in (-1, 1)]
+    return L.fuse(out, *pins)
+
+
 def injector_washer():
-    """ERR4621 – podkładka uszczelniająca wtryskiwacza (lokalnie t 12…14, pod nakrętką rozpylacza): ⌀17,1 / ⌀7,6 × 2."""
-    t0, t1 = INJ_NOZZLE_T - 2.0, INJ_NOZZLE_T
+    """ERR4621 – podkładka uszczelniająca wtryskiwacza (pod nakrętką rozpylacza): ⌀17,1 / ⌀7,6 × 2 – D."""
+    t0, t1 = E.INJ_SEAT_T, INJ_NOZZLE_T
     return L.revolve([(3.8, t0), (8.4, t0), (8.55, t0 + 0.3), (8.55, t1 - 0.3), (8.4, t1), (3.8, t1)])
 
 
-def leakoff_banjo(minus_x=True, plus_x=True):
-    """Końcówka przelewu (z zestawu MSP100730L): oczko ⌀15 × 8 z otworem ⌀8,2 i króćcami ⌀7 wzdłuż ±X (lokalnie)."""
-    e0, e1 = LEAK_EYE_T
-    zc = (e0 + e1) / 2
+def leakoff_banjo(cyl):
+    """Końcówka przelewu wtryskiwacza (z zestawu MSP100730L): oczko ⌀15 × 8 na osi bocznego przelewu, króćce ⌀7 wg LEAK_DIRS
+    (końcówka 3 ma trzeci króciec – rurka MSP100840L do szyny paliwowej; LB0141 – C, wymiary D)."""
+    y0, y1 = LEAK_EYE_Y
+    yc, zl = (y0 + y1) / 2, E.INJ_LEAK_T
     r0, r1 = LEAK_STUB_R
-    parts, cuts = [L.cyl("Z", 15.0, e1 - e0, (0.0, 0.0, e0))], [L.cyl("Z", 8.2, 12.0, (0.0, 0.0, e0 - 1.0))]
-    for sgn, on in ((-1.0, minus_x), (1.0, plus_x)):
-        if not on:
-            continue
-        x_lo = (r0 - 2.0) if sgn > 0 else -r1
-        parts.append(L.cyl("X", 7.0, r1 - r0 + 2.0, (x_lo, 0.0, zc)))
-        cuts.append(L.cyl("X", 4.05, 6.5, ((r1 - 6.0) if sgn > 0 else (-r1 - 0.5), 0.0, zc)))      # gniazdo rurki
-        cuts.append(L.cyl("X", 2.2, r1 - 4.0, (3.0 if sgn > 0 else -r1 + 1.0, 0.0, zc)))           # kanał
+    parts, cuts = [L.cyl("Y", 15.0, y1 - y0, (0.0, y0, zl))], [L.cyl("Y", 8.2, 12.0, (0.0, y0 - 2.0, zl))]
+    for a in LEAK_DIRS[cyl]:
+        u, w = math.cos(math.radians(a)), math.sin(math.radians(a))
+
+        def P(r, u=u, w=w):
+            return (r * u, yc, zl + r * w)
+        parts.append(L.cyl_between(P(r0 - 2.0), P(r1), 7.0))
+        cuts.append(L.cyl_between(P(r1 - 6.0), P(r1 + 0.5), 4.05))                       # gniazdo rurki
+        cuts.append(L.cyl_between(P(3.0), P(r1 - 5.0), 2.2))                             # kanał
     return L.cut(L.fuse(*parts), *cuts)
 
 
 def leakoff_washer():
     """ERR1304 – podkładka uszczelniająca przelewu ⌀8,2/⌀13 × 1,5 (oś +Z, z = 0 – spód)."""
-    return L.revolve([(4.1, 0.0), (6.5, 0.0), (6.5, 1.5), (4.1, 1.5)])
+    return L.revolve([(4.1, 0.0), (6.5, 0.0), (6.5, LEAK_WASHER_H), (4.1, LEAK_WASHER_H)])
 
 
 def leakoff_bolt():
-    """Śruba drążona przelewu M8×1 × 20, łeb sz. 12 (z zestawu MSP100730L; z = 0 – oparcie łba)."""
-    return F.banjo_bolt(8.0, 20.0, P=1.0, head_s=12.0, bore=3.0, eye=(LEAK_EYE_T[1] - LEAK_EYE_T[0]) / 2 + 1.5)
+    """Śruba drążona przelewu M8×1 × 18, łeb sz. 12 (z zestawu MSP100730L; z = 0 – oparcie łba)."""
+    return F.banjo_bolt(8.0, 18.0, P=1.0, head_s=12.0, bore=3.0, eye=(LEAK_EYE_Y[1] - LEAK_EYE_Y[0]) / 2 + LEAK_WASHER_H)
 
 
-def _leak_end(xc, sgn):
-    """Koniec rurki przelewu włożony w króciec końcówki (6 mm w głąb), układ silnika."""
-    zc = sum(LEAK_EYE_T) / 2
-    return inj_pt(xc, (sgn * (LEAK_STUB_R[1] - 6.0), 0.0, zc))
+def leak_axis_pt(xc, y):
+    """Punkt na osi bocznego przelewu wtryskiwacza (y lokalne) w układzie silnika."""
+    return inj_pt(xc, (0.0, y, E.INJ_LEAK_T))
+
+
+LEAK_BOLT_DIR = (0.0, INJ_C, -E.INJ_SIDE * INJ_S)       # kierunek wkręcania śruby drążonej (lokalne +Y, ku silnikowi)
+
+
+def _leak_pt(cyl, a, r):
+    """Punkt na osi króćca końcówki przelewu cylindra cyl (kąt a, promień r), układ silnika."""
+    yc = sum(LEAK_EYE_Y) / 2
+    return inj_pt(E.XC[cyl - 1], (r * math.cos(math.radians(a)), yc, E.INJ_LEAK_T + r * math.sin(math.radians(a))))
 
 
 def leakoff_pipe(i):
-    """MSP100850L – rurka przelewu między wtryskiwaczami i oraz i+1 (i = 1…3), ⌀4 × ⌀2,4, łuk ku górze."""
-    a, b = _leak_end(E.XC[i - 1], +1), _leak_end(E.XC[i], -1)
-    mid = ((a[0] + b[0]) / 2, a[1] + 3.0, a[2] + 14.0)
-    pts = [a, (a[0] + 16.0, a[1], a[2]), mid, (b[0] - 16.0, b[1], b[2]), b]
+    """MSP100850L – rurka przelewu między wtryskiwaczami i oraz i+1 (i = 1…3), ⌀4 × ⌀2,4: z górnego króćca łukiem i skośnie
+    w dół do bocznego króćca następnej końcówki (LB0141 – C, wymiary D)."""
+    r = LEAK_STUB_R[1] - 6.0
+    pts = [_leak_pt(i, 90.0, r), _leak_pt(i, 90.0, 33.0), _leak_pt(i + 1, LEAK_SIDE, 28.0), _leak_pt(i + 1, LEAK_SIDE, r)]
     return L.bent_tube(pts, 4.0, 2.4, bend_r=9.0)
 
 
+LEAK_RETURN_END = (69.0, -90.0, 266.0)      # wolny koniec: szyna paliwowa PEP103060 nie jest jeszcze zamodelowana – D
+
+
 def leakoff_return_pipe():
-    """MSP100840L – rurka przelewu od wtryskiwacza 4 do oczka powrotu na pompie (strona −Y): nad pokrywą wałka, pod osłoną
-    ERR5558 i w dół przed ścianą głowicy (trasa D), ⌀4 × ⌀2,4; oba końce w gniazdach króćców (6 mm)."""
-    a = _leak_end(E.XC[3], +1)
-    b = pump_ret_pt((RET_STUB_R[1] - 6.0, 0.0, RET_EYE_H / 2))
-    sy = E.PUMP_SIDE
-    xc = 178.0                                                     # między nadlewem wkrętu osłony (149,5) a przewodem cyl. 4 (192)
-    pts = [a, (a[0] + 17.0, a[1], a[2]), (xc, 62.0, HP_OVER[2]), (xc, sy * 40.0, HP_OVER[2]), (xc, sy * 54.0, HP_UNDER[2]),
-           (xc, sy * 84.0, HP_UNDER[2]), (xc, sy * 100.0, 410.0), (xc, sy * 100.0, 280.0), (b[0] + 20.0, b[1], b[2]), b]
-    return L.bent_tube(pts, 4.0, 2.4, bend_r=10.0)
+    """MSP100840L – rurka przelewu od końcówki 3 w dół, przed ścianą głowicy (za wiązką świec), do szyny PEP103060 (⌀4 × ⌀2,4,
+    trasa D; szyna niezamodelowana – koniec swobodny)."""
+    a = LEAK_DIRS[3][2]
+    x, y, z = LEAK_RETURN_END
+    pts = [_leak_pt(3, a, LEAK_STUB_R[1] - 6.0), _leak_pt(3, a, 26.0), (x, y, 318.0), LEAK_RETURN_END]
+    return L.bent_tube(pts, 4.0, 2.4, bend_r=9.0)
 
 
-# --- oczko powrotu na króćcu przelewowym pompy (śruba drążona M12×1,5 = zawór przelewowy) – kształt i wymiary D
-RET_EYE_H = 10.0                      # wysokość oczka
-RET_WASHER_T = 1.5                    # podkładki miedziane
-RET_STUB_R = (8.0, 18.0)              # króciec rurki przelewu (+X), gniazdo ⌀4,05 × 6,5
-RET_HOSE_R = (8.0, 28.0)              # króciec przewodu powrotnego do zbiornika (−X) – przewód niezamodelowany
-PUMP_PORT_TOP = 58.0                  # czoło króćca pompy (promień od osi pompy)
-
-
-def pump_ret_pt(p):
-    """Punkt układu oczka (oś Z = oś króćca, z = 0 – spód oczka na dolnej podkładce) w układzie silnika."""
-    dy, dz = pump_port_dir()
-    r = PUMP_PORT_TOP + RET_WASHER_T + p[2]
-    # oś króćca (0, dy, dz); X silnika bez zmian; oś Y oczka = Z × X = (0, dz, −dy)
-    return (PUMP_RET_X + p[0], E.PUMP_AXIS[0] + r * dy + p[1] * dz, E.PUMP_AXIS[1] + r * dz - p[1] * dy)
-
-
-def pump_ret_banjo():
-    """Oczko powrotu paliwa na króćcu przelewowym pompy: pierścień ⌀20 z otworem ⌀12,4 i kanałem obwodowym, króciec
-    rurki przelewu (gniazdo ⌀4) i króciec ⌀8 przewodu powrotnego ze zgrubieniem."""
-    zc = RET_EYE_H / 2
-    ring = L.cyl("Z", 20.0, RET_EYE_H)
-    s0, s1 = RET_STUB_R
-    h0, h1 = RET_HOSE_R
-    leak = L.cyl("X", 7.0, s1 - s0 + 2.0, (s0 - 2.0, 0.0, zc))
-    hose = L.cyl("X", 8.0, h1 - h0 + 2.0, (-h1, 0.0, zc))
-    bead = L.revolve([(0.0, 0.0), (4.0, 0.0), (4.8, 1.2), (4.8, 2.0), (4.0, 3.2), (0.0, 3.2)], axis="X").translate(Vec(-h1 + 2.0, 0.0, zc))
-    out = L.fuse(ring, leak, hose, bead)
-    return L.cut(out, L.cyl("Z", 12.4, RET_EYE_H + 2.0, (0.0, 0.0, -1.0)),
-                 L.revolve([(6.0, zc - 2.8), (7.8, zc - 2.8), (7.8, zc + 2.8), (6.0, zc + 2.8)])
-                 .rotate(Vec(0, 0, 0), Vec(0, 0, 1), 90.0),                           # kanał obwodowy (szew poza kanałami ±X)
-                 L.cyl("X", 4.05, 6.5, (s1 - 6.0, 0.0, zc)), L.cyl("X", 2.4, s1 - 4.0, (5.0, 0.0, zc)),
-                 L.cyl("X", 5.0, h1 - 5.0, (-h1 - 0.5, 0.0, zc)))
-
-
-def pump_ret_washer():
-    """Podkładka miedziana ⌀12,4/⌀18 × 1,5 śruby drążonej powrotu (z = 0 – spód) – D."""
-    return L.revolve([(6.2, 0.0), (9.0, 0.0), (9.0, RET_WASHER_T), (6.2, RET_WASHER_T)])
-
-
-def pump_ret_bolt():
-    """Śruba drążona M12×1,5 × 22, sz. 17 (zawór przelewowy pompy): z = 0 – oparcie łba na górnej podkładce."""
-    return F.banjo_bolt(12.0, 22.0, P=1.5, head_s=17.0, bore=5.0, eye=RET_WASHER_T + RET_EYE_H / 2)
-
-
-# docisk wtryskiwacza MUX100060L: ramię poziome (śruba FT108255L, stopka na postumencie) + widły ⟂ osi wtryskiwacza
-CLAMP_T = 6.0
-CLAMP_BOTTOM_Z = E.INJ_PEDESTAL_Z + 1.5
-CLAMP_X = (-33.0, -13.0)
+# docisk wtryskiwacza MUX100060L: płytka widełkowa ⟂ osi wtryskiwacza, dociskana jedną śrubą FT108255L (LB0141)
+CLAMP_T = E.INJ_CLAMP_T
+CLAMP_T0 = E.INJ_NOTCH_T[0]                       # spód docisku = dolny próg wybrania wtryskiwacza
+CLAMP_SEAT_T = CLAMP_T0 + CLAMP_T                 # oparcie łba śruby
 
 
 def injector_clamp():
-    """MUX100060L – docisk widełkowy (układ silnika, xc = 0)."""
-    y0 = E.INJ_CLAMP_Y
-    zb = CLAMP_BOTTOM_Z
-    x0, x1 = CLAMP_X
-    arm = L.xy_prism(L.rpoly([(x0, y0 - 7.5), (x1, y0 - 7.5), (x1, y0 + 7.5), (x0, y0 + 7.5)], [4.0, 0.0, 0.0, 4.0]), zb, zb + CLAMP_T)
-    heel = L.xy_prism(L.rect(E.INJ_HEEL_DX, y0, 4.0, 13.0, 1.0), E.INJ_PEDESTAL_Z, zb + 0.5)
-    arm = L.cut(L.fuse(arm, heel), L.cyl("Z", 9.0, 20.0, (E.INJ_CLAMP_DX, y0, zb - 5.0)))
-    c1 = E.INJ_COLLAR_T[1]
-    ring = L.tube("Z", 29.0, 22.0, CLAMP_T, (0.0, 0.0, c1))
-    ring = L.cut(ring, L.box(4.0, 20.0, -9.0, 9.0, c1 - 1.0, c1 + CLAMP_T + 1.0))
-    bridge = L.box(-18.0, -11.5, -7.0, 7.0, c1, c1 + CLAMP_T)
-    fork = world(L.fuse(ring, bridge), E.INJ_TIP(0.0), INJ_EUL)
-    fork = L.cut(fork, L.box(-40.0, -14.6, 0.0, 120.0, zb + CLAMP_T, zb + 20.0))     # mostek równo z górą ramienia (pod łbem śruby)
-    return L.fuse(arm, fork)
+    """MUX100060L – docisk widełkowy (układ wtryskiwacza): widły w ścięciach oprawy, stopka na skośnej podstawie głowicy."""
+    yo = -E.INJ_CLAMP_OUT
+    plate = L.xy_prism(L.circle_hull([(0.0, 0.0, 14.5), (0.0, yo, 11.0)]), CLAMP_T0, CLAMP_SEAT_T)
+    plate = L.cut(plate, L.box(-20.0, 20.0, 6.0, 20.0, CLAMP_T0 - 1.0, CLAMP_SEAT_T + 1.0),
+                  L.xy_prism(L.rpoly([(-7.7, -10.3), (7.7, -10.3), (7.7, 12.0), (-7.7, 12.0)], [4.0, 4.0, 0.0, 0.0]), CLAMP_T0 - 1.0, CLAMP_SEAT_T + 1.0))
+    plate = L.try_chamfer(plate, ">Z", 0.8)
+    heel = L.xy_prism(L.rect(0.0, yo - 6.8, 11.0, 4.0, 1.0), E.INJ_PAD_T, CLAMP_T0 + 0.5)
+    return L.cut(L.fuse(plate, heel), L.cyl("Z", 9.0, CLAMP_T + 8.0, (0.0, yo, E.INJ_PAD_T - 1.0)))
 
 
 def injector_clamp_screw():
@@ -360,56 +340,51 @@ def injector_clamp_screw():
     return F.flange_screw(8.0, 25.0)
 
 
-CLAMP_SCREW_Z = CLAMP_BOTTOM_Z + CLAMP_T          # oparcie łba śruby docisku
-
-
 # ==============================================================================================
-# Przewody wtryskowe ⌀6 × ⌀2 (stal) z nakrętkami M12×1,5 sz. 17.
-# W katalogu: MSP101070 i MSP101080 („pipe – fuel injection”) – przyporządkowanie do cylindrów NIEPOTWIERDZONE.
+# Przewody wtryskowe ⌀6 × ⌀2 (stal) z nakrętkami M12×1,5 sz. 17: dwa zestawy po 2 przewody ze wspólną obejmą
+# (MSP101070 – prawy: cyl. 1–2, MSP101080 – lewy: cyl. 3–4; katalog JLR – C). Trasy – D.
 # ==============================================================================================
 HP_OD, HP_ID, HP_BEND = 6.0, 2.0, 12.0
-RIBBON_Y = E.PUMP_SIDE * 125.0        # wiązka przewodów przed ścianą głowicy (9 mm od wiązki świec żarowych)
-HP_COL_X = {1: -42.0, 2: -30.0, 3: -18.0, 4: -6.0}      # pionowe odcinki przed głowicą rozdzielacza
-HP_TOP_Z = {1: 420.0, 2: 428.0, 3: 416.0, 4: 404.0}     # poziomy odcinków wzdłuż silnika (stos: 2 nad 3 nad 4)
-HP_LOW = {1: (-28.0, 214.0), 2: (-20.0, 232.0), 3: (-8.0, 180.0), 4: (-2.0, 192.0)}   # (x końca odcinka prostego, z wejścia w pion)
-# Wtryskiwacze stoją po stronie kolektorów (+Y), pompa po −Y: przewody przechodzą nad pokrywą wałka, pod osłoną ERR5558
-HP_UNDER = (E.PUMP_SIDE * 80.0, E.PUMP_SIDE * 54.0, 438.0)   # pod dolną krawędzią osłony (z 445,65)
-HP_OVER = (E.PUMP_SIDE * 40.0, 62.0, 450.0)                  # nad żebrami pokrywy wałka (do z 443,65)
-# Równa długość przewodów (jednakowy początek wtrysku) – założenie konstrukcyjne: pętle w płaszczyźnie wiązki, jedna
-# w drugiej, o głębokości dobranej tak, by długość osi = długość przewodu cylindra 4 (najdłuższa trasa bez pętli)
-HP_LOOP_Z = {1: (280.0, 352.0), 2: (292.0, 340.0), 3: (303.0, 329.0)}
+RIBBON_Y = E.PUMP_SIDE * 125.0        # płaszczyzna przewodów przed ścianą głowicy (przed wiązką świec żarowych)
+HP_COL_X = {2: -46.5, 1: -33.5, 4: -19.0, 3: -6.0}      # pionowe odcinki przed głowicą rozdzielacza pompy
+HP_TOP_Z = {1: 402.0, 4: 402.0, 2: 386.0, 3: 386.0}     # poziomy odcinków wzdłuż silnika
+HP_LOW = {1: (-26.0, 185.0), 2: (-40.0, 180.0), 3: (-1.0, 232.0), 4: (-12.0, 214.0)}   # (x końca odcinka prostego, z wejścia w pion)
+HP_APEX_T = 194.0                     # wierzchołek przewodu na przedłużeniu osi wtryskiwacza
+# Równa długość przewodów (jednakowy początek wtrysku) – założenie konstrukcyjne: wzorcem jest przewód cyl. 4 (bez pętli);
+# cyl. 2 i 3 – pętle w pionie (z0, z1, strona ±X), cyl. 1 – ścięty narożnik odcinka górnego
+HP_LOOP = {2: (276.0, 356.0, -1.0), 3: (290.0, 344.0, 1.0)}
 NUT_ENGAGE, NUT_LEN = 11.0, 14.0
 
 
 def _hp_ends(cyl):
-    xc = E.XC[cyl - 1]
     oy, oz = pump_outlet(cyl)
-    p_out = (PUMP_OUTLET_X, E.PUMP_AXIS[0] + oy, E.PUMP_AXIS[1] + oz)
-    p_in = inj_pt(xc, (INJ_STUB[1], 0.0, E.INJ_INLET_T))
-    return p_out, p_in
+    return (PUMP_OUTLET_X, E.PUMP_AXIS[0] + oy, E.PUMP_AXIS[1] + oz), inj_pt(E.XC[cyl - 1], (0.0, 0.0, INJ_END_T))
 
 
 def hp_points(cyl, depth=None):
-    """Punkty osi przewodu pompa → wtryskiwacz; depth – głębokość pętli wyrównującej (domyślnie HP_LOOP_A)."""
+    """Punkty osi przewodu pompa → wtryskiwacz; depth – głębokość pętli (cyl. 2, 3) lub ścięcia narożnika (cyl. 1)."""
     p_out, p_in = _hp_ends(cyl)
     xs, z_col = HP_LOW[cyl]
-    xcol, ztop = HP_COL_X[cyl], HP_TOP_Z[cyl]
-    xa = p_in[0] + 25.0
+    xcol, ztop, xi = HP_COL_X[cyl], HP_TOP_Z[cyl], p_in[0]
     a = HP_LOOP_A.get(cyl, 0.0) if depth is None else depth
-    loop = []
-    if a:
-        z0, z1 = HP_LOOP_Z[cyl]
-        loop = [(xcol, RIBBON_Y, z0), (xcol - a, RIBBON_Y, z0), (xcol - a, RIBBON_Y, z1), (xcol, RIBBON_Y, z1)]
-    y0, y1, zu = HP_UNDER
-    y2, y3, zo = HP_OVER
-    return [p_out, (xs, p_out[1], p_out[2]), (xcol, RIBBON_Y, z_col), *loop, (xcol, RIBBON_Y, ztop), (xa, RIBBON_Y, ztop),
-            (xa, y0, zu), (xa, y1, zu), (xa, y2, zo), (xa, y3, zo), (xa, p_in[1], p_in[2]), p_in]
+    apex = inj_pt(E.XC[cyl - 1], (0.0, 0.0, HP_APEX_T))
+    low, run = [], [(xcol, RIBBON_Y, ztop)]
+    if a and cyl in HP_LOOP:
+        z0, z1, sg = HP_LOOP[cyl]
+        low = [(xcol, RIBBON_Y, z0), (xcol + sg * a, RIBBON_Y, z0), (xcol + sg * a, RIBBON_Y, z1), (xcol, RIBBON_Y, z1)]
+    if a and cyl == 1:                                       # przejście ukośne do osi wtryskiwacza
+        q = np.array([xi, RIBBON_Y, ztop])
+        u = (np.array(apex) - q) / np.linalg.norm(np.array(apex) - q)
+        run += [(xi + math.copysign(a, xcol - xi), RIBBON_Y, ztop), tuple(float(w) for w in q + a * u)]
+    elif abs(xi - xcol) > 1.0:
+        run.append((xi, RIBBON_Y, ztop))
+    return [p_out, (xs, p_out[1], p_out[2]), (xcol, RIBBON_Y, z_col), *low, *run, apex, p_in]
 
 
 HP_LOOP_A: dict[int, float] = {}
 HP_LEN = L.bent_length(hp_points(4, 0.0), HP_BEND)
-HP_LOOP_A.update({c: brentq(lambda a, c=c: L.bent_length(hp_points(c, a), HP_BEND) - HP_LEN, 2 * HP_BEND + 1.0, 250.0)
-                  for c in HP_LOOP_Z})
+HP_LOOP_A.update({c: brentq(lambda a, c=c: L.bent_length(hp_points(c, a), HP_BEND) - HP_LEN, lo, hi)
+                  for c, lo, hi in ((2, 8.0, 250.0), (3, 8.0, 250.0), (1, 1.0, 60.0))})
 
 
 def hp_pipe(cyl):
@@ -426,21 +401,24 @@ def hp_union_nut():
 
 def hp_nut_frames(cyl):
     """[(początek, kierunek osi +Z)] nakrętek: przy pompie i przy wtryskiwaczu."""
-    p_out, p_in = _hp_ends(cyl)
+    p_out, _p_in = _hp_ends(cyl)
     return [((p_out[0] + NUT_ENGAGE, p_out[1], p_out[2]), (-1.0, 0.0, 0.0)),
-            ((p_in[0] - NUT_ENGAGE, p_in[1], p_in[2]), (1.0, 0.0, 0.0))]
+            (inj_pt(E.XC[cyl - 1], (0.0, 0.0, INJ_END_T - NUT_ENGAGE)), INJ_DIR)]
 
 
-HP_CLIP_Z = (250.0, 376.0)            # poniżej i powyżej pętli wyrównujących (wszystkie 4 odcinki pionowe)
+HP_CLIP_Z = 256.0                     # pod pętlami wyrównującymi
+HP_CLIP_PITCH = 13.0
 
 
 def hp_clip():
-    """Obejma przewodów wtryskowych (tworzywo; w zestawach przewodów – D): 4 gniazda ⌀6,2 co 12 mm (oś Z, środek w 0)."""
-    blk = L.xy_prism(L.rect(0.0, 0.0, 50.0, 12.0, 4.0), -5.0, 5.0)
-    return L.cut(blk, *[L.cyl("Z", 6.2, 12.0, (dx, 0.0, -6.0)) for dx in (-18.0, -6.0, 6.0, 18.0)])
+    """Obejma pary przewodów wtryskowych (tworzywo; w zestawie przewodów – D): 2 gniazda ⌀6,2 co 13 mm, śruba M5 (oś Y)."""
+    h = HP_CLIP_PITCH / 2
+    blk = L.xy_prism(L.rect(0.0, 0.0, 26.0, 12.0, 4.0), -5.0, 5.0)
+    return L.cut(blk, *[L.cyl("Z", 6.2, 12.0, (dx, 0.0, -6.0)) for dx in (-h, h)], L.box(-14.0, 14.0, -0.4, 0.4, -6.0, 6.0).intersect(
+        L.fuse(L.box(-14.0, -h, -1.0, 1.0, -6.0, 6.0), L.box(h, 14.0, -1.0, 1.0, -6.0, 6.0))))
 
 
-HP_CLIP_POS = [((HP_COL_X[1] + HP_COL_X[4]) / 2, RIBBON_Y, z) for z in HP_CLIP_Z]
+HP_CLIP_POS = [((HP_COL_X[a] + HP_COL_X[b]) / 2, RIBBON_Y, HP_CLIP_Z) for (a, b) in ((2, 1), (4, 3))]
 
 
 # ==============================================================================================
@@ -472,13 +450,13 @@ def glow_nut():
     return F.hex_nut(4.0)
 
 
-GLOW_CABLE_Y, GLOW_CABLE_Z = -104.0, 306.0
-GLOW_CONN_X = -170.0
+GLOW_CABLE_Y, GLOW_CABLE_Z = -104.0, 312.0
+GLOW_CONN_X = 196.0                   # złącze przy końcu od skrzyni biegów (strona wiązki silnika) – D
 
 
 def glow_harness():
     """NCD100080L – wiązka świec: końcówki oczkowe ⌀11 (pod nakrętki M4), tulejki zaciskowe, przewody, wiązka wzdłuż
-    głowicy (⌀7) i złącze od strony rozrządu (trasa D)."""
+    głowicy (⌀7) i złącze przy końcu od skrzyni biegów (trasa D)."""
     parts, run = [], []
     for xc in E.XC:
         eye = L.cut(L.cyl("Z", 11.0, 1.0, (0.0, 0.0, GLOW_NUT_T - 1.0)), L.cyl("Z", 4.3, 3.0, (0.0, 0.0, GLOW_NUT_T - 2.0)))
@@ -489,7 +467,7 @@ def glow_harness():
         b = (xc + 30.0, GLOW_CABLE_Y, GLOW_CABLE_Z)
         parts.append(L.bent_tube([glow_pt(xc, (15.0, 0.0, GLOW_NUT_T + 1.5)), a, (b[0] - 4.0, b[1] + 4.0, b[2]), b], 2.8, bend_r=4.0))
         run.append(b)
-    pts = [(GLOW_CONN_X + 8.0, GLOW_CABLE_Y, GLOW_CABLE_Z)] + run
+    pts = run + [(GLOW_CONN_X - 8.0, GLOW_CABLE_Y, GLOW_CABLE_Z)]
     parts.append(L.bent_tube(pts, 7.0, bend_r=10.0))
-    parts.append(L.box(GLOW_CONN_X - 10.0, GLOW_CONN_X + 8.0, GLOW_CABLE_Y - 9.0, GLOW_CABLE_Y + 9.0, GLOW_CABLE_Z - 7.0, GLOW_CABLE_Z + 9.0))
+    parts.append(L.box(GLOW_CONN_X - 8.0, GLOW_CONN_X + 10.0, GLOW_CABLE_Y - 9.0, GLOW_CABLE_Y + 9.0, GLOW_CABLE_Z - 7.0, GLOW_CABLE_Z + 9.0))
     return L.fuse(*parts)

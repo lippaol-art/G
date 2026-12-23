@@ -3,8 +3,10 @@ Układ silnika L-Series (20T2N): parametry, wymiary pochodne i WSPÓLNE współr
 (otwory, osie, płaszczyzny montażowe) – z nich korzystają zarówno bryły części, jak i rozmieszczenie złączy,
 dzięki czemu śruby trafiają dokładnie w otwory.
 
-Układ współrzędnych silnika [mm]: X – oś wału (−X przód/pasek rozrządu, +X koło zamachowe),
-Z – oś cylindrów (w górę), Y – poprzecznie (+Y strona kolektorów: dolotowego i wydechowego – rysunki JLR, C).
+Układ współrzędnych silnika [mm]: X – oś wału (−X przód silnika/pasek rozrządu = prawa strona pojazdu, +X koło
+zamachowe/skrzynia = lewa strona), Z – oś cylindrów (w górę), Y – poprzecznie: +Y = tył pojazdu (oba kolektory,
+turbosprężarka), −Y = przód pojazdu (wtryskiwacze, świece żarowe, pompa wtryskowa, wylot cieczy, pompa cieczy) – C
+(rysunki JLR LB0011 i LB0108, uszczelka kolektorów LKJ100790, zdjęcie komory silnika właściciela, wpisy LandyZone).
 Początek: oś wału w połowie długości.
 Statusy wymiarów: patrz params_l_series.json (B/C – źródła, D – założenia).
 """
@@ -37,7 +39,7 @@ def pstat(*names):
 BORE, STROKE = v("bore"), v("stroke")
 R = STROKE / 2.0                                   # 44,45 (B)
 L = v("conrod_length")                             # D
-S = v("bore_spacing")                              # D
+S = v("bore_spacing")                              # C (pomiar ze zdjęć uszczelek pod głowicę)
 CH = v("piston_compression_h")                     # D
 XC = [(i - 1.5) * S for i in range(4)]             # osie cylindrów 1..4 (cyl. 1 od strony rozrządu)
 DECK = R + L + CH                                  # płaszczyzna bloku (denko tłoka w GMP – bez wystawania, D)
@@ -51,7 +53,8 @@ TAPPET_H = v("tappet_h")
 CAM_Z = TAPPET_Z + TAPPET_H + v("cam_base_r")      # oś wałka rozrządu (= płaszczyzna podziału głowica/nośnik)
 HEAD_H = v("head_h")
 HEAD_TOP = HEAD_Z0 + HEAD_H                        # górna płaszczyzna nośnika wałka (podstawa pokrywy wałka)
-HEAD_BOLT_SEAT_Z = HEAD_Z0 + v("head_bolt_seat_h")  # gniazda śrub głowicy (na półce głowicy, poza pokrywą)
+HEAD_BOLT_SEAT_Z = HEAD_Z0 + v("head_bolt_seat_h")  # gniazda śrub głowicy: płaszczyzna podziału głowica/nośnik (rys. LB0011)
+assert abs(HEAD_BOLT_SEAT_Z - CAM_Z) < 1e-6, "śruby głowicy opierają się w płaszczyźnie osi wałka (CAM_Z)"
 SPRING_SEAT_Z = VALVE_Z + 40.0                     # gniazdo sprężyny zaworu (D)
 SPRING_L = v("spring_installed_l")
 INJ_TILT = math.radians(v("injector_tilt_deg"))
@@ -64,7 +67,7 @@ HW = W / 2.0
 SKIRT_Z = v("block_skirt_z")
 BLOCK_X0 = XC[0] - S / 2 - v("block_end_margin")
 BLOCK_X1 = XC[3] + S / 2 + v("block_end_margin")
-HEAD_HW = HW - 3.0                                 # połowa szerokości głowicy
+HEAD_HW = v("head_width") / 2.0                    # 76: połowa szerokości głowicy = obrys uszczelki (pomiar – C)
 SUMP_FLANGE_T = 6.0
 SUMP_Z1 = SKIRT_Z - v("sump_depth")
 
@@ -147,11 +150,43 @@ TURBO_POS = (XC[3] + 40.0, HW + 140.0, HEAD_Z0 - 40.0)
 # ----------------------------------------------------------------------------------------------
 # Wzory otworów (wspólne dla części i złączy)
 # ----------------------------------------------------------------------------------------------
-HEAD_BOLT_Y = 62.0
+HEAD_BOLT_Y = 51.4                                 # C: środki otworów ⌀14 uszczelki (∓185,5; −51,4) – pomiar ze zdjęcia
 HEAD_BOLTS = [(x, y) for x in MAIN_X for y in (-HEAD_BOLT_Y, HEAD_BOLT_Y)]          # 10 (B: liczba)
-HEAD_OIL_FEED = (-216.0, -44.0)        # (x, y) zasilanie oleju głowicy w płaszczyźnie bloku (dławik LCL100010L): przednia
-                                       # ściana czołowa, wiercenie ukośne do kanału głównego – położenie D
-HEAD_DOWELS = [(MAIN_X[0], -HEAD_BOLT_Y), (MAIN_X[4], HEAD_BOLT_Y)]                  # współosiowe ze śrubami – D
+HEAD_DOWELS = [(MAIN_X[0], -HEAD_BOLT_Y), (MAIN_X[4], -HEAD_BOLT_Y)]   # pierścienie ustalające LYU100350L w okrągłych otworach
+                                                   # ⌀14 uszczelki na obu końcach rzędu −Y (pozostałe otwory śrub są większe) – C/D
+HEAD_OIL_FEED = (-199.2, 6.2)          # (x, y) otwór ⌀8 na przednim końcu uszczelki – C; przyjęty jako zasilanie oleju głowicy (D)
+
+# ---- Uszczelka pod głowicę LVB100920: otwory i obrys zmierzone na zdjęciu (±1…2 mm), położenia uśrednione z 3 uszczelek ----
+HG_OUTLINE = [(-210, -66), (-136, -66), (-132, -75.5), (-48, -75.5), (-44, -66), (-22, -66), (-18, -75.5), (18, -75.5), (22, -66),
+              (71, -66), (75, -75.5), (124, -75.5), (128, -66), (210, -66), (210, 76), (153, 76), (149, 66.5), (120, 66.5),
+              (116, 76.5), (74, 76.5), (70, 66.5), (24, 66.5), (20, 76.5), (-20, 76.5), (-24, 66.5), (-70, 66.5), (-74, 76.5),
+              (-116, 76.5), (-120, 66.5), (-149, 66.5), (-153, 76), (-210, 76)]
+HG_BORE_D = 85.5                                   # B/C: Ajusa 10101510
+HG_FRONT_X = (-93.0, 0.0, 93.0)                    # otwory „grzybkowe” 39 × 17 + gardziel r 8,2 wokół śruby
+HG_FRONT_OPEN = (39.0, 17.0, -64.0)                # szer. (x), wys. (y), środek y – strona −Y
+HG_REAR_OPEN = (40.0, 18.0, 65.3)                  # j.w. – strona +Y
+HG_BOLT_R = 8.2                                    # gardziel wokół śruby głowicy
+HG_CORNER = [(168.0, 60.0), (171.5, 72.5), (200.5, 72.5), (204.0, 68.0), (204.0, 36.0), (200.5, 33.6), (188.5, 34.5)]   # +X; −X: odbicie
+HG_HOLES = [(-125.0, -51.5, 4.0), (-29.0, -51.5, 4.0), (61.4, -51.9, 4.0), (124.4, -51.8, 4.0), (167.5, -55.1, 5.0)]   # woda (⌀4–5)
+HG_SLOTS = [(-159.0, 50.5, 10.5, 7.0), (-114.7, 48.8, 13.5, 7.5), (-70.0, 49.4, 20.5, 8.0), (-28.0, 50.7, 14.0, 7.5),
+            (27.6, 50.7, 14.0, 7.5), (69.5, 49.3, 20.5, 8.0), (116.6, 49.4, 21.7, 8.0), (157.8, 50.7, 15.5, 8.0)]   # woda: fasolki
+HG_REAR_HOLE = (197.2, 20.2, 8.6)                  # otwór na tylnym końcu – przeznaczenie nieznane (tylko w uszczelce)
+HG_ID_HOLES = [(-60.2, -71.6), (-67.3, -71.6)]     # 2 otwory identyfikacyjne ⌀4,7 = 1,20 mm (katalog – B)
+HG_RIVETS = [(-129.2, -69.6), (120.3, -69.7), (-159.1, 72.0), (159.0, 72.7)]   # ⌀5: nity/ustalenia uszczelki (C – funkcja D)
+# Spływy oleju z głowicy: w obrębie otworów uszczelki przy śrubach (interpretacja otworów – D): 2 × ⌀8 przy śrubach −Y nr 2–4,
+# po 1 × ⌀8 w narożnych otworach strony +Y
+DRAIN_D = 8.0
+DRAINS_F = [(x + s * 15.2, -62.0) for x in HG_FRONT_X for s in (-1, 1)]
+DRAINS_R = [(-198.5, 58.0), (198.5, 58.0)]
+
+
+def hg_slot(x, y, length, width):
+    """Fasolka wody uszczelki: osie półokręgów i promień; oś fasolki styczna do okręgu wokół najbliższego cylindra."""
+    xc = min(XC, key=lambda c: abs(c - x))
+    n = math.hypot(x - xc, y)
+    tx, ty = -y / n, (x - xc) / n
+    h = (length - width) / 2.0
+    return (x - tx * h, y - ty * h), (x + tx * h, y + ty * h), width / 2.0
 
 
 def _lin(a, b, n):
@@ -168,17 +203,31 @@ SUMP_BOLTS = ([(x, -SUMP_BOLT_Y) for x in _lin(BLOCK_X0 + 18, BLOCK_X1 - 18, 6)]
 END_WALL = 16.0                                    # grubość ścian czołowych bloku (D)
 MAINCAP_BOLT_Y = 45.0
 MAINCAP_H = 44.0
-CAMCOVER_BOLTS = [(x, s * 33.5) for s in (-1, 1) for x in _lin(BLOCK_X0 + 20, BLOCK_X1 - 20, 6)]   # 12 (B: liczba)
-# y = ±33,5: oczko uszczelki (r 6,3) mieści się na listwie nośnika |y| 30…40; wiertło gwintu M6 ≥ 1 mm od tunelu wałka
-CARRIER_HW = 40.0
+# ---- Pokrywa wałka: otwory i krawędzie zmierzone na 2 zdjęciach uszczelki LVP100400 (zgodność ok. 1 mm; skala z rozstawu
+# otworów nad łożyskami = 93 mm) – C. Położenie wzdłuż X – D: uszczelka przesunięta tak, by jej 4 półokrągłe wycięcia
+# (R ≈ 14, środki co 93 mm) leżały w osiach cylindrów – wtryskiwacz między zaworami, także w cylindrach o odbitym układzie. ----
+CC_DX = -3.8                                       # przesunięcie: pomiar (środkowy otwór w x = 0) → układ silnika
+CAMCOVER_BOLTS_F = [(x + CC_DX, -52.9) for x in (-213.5, -158.8, -68.0, 24.6, 117.5, 222.6)]
+CAMCOVER_BOLTS_R = [(x + CC_DX, 45.2) for x in (-213.1, -155.4, -64.6, 28.7, 122.5, 225.5)]
+CAMCOVER_BOLTS = CAMCOVER_BOLTS_F + CAMCOVER_BOLTS_R   # 12 (B: liczba)
+CAMCOVER_EDGE = (-216.5 + CC_DX, 228.5 + CC_DX, -48.5, 48.0)   # krawędzie (x0, x1, y0, y1)
+CAMCOVER_EAR_R = 8.0
+CC_FILLER = (-140.5 + CC_DX, -3.0)                 # oś wlewu oleju (otwór uszczelki ⌀36,7)
+CC_FILLER_D = 36.7
+CC_GASKET_HOLES = [(x + CC_DX, y) for y in (-33.5, 33.5) for x in (-176.3, -92.5, 0.0, 93.2, 186.4)] + \
+                  [(-201.7 + CC_DX, -16.4), (212.0 + CC_DX, -17.1)]            # 12 × ⌀15,2: przelot par i oleju do pokrywy (D)
+CC_GASKET_T = 3.0                                  # grubość uszczelki płytowej – D
+CC_RECESS_R, CC_RECESS_Y = 14.0, -56.8             # wycięcia na wtryskiwacze (C)
+CC_BOLT_SEAT = HEAD_TOP + CC_GASKET_T + 7.0        # oparcie łbów FB106105L (M6×50): ucha pokrywy 7 mm → koniec z 368,95
+CC_EAR_LOW = 10.5                                  # wysokość niskich uszu gwintowanych nośnika po stronie −Y (LB0011: u dołu ściany – C)
 CAM_JOURNAL_W = 18.0
-CAM_TUNNEL_HW = 30.0
-CAMCOVER_H = 40.0
+CAM_TUNNEL_HW = 28.0                               # krzywki zataczają r 26,5
+CARRIER_IN = 43.0                                  # wewnętrzna powierzchnia ścianek nośnika wałka (|y|) – D
 GUIDE_Z0, GUIDE_Z1 = 253.0, SPRING_SEAT_Z + 11.0
-CARRIER_BOLTS = [(MAIN_X[k], s * 25.0) for k in (0, 1, 3, 4) for s in (-1, 1)]       # 8 (B: liczba) – układ D
-CARRIER_DOWELS = [(MAIN_X[2], 25.0), (MAIN_X[2], -25.0)]
-ENGCOVER_SCREWS = [(XC[0] - 44.0, 0.0), (XC[3] + 10.0, 26.0), (XC[3] + 10.0, -26.0)]  # 3 (B: liczba) – położenie D
-# (przedni wkręt 43,5 mm od osi wlewu: przelotka korka ⌀64 + nadlew ⌀16 + 2 mm luzu)
+CARRIER_BOLT_Y = 33.5                              # 10 otworów ⌀15,2 uszczelki pokrywy leży nad końcami mostków łożysk przy
+                                                   # y ±33,5 (pomiar – C); przyjęte jako oś śrub FB106075L i 2 kołków (D)
+CARRIER_BOLTS = [(MAIN_X[k], s * CARRIER_BOLT_Y) for k in (0, 1, 3, 4) for s in (-1, 1)]       # 8 (B: liczba) – układ D
+CARRIER_DOWELS = [(MAIN_X[2], CARRIER_BOLT_Y), (MAIN_X[2], -CARRIER_BOLT_Y)]
 # (y, z) na czole bloku; liczba i rozmiary – katalog (B), rozmieszczenie – D
 OILPUMP_BOLTS_M6 = [(-84.0, 34.0), (-84.0, -22.0), (-56.0, -60.0), (-20.0, -62.0), (56.0, -60.0), (84.0, -22.0), (84.0, 34.0)]
 # (−20, −62): poza osią, bo w osi (x −217, y 0) wchodzi od dołu gwint przedniej środkowej śruby miski – D
@@ -196,11 +245,12 @@ CAMGEAR_DAMPER_SCREWS = [(25.0 * math.cos(math.radians(90 + 120 * k)), 25.0 * ma
 RHUB_SCREWS = [(24.0 * math.cos(math.radians(45 + 90 * k)), 24.0 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
 # ----------------------------------------------------------------------------------------------
 # Kanały i kolektory. Oba kolektory po JEDNEJ stronie głowicy (+Y): wspólna uszczelka dolotu i wydechu LKJ100790
-# (katalog Rimmer: ta sama uszczelka w sekcjach „inlet” i „exhaust manifold” – C) z 8 otworami w rzędzie (zdjęcie
-# sprzedawcy: małe–duże–duże–małe–małe–duże–duże–małe), rysunki JLR LB0041 („Engine Stripped”) i LB0012A (głowica):
-# 8 wylotów kanałów z kołkami na jednej ścianie bocznej – C. Kolejność zaworów wzdłuż głowicy W-D-D-W-W-D-D-W
-# (wydech skrajnie i w środku): cylindry 2 i 4 są lustrzanym odbiciem cylindrów 1 i 3 (CYL_SIGN).
-# Wysokości, średnice i rozstawy – D (zdjęcie uszczelki ±5…10 mm, kontrola ścianek głowicy).
+# (katalog Rimmer: ta sama uszczelka w sekcjach „inlet” i „exhaust manifold” – C) z 8 oknami w rzędzie (zdjęcie sprzedawcy
+# i rysunek JLR LB0108: małe–duże–duże–małe–małe–duże–duże–małe); rysunek JLR LB0011: na ścianie −Y głowicy brak kanałów – C.
+# Kolejność zaworów wzdłuż głowicy W-D-D-W-W-D-D-W (wydech skrajnie i w środku): cylindry 2 i 4 są lustrzanym odbiciem
+# cylindrów 1 i 3 (CYL_SIGN). Mocowania wg otworów uszczelki: krawędź górna – 4 szpilki wydechu obok okien W, krawędź dolna –
+# 6 mocowań dolotu pod parami okien D-D i 2 uszy na dolnych narożach; okna wydechu ok. 10–13 mm niżej niż dolotu – C (rysunek
+# i zdjęcie zgodne). Wysokości, średnice i rozstawy – D (odczyt ±5…10 mm, kontrola ścianek głowicy).
 # ----------------------------------------------------------------------------------------------
 CYL_SIGN = [1, -1, 1, -1]                # +1: zawór dolotowy po stronie +X osi cylindra (cyl. 1 i 3), −1: odbicie (cyl. 2 i 4)
 
@@ -223,55 +273,79 @@ PORT_SIDE = 1                            # wyloty kanałów na ścianie +Y (dolo
 PORT_EXIT_DX = 23.5                      # oś wylotu: x = xc ± 23,5 (osiem wylotów co ≈ 46,5 mm – zdjęcie uszczelki: D)
 PORT_D = {"IN": 27.0, "EX": 24.0}        # ⌀ kanału okrągłego (ograniczone ściankami do wtryskiwacza i śrub głowicy) – D
 PORT_MID_DX = {"IN": 25.5, "EX": 27.0}   # x punktu środkowego osi kanału względem xc (kanał omija wtryskiwacz) – D
-PORT_Z = {"IN": HEAD_Z0 + 35.0, "EX": HEAD_Z0 + 48.0}   # wysokość osi wylotu: wydech 13 mm wyżej (zdjęcie uszczelki – D)
+PORT_Z = {"IN": HEAD_Z0 + 48.0, "EX": HEAD_Z0 + 35.0}   # wysokość osi wylotu: wydech 13 mm niżej (zdjęcie uszczelki – D)
+MANIFOLD_TAP_Z = (HEAD_Z0 + 16.0, HEAD_Z0 + 62.0)       # wysokość dolnego i górnego rzędu gwintów M8 – D
 PORT_MOUTH = {"IN": (34.0, 27.0, 9.0), "EX": (29.0, 21.0, 7.0)}  # wylot w ścianie: szer. (x), wys. (z), promień naroży – D
 MANIFOLD_FACE = (-214.0, 214.0, HEAD_Z0 + 7.5, HEAD_Z0 + 73.5)  # obrobiona przylga kolektorów na ścianie +Y (x0, x1, z0, z1)
 MANIFOLD_TAP = 16.0                      # głębokość gwintu M8 w głowicy – D
 # 12 mocowań (katalog Rimmer, C: dolot – 4 śruby FT108301ML + 2 szpilki TE108101L z nakrętkami FN108046; wydech –
-# 4 szpilki TE108101L z nakrętkami FN108046 i tulejkami LKS100150L + 2 śruby FT108301ML); rozmieszczenie wg otworów
-# uszczelki na zdjęciu (D, symetrycznie): krawędź dolna – 4 szpilki wydechu między wylotami W i D każdego cylindra;
-# krawędź górna – 6 mocowań dolotu przy parach wylotów D-D oraz 2 uszy kolektora wydechowego na końcach.
-EXH_STUDS = [(xc - cyl_sign(xc) * 7.5, PORT_Z["IN"] - 17.5) for xc in XC]
-EXH_SCREWS = [(-200.0, PORT_Z["EX"] + 14.0), (200.0, PORT_Z["EX"] + 14.0)]
-INL_SCREWS = [(x, PORT_Z["EX"] + 14.0) for x in (-110.0, -55.0, 55.0, 110.0)]
-INL_STUDS = [(x, PORT_Z["EX"] + 14.0) for x in (-81.0, 81.0)]
-# Króciec wylotu cieczy PEQ100710L: ściana boczna +Y nad przylgą kolektorów, przy tylnym końcu głowicy. Rysunek JLR głowicy
-# LB0012A – prostokątna przylga z 4 otworami na ścianie bocznej przy końcu głowicy; LB0041 – kolanko w tylnym narożu
-# strony kolektorów, króciec węża skierowany do tyłu (odczyt rysunków – C/D). Położenie i wymiary – D.
-WOUTLET_POS = (183.0, HEAD_HW, CAM_Z - 28.0)                                          # (x, y przylgi, z) środka kanału
-# x = 183: gwinty króćca omijają otwór i kieszeń wtryskiwacza nr 4, kanał – otwór śruby głowicy nr 10; z: nad przylgą kolektorów
-WOUTLET_PAD = (58.0, 56.0)                                                            # podkładka na ścianie głowicy (x, z)
-WOUTLET_SCREWS = [(-20.0, -20.0), (20.0, -20.0), (20.0, 20.0), (-20.0, 20.0)]           # (x, z) względem WOUTLET_POS
-# końcówka rozpylacza: rozpylacz ⌀7 przechodzi między gniazdami zaworów (ścianki ≥ 1,5 mm przy płaszczyźnie głowicy);
-# przesunięta o 1,5 mm w stronę mniejszego gniazda (wydechowego) – w cylindrach 2 i 4 w przeciwną stronę niż w 1 i 3
-INJ_TIP_DX, INJ_TIP_Y = 1.5, 14.0        # D: dobrane kontrolą ścianek głowicy
+# 4 szpilki TE108101L z nakrętkami FN108046 i tulejkami LKS100150L + 2 śruby FT108301ML)
+EXH_STUDS = [(xc - cyl_sign(xc) * 7.5, MANIFOLD_TAP_Z[1]) for xc in XC]
+EXH_SCREWS = [(-200.0, MANIFOLD_TAP_Z[0]), (200.0, MANIFOLD_TAP_Z[0])]
+INL_SCREWS = [(x, MANIFOLD_TAP_Z[0]) for x in (-110.0, -55.0, 55.0, 110.0)]
+INL_STUDS = [(x, MANIFOLD_TAP_Z[0]) for x in (-81.0, 81.0)]
+
+# ----------------------------------------------------------------------------------------------
+# Przód głowicy (−Y): wtryskiwacze, świece, wylot cieczy, ucho. Rysunek JLR LB0011 (topologia – C), wymiary – D.
+# ----------------------------------------------------------------------------------------------
+INJ_SIDE = -1                            # wtryskiwacze i świece pochylone ku −Y
+INJ_DX, INJ_TIP_Y = 0.0, -20.0           # w osi cylindra (patrz CC_DX); y końcówki – D (ścianka 4,5 mm między otworem
+                                         # rozpylacza a gniazdem zaworu dolotowego)
+INJ_WASHER_T = 2.0                       # podkładka ERR4621 (D)
+INJ_SEAT_T = 20.0                        # dno gniazda podkładki (odległość od końcówki wzdłuż osi) – D
+INJ_NUT_T = 57.0                         # koniec nakrętki rozpylacza ⌀17
+INJ_PAD_T = 100.0                        # skośna podstawa docisku na głowicy (⟂ osi wtryskiwacza)
+INJ_NOTCH_T = (103.0, 116.0)             # wybranie wtryskiwacza pod widły docisku (rysunek JLR LB0141: t ≈ 101–117)
+INJ_LEAK_T = 135.0                       # oś bocznego przelewu (LB0141: t ≈ 135–140)
+INJ_TOP_T = 170.0                        # koniec gwintu M12 × 1,5 przyłącza (osiowo u góry – LB0141)
+INJ_CLAMP_OUT = 22.0                     # śruba docisku FT108255L: odległość od osi wtryskiwacza na zewnątrz (−Y)
+INJ_CLAMP_T = 8.0                        # grubość docisku MUX100060L
+INJ_POCKET_R = 11.5                      # wybranie ściany głowicy nad podstawą, współosiowe z wtryskiwaczem
+INJ_GROOVE_R = 14.0                      # wybranie nośnika i pokrywy (uszczelka: R ≈ 14 – C)
 
 
 def INJ_TIP(xc):                                                                      # noqa: N802
-    return (xc - cyl_sign(xc) * INJ_TIP_DX, INJ_TIP_Y, HEAD_Z0 - 1.5)
+    return (xc + INJ_DX, INJ_TIP_Y, HEAD_Z0 - 1.5)
 
 
-def inj_group_dx(xc):
-    """Przesunięcie zespołu wtryskiwacza (docisk, śruba, postument) względem układu cylindra 1: 0 lub +3 mm."""
-    return INJ_TIP_DX * (1 - cyl_sign(xc))
-
-
-GLOW_TIP_DX, GLOW_TIP_Y = 0.0, -19.0     # D: świeca w osi cylindra (symetrycznie względem obu gniazd zaworów)
+GLOW_TIP_DX, GLOW_TIP_Y = -6.5, -26.0    # D: ścianki ≥ 3 mm do gniazda zaworu dolotowego i do otworu wtryskiwacza
 
 
 def GLOW_TIP(xc):                                                                     # noqa: N802
     return (xc + GLOW_TIP_DX, GLOW_TIP_Y, HEAD_Z0 - 2.0)
 
 
-def inj_point(xc, t):
-    """Punkt na osi wtryskiwacza w odległości t od końcówki (oś pochylona o INJ_TILT w stronę +Y)."""
+PISTON_BOWL_POS = (0.0, -10.0)           # środek komory w tłoku względem osi cylindra: przesunięta ku wtryskiwaczowi – D
+                                         # (końcówki wtryskiwacza i świecy mieszczą się w świetle komory ⌀39)
+
+
+def inj_point(xc, t, out=0.0, dx=0.0):
+    """Punkt układu wtryskiwacza: t – odległość od końcówki wzdłuż osi, out – odsunięcie ⟂ osi na zewnątrz silnika."""
     x, y, z = INJ_TIP(xc)
-    return (x, y + t * math.sin(INJ_TILT), z + t * math.cos(INJ_TILT))
+    s, c = math.sin(INJ_TILT), math.cos(INJ_TILT)
+    return (x + dx, y + INJ_SIDE * (t * s + out * c), z + t * c - out * s)
 
 
 def glow_point(xc, t):
     x, y, z = GLOW_TIP(xc)
-    return (x, y - t * math.sin(GLOW_TILT), z + t * math.cos(GLOW_TILT))
+    return (x, y + INJ_SIDE * t * math.sin(GLOW_TILT), z + t * math.cos(GLOW_TILT))
+
+
+# Króciec wylotu cieczy PEQ100710L: skrzynka na ścianie −Y przy końcu od rozrządu, prostokątny otwór ze ściętymi narożami
+# i 4 otwory M8 (LB0011; zdjęcie części u sprzedawcy), króciec węża skierowany w +X (LL0066) – C. Wymiary – D. Rysunek LB0011
+# pokazuje głowicę z 3 świecami (do nr silnika 17N000186): skrzynka zachodzi tam na miejsce świecy cylindra 1. Dla wersji z
+# 4 świecami (nasz silnik) skrzynka jest tu zwężona do x ≤ −153, by świeca nr 1 mogła przejść – D.
+WOUT_BOX = (BLOCK_X0, -152.5, HEAD_Z0 + 19.5, HEAD_Z0 + 81.5)                           # (x0, x1, z0, z1)
+WOUT_FACE = -(HEAD_HW + 2.0)                                                          # przylga króćca (y)
+WOUTLET_POS = (-188.0, WOUT_FACE, HEAD_Z0 + 50.5)                                      # (x, y przylgi, z) środka otworu
+WOUTLET_SCREWS = [(-28.0, 23.0), (28.0, 23.0), (24.5, -22.0), (-19.0, -22.0)]          # (x, z) względem WOUTLET_POS
+WOUT_OPEN = [(-20.0, 8.0), (-12.0, 17.0), (19.0, 17.0), (19.0, -16.0), (-9.0, -16.0), (-20.0, -7.0)]   # otwór (x, z) – naroża od strony czoła ścięte
+# Ucho do podnoszenia ERR5726L: blok na wysokości płaszczyzny górnej głowicy, nad skrzynką wylotu; 2 śruby SH108161P (M8×16) od przodu
+LIFT_BLOCK = (BLOCK_X0, -160.0, -82.0, CAM_Z - 21.0)                                    # (x0, x1, y przylgi, z spodu)
+LIFT_BOLTS = [(-213.5, CAM_Z - 10.5), (-170.5, CAM_Z - 10.5)]                           # (x, z)
+DIP_BRACKET = (MAIN_X[1], -(HEAD_HW + 3.0), HEAD_Z0 + 40.0)   # (x, y czoła, z) nadlew M8 wspornika rurki bagnetu na kolumnie śruby
+                                                             # głowicy nr 2 strony −Y – D
+HEAD_GALLERY_PLUG = (0.0, HEAD_Z0 + 26.0)    # DBM572L M14×1,5 + ALU1403L: ściana −Y przy środkowej śrubie głowicy (LB0011 – C)
 
 
 def tensioner_pos(phi_deg):
@@ -292,7 +366,7 @@ FCOVER_LOWER_FRONT = DAMPER_X1 + 4.0               # −292: przednia powierzchn
 FCOVER_UPPER_FRONT = -316.0                        # przednia powierzchnia osłony górnej (przed tłumikiem koła wałka)
 FCOVER_SPLIT_Z = 248.0                             # podział osłony górnej i dolnej
 FCOVER_T = 2.5
-FCOVER_UPPER_LUGS = [(-85.5, 270.0), (-85.0, 345.0)]                      # FS106205L ×2 (zaczepy na czole głowicy)
+FCOVER_UPPER_LUGS = [(-85.5, 270.0), (-85.1, 331.0)]                      # FS106205L ×2 (zaczepy na uszach czoła głowicy)
 FCOVER_UPPER_TOWERS = [(68.0, 290.0), (0.0, 280.0)]                       # FS106205L ×2 – kominki w osłonie
 FCOVER_LOWER_TOWERS = [(5.0, 150.0), (-55.0, 200.0), (45.0, 108.0)]       # FB106065L M6×30 ×3 (do bloku)
 FCOVER_LOWER_LUGS = [(53.1 * math.cos(math.radians(a)), 53.1 * math.sin(math.radians(a))) for a in (190.0, 240.0, 300.0)]  # FS106205L ×3 (pompa oleju)
@@ -306,7 +380,7 @@ RCOVER_BACK_X = BLOCK_X1 + 38.0                    # 262: wewnętrzna powierzchn
 RCOVER_SKIRT_X = BLOCK_X1 + 9.5                    # 233,5: krawędź ścianek osłony zewnętrznej (uszczelka do 230,5)
 RCOVER_LUGS = [(56.7, 337.7), (28.6, 250.8), (-54.4, 179.7), (-160.7, 117.0), (-218.5, 203.5)]   # FS106205L ×5 (zaczepy)
 RCOVER_TOWERS = [(-70.0, 296.0)]         # FS106205L ×1 – kominek wewnątrz pętli paska (górny róg osłony od strony pompy
-                                         # nie ma pod sobą materiału głowicy: korpus głowicy |y| ≤ 92 tylko do z = CAM_Z)
+                                         # nie ma pod sobą materiału głowicy: |y| ≤ 76)
 RCOVER_INNER_SCREWS = [(20.0, 330.0), (-80.0, 262.0)]                                                   # FS106127ML ×2
 RTENS_BOSS_X = BLOCK_X1 + 20.0                     # 244: czoło nadlewu śruby napinacza tylnego
 STARTER_BOLTS = [(-40.0, 111.0), (-84.0, 82.0)]   # FB112191L M12×95 – w tylnej ścianie bloku – D
@@ -339,21 +413,3 @@ TAP_M6_RLUG = 14.0         # FS106205L M6×20 (tył): oparcie 240 → koniec 220
 TAP_M6_RINNER = 12.0       # FS106127ML M6×12: oparcie 230,5 → koniec 218,5 (wkręcenie 9,5)
 TAP_M6_RTOWER = 17.0       # FS106205L M6×20: oparcie 234 → koniec 214 (wkręcenie 14)
 TAP_M10_RTENS = 16.0       # SS110201E M10×20: oparcie 252 → koniec 232 (wkręcenie 12)
-HEAD_REAR_PLUG = (55.0, 256.0)    # DBM572L M14×1,5 + ALU1403L (katalog: „LH side” = strona skrzyni = tył) – położenie D
-
-
-# ---- Wtryskiwacze: kołnierz pod docisk, docisk widełkowy, postument śruby (D) ----
-INJ_BOSS_T = 145.0          # koniec nadlewu wtryskiwacza w głowicy (odległość od końcówki wzdłuż osi)
-INJ_COLLAR_T = (146.5, 150.5)   # kołnierz oprawy (⌀26) – górna powierzchnia = styk docisku
-INJ_INLET_T = 172.0         # oś króćca przewodu wtryskowego (⟂ osi wtryskiwacza, kierunek +X; nad łbami śrub głowicy)
-INJ_TOP_T = 180.0           # wierzch oprawy wtryskiwacza
-INJ_PEDESTAL_Z = 371.0      # czoło postumentu śruby i stopki docisku (półka głowicy CAM_Z + 3,05)
-INJ_CLAMP_DX = -24.0        # śruba docisku: x = xc − 24 (między widłami a kolumną śruby głowicy xc − 46,5)
-INJ_HEEL_DX = -31.0         # stopka docisku: x = xc − 33 … xc − 29
-INJ_PED_X = (-34.0, -19.5)  # zakres X postumentu względem osi cylindra
-INJ_CLAMP_Y = 71.4          # = 62,4 + (INJ_TIP_Y − 5): docisk przesuwa się razem z wtryskiwaczem
-
-
-def inj_clamp_screw(xc):
-    """Punkt osi śruby docisku na czole postumentu."""
-    return (xc + inj_group_dx(xc) + INJ_CLAMP_DX, INJ_CLAMP_Y, INJ_PEDESTAL_Z)

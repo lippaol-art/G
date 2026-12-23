@@ -3,7 +3,7 @@
   "engine": "L-Series 2.0 TCIE (20T2N)",
   "units": "mm, deg",
   "status_scale": "B = zgodne z dokumentacją/katalogiem (liczba, wymiar nominalny); C = źródła wtórne; D = ZAŁOŻENIE konstrukcyjne (wymiar nieznany – do zastąpienia pomiarem lub rysunkiem); E = brak danych",
-  "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona kolektorów dolotowego i wydechowego – rysunki JLR LB0041/LB0012A i wspólna uszczelka LKJ100790, C). Początek: oś wału w środku długości.",
+  "frame": "Układ silnika: X = oś wału korbowego (-X = przód silnika/pasek rozrządu = prawa strona pojazdu, +X = koło zamachowe/skrzynia = lewa strona), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = tył pojazdu: oba kolektory i turbosprężarka; −Y = przód pojazdu: wtryskiwacze, świece, pompa wtryskowa, wylot cieczy). Podstawa: wspólna uszczelka kolektorów LKJ100790, rysunki JLR LB0011 (głowica) i LB0108 (kolektor dolotowy), zdjęcie komory silnika właściciela, wpisy forum LandyZone – C. Początek: oś wału w środku długości.",
   "params": {
     "bore": {
       "value": 84.5,
@@ -76,8 +76,8 @@
     },
     "bore_spacing": {
       "value": 93.0,
-      "status": "D",
-      "source": "ZAŁOŻENIE (specs.json:eng.bore_spacing = brak danych)"
+      "status": "C",
+      "source": "Pomiar ze zdjęć 3 uszczelek pod głowicę (LVB100910/920/930, zdjęcia sprzedawców): układ odniesienia z 4 otworów cylindrów ⌀85,5 (Ajusa 10101510: 420 × 152 × 1,2 mm, ⌀85,5); wynik: 92,77 ± 0,09 / 93,00 ± 0,13 / 92,46 ± 0,09 mm – przyjęto 93,0. Odlewany rozstaw cylindrów niepotwierdzony rysunkiem."
     },
     "conrod_length": {
       "value": 145.0,
@@ -135,8 +135,8 @@
     },
     "main_journals": {
       "value": 5,
-      "status": "D",
-      "source": "ZAŁOŻENIE: 5 łożysk głównych. Uwaga: katalog s.21 podaje 8 śrub pokryw (BDU1934L) i 8 kołków (12H4547) – układ pokryw niepotwierdzony"
+      "status": "C",
+      "source": "Rysunek JLR LB0104 (blok 2.0 TCIE): 5 pokryw łożysk głównych po 2 śruby. Uwaga: katalog Rimmer s.21 podaje 8 śrub (BDU1934L) i 8 kołków (12H4547)"
     },
     "main_journal_d": {
       "value": 62.0,
@@ -168,15 +168,20 @@
       "status": "D",
       "source": "ZAŁOŻENIE"
     },
+    "head_width": {
+      "value": 152.0,
+      "status": "C",
+      "source": "Pomiar ze zdjęć 3 uszczelek pod głowicę (LVB100910/920/930, zdjęcia sprzedawców): układ odniesienia z 4 otworów cylindrów ⌀85,5 (Ajusa 10101510: 420 × 152 × 1,2 mm, ⌀85,5); obrys uszczelki 419,7–420,8 × 152,6–156,4 mm (Ajusa: 420 × 152) – szerokość głowicy przyjęta równa obrysowi"
+    },
     "block_end_margin": {
       "value": 38.0,
       "status": "D",
       "source": "ZAŁOŻENIE: odległość skrajnej osi cylindra od czoła bloku poza połową rozstawu"
     },
     "head_h": {
-      "value": 165.0,
+      "value": 172.3,
       "status": "D",
-      "source": "ZAŁOŻENIE: głowica + nośnik wałka"
+      "source": "ZAŁOŻENIE: głowica 131,3 mm (do płaszczyzny osi wałka) + nośnik wałka 41 mm; wysokość nośnika z proporcji rysunku JLR LB0011 (rozstaw śrub na rysunku ↔ wysokość, ok. 41–42 mm), wysokość głowicy – wynik założonych długości zaworów i popychaczy"
     },
     "inlet_valve_d": {
       "value": 37.2,
@@ -444,24 +449,24 @@
       "source": "ZAŁOŻENIE"
     },
     "injector_tilt_deg": {
-      "value": 25.0,
+      "value": 12.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: pochylenie wtryskiwacza w stronę +Y (strony kolektorów); wtryskiwacz leży po tej stronie rzędu zaworów, świeca po przeciwnej; omija otwory popychaczy"
+      "source": "ZAŁOŻENIE: pochylenie wtryskiwacza ku −Y (przodowi silnika). Strona i oś przy pokrywie: 4 półokrągłe wycięcia R ≈ 14 mm na krawędzi −Y uszczelki pokrywy wałka LVP100400 (pomiar z 2 zdjęć: rozstaw 93 mm, y ≈ −56,8) – C; rysunek JLR LB0011: skośne podstawy z otworem wtryskiwacza i śruby docisku po stronie −Y – C. Położenie w osi cylindra i kąt (oś łączy końcówkę rozpylacza ze środkami wycięć) – D"
     },
     "injector_len": {
-      "value": 168.0,
+      "value": 174.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza"
+      "source": "ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza (proporcje z rysunku JLR LB0141: 170–180 mm przy ⌀7 rozpylacza)"
     },
     "head_bolt_seat_h": {
-      "value": 140.0,
+      "value": 131.3,
       "status": "D",
-      "source": "ZAŁOŻENIE: wysokość gniazd śrub głowicy nad płaszczyzną dolną głowicy (przy dł. śruby 225 mm – C)"
+      "source": "ZAŁOŻENIE: śruby głowicy opierają się na płaszczyźnie podziału głowica/nośnik (rysunek JLR LB0011: otwory śrub w górnej płaszczyźnie głowicy – C); wysokość = położenie osi wałka (D)"
     },
     "glow_plug_tilt_deg": {
       "value": 50.0,
       "status": "D",
-      "source": "ZAŁOŻENIE: pochylenie świecy żarowej w stronę −Y (przeciwną kolektorom); strona wg kierunku rozstrzelonej świecy na rysunku JLR LB0012A – interpretacja (C/D), kąt D"
+      "source": "ZAŁOŻENIE: pochylenie świecy żarowej ku −Y (ta sama strona co wtryskiwacze – rysunek JLR LB0011: łukowe wybrania u dołu wnęk między kolumnami śrub, C); kąt z odczytu rysunku ok. 44–50°"
     },
     "thrust_journal_w": {
       "value": 26.8,

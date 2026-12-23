@@ -30,7 +30,9 @@ import engine_layout as E
 import fasteners as F
 import parts_aux as A
 import parts_core as C
+import parts_cover as V
 import parts_head as H
+import parts_intake as N
 import parts_lube as P
 import parts_recip as R
 import parts_timing as T
@@ -46,7 +48,11 @@ PENDING = [
     ("COOL", "Płaszcz wodny głowicy, przewody i węże (górny, dolny, nagrzewnicy, odpowietrzenia), część wspornikowa obudowy pompy "
              "pod osprzęt – w opracowaniu (zamodelowane: płaszcz wodny bloku, zespół pompy cieczy z obudową, pokrywą, pierścieniami "
              "i śrubami, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."),
-    ("AIRX", "Kolektory dolotowy i wydechowy, turbosprężarka, przewody oleju turbiny – w opracowaniu."),
+    ("AIRX", "Kolektor wydechowy z tulejkami, zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, "
+             "chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektor dolotowy, kanał dolotowy, "
+             "uszczelki, przewód dolotowy, odpowietrzenie skrzyni korbowej)."),
+    ("FUEL", "Szyna paliwowa z przewodami zasilania i powrotu (rurka przelewu MSP100840L kończy się swobodnie, króćce pompy są "
+             "niepodłączone) – w opracowaniu."),
     ("ELEC", "Alternator z pompą podciśnienia, rozrusznik, czujniki (położenia wału, temperatury cieczy) – w opracowaniu."),
     ("ENG", "Napęd osprzętu (pasek wieloklinowy, napinacz), pompa wspomagania, sprężarka klimatyzacji, łapy silnika – w opracowaniu."),
 ]
@@ -132,6 +138,17 @@ def frame(origin, direction):
     return Tm(*origin) @ rot_to(direction)
 
 
+def frame_up(origin, z_dir, y_dir):
+    """+Z bryły → z_dir, +Y → rzut y_dir na płaszczyznę ⟂ z_dir (np. położenie obudowy opaski)."""
+    zv = np.asarray(z_dir, float) / np.linalg.norm(z_dir)
+    yv = np.asarray(y_dir, float)
+    yv = yv - (yv @ zv) * zv
+    yv = yv / np.linalg.norm(yv)
+    m = np.eye(4)
+    m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = np.cross(yv, zv), yv, zv, origin
+    return m
+
+
 def world(pos, eul):
     """= parts_aux.world: obrót wokół X, Y, Z (Rz·Ry·Rx), potem przesunięcie."""
     return Tm(*pos) @ Rm("z", eul[2]) @ Rm("y", eul[1]) @ Rm("x", eul[0])
@@ -153,7 +170,8 @@ def _decoded(pn):
     return d if d and d.get("length") else None
 
 
-def fastener(pn, use, *, kind="flange", d=None, length=None, P=None, full_thread=None, key=None, name=None, status_note=None):
+def fastener(pn, use, *, kind="flange", d=None, length=None, P=None, full_thread=None, key=None, name=None, status_note=None,
+             bom_note=None):
     """Typ części śruby/wkrętu. Wymiary: jawne (d, length) albo z dekodera numeru LR. Zwraca klucz typu."""
     dec = _decoded(pn) if pn else None
     dd = d or (dec["d"] if dec else None)
@@ -185,7 +203,7 @@ def fastener(pn, use, *, kind="flange", d=None, length=None, P=None, full_thread
     ev = dec["evidence"] if dec else "wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin)"
     st = dec["status"] if dec else "D"
     probe = (0.4 * dd, -ll, -dd / 2.0 if kind == "csk" else 0.0)
-    note = None if pn else ("Numer katalogowy nieustalony – w wykazie części brak pozycji odpowiadającej temu złączu; "
+    note = bom_note if pn else ("Numer katalogowy nieustalony – w wykazie części brak pozycji odpowiadającej temu złączu; "
                             "wymiary dobrane do otworu w modelu (D).")
     part(key, fn, probe=probe, name_pl=name or f"{desc} M{dd}{pstr}×{ll}" + (f" ({pn})" if pn else ""),
          name_en=f"Screw M{dd}x{ll}" + (f" ({pn})" if pn else ""), part_no=pn, material="steel_dark", system="FAST", bom_note=note,
@@ -300,7 +318,8 @@ def _core():
                          ("main_cap_front", {"pickup_tap": True}, "Pokrywa łożyska głównego nr 1 (gwint wspornika smoka)")):
         part(kind, (lambda kw=kw: C.main_cap(**kw)), name_pl=nm, name_en="Main bearing cap", material="cast_iron", system="ENG",
              bom_note="Pokrywy obrabiane razem z blokiem – część LCF104180 (brak osobnego numeru).",
-             reason="Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia).",
+             reason="5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – "
+                    "różnica w ilości niewyjaśniona.",
              function_pl="Zamyka od dołu gniazdo łożyska głównego i wraz z blokiem ustala położenie wału korbowego.")
     part("main_shell_upper", lambda: C.main_shell(True), name_pl="Panewka główna górna (z rowkiem i otworem)", name_en="Main bearing shell, upper",
          part_no="LEB101060L", material="bearing", reason="Zestaw LEB101060L (B); wymiary – D.",
@@ -435,14 +454,16 @@ def _recip():
 def _head():
     part("head_gasket", H.head_gasket, name_pl="Uszczelka pod głowicę 1,20 mm (2 otwory ID) z pierścieniami ogniowymi",
          name_en="Cylinder head gasket 1.20 mm", part_no="LVB100920", material="composite",
-         reason="Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); zarys i otwory – D.",
+         reason="Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); otwory i obrys zmierzone na zdjęciach trzech "
+                "uszczelek (±1–2 mm; długość 420 mm i ⌀85,5 – katalog Ajusa 10101510: C); przeznaczenie otworów – interpretacja (D).",
          function_pl="Uszczelnia głowicę z blokiem (komory spalania, kanały oleju i cieczy); grubość dobiera się do wystawania tłoków.",
          params=["head_gasket_t"])
     inst("ENG.HEADGASKET", "head_gasket", "U-HEADGASKET")
     part("cyl_head", H.cyl_head, name_pl="Głowica cylindrów", name_en="Cylinder head", part_no="LDF107830L", material="aluminium",
          material_status="C", material_source="Wikipedia: Rover L-series engine (infobox: Head = aluminium alloy)",
-         reason="Układ SOHC 8 zaworów (C); kanały, gniazda, prowadnice, otwory wtryskiwaczy i świec, gwinty złączy – wymiary D. "
-                "Brak płaszcza wodnego i kanału oleju do wałka (w opracowaniu).",
+         reason="Układ SOHC 8 zaworów (C); kształt zewnętrzny wg rysunku JLR LB0011 (kolumny śrub, wnęki wtryskiwaczy, skrzynka "
+                "wylotu cieczy i blok ucha przy końcu od rozrządu – topologia C); otwory płaszczyzny wg uszczelki (C); wymiary D. "
+                "Płaszcz wodny niezamodelowany (tylko komora wylotu i otwory przelotowe).",
          function_pl="Zamyka cylindry: kanały dolotowe i wydechowe, gniazda i prowadnice zaworów, wtryskiwacze, świece żarowe, łoża wałka.")
     inst("ENG.HEAD", "cyl_head", "U-HEAD")
     hb = "head_bolt"
@@ -453,29 +474,32 @@ def _head():
          function_pl="Dociska głowicę do bloku przez uszczelkę (10 szt.); śruba rozciągana – kolejność i momenty: brak danych (E).",
          params=["head_bolt_d", "head_bolt_l", "head_bolt_pitch"])
     for i, (x, y) in enumerate(E.HEAD_BOLTS, 1):
-        inst(f"ENG.HEADBOLT.{i:02d}", hb, f"U-HEADBOLT-{i:02d}", head_frame((x, y, E.HEAD_BOLT_SEAT_Z - 0.8), (0, 0, -1)),
+        inst(f"ENG.HEADBOLT.{i:02d}", hb, f"U-HEADBOLT-{i:02d}", head_frame((x, y, E.HEAD_BOLT_SEAT_Z), (0, 0, -1)),
              mates=["ENG.BLOCK", "ENG.HEAD"])
     part("head_core_plug", lambda: C.core_plug(28.0, 7.5), name_pl="Zaślepka rdzenia głowicy ⌀28", name_en="Head core plug",
          part_no="LYB100430L", material="steel", reason="Numer i ilość 2 (B); średnica i położenie – D.",
          function_pl="Zamyka otwór technologiczny po rdzeniu odlewniczym głowicy.")
-    inst("ENG.HEAD.COREPLUG.F", "head_core_plug", "U-HEAD", frame((E.BLOCK_X0 + 8.0, -35.0, 285.0), (-1, 0, 0)))
-    inst("ENG.HEAD.COREPLUG.R", "head_core_plug", "U-HEAD", frame((E.BLOCK_X1 - 8.0, -35.0, 285.0), (1, 0, 0)))
-    part("head_plug_bolt", lambda: F.hex_bolt(14.0, 12.0, P=1.5, full_thread=True), probe=(5.6, -12.0, 0.0),
+    inst("ENG.HEAD.COREPLUG.F", "head_core_plug", "U-HEAD", frame((E.BLOCK_X0 + 8.0, *H.CORE_PLUG_YZ), (-1, 0, 0)))
+    inst("ENG.HEAD.COREPLUG.R", "head_core_plug", "U-HEAD", frame((E.BLOCK_X1 - 8.0, *H.CORE_PLUG_YZ), (1, 0, 0)))
+    part("head_plug_bolt", lambda: F.hex_bolt(14.0, 10.0, P=1.5, full_thread=True), probe=(5.6, -10.0, 0.0),
          name_pl="Korek kanału głowicy M14×1,5", name_en="Head plug bolt",
-         part_no="DBM572L", material="steel_dark", reason="Numer (B); gwint M14×1,5 i długość – D.",
+         part_no="DBM572L", material="steel_dark", reason="Numer (B); położenie na przedniej ścianie wg rysunku LB0011 (C); gwint M14×1,5 i długość – D.",
          function_pl="Zamyka wiercenie technologiczne kanału w głowicy.")
     part("washer_alu1403l", lambda: F.washer(14.0, kind="sealing", od=20.0, h=1.5, id_=14.2), name_pl="Podkładka uszczelniająca ⌀14 (aluminium)",
          name_en="Sealing washer 14", part_no="ALU1403L", material="aluminium", reason="Numer (B); wymiary – D.",
          function_pl="Uszczelnia gwintowany korek (odkształca się plastycznie przy dokręcaniu).")
-    inst("ENG.HEAD.PLUG", "head_plug_bolt", "U-HEAD", head_frame((E.BLOCK_X1 + 1.5, *E.HEAD_REAR_PLUG), (-1, 0, 0)), mates=["ENG.HEAD"])
-    inst("ENG.HEAD.PLUGWASHER", "washer_alu1403l", "U-HEAD", frame((E.BLOCK_X1, *E.HEAD_REAR_PLUG), (1, 0, 0)))
+    gx, gz = E.HEAD_GALLERY_PLUG
+    inst("ENG.HEAD.PLUG", "head_plug_bolt", "U-HEAD", head_frame((gx, -E.HEAD_HW - 1.5, gz), (0, 1, 0)), mates=["ENG.HEAD"])
+    inst("ENG.HEAD.PLUGWASHER", "washer_alu1403l", "U-HEAD", frame((gx, -E.HEAD_HW, gz), (0, -1, 0)))
     dowel_part("dowel_carrier", "LYU100350L", 8.0, 11.0, use="Nośnik wałka–głowica.")
     for i, (x, y) in enumerate(E.CARRIER_DOWELS, 1):
         inst(f"ENG.HEAD.DOWEL{i}", "dowel_carrier", "U-HEAD", Tm(x, y, E.CAM_Z))
     # nośnik wałka, wałek, uszczelniacze
     part("cam_carrier", H.cam_carrier, name_pl="Nośnik wałka rozrządu (górna połowa łożysk)", name_en="Camshaft carrier", material="aluminium",
          system="ENG", bom_note="W katalogu część głowicy LDF107830L (śruby FB106075L „incl. in cylinder head”).",
-         reason="Kształt i wymiary – D.", function_pl="Górne połówki łożysk wałka rozrządu; mocowanie pokrywy wałka.")
+         reason="Kształt wg rysunku JLR LB0011 (C): ramka z mostkami łożysk, 4 wybrania na wtryskiwacze i niskie ucha od przodu, "
+                "kolumny śrub na pełną wysokość od strony kolektorów; wymiary – D.",
+         function_pl="Górne połówki łożysk wałka rozrządu; mocowanie pokrywy wałka. Zakrywa łby śrub głowicy.")
     inst("ENG.CARRIER", "cam_carrier", "U-CARRIER")
     cb = fastener("FB106075L", "nośnik wałka do głowicy")
     for i, (x, y) in enumerate(E.CARRIER_BOLTS, 1):
@@ -536,38 +560,52 @@ def _head():
                  mates=[vid, f"ENG.VALVE.{tag}.CAP"])
         inst(f"ENG.TAPPET.{tag}", "tappet", f"U-TAPPET-{tag}", Tm(xv, 0, E.TAPPET_Z), role="tappet", cyl=c,
              valve_kind=("inlet" if kind == "IN" else "exhaust"), mates=["ENG.HEAD"])
-    # pokrywa wałka, osłona, korek, ucho
-    part("cam_cover", H.cam_cover, name_pl="Pokrywa wałka rozrządu", name_en="Camshaft cover", part_no="LDR102190L", material="aluminium",
-         reason="Numer (B); kształt, wieże śrub i gniazdo bagnetowe korka – D.", function_pl="Zamyka komorę wałka i popychaczy; utrzymuje olej w głowicy; odpowietrzenie skrzyni korbowej.")
+    # pokrywa wałka, korek, osłona, ucho
+    part("cam_cover", V.cam_cover, name_pl="Pokrywa wałka rozrządu z komorą odpowietrzenia", name_en="Camshaft cover", part_no="LDR102190L",
+         material="aluminium",
+         reason="Numer (B); układ – szyjka wlewu przy końcu od rozrządu, komora odpowietrzenia z króćcem przy końcu od skrzyni – "
+                "rysunek JLR LB0008a (C); otwory i obrys wg uszczelki (C); wysokości i ścianki – D.",
+         function_pl="Zamyka komorę wałka i popychaczy; utrzymuje olej w głowicy; odpowietrzenie skrzyni korbowej (króciec przewodu ERR6161).")
     inst("ENG.CAMCOVER", "cam_cover", "U-CAMCOVER")
-    part("cam_cover_gasket", H.cam_cover_gasket, name_pl="Uszczelka pokrywy wałka", name_en="Camshaft cover gasket", part_no="LVP100400",
-         material="rubber", reason="Numer (B); przekrój – D.", function_pl="Uszczelnia pokrywę wałka na nośniku.")
+    part("cam_cover_gasket", V.cam_cover_gasket, name_pl="Uszczelka pokrywy wałka", name_en="Camshaft cover gasket", part_no="LVP100400",
+         material="rubber", reason="Numer (B); otwory, krawędzie i 4 wycięcia na wtryskiwacze zmierzone na zdjęciach dwóch sprzedawców "
+                                   "(zgodność ok. 1 mm, skala z rozstawu 93 mm – C); grubość 3 mm – D.",
+         function_pl="Uszczelnia pokrywę wałka na nośniku.")
     inst("ENG.CAMCOVER.GASKET", "cam_cover_gasket", "U-CAMCOVER")
     ccb = fastener("FB106105L", "pokrywa wałka do nośnika")
     for i, (x, y) in enumerate(E.CAMCOVER_BOLTS, 1):
-        inst(f"ENG.CAMCOVER.BOLT{i:02d}", ccb, "U-CAMCOVER-BOLTS", head_frame((x, y, E.HEAD_TOP + 34.4), (0, 0, -1)),
+        inst(f"ENG.CAMCOVER.BOLT{i:02d}", ccb, "U-CAMCOVER-BOLTS", head_frame((x, y, E.CC_BOLT_SEAT), (0, 0, -1)),
              mates=["ENG.CARRIER", "ENG.CAMCOVER"])
-    part("oil_filler_cap", H.oil_filler_cap, name_pl="Korek wlewu oleju (żółty) z uszczelką", name_en="Oil filler cap", part_no="LQC100270L",
-         material="plastic", reason="Numer i kolor (B); wymiary i zamek bagnetowy – D.", function_pl="Zamyka wlew oleju (zamek bagnetowy, uszczelka LUD100040).")
-    inst("ENG.FILLERCAP", "oil_filler_cap", "U-FILLERCAP", Tm(H.FILLER[0], H.FILLER[1], H.FILLER_NECK_TOP + 1.6))
-    part("engine_cover", H.engine_cover, name_pl="Osłona wygłuszająca silnika", name_en="Engine cover", part_no="ERR5558", material="plastic",
-         reason="Numer (B); kształt – D.", function_pl="Górna osłona akustyczna silnika.")
+    part("oil_filler_cap", V.oil_filler_cap, name_pl="Korek wlewu oleju (żółty) z uszczelką", name_en="Oil filler cap", part_no="LQC100270L",
+         material="plastic_yellow", reason="Numer i kolor (B); 6 występów uchwytu – rysunek LB0008a i zdjęcie z domeny publicznej (C); wymiary i zamek "
+                                    "bagnetowy – D.",
+         function_pl="Zamyka wlew oleju (zamek bagnetowy, uszczelka LUD100040); w tym modelu dostępny po zdjęciu osłony silnika.")
+    neck = Tm(*E.CC_FILLER, V.NECK_TOP)
+    inst("ENG.FILLERCAP", "oil_filler_cap", "U-FILLERCAP", neck)
+    part("engine_cover", V.engine_cover, name_pl="Osłona silnika „DIRECT INJECTION”", name_en="Engine cover", part_no="ERR5558", material="plastic",
+         reason="Numer (B); kształt wg zdjęcia komory silnika właściciela i rysunku JLR LB0008a (wyższy pas środkowy, 7 rowków, napis, znak, "
+                "otwór bagnetu, wycięcie na przewód dolotowy, 3 wkręty – C); wymiary z jednego ujęcia ±15–20 mm – D.",
+         function_pl="Górna osłona akustyczna silnika i pompy wtryskowej.")
     inst("ENG.ENGINECOVER", "engine_cover", "U-ENGINECOVER")
-    part("filler_grommet", H.filler_grommet, name_pl="Przelotka korka wlewu w osłonie", name_en="Oil filler grommet", part_no="LWY100020L",
-         material="rubber", reason="Numer (B); wymiary – D.", function_pl="Uszczelnia i wycisza przejście szyjki wlewu przez osłonę silnika.")
-    inst("ENG.ENGINECOVER.GROMMET", "filler_grommet", "U-ENGINECOVER", Tm(H.FILLER[0], H.FILLER[1], H.ENGCOVER_TOP))
-    ecs = fastener("SN106165L", "osłona silnika do pokrywy wałka", kind="pan")
-    for i, (x, y) in enumerate(E.ENGCOVER_SCREWS, 1):
-        inst(f"ENG.ENGINECOVER.SCREW{i}", ecs, "U-ENGINECOVER-SCREWS", head_frame((x, y, H.ENGCOVER_SCREW_SEAT), (0, 0, -1)),
-             mates=["ENG.CAMCOVER", "ENG.ENGINECOVER"])
-    part("lifting_bracket", H.lifting_bracket, name_pl="Ucho do podnoszenia silnika", name_en="Engine lifting bracket", part_no="ERR5726L",
-         material="steel", reason="Numer (B); kształt i położenie – D.", function_pl="Punkt zaczepienia zawiesia przy wyjmowaniu silnika.")
+    part("filler_grommet", V.filler_grommet, name_pl="Pierścień gumowy szyjki wlewu oleju", name_en="Oil filler grommet", part_no="LWY100020L",
+         material="rubber", reason="Numer (B); położenie na szyjce – rysunek LB0008a (C); wymiary – D.",
+         function_pl="Uszczelnia i wycisza przestrzeń między szyjką wlewu a osłoną silnika.")
+    inst("ENG.CAMCOVER.GROMMET", "filler_grommet", "U-CAMCOVER", neck, mates=["ENG.CAMCOVER"])
+    ecs = fastener("SN106165L", "osłona silnika do kolektora i kanału dolotowego", kind="pan")
+    seats = [(x, y, V.CV_POST_Z + V.CV_T, "AIR.INMANIFOLD") for (x, y) in V.CV_SCREWS_REAR] + \
+            [(*V.CV_SCREW_FRONT, V.CV_EAR_Z + V.CV_T, "AIR.DUCT")]
+    for i, (x, y, z, host) in enumerate(seats, 1):
+        inst(f"ENG.ENGINECOVER.SCREW{i}", ecs, "U-ENGINECOVER-SCREWS", head_frame((x, y, z), (0, 0, -1)), mates=[host, "ENG.ENGINECOVER"])
+    part("lifting_bracket", H.lifting_bracket, name_pl="Ucho do podnoszenia silnika (przednie)", name_en="Engine lifting bracket", part_no="ERR5726L",
+         material="steel", reason="Numer (B); położenie na bloku głowicy przy końcu od rozrządu i 2 śruby – rysunek JLR LB0011 (C); wymiary – D.",
+         function_pl="Punkt zaczepienia zawiesia przy wyjmowaniu silnika.")
     inst("ENG.LIFTBRACKET", "lifting_bracket", "U-LIFTBRACKET")
-    lb = fastener(None, "ucho do podnoszenia do głowicy", d=10.0, length=20.0, key="screw_lift_bracket",
-                  name="Śruba z kołnierzem M10×20 ucha do podnoszenia (numer nieustalony)",
-                  status_note="Brak pozycji w katalogu projektu – wymiary dobrane do otworu (D).")
-    for i, (y, z) in enumerate(H.LIFT_BOLTS, 1):
-        inst(f"ENG.LIFTBRACKET.BOLT{i}", lb, "U-LIFTBRACKET", head_frame((E.BLOCK_X1 + 6.0, y, z), (-1, 0, 0)), mates=["ENG.HEAD", "ENG.LIFTBRACKET"])
+    lb = fastener("SH108161P", "ucho do podnoszenia do głowicy", kind="hex", d=8, length=16, full_thread=True,
+                  name="Śruba z łbem sześciokątnym M8×16 (SH108161P)",
+                  status_note="Numer i M8×16: karta katalogu JLR Classic 60393 (C).",
+                  bom_note="Numer z karty katalogu JLR Classic 60393 (głowica); brak w wykazie części z katalogu Rimmer.")
+    for i, (x, z) in enumerate(E.LIFT_BOLTS, 1):
+        inst(f"ENG.LIFTBRACKET.BOLT{i}", lb, "U-LIFTBRACKET", head_frame((x, E.LIFT_BLOCK[2] - H.LIFT_T, z), (0, 1, 0)), mates=["ENG.HEAD", "ENG.LIFTBRACKET"])
 
 
 def _timing():
@@ -756,77 +794,72 @@ def _fuel():
     for i, (x, y, z) in enumerate(A.PUMP_SCREWS, 1):
         inst(f"FUEL.PUMP.SCREW{i}", ps, "U-INJPUMP-SCREWS", frame((x, y, z), (-1, 0, 0)), mates=["ENG.BLOCK", "FUEL.PUMP"])
     part("injector", lambda: A.injector(flylead=False), name_pl="Wtryskiwacz (bez przewodu)", name_en="Fuel injector", part_no="MSC100620",
-         material="steel", reason="Numer i ilość 3 (B); dwusprężynowy w oprawie – kształt D.", function_pl="Rozpyla paliwo w komorze spalania w tłoku.")
-    part("injector_flylead", lambda: A.injector(flylead=True), name_pl="Wtryskiwacz nr 1 z przewodem (czujnik ruchu iglicy – interpretacja)",
+         material="steel", reason="Numer i ilość 3 (B); zasilanie osiowo od góry, boczny przelew, wybranie pod docisk – rysunek JLR LB0141 (C); wymiary D.", function_pl="Rozpyla paliwo w komorze spalania w tłoku.")
+    part("injector_flylead", lambda: A.injector(flylead=True), name_pl="Wtryskiwacz nr 1 z czujnikiem ruchu iglicy (interpretacja)",
          name_en="Fuel injector with flylead", part_no="MSC100610", material="steel",
          reason="Numer i ilość 1 (B); przewód = czujnik ruchu iglicy – interpretacja niepotwierdzona; kształt D.",
          function_pl="Jak wtryskiwacz; dodatkowo sygnał początku wtrysku dla sterownika (interpretacja).")
+    part("injector_lead", A.injector_lead, name_pl="Przewód z wtyczką czujnika wtryskiwacza 1 (część zespołu MSC100610)",
+         name_en="Injector sensor lead with connector", part_no="MSC100610", material="plastic",
+         reason="Część zespołu MSC100610 („z przewodem” – B); kształt wtyczki, liczba styków i trasa – D.",
+         function_pl="Łączy czujnik ruchu iglicy z wiązką silnika (interpretacja).")
     part("injector_washer", A.injector_washer, name_pl="Podkładka uszczelniająca wtryskiwacza", name_en="Injector sealing washer", part_no="ERR4621",
          material="copper", reason="Numer (B); ⌀17,1/⌀7,6 – D.", function_pl="Uszczelnia gniazdo wtryskiwacza w głowicy i izoluje cieplnie.")
-    part("leakoff_banjo", lambda: A.leakoff_banjo(minus_x=True), name_pl="Końcówka przelewu (dwa króćce)", name_en="Leak-off banjo",
-         part_no="MSP100730L", material="steel", reason="Z zestawu MSP100730L (B); wymiary – D.", function_pl="Zbiera przelew paliwa z wtryskiwacza.")
-    part("leakoff_banjo_end", lambda: A.leakoff_banjo(minus_x=False), name_pl="Końcówka przelewu skrajna (jeden króciec)", name_en="Leak-off banjo, end",
-         part_no="MSP100730L", material="steel", reason="Z zestawu MSP100730L (B); wymiary – D.", function_pl="Zbiera przelew paliwa z wtryskiwacza nr 1.")
+    for c in (1, 2, 3, 4):
+        n = len(A.LEAK_DIRS[c])
+        part(f"leakoff_banjo_{c}", (lambda c=c: A.leakoff_banjo(c)), name_pl=f"Końcówka przelewu wtryskiwacza {c} ({n} króć{'ce' if n > 1 else 'ec'})",
+             name_en=f"Leak-off banjo {c}", part_no="MSP100730L", material="steel",
+             reason="Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.", function_pl="Zbiera przelew paliwa z wtryskiwacza.")
     part("leakoff_washer", A.leakoff_washer, name_pl="Podkładka uszczelniająca przelewu", name_en="Leak-off sealing washer", part_no="ERR1304",
          material="copper", reason="Numer i ilość 8 (B); ⌀8,2/⌀13×1,5 – D.", function_pl="Uszczelnia połączenie śruby drążonej przelewu.")
     part("leakoff_bolt", A.leakoff_bolt, name_pl="Śruba drążona przelewu M8×1", name_en="Leak-off banjo bolt", part_no="MSP100730L",
-         material="steel", reason="Z zestawu MSP100730L (B); M8×1×20 – D.", function_pl="Mocuje końcówkę przelewu do wtryskiwacza; kanał przelewu przez śrubę.")
+         material="steel", reason="Z zestawu MSP100730L (B); M8×1×18 – D.", function_pl="Mocuje końcówkę przelewu do wtryskiwacza; kanał przelewu przez śrubę.")
     part("injector_clamp", A.injector_clamp, name_pl="Docisk wtryskiwacza (widełki)", name_en="Injector clamp", part_no="MUX100060L",
-         material="steel", reason="Numer (B); kształt – D.", function_pl="Dociska wtryskiwacz do gniazda w głowicy.")
+         material="steel", reason="Numer (B); widły w wybraniu wtryskiwacza, śruba od przodu – rysunek LB0141 (C); wymiary – D.", function_pl="Dociska wtryskiwacz do gniazda w głowicy.")
     part("injector_clamp_screw", A.injector_clamp_screw, name_pl="Śruba docisku wtryskiwacza M8×25", name_en="Injector clamp screw",
          part_no="FT108255L", material="steel_dark", reason="Numer (B); dekoder FT: M8×25 (D).", function_pl="Dociska widełki wtryskiwacza do głowicy.")
     for c, xc in enumerate(E.XC, 1):
         Wf = world(E.INJ_TIP(xc), A.INJ_EUL)
         u = f"U-INJECTOR-{c}"
         inst(f"FUEL.INJECTOR.{c}", "injector_flylead" if c == 1 else "injector", u, Wf, mates=["ENG.HEAD"])
+        if c == 1:
+            inst("FUEL.INJECTOR.1.LEAD", "injector_lead", u, Wf, mates=["FUEL.INJECTOR.1"])
         inst(f"FUEL.INJECTOR.{c}.WASHER", "injector_washer", u, Wf, mates=["ENG.HEAD"])
-        gx = xc + E.inj_group_dx(xc)                  # docisk zbudowany dla układu cylindra 1; w cyl. 2 i 4 przesunięty o +3 mm
-        inst(f"FUEL.INJECTOR.{c}.CLAMP", "injector_clamp", u, Tm(gx, 0, 0), mates=[f"FUEL.INJECTOR.{c}"])
-        inst(f"FUEL.INJECTOR.{c}.CLAMPSCREW", "injector_clamp_screw", u, Tm(gx + E.INJ_CLAMP_DX, E.INJ_CLAMP_Y, A.CLAMP_SCREW_Z),
+        inst(f"FUEL.INJECTOR.{c}.CLAMP", "injector_clamp", u, Wf, mates=[f"FUEL.INJECTOR.{c}"])
+        seat = A.inj_pt(xc, (0.0, -E.INJ_CLAMP_OUT, A.CLAMP_SEAT_T))
+        inst(f"FUEL.INJECTOR.{c}.CLAMPSCREW", "injector_clamp_screw", u, head_frame(seat, tuple(-q for q in A.INJ_DIR)),
              mates=["ENG.HEAD", f"FUEL.INJECTOR.{c}.CLAMP"])
-        inst(f"FUEL.LEAKOFF.{c}.BANJO", "leakoff_banjo_end" if c == 1 else "leakoff_banjo", "U-LEAKOFF", Wf, mates=[f"FUEL.LEAKOFF.{c}.BOLT"])
-        inst(f"FUEL.LEAKOFF.{c}.WASHER_LO", "leakoff_washer", "U-LEAKOFF", Wf @ Tm(0, 0, A.LEAK_WASHER_T[0]))
-        inst(f"FUEL.LEAKOFF.{c}.WASHER_HI", "leakoff_washer", "U-LEAKOFF", Wf @ Tm(0, 0, A.LEAK_EYE_T[1]))
-        inst(f"FUEL.LEAKOFF.{c}.BOLT", "leakoff_bolt", "U-LEAKOFF", Wf @ Tm(0, 0, A.LEAK_SEAT_T), mates=[f"FUEL.INJECTOR.{c}"])
+        out = tuple(-q for q in A.LEAK_BOLT_DIR)                                  # na zewnątrz silnika
+        inst(f"FUEL.LEAKOFF.{c}.BANJO", f"leakoff_banjo_{c}", "U-LEAKOFF", Wf, mates=[f"FUEL.LEAKOFF.{c}.BOLT"])
+        inst(f"FUEL.LEAKOFF.{c}.WASHER_IN", "leakoff_washer", "U-LEAKOFF", frame(A.leak_axis_pt(xc, A.LEAK_FACE), out))
+        inst(f"FUEL.LEAKOFF.{c}.WASHER_OUT", "leakoff_washer", "U-LEAKOFF", frame(A.leak_axis_pt(xc, A.LEAK_EYE_Y[0]), out))
+        inst(f"FUEL.LEAKOFF.{c}.BOLT", "leakoff_bolt", "U-LEAKOFF", head_frame(A.leak_axis_pt(xc, A.LEAK_SEAT_Y), A.LEAK_BOLT_DIR),
+             mates=[f"FUEL.INJECTOR.{c}"])
     part("hp_union_nut", A.hp_union_nut, name_pl="Nakrętka przewodu wtryskowego M12×1,5", name_en="HP pipe union nut", material="steel",
-         system="FUEL", bom_note="Część zespołów przewodów wtryskowych (w katalogu projektu brak osobnego numeru).", reason="M12×1,5, sz. 17 – D.",
+         system="FUEL", bom_note="Część zestawów przewodów wtryskowych MSP101070 / MSP101080 (brak osobnego numeru).", reason="M12×1,5, sz. 17 – D.",
          function_pl="Dociska stożkową końcówkę przewodu do gniazda pompy / wtryskiwacza.")
     for c in (1, 2, 3, 4):
         part(f"hp_pipe_{c}", (lambda c=c: A.hp_pipe(c)), name_pl=f"Przewód wtryskowy cylindra {c}", name_en=f"HP fuel pipe cyl {c}", material="steel",
-             system="FUEL", bom_note="Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
-             reason=f"⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi {A.HP_LEN:.0f} mm (założenie konstrukcyjne).", function_pl="Prowadzi paliwo pod wysokim ciśnieniem z pompy do wtryskiwacza.")
+             system="FUEL", bom_note=f"Z zestawu {'MSP101070 (prawy)' if c < 3 else 'MSP101080 (lewy)'}: 2 zestawy przewodów po 2 szt. – karta katalogu JLR "
+                                     "Classic 60401; przypisanie cylindrów do zestawów – interpretacja.",
+             reason=f"⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody "
+                    f"mają tę samą długość osi {A.HP_LEN:.0f} mm (założenie konstrukcyjne).", function_pl="Prowadzi paliwo pod wysokim ciśnieniem z pompy do wtryskiwacza.")
         inst(f"FUEL.HPPIPE.{c}", f"hp_pipe_{c}", "U-HPPIPES")
         for k, (o, d) in enumerate(A.hp_nut_frames(c)):
             inst(f"FUEL.HPPIPE.{c}.NUT{'PI'[k]}", "hp_union_nut", "U-HPPIPES", frame(o, d),
                  mates=[f"FUEL.HPPIPE.{c}", "FUEL.PUMP" if k == 0 else f"FUEL.INJECTOR.{c}"])
     part("hp_clip", A.hp_clip, name_pl="Obejma przewodów wtryskowych", name_en="HP pipe clip", material="plastic", system="FUEL",
          bom_note="W zestawach przewodów (brak osobnego numeru).", reason="Kształt – D.", function_pl="Utrzymuje odstęp przewodów i tłumi ich drgania.")
-    for k, p in enumerate(A.HP_CLIP_POS, 1):
-        inst(f"FUEL.HPCLIP.{k}", "hp_clip", "U-HPPIPES", Tm(*p), mates=[f"FUEL.HPPIPE.{c}" for c in (1, 2, 3, 4)])
+    for k, (p, pair) in enumerate(zip(A.HP_CLIP_POS, ((1, 2), (3, 4))), 1):
+        inst(f"FUEL.HPCLIP.{k}", "hp_clip", "U-HPPIPES", Tm(*p), mates=[f"FUEL.HPPIPE.{c}" for c in pair])
     for i in (1, 2, 3):
         part(f"leakoff_pipe_{i}", (lambda i=i: A.leakoff_pipe(i)), name_pl=f"Rurka przelewu {i}–{i + 1}", name_en=f"Leak-off pipe {i}",
-             part_no="MSP100850L", material="plastic", reason="Numer i ilość 3 (B); ⌀4×⌀2,5 – D.", function_pl="Odprowadza przelew między wtryskiwaczami.")
+             part_no="MSP100850L", material="plastic", reason="Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D.", function_pl="Odprowadza przelew między wtryskiwaczami.")
         inst(f"FUEL.LEAKPIPE.{i}", f"leakoff_pipe_{i}", "U-LEAKOFF", mates=[f"FUEL.LEAKOFF.{i}.BANJO", f"FUEL.LEAKOFF.{i + 1}.BANJO"])
-    part("leakoff_return_pipe", A.leakoff_return_pipe, name_pl="Rurka przelewu do pompy", name_en="Leak-off return pipe", part_no="MSP100840L",
-         material="plastic", reason="Numer (B); trasa D.", function_pl="Odprowadza przelew z wtryskiwaczy do powrotu paliwa.")
-    inst("FUEL.LEAKRETURN", "leakoff_return_pipe", "U-LEAKOFF", mates=["FUEL.LEAKOFF.4.BANJO", "FUEL.PUMP.RETBANJO"])
-    # oczko powrotu na króćcu przelewowym pompy: śruba drążona + 2 podkładki; rurka przelewu wchodzi w gniazdo oczka
-    note = "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie)."
-    part("pump_ret_banjo", A.pump_ret_banjo, name_pl="Oczko powrotu paliwa na pompie", name_en="Pump return banjo", material="steel",
-         system="FUEL", bom_note=note, reason="Kształt i wymiary – D.",
-         function_pl="Łączy przelew z wtryskiwaczy i przelew pompy z przewodem powrotnym do zbiornika (przewód niezamodelowany).")
-    part("pump_ret_washer", A.pump_ret_washer, name_pl="Podkładka miedziana ⌀12 śruby powrotu", name_en="Return banjo copper washer",
-         material="copper", system="FUEL", bom_note=note, reason="⌀12,4/⌀18×1,5 – D.", function_pl="Uszczelnia oczko powrotu z obu stron.")
-    part("pump_ret_bolt", A.pump_ret_bolt, probe=(4.8, -22.0, 0.0), name_pl="Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy)",
-         name_en="Pump return banjo bolt (overflow valve)", material="steel", system="FUEL", bom_note=note, reason="M12×1,5×22, sz. 17 – D.",
-         function_pl="Mocuje oczko powrotu; w pompach rozdzielaczowych pełni też rolę zaworu przelewowego (kanał przez śrubę).")
-    dy, dz = A.pump_port_dir()
-    ret = lambda r: (A.PUMP_RET_X, E.PUMP_AXIS[0] + r * dy, E.PUMP_AXIS[1] + r * dz)
-    r0, t, h = A.PUMP_PORT_TOP, A.RET_WASHER_T, A.RET_EYE_H
-    inst("FUEL.PUMP.RETBANJO", "pump_ret_banjo", "U-LEAKOFF", frame(ret(r0 + t), (0, dy, dz)), mates=["FUEL.LEAKRETURN"])
-    inst("FUEL.PUMP.RETWASHER_LO", "pump_ret_washer", "U-LEAKOFF", frame(ret(r0), (0, dy, dz)))
-    inst("FUEL.PUMP.RETWASHER_HI", "pump_ret_washer", "U-LEAKOFF", frame(ret(r0 + t + h), (0, dy, dz)))
-    inst("FUEL.PUMP.RETBOLT", "pump_ret_bolt", "U-LEAKOFF", head_frame(ret(r0 + 2 * t + h), (0, -dy, -dz)), mates=["FUEL.PUMP"])
+    part("leakoff_return_pipe", A.leakoff_return_pipe, name_pl="Rurka przelewu do szyny paliwowej", name_en="Leak-off return pipe", part_no="MSP100840L",
+         material="plastic", reason="Numer (B); trasa D; szyna paliwowa PEP103060 niezamodelowana – dolny koniec rurki jest swobodny.",
+         function_pl="Odprowadza przelew z wtryskiwaczy do powrotu paliwa.")
+    inst("FUEL.LEAKRETURN", "leakoff_return_pipe", "U-LEAKOFF", mates=["FUEL.LEAKOFF.3.BANJO"])
     part("glow_plug", A.glow_plug, name_pl="Świeca żarowa M10×1", name_en="Glow plug", part_no="NCC100050L", material="steel",
          reason="Numer (B); M10×1, dł. 105 (zamiennik Kamoka KP024 – D); 4 świece (katalog: 3 lub 4 zależnie od nr silnika).",
          function_pl="Podgrzewa komorę spalania przy zimnym rozruchu.", params=["glow_plug_len"])
@@ -904,8 +937,10 @@ def _lube():
             ("pickup_pipe", P.pickup_pipe, "Smok – rura ssawna z sitem", "ERR6229", "steel", "Doprowadza olej z dna miski do pompy; sito zatrzymuje większe zanieczyszczenia."),
             ("pickup_oring", P.pickup_oring, "Pierścień uszczelniający rury smoka", "CDU1344L", "rubber", "Uszczelnia wejście rury smoka w bloku."),
             ("pickup_bracket", P.pickup_bracket, "Wspornik rury smoka", "ERR6229", "steel", "Podpiera rurę smoka na pokrywie łożyska nr 1."),
-            ("dipstick_tube", P.dipstick_tube, "Rurka bagnetu z lejkiem i wspornikiem", "ERR5646L", "steel", "Prowadzi bagnet do miski."),
-            ("dipstick", P.dipstick, "Bagnet poziomu oleju", "ERR6219", "steel", "Pomiar poziomu oleju (znaczniki MIN/MAX).")):
+            ("dipstick_tube", P.dipstick_tube, "Rurka bagnetu ze wspornikiem", "ERR5646L", "steel", "Prowadzi bagnet do miski."),
+            ("dipstick", P.dipstick, "Bagnet poziomu oleju", "ERR6219", "steel", "Pomiar poziomu oleju (znaczniki MIN/MAX)."),
+            ("dipstick_handle", P.dipstick_handle, "Uchwyt bagnetu (żółty, część zespołu ERR6219)", "ERR6219", "plastic_yellow",
+             "Uchwyt do wyciągania bagnetu, dostępny przez otwór w osłonie silnika.")):
         part(key, fn, name_pl=nm, name_en=key.replace("_", " ").capitalize(), part_no=pn, material=mat, reason="Numer (B); kształt i trasa – D.",
              function_pl=fun)
     inst("LUB.PICKUP", "pickup_pipe", "U-STRAINER")
@@ -918,11 +953,11 @@ def _lube():
     inst("LUB.PICKUP.BRACKETSCREW", "screw_fs106127ml", "U-STRAINER", head_frame((bx, by, bz - 2.5), (0, 0, 1)),
          mates=["ENG.MAINCAP.1", "LUB.PICKUP.BRACKET"], bom_use="pick up pipe bracket")
     inst("LUB.DIPSTICK", "dipstick", "U-DIPSTICK", mates=["LUB.DIPTUBE"])
+    inst("LUB.DIPSTICK.HANDLE", "dipstick_handle", "U-DIPSTICK", mates=["LUB.DIPSTICK"])
     inst("LUB.DIPTUBE", "dipstick_tube", "U-DIPTUBE", mates=["ENG.BLOCK"])
-    ds = fastener("FS108122", "wspornik rurki bagnetu do bloku")
-    inst("LUB.DIPTUBE.SCREW", ds, "U-DIPTUBE", head_frame((C.DIPSTICK_BRACKET[0], C.DIPSTICK_FACE + C.DIPSTICK_SIDE * 2.5,
-                                                          C.DIPSTICK_BRACKET[1]), (0, -C.DIPSTICK_SIDE, 0)),
-         mates=["ENG.BLOCK", "LUB.DIPTUBE"])
+    ds = fastener("FS108122", "wspornik rurki bagnetu do głowicy")
+    bx, by, bz = E.DIP_BRACKET
+    inst("LUB.DIPTUBE.SCREW", ds, "U-DIPTUBE", head_frame((bx, by - P.DIP_PLATE_T, bz), (0, 1, 0)), mates=["ENG.HEAD", "LUB.DIPTUBE"])
     # chłodnica oleju i termostat silnika
     for key, fn, nm, pn, mat, fun in (
             ("oil_cooler", P.oil_cooler, "Chłodnica oleju (płaszczowo-rurowa)", "PBC101260", "aluminium", "Oddaje ciepło oleju do cieczy chłodzącej."),
@@ -986,9 +1021,9 @@ def _lube():
 def _cool():
     part("outlet_elbow", W.outlet_elbow, name_pl="Króciec wylotu cieczy (kolano) z głowicy", name_en="Engine outlet elbow",
          part_no="PEQ100710L", material="aluminium",
-         reason="Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); kształt wg zdjęcia sprzedawcy (kołnierz z 4 "
-                "otworami, uszczelka profilowa, boczny króciec węża, 3 nadlewy gwintowane) – proporcje C/D, wymiary D; kierunek "
-                "króćca (−X) i gwinty nadlewów M10×1 – ZAŁOŻENIE.",
+         reason="Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); położenie na przedniej ścianie głowicy przy końcu od "
+                "rozrządu i króciec skierowany ku skrzyni biegów – rysunki JLR LB0011, LB0038A i LL0066 (C); kształt wg zdjęcia sprzedawcy "
+                "(C), wymiary D; gwinty nadlewów M10×1 – ZAŁOŻENIE.",
          function_pl="Odprowadza ciecz chłodzącą z płaszcza głowicy do przewodu górnego chłodnicy; nadlewy – czujniki/odpowietrzenie.")
     inst("COOL.OUTLET", "outlet_elbow", "U-WOUTLET", mates=["ENG.HEAD"])
     part("outlet_seal", W.outlet_seal, name_pl="Uszczelka króćca wylotu cieczy", name_en="Seal, outlet elbow to head",
@@ -1065,14 +1100,89 @@ def _wpump():
 
 
 # ----------------------------------------------------------------------------------------------
+# Dolot powietrza i odpowietrzenie skrzyni korbowej
+# ----------------------------------------------------------------------------------------------
+def _intake():
+    part("manifold_gasket", N.manifold_gasket, name_pl="Uszczelka kolektorów (wspólna: dolot i wydech)", name_en="Manifold gasket", part_no="LKJ100790",
+         material="composite", reason="Numer (B); 8 okien w rzędzie W-D-D-W-W-D-D-W i 12 otworów – zdjęcie sprzedawcy i rysunek JLR LB0108 (C); wymiary – D.",
+         function_pl="Uszczelnia kolektor dolotowy i wydechowy na jednej ścianie głowicy.")
+    inst("AIR.MANIFOLDGASKET", "manifold_gasket", "U-MANIFOLDGASKET")
+    part("inlet_manifold", N.inlet_manifold, name_pl="Kolektor dolotowy z komorą", name_en="Inlet manifold", part_no="LKB106700L", material="aluminium",
+         reason="Numer (B); kształt wg zdjęcia sprzedawcy: komora z 8 żebrami, dwie grupy kanałów, czerpnia pośrodku, 2 słupki osłony silnika, "
+                "korek na końcu (C); wymiary odczytane ze zdjęcia ±15 mm – D.",
+         function_pl="Rozprowadza powietrze doładowane z kanału dolotowego do 4 kanałów w głowicy; słupki podpierają osłonę silnika.")
+    inst("AIR.INMANIFOLD", "inlet_manifold", "U-INMANIFOLD")
+    scr, studs = N.manifold_fix_frames()
+    ms = fastener("FT108301ML", "kolektor dolotowy do głowicy")
+    for i, (o, d) in enumerate(scr, 1):
+        inst(f"AIR.INMANIFOLD.SCREW{i}", ms, "U-INMANIFOLD-FIX", head_frame(o, d), mates=["ENG.HEAD", "AIR.INMANIFOLD"])
+    part("stud_te108101l", lambda: F.stud(8.0, 50.0, N.STUD_SET), probe=(3.2, -N.STUD_SET, 50.0 - N.STUD_SET),
+         name_pl="Szpilka M8×50 kolektora (TE108101L)", name_en="Manifold stud M8x50", part_no="TE108101L", material="steel",
+         reason="Numer i ilość (B: 2 dla dolotu, 4 dla wydechu); M8×50 z dekodera numeru (założenie „długość × 5”) – D.",
+         function_pl="Wkręcona w głowicę; ustala i dociska kolektor przez nakrętkę FN108046.")
+    part("nut_fn108046", lambda: F.flange_nut(8.0), name_pl="Nakrętka M8 z kołnierzem (FN108046)", name_en="Flange nut M8", part_no="FN108046",
+         material="steel_dark", reason="Numer i ilość (B); M8 z dekodera, kształt wg DIN 6923 – D.", function_pl="Dociska kolektor na szpilce.")
+    for i, (x, z) in enumerate(studs, 1):
+        inst(f"AIR.INMANIFOLD.STUD{i}", "stud_te108101l", "U-MANIFOLDSTUDS", frame((x, N.MF_Y0, z), (0, 1, 0)), mates=["ENG.HEAD"])
+        inst(f"AIR.INMANIFOLD.NUT{i}", "nut_fn108046", "U-INMANIFOLD-FIX", frame((x, N.MI_SEAT_Y, z), (0, 1, 0)),
+             mates=[f"AIR.INMANIFOLD.STUD{i}", "AIR.INMANIFOLD"])
+    note = "Numeru brak w wykazie części silnika z katalogu Rimmer – numer z kart katalogu JLR Classic i ofert sprzedawców."
+    part("duct_gasket", N.duct_gasket, name_pl="Uszczelka kanału dolotowego i EGR", name_en="Gasket, inlet duct", part_no="WAL100120", material="composite",
+         system="AIRX", bom_note=note, reason="Numer – sprzedawcy (C); proporcje ze zdjęcia (C), skala z założonej średnicy otworów śrub 9,0 mm – D.",
+         function_pl="Uszczelnia kanał dolotowy na kolektorze (otwór powietrza i otwór spalin EGR).")
+    inst("AIR.DUCTGASKET", "duct_gasket", "U-DUCT")
+    part("intake_duct", N.intake_duct, name_pl="Kanał dolotowy (nad pokrywą wałka)", name_en="Inlet duct", part_no="LKB106420L", material="aluminium",
+         system="AIRX", bom_note=note,
+         reason="Numer – sprzedawcy i karta JLR (C); kształt wg zdjęcia sprzedawcy: prostokątny kołnierz, odnoga spalin EGR, okrągły króciec, ucho wkrętu "
+                "osłony (C); położenie pod środkowym pasem osłony – zdjęcie właściciela (C); wymiary – D.",
+         function_pl="Prowadzi powietrze z przodu silnika, pod osłoną, do kolektora dolotowego z tyłu; tu dołączane są spaliny EGR.")
+    inst("AIR.DUCT", "intake_duct", "U-DUCT")
+    dsf = fastener("FS108305L", "kanał dolotowy do kolektora", status_note="Numer: karta katalogu JLR Classic (C).",
+                    bom_note="Numer z karty katalogu JLR Classic 60337 (EGR i kanał dolotowy); brak w wykazie części z katalogu Rimmer.")
+    for i, (o, d) in enumerate(N.duct_screw_frames(), 1):
+        inst(f"AIR.DUCT.SCREW{i}", dsf, "U-DUCT-SCREWS", head_frame(o, d), mates=["AIR.INMANIFOLD", "AIR.DUCT"])
+    part("intake_hose", N.intake_hose, name_pl="Przewód dolotowy (od chłodnicy powietrza)", name_en="Hose, intercooler to inlet duct", part_no="PNH101720",
+         material="rubber",
+         reason="Numer (B; dla nadwozi od XA640926, wcześniej PNH101470); przebieg z przodu silnika ku skrzyni biegów – zdjęcie właściciela (C), wymiary D. "
+                "Na zdjęciu przewód jest dzielony i ma dodatkowe opaski – katalog podaje jeden przewód; oryginalność niepotwierdzona.",
+         function_pl="Doprowadza schłodzone powietrze doładowane do kanału dolotowego.")
+    inst("AIR.HOSE", "intake_hose", "U-INTAKEHOSE", mates=["AIR.DUCT"])
+    part("intake_hose_clip", lambda: N.hose_clip(N.HOSE_OD), name_pl="Opaska ślimakowa przewodu dolotowego", name_en="Hose clip", material="steel", system="AIRX",
+         bom_note="Numer nieustalony – w wykazie części silnika brak opaski przypisanej do tego przewodu.", reason="Kształt i wymiary – D.",
+         function_pl="Zaciska przewód na króćcu kanału dolotowego.")
+    inst("AIR.HOSE.CLIP", "intake_hose_clip", "U-INTAKEHOSE", frame_up(*N.hose_clip_frame()), mates=["AIR.HOSE"])
+    part("breather_hose", N.breather_hose, name_pl="Przewód odpowietrzenia pokrywy wałka", name_en="Breather hose", part_no="ERR6161", material="rubber",
+         reason="Numer (B); początek na króćcu pokrywy wałka (LB0008a – C); dalszy przebieg D.",
+         function_pl="Odprowadza gazy ze skrzyni korbowej do zaworu podciśnienia i dalej do dolotu.")
+    inst("AIR.BREATHER", "breather_hose", "U-BREATHER", mates=["ENG.CAMCOVER", "AIR.VALVE"])
+    part("breather_clip", N.breather_clip, name_pl="Opaska przewodu odpowietrzenia", name_en="Breather hose clip", part_no="PYC101400", material="steel",
+         reason="Numer i ilość 2 (B); kształt – D.", function_pl="Zaciska przewód na króćcu.")
+    for i, f in enumerate(N.breather_clip_frames(), 1):
+        inst(f"AIR.BREATHER.CLIP{i}", "breather_clip", "U-BREATHER", frame_up(*f), mates=["AIR.BREATHER"])
+    part("depression_valve", N.depression_valve, name_pl="Zawór regulacji podciśnienia w skrzyni korbowej", name_en="Depression control valve",
+         part_no="LLN100140L", material="plastic", reason="Numer (B); okrągła puszka z bocznym i dolnym króćcem – zdjęcie sprzedawcy (C); położenie wg zdjęcia "
+                                                          "właściciela ±30 mm; wymiary – D.",
+         function_pl="Ogranicza podciśnienie w skrzyni korbowej przy odsysaniu gazów do dolotu.")
+    inst("AIR.VALVE", "depression_valve", "U-BREATHER")
+
+
+# ----------------------------------------------------------------------------------------------
 # Jednostki demontażu (kolejność logiczna – D)
 # ----------------------------------------------------------------------------------------------
 def _units():
     unit("U-ENGINECOVER-SCREWS", "Wkręty osłony silnika", explode=(0, 0, 120))
-    unit("U-ENGINECOVER", "Osłona silnika", ["U-ENGINECOVER-SCREWS", "U-FILLERCAP"], explode=(0, 0, 260))
-    unit("U-FILLERCAP", "Korek wlewu oleju", explode=(0, 0, 200))
-    unit("U-CAMCOVER-BOLTS", "Śruby pokrywy wałka", ["U-ENGINECOVER"], explode=(0, 0, 150))
-    unit("U-CAMCOVER", "Pokrywa wałka z uszczelką", ["U-CAMCOVER-BOLTS", "U-FILLERCAP"], explode=(0, 0, 200))
+    unit("U-ENGINECOVER", "Osłona silnika", ["U-ENGINECOVER-SCREWS"], explode=(0, 0, 380))
+    unit("U-INTAKEHOSE", "Przewód dolotowy z opaską", ["U-ENGINECOVER"], explode=(0, -190, 60))
+    unit("U-BREATHER", "Przewód odpowietrzenia z opaskami i zaworem podciśnienia", ["U-ENGINECOVER"], explode=(70, 90, 170))
+    unit("U-DUCT-SCREWS", "Śruby kanału dolotowego", ["U-ENGINECOVER"], explode=(0, -60, 200))
+    unit("U-DUCT", "Kanał dolotowy z uszczelką", ["U-DUCT-SCREWS", "U-INTAKEHOSE"], explode=(0, 0, 230))
+    unit("U-INMANIFOLD-FIX", "Śruby i nakrętki kolektora dolotowego", ["U-DUCT", "U-BREATHER"], explode=(0, 110, -40))
+    unit("U-INMANIFOLD", "Kolektor dolotowy", ["U-INMANIFOLD-FIX", "U-DUCT", "U-BREATHER", "U-ENGINECOVER"], explode=(0, 230, 40))
+    unit("U-MANIFOLDGASKET", "Uszczelka kolektorów", ["U-INMANIFOLD"], explode=(0, 120, 0))
+    unit("U-MANIFOLDSTUDS", "Szpilki kolektora dolotowego", ["U-MANIFOLDGASKET"], explode=(0, 60, 0))
+    unit("U-FILLERCAP", "Korek wlewu oleju", ["U-ENGINECOVER"], explode=(0, 0, 150))
+    unit("U-CAMCOVER-BOLTS", "Śruby pokrywy wałka", ["U-ENGINECOVER", "U-DUCT", "U-BREATHER"], explode=(0, 0, 130))
+    unit("U-CAMCOVER", "Pokrywa wałka z uszczelką", ["U-CAMCOVER-BOLTS", "U-FILLERCAP", "U-BREATHER", "U-DUCT"], explode=(0, 0, 100))
     unit("U-CRANKBOLT", "Śruba koła pasowego wału", explode=(-120, 0, 0))
     unit("U-DAMPER", "Koło pasowe z tłumikiem", ["U-CRANKBOLT"], explode=(-180, 0, 0))
     unit("U-TCOVER-U-SCREWS", "Śruby osłony rozrządu górnej", ["U-ENGINECOVER"], explode=(-90, 0, 20))
@@ -1108,8 +1218,8 @@ def _units():
          explode=(0, E.PUMP_SIDE * 160, 0))
     unit("U-GLOWHARNESS", "Wiązka świec żarowych z nakrętkami", explode=(0, -120, 60))
     for i in range(1, 5):
-        unit(f"U-INJECTOR-{i}", f"Wtryskiwacz {i} z dociskiem i podkładką", ["U-HPPIPES", "U-LEAKOFF"], explode=(0, 40, 170))
-        unit(f"U-GLOWPLUG-{i}", f"Świeca żarowa {i}", ["U-GLOWHARNESS"], explode=(0, -80, 90))
+        unit(f"U-INJECTOR-{i}", f"Wtryskiwacz {i} z dociskiem i podkładką", ["U-HPPIPES", "U-LEAKOFF"], explode=(0, -34, 160))
+        unit(f"U-GLOWPLUG-{i}", f"Świeca żarowa {i}", ["U-GLOWHARNESS"], explode=(0, -92, 77))
     unit("U-CARRIER-BOLTS", "Śruby nośnika wałka", ["U-CAMCOVER"], explode=(0, 0, 120))
     unit("U-CARRIER", "Nośnik wałka rozrządu", ["U-CARRIER-BOLTS", "U-CAMGEAR", "U-CAMHUB-R", "U-CAMGEAR-R"], explode=(0, 0, 180))
     unit("U-CAMSHAFT", "Wałek rozrządu z uszczelniaczami", ["U-CARRIER", "U-CAMGEAR", "U-CAMHUB-R"], explode=(0, 0, 150))
@@ -1119,12 +1229,14 @@ def _units():
             unit(f"U-VALVE-{c}{kd}", f"Zawór {c}{kd} ze sprężyną, talerzykiem, klinami i uszczelniaczem", [f"U-TAPPET-{c}{kd}", "U-HEAD"],
                  explode=(0, 0, 90), note="Wymaga zdjętej głowicy i ściągacza sprężyn – kolejność do weryfikacji z instrukcją.")
     for hb in range(1, 11):
-        unit(f"U-HEADBOLT-{hb:02d}", f"Śruba głowicy {hb}", ["U-CAMCOVER", "U-ENGINECOVER", "U-HPPIPES"], explode=(0, 0, 260),
-             note="Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa.")
-    unit("U-LIFTBRACKET", "Ucho do podnoszenia ze śrubami", ["U-TCOVER-R"], explode=(80, 0, 40))
+        unit(f"U-HEADBOLT-{hb:02d}", f"Śruba głowicy {hb}", ["U-CARRIER", "U-HPPIPES"], explode=(0, 0, 260),
+             note="Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa.")
+    unit("U-LIFTBRACKET", "Ucho do podnoszenia ze śrubami", ["U-ENGINECOVER"], explode=(0, -110, 40))
     unit("U-HEAD", "Głowica cylindrów (z gniazdami, prowadnicami, zaślepkami)",
          [f"U-HEADBOLT-{k:02d}" for k in range(1, 11)] + ["U-TBELT-F", "U-TBELT-R", "U-TCOVER-IU", "U-TCOVER-RI", "U-LIFTBRACKET",
-                                                           "U-GLOWHARNESS", "U-RTENSIONER", "U-WOUTLET"] + [f"U-INJECTOR-{i}" for i in range(1, 5)],
+                                                           "U-GLOWHARNESS", "U-RTENSIONER", "U-WOUTLET", "U-DIPTUBE", "U-MANIFOLDSTUDS",
+                                                           "U-CAMSHAFT"] +
+         [f"U-INJECTOR-{i}" for i in range(1, 5)] + [f"U-GLOWPLUG-{i}" for i in range(1, 5)],
          explode=(0, 0, 330))
     unit("U-HEADGASKET", "Uszczelka pod głowicę", ["U-HEAD"], explode=(0, 0, 250))
     unit("U-RESTRICTOR", "Dławik zasilania oleju głowicy", ["U-HEADGASKET"], explode=(0, 0, 200))
@@ -1134,15 +1246,15 @@ def _units():
     unit("U-SUMP", "Miska olejowa", ["U-SUMP-SCREWS", "U-DIPSTICK", "U-DIPTUBE", "U-OILTEMP"], explode=(0, 0, -260))
     unit("U-STRAINER", "Smok z wspornikiem i śrubami", ["U-SUMP"], explode=(0, 0, -180))
     unit("U-DIPSTICK", "Bagnet", explode=(0, 0, 160))
-    unit("U-DIPTUBE", "Rurka bagnetu ze śrubą", ["U-DIPSTICK"], explode=(0, C.DIPSTICK_SIDE * 80, 60))
+    unit("U-DIPTUBE", "Rurka bagnetu ze śrubą", ["U-DIPSTICK", "U-ENGINECOVER"], explode=(0, C.DIPSTICK_SIDE * 110, 60))
     unit("U-OILFILTER", "Filtr oleju", explode=(0, -120, 0))
     unit("U-FILTERADAPTOR", "Króciec filtra", ["U-OILFILTER"], explode=(0, -90, 0))
     unit("U-RELIEFVALVE", "Zawór redukcyjny ciśnienia oleju", explode=(0, -70, 0))
     unit("U-OILTHERMOSTAT", "Termostat oleju z korkiem", explode=(0, -70, 0))
     unit("U-OILPRESSSWITCH", "Włącznik ciśnienia oleju", explode=(0, -70, 0))
     unit("U-COOLERPIPES", "Rury olejowe chłodnicy", explode=(0, -100, -40))
-    unit("U-WOUTLET-SCREWS", "Śruby króćca wylotu cieczy", explode=(0, 70, 0))
-    unit("U-WOUTLET", "Króciec wylotu cieczy z uszczelką", ["U-WOUTLET-SCREWS"], explode=(0, 150, 0))
+    unit("U-WOUTLET-SCREWS", "Śruby króćca wylotu cieczy", explode=(0, -70, 0))
+    unit("U-WOUTLET", "Króciec wylotu cieczy z uszczelką", ["U-WOUTLET-SCREWS"], explode=(0, -150, 0))
     unit("U-WPCOVER-SCREWS", "Śruby pokrywy pompy cieczy", explode=(70, 0, 0))
     unit("U-WPCOVER", "Pokrywa tylna pompy cieczy z pierścieniem D", ["U-WPCOVER-SCREWS"], explode=(130, 0, 0))
     unit("U-WPUMP", "Pompa cieczy (wkład) z pierścieniami", ["U-WPCOVER"], explode=(200, 0, 0),
@@ -1193,6 +1305,7 @@ def build():
     _fuel()
     _lube()
     _cool()
+    _intake()
     _units()
     _finish_fastener_functions()
     ids = set()
@@ -1312,7 +1425,7 @@ def get_shape(key, cache_dir=None, reuse=False, rebuild=(), src_hash=None):
 
 
 _HEAVY_FIRST = ["cyl_block", "cyl_head", "crankshaft", "ring_gear", "oil_pump_housing", "flywheel", "cam_carrier", "camshaft",
-                "timing_belt_front", "timing_belt_rear", "oil_sump", "head_gasket", "cam_cover", "engine_cover", "glow_plug"]
+                "engine_cover", "timing_belt_front", "timing_belt_rear", "oil_sump", "intake_duct", "inlet_manifold", "head_gasket", "cam_cover", "glow_plug"]
 
 
 def _build_one(args):

@@ -1,15 +1,13 @@
 """
 Układ chłodzenia – części silnika (D, chyba że zaznaczono inaczej).
 
-Króciec wylotu cieczy PEQ100710L z uszczelką PES100130L i 4 śrubami FS108207L (M8×20, dekoder numeru – C) na podkładce
-głowicy (E.WOUTLET_POS: ściana boczna +Y nad przylgą kolektorów, przy tylnym końcu). Rysunek JLR głowicy (LB0012A) pokazuje
-prostokątną przylgę z 4 otworami na ścianie bocznej przy końcu głowicy, a rysunek LB0041 – kolanko przy tylnym narożu
-strony kolektorów z króćcem węża skierowanym do tyłu (+X) – odczyt rysunków C/D. Kształt wg zdjęcia sprzedawcy części
-(kołnierz z 4 otworami w narożach i uszczelką profilową wokół kanału, korpus skrzynkowy, boczny króciec węża, 3 nadlewy
-gwintowane na górze) – proporcje odczytane ze zdjęcia, wymiary D.
+Króciec wylotu cieczy PEQ100710L z uszczelką PES100130L i 4 śrubami FS108207L (M8×20, dekoder numeru – C) na skrzynce
+wylotowej głowicy (E.WOUT_BOX): przednia ściana (−Y) przy końcu od rozrządu – położenie i 4 otwory: rysunek JLR głowicy
+LB0011, kolano z króćcem skierowanym wzdłuż silnika ku skrzyni biegów: rysunki LB0038A i LL0066 (C). Kształt (kołnierz z
+4 uchami, korpus skrzynkowy, boczny króciec węża, 3 nadlewy w rzędzie i 1 przy króćcu) – zdjęcie sprzedawcy części; wymiary D.
 
 Bryły budowane od razu w układzie silnika (instancja w punkcie 0): X – oś wału (+X koło zamachowe), Z – w górę,
-+Y – strona kolektorów.
++Y – strona kolektorów, −Y – przód pojazdu (chłodnica).
 """
 from __future__ import annotations
 
@@ -22,73 +20,87 @@ import engine_layout as E
 
 Vec = cq.Vector
 
-WO_X, _WO_Y, WO_Z = E.WOUTLET_POS
-WO_FACE = E.HEAD_HW + 2.0            # przylga podkładki głowicy (y) – podkładka na ścianie głowicy HEAD_HW … HEAD_HW + 2
+WO_X, WO_FACE, WO_Z = E.WOUTLET_POS
 WO_FLANGE_T = 9.0
-WO_FLANGE = (54.0, 56.0, 9.0)        # szerokość (x), wysokość (z), promień naroży
-WO_BODY = (32.0, 32.0, 12.0)         # przekrój korpusu (x, z, r): naroża omijają łby M8 (⌀17,9) o 1,7 mm
-WO_BODY_DEPTH = 40.0                 # korpus od tylnej powierzchni kołnierza wzdłuż +Y
-WO_PORT = (26.0, 26.0, 9.0)          # kanał wewnętrzny (ścianka 3 mm)
-WO_SPIGOT = (34.0, 28.0, 38.0)       # króciec węża: ⌀ zewn., ⌀ wewn., wysięg od ściany korpusu
-WO_SPIGOT_DIR = 1.0                  # króciec węża skierowany do tyłu (+X) – rysunek JLR LB0041 (C/D)
+WO_BODY = [(-22.0, 8.0), (-13.0, 20.0), (22.0, 20.0), (22.0, -19.0), (-6.0, -19.0), (-22.0, -5.0)]   # obrys korpusu (x, z) wzgl. środka
+WO_BODY_R = [4.0, 5.0, 10.0, 14.0, 6.0, 5.0]   # promienie naroży – luz ≥ 0,7 mm do kołnierzy łbów M8
+WO_BODY_Y = -148.0                   # koniec korpusu
+WO_WALL = 3.0
+WO_SPIGOT_Y = -129.0                 # oś króćca węża (∥ X)
+WO_SPIGOT = (34.0, 28.0, -126.0)     # ⌀ zewn., ⌀ wewn., koniec króćca (x) – wąż ⌀wewn. 34 (D)
 WO_BEAD = (37.0, 3.0, 6.0)           # zgrubienie zabezpieczające wąż: ⌀, szerokość, odległość od końca
-WO_BOSS_Y = tuple(WO_FACE + WO_FLANGE_T + dy for dy in (7.0, 20.0, 33.0))   # 3 nadlewy gwintowane na górze korpusu (y) –
-                                                                         # liczba wg zdjęcia, położenie D
-WO_BOSS = (11.0, 8.0)                # ⌀ i wysokość nadlewu ponad korpus
-WO_GROOVE = (36.0, 36.0, 13.0, 2.4, 1.6)   # rowek uszczelki: oś rowka (x, z, r), szerokość, głębokość
+WO_BOSSES = [(WO_X, -99.0), (WO_X, -116.0), (WO_X, -133.0), (WO_X + 32.0, WO_SPIGOT_Y)]   # nadlewy czujników/odpowietrzenia (x, y)
+WO_BOSS = (15.0, 9.0)                # ⌀ i wysokość nadlewu ponad korpus/króciec
+WO_GROOVE = (3.0, 2.0, 1.5)          # rowek uszczelki: odległość osi rowka od krawędzi otworu, szerokość, głębokość
+WO_OPEN_R = 4.0
 
 
-def _y_mid():
-    return WO_FACE + WO_FLANGE_T + WO_BODY_DEPTH / 2.0
+def _offset_poly(pts, d):
+    """Wielokąt wypukły odsunięty na zewnątrz o d (naroża ostre)."""
+    n = len(pts)
+    area = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+    sg = 1.0 if area > 0 else -1.0
+    lines = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+        ln = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = sg * (y1 - y0) / ln, -sg * (x1 - x0) / ln
+        lines.append((nx, ny, nx * x0 + ny * y0 + d))
+    out = []
+    for i in range(n):
+        a1, b1, c1 = lines[i - 1]
+        a2, b2, c2 = lines[i]
+        det = a1 * b2 - a2 * b1
+        out.append(((c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det))
+    return out
+
+
+def _wo_prism(pts, r, y0, y1):
+    """Graniastosłup o zarysie (x, z) względem środka otworu wylotu, od y0 do y1."""
+    return L.xz_prism(L.rpoly([(WO_X + x, WO_Z + z) for (x, z) in pts], r), y0, y1)
+
+
+def _wo_ring(y0, y1):
+    d, w, _t = WO_GROOVE
+    return L.cut(_wo_prism(_offset_poly(E.WOUT_OPEN, d + w / 2), WO_OPEN_R + d + w / 2, y0, y1),
+                 _wo_prism(_offset_poly(E.WOUT_OPEN, d - w / 2), WO_OPEN_R + d - w / 2, y0 - 1.0, y1 + 1.0))
 
 
 def outlet_elbow():
-    """PEQ100710L – króciec (kolano) wylotu cieczy z głowicy, odlew aluminiowy."""
-    fx, fz, fr = WO_FLANGE
-    y0, y1 = WO_FACE, WO_FACE + WO_FLANGE_T
-    flange = L.xz_prism(L.rect(WO_X, WO_Z, fx, fz, fr), y0, y1)
-    bx, bz, br = WO_BODY
-    y2 = y1 + WO_BODY_DEPTH
-    body = L.xz_prism(L.rect(WO_X, WO_Z, bx, bz, br), y1 - 1.0, y2)
-    body = L.try_fillet(body, ">Y", 5.0)
-    so, si, sl = WO_SPIGOT
-    ym = _y_mid()
-    d = WO_SPIGOT_DIR
-    xs0 = WO_X + d * (bx / 2.0 - 2.0)                                # nasada króćca przy ścianie korpusu
-    xs1 = xs0 + d * (sl + 2.0)                                       # koniec króćca
-    spig = L.cyl_between((xs0, ym, WO_Z), (xs1, ym, WO_Z), so)
+    """PEQ100710L – króciec (kolano) wylotu cieczy z głowicy, odlew aluminiowy (układ silnika)."""
+    y0, y1 = WO_FACE, WO_FACE - WO_FLANGE_T
+    flange = L.xz_prism(L.circle_hull([(WO_X + dx, WO_Z + dz, 7.5 if (dx > 0 and dz < 0) else 8.0) for (dx, dz) in E.WOUTLET_SCREWS]), y1, y0)
+    body = L.try_fillet(_wo_prism(WO_BODY, WO_BODY_R, WO_BODY_Y, y1 + 1.0), "<Y", 6.0)
+    so, si, xe = WO_SPIGOT
+    ys = WO_SPIGOT_Y
+    spig = L.cyl("X", so, xe - WO_X - 14.0, (WO_X + 14.0, ys, WO_Z))
     bd, bw, boff = WO_BEAD
-    xb = xs1 - d * boff
-    bead = L.cyl_between((xb, ym, WO_Z), (xb + d * bw, ym, WO_Z), bd)
-    bosses = [L.cyl("Z", WO_BOSS[0], WO_BOSS[1] + 3.0, (WO_X, y, WO_Z + bz / 2.0 - 3.0)) for y in WO_BOSS_Y]
-    rib = L.xz_prism(L.rect(WO_X + d * (bx / 2.0 + 4.0), WO_Z, 10.0, 4.0), y1 - 0.5, ym)    # żebro kołnierz–króciec
+    bead = L.revolve([(0.0, 0.0), (so / 2, 0.0), (bd / 2, 1.0), (bd / 2, 1.0 + bw), (so / 2, 2.0 + bw), (0.0, 2.0 + bw)],
+                     axis="X", origin=(xe - boff, ys, WO_Z))
+    ztop = {0: 20.0, 1: 20.0, 2: 20.0, 3: so / 2}
+    bosses = [L.cyl("Z", WO_BOSS[0], WO_BOSS[1] + 8.0, (x, y, WO_Z + ztop[i] - 8.0)) for i, (x, y) in enumerate(WO_BOSSES)]
+    rib = L.xy_prism([(WO_X + 20.0, y1 + 0.5), (WO_X + 30.0, y1 + 0.5), (WO_X + 40.0, ys + 10.0), (WO_X + 20.0, ys + 10.0)], WO_Z - 2.5, WO_Z + 2.5)
     out = L.fuse(flange, body, spig, bead, *bosses, rib)
-    px, pz, pr = WO_PORT
-    cuts = [L.xz_prism(L.rect(WO_X, WO_Z, px, pz, pr), y0 - 1.0, y2 - 3.0),                    # kanał
-            L.cyl_between((WO_X - d * 2.0, ym, WO_Z), (xs1 + d * 1.0, ym, WO_Z), si)]                 # przelot króćca
+    inner = [(x, z) for (x, z) in _offset_poly(WO_BODY, -WO_WALL)]
+    cuts = [_wo_prism(E.WOUT_OPEN, WO_OPEN_R, y1 + 3.0, y0 + 1.0),                                   # otwór jak w głowicy
+            _wo_prism(inner, [max(r - WO_WALL, 2.0) for r in WO_BODY_R], WO_BODY_Y + WO_WALL, y1 + 4.0),   # kanał korpusu
+            L.cyl("X", si, xe - WO_X + 2.0, (WO_X, ys, WO_Z))]                                       # przelot króćca
     for (dx, dz) in E.WOUTLET_SCREWS:
-        cuts.append(L.cyl("Y", 9.0, WO_FLANGE_T + 2.0, (WO_X + dx, y0 - 1.0, WO_Z + dz)))       # otwory M8 (luz ⌀9)
-    for y in WO_BOSS_Y:                                                                          # gwinty nadlewów M10×1 (D)
-        cuts.append(L.tapped_hole_tool(10.0, 1.0, 11.0, (WO_X, y, WO_Z + bz / 2.0 + WO_BOSS[1]), (0, 0, -1)))
-    gx, gz, gr, gw, gd = WO_GROOVE                                                               # rowek uszczelki w przylgi
-    groove = L.cut(L.xz_prism(L.rect(WO_X, WO_Z, gx + gw, gz + gw, gr + gw / 2.0), y0 - 0.1, y0 + gd),
-                   L.xz_prism(L.rect(WO_X, WO_Z, gx - gw, gz - gw, gr - gw / 2.0), y0 - 1.0, y0 + gd + 1.0))
-    cuts.append(groove)
+        cuts.append(L.cyl("Y", 9.0, WO_FLANGE_T + 2.0, (WO_X + dx, y1 - 1.0, WO_Z + dz)))           # otwory M8 (luz ⌀9)
+    for i, (x, y) in enumerate(WO_BOSSES):                                                           # gwinty nadlewów M10×1 (D)
+        cuts.append(L.tapped_hole_tool(10.0, 1.0, 13.0, (x, y, WO_Z + ztop[i] + WO_BOSS[1]), (0, 0, -1)))
+    cuts.append(_wo_ring(y0 - WO_GROOVE[2], y0 + 0.5))                                               # rowek uszczelki w przylgi
     return L.cut(out, *cuts)
 
 
 def outlet_seal():
-    """PES100130L – uszczelka profilowa króćca (pierścień o zarysie kwadratu z zaokrągleniami, w rowku kołnierza)."""
-    gx, gz, gr, gw, gd = WO_GROOVE
-    y0 = WO_FACE
-    return L.cut(L.xz_prism(L.rect(WO_X, WO_Z, gx + gw, gz + gw, gr + gw / 2.0), y0, y0 + gd),
-                 L.xz_prism(L.rect(WO_X, WO_Z, gx - gw, gz - gw, gr - gw / 2.0), y0 - 1.0, y0 + gd + 1.0))
+    """PES100130L – uszczelka profilowa króćca (pierścień wokół otworu, w rowku kołnierza)."""
+    return _wo_ring(WO_FACE - WO_GROOVE[2], WO_FACE)
 
 
 def outlet_screw_frames():
     """(punkt oparcia łba, kierunek trzpienia) śrub FS108207L."""
-    return [((WO_X + dx, WO_FACE + WO_FLANGE_T, WO_Z + dz), (0.0, -1.0, 0.0)) for (dx, dz) in E.WOUTLET_SCREWS]
-
+    return [((WO_X + dx, WO_FACE - WO_FLANGE_T, WO_Z + dz), (0.0, 1.0, 0.0)) for (dx, dz) in E.WOUTLET_SCREWS]
 
 
 # ----------------------------------------------------------------------------------------------

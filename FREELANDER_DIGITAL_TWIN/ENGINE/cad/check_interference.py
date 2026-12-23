@@ -207,6 +207,35 @@ def run_jobs(fn, jobs, workers):
         return list(pool.imap_unordered(fn, jobs, chunksize=2))
 
 
+SEEN: dict[tuple, tuple] = {}              # położenie względne pary → (objętość części wspólnej, błąd); wspólne dla etapów
+
+
+def pose_key(job):
+    """Para kształtów i położenie względne M_a⁻¹·M_b – tylko od nich (i od długości sprężyn) zależy część wspólna."""
+    _, _, ka, Ma, _, kb, Mb, la, lb = job
+    if ka > kb:
+        ka, Ma, la, kb, Mb, lb = kb, Mb, lb, ka, Ma, la
+    return ka, kb, la, lb, (np.round(np.linalg.inv(Ma) @ Mb, 6) + 0.0).tobytes()
+
+
+def run_pairs(jobs, workers):
+    """Części wspólne wszystkich par; to samo położenie względne (zamknięty zawór w prowadnicy, tłok z korbowodem w cylindrach
+    1 i 4) liczone raz. Pary z kolizją lub błędem są liczone każda osobno, żeby raport podał właściwe miejsce.
+    Zwraca (wyniki dla każdej pary, liczba policzonych położeń)."""
+    keys = [pose_key(j) for j in jobs]
+    new = {}
+    for j, k in zip(jobs, keys):
+        if k not in SEEN:
+            new.setdefault(k, j)
+    res = {r[:3]: r for r in run_jobs(_intersect, list(new.values()), workers)}
+    for k, j in new.items():
+        r = res[(j[0], j[1], j[4])]
+        SEEN[k] = (r[3], r[5])
+    bad = [j for j, k in zip(jobs, keys) if SEEN[k][1] or SEEN[k][0] > TOL_VOL]
+    out = [(j[0], j[1], j[4], SEEN[k][0], None, None) for j, k in zip(jobs, keys) if not (SEEN[k][1] or SEEN[k][0] > TOL_VOL)]
+    return out + run_jobs(_intersect, bad, workers), len(new)
+
+
 # ----------------------------------------------------------------------------------------------
 def main():
     global CACHE_DIR, SRC
@@ -275,11 +304,11 @@ def main():
                          spring_len(lf[ia]) if ka == "valve_spring" else None,
                          spring_len(lf[ib]) if kb == "valve_spring" else None))
         log(f"static: {len(jobs)} par do sprawdzenia (pominięte złącza: {skipped})")
-        res = run_jobs(_intersect, jobs, a.workers)
+        res, n_poses = run_pairs(jobs, a.workers)
         col = sorted([dict(a=r[1], b=r[2], vol_mm3=round(r[3], 2), box=r[4]) for r in res if r[3] is not None and r[3] > TOL_VOL],
                      key=lambda d: -d["vol_mm3"])
         err = [dict(a=r[1], b=r[2], error=r[5]) for r in res if r[5]]
-        report["static"] = {"theta_deg": 0.0, "pairs_tested": len(jobs), "pairs_skipped_mates": skipped,
+        report["static"] = {"theta_deg": 0.0, "pairs_tested": len(jobs), "relative_poses_computed": n_poses, "pairs_skipped_mates": skipped,
                             "collisions": col, "errors": err, "seconds": round(time.time() - t)}
         log(f"static: {len(col)} kolizji, {len(err)} błędów ({time.time() - t:.0f} s)")
         for c in col[:60]:
@@ -378,13 +407,14 @@ def main():
             if j[5] == "valve_spring":
                 spring_shape(j[8])
         log(f"moving: {len(configs)} konfiguracji, {len(jobs)} par")
-        res = run_jobs(_intersect, jobs, a.workers)
+        res, n_poses = run_pairs(jobs, a.workers)
         col = sorted([dict(theta=r[0].split("@")[1], a=r[1], b=r[2], vol_mm3=round(r[3], 2), box=r[4]) for r in res
                       if r[3] is not None and r[3] > TOL_VOL], key=lambda d: (-d["vol_mm3"]))
         err = [dict(theta=r[0].split("@")[1], a=r[1], b=r[2], error=r[5]) for r in res if r[5]]
         report["moving"] = {"configurations": [dict(theta_deg=c[0], active_groups=len(c[1]), only=c[2]) for c in configs],
-                            "pairs_tested": len(jobs), "collisions": col, "errors": err, "seconds": round(time.time() - t)}
-        log(f"moving: {len(col)} kolizji, {len(err)} błędów ({time.time() - t:.0f} s)")
+                            "pairs_tested": len(jobs), "relative_poses_computed": n_poses, "collisions": col, "errors": err,
+                            "seconds": round(time.time() - t)}
+        log(f"moving: {len(col)} kolizji, {len(err)} błędów; położeń policzonych: {n_poses} ({time.time() - t:.0f} s)")
         for c in col[:60]:
             log(f"  KOLIZJA θ={c['theta']} {c['a']} × {c['b']}: {c['vol_mm3']} mm³ {c['box']}")
 

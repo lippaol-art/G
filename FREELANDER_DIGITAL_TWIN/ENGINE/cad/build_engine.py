@@ -50,18 +50,28 @@ OUT = ROOT / "MODELS_3D" / "engine_l_series"
 ROOT_NODE = "ENGINE_L_SERIES"
 Z_UP_TO_Y_UP = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)
 
-# klasa materiału → kolor wizualny (RGBA, sRGB) i parametry PBR; właściwości fizyczne: DATABASE/data/materials.json
+# klasa materiału → kolor wizualny (RGBA, sRGB – jak na ekranie), metaliczność i chropowatość PBR; barwy są umowne (D),
+# właściwości fizyczne: DATABASE/data/materials.json. glTF wymaga barwy liniowej – przelicza ją linear_rgba().
 MAT = {
-    "cast_iron": ((0.42, 0.43, 0.45, 1.0), 0.55, 0.65),
-    "aluminium": ((0.75, 0.77, 0.80, 1.0), 0.65, 0.45),
-    "steel": ((0.58, 0.60, 0.63, 1.0), 0.75, 0.38),
-    "steel_dark": ((0.27, 0.28, 0.30, 1.0), 0.65, 0.50),
-    "copper": ((0.78, 0.48, 0.30, 1.0), 0.85, 0.35),
-    "rubber": ((0.07, 0.07, 0.07, 1.0), 0.0, 0.85),
-    "plastic": ((0.12, 0.12, 0.13, 1.0), 0.0, 0.60),
-    "composite": ((0.55, 0.50, 0.35, 1.0), 0.0, 0.70),
-    "bearing": ((0.72, 0.58, 0.35, 1.0), 0.80, 0.35),
+    "cast_iron": ((0.45, 0.46, 0.47, 1.0), 0.35, 0.62),
+    "aluminium": ((0.82, 0.83, 0.85, 1.0), 0.75, 0.46),
+    "steel": ((0.74, 0.75, 0.77, 1.0), 0.85, 0.36),
+    "steel_dark": ((0.42, 0.43, 0.45, 1.0), 0.75, 0.46),
+    "copper": ((0.86, 0.60, 0.45, 1.0), 0.90, 0.34),
+    "rubber": ((0.15, 0.15, 0.155, 1.0), 0.0, 0.82),
+    "plastic": ((0.23, 0.23, 0.24, 1.0), 0.0, 0.56),
+    "plastic_yellow": ((0.95, 0.72, 0.06, 1.0), 0.0, 0.42),
+    "composite": ((0.52, 0.47, 0.34, 1.0), 0.0, 0.72),
+    "bearing": ((0.80, 0.67, 0.44, 1.0), 0.85, 0.34),
 }
+
+
+def linear_rgba(rgba):
+    """sRGB (0–1) → liniowe RGBA 0–255 dla pola baseColorFactor (glTF 2.0: współczynnik barwy jest liniowy)."""
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgba[:3]]
+    return [int(round(255 * c)) for c in (*lin, rgba[3])]
+
+
 FUNCTION_SOURCE = ("Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); "
                    "interpretacje oznaczono w tekście.")
 
@@ -365,7 +375,7 @@ def main():
         rgba, metal, rough = MAT[mc]
         mesh = trimesh.Trimesh(vertices=m["verts"], faces=m["faces"], process=False)
         mesh.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
-            name=mc, baseColorFactor=[int(round(255 * c)) for c in rgba], metallicFactor=metal, roughnessFactor=rough))
+            name=mc, baseColorFactor=linear_rgba(rgba), metallicFactor=metal, roughnessFactor=rough))
         scene.geometry[key] = mesh
     root = np.eye(4)
     root[:3, :3] *= 0.001                      # mm → m
