@@ -1,0 +1,2 @@
+three.js 0.187.0 (npm: three@0.187.0), licencja MIT – patrz LICENSE.
+Pliki skopiowane bez zmian z pakietu npm.

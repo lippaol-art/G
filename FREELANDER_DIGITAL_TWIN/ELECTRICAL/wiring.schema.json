@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "freelander-twin/electrical/wiring.schema.json",
+  "title": "Instalacja elektryczna Freelander I MY1999 – baza przewodów",
+  "description": "Jeden wpis = jeden przewód (odcinek między dwoma punktami). Pola nieznane = null i status E. Kolory i przekroje wpisywać tylko ze źródła (schemat producenta, oględziny egzemplarza).",
+  "type": "object",
+  "required": ["schema", "vehicle", "status_note", "connectors", "wires"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "freelander-twin/wiring/1"},
+    "vehicle": {"type": "string"},
+    "status_note": {"type": "string"},
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component", "pins", "status", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^EC-[A-Z0-9-]+$", "description": "ID złącza w projekcie; oznaczenie producenta w polu oem_ref"},
+          "oem_ref": {"type": ["string", "null"]},
+          "component": {"type": "string", "description": "Element, do którego należy złącze (np. ID instancji 3D lub pozycji BOM)"},
+          "pins": {"type": ["integer", "null"], "minimum": 1},
+          "location": {"type": ["string", "null"]},
+          "status": {"enum": ["A", "B", "C", "D", "E"]},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "wires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "color", "cross_section_mm2", "from", "to", "function", "circuit", "status", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^W-[A-Z0-9-]+$"},
+          "color": {
+            "type": "object",
+            "required": ["base", "tracer", "code"],
+            "additionalProperties": false,
+            "properties": {
+              "base": {"type": ["string", "null"], "description": "Kolor podstawowy słownie"},
+              "tracer": {"type": ["string", "null"], "description": "Kolor paska (jeśli jest)"},
+              "code": {"type": ["string", "null"], "description": "Kod koloru dokładnie jak w źródle"}
+            }
+          },
+          "cross_section_mm2": {"type": ["number", "null"], "exclusiveMinimum": 0},
+          "from": {"$ref": "#/$defs/end"},
+          "to": {"$ref": "#/$defs/end"},
+          "function": {"type": "string"},
+          "circuit": {"type": "string", "description": "Obwód (np. rozruch, ładowanie, świece żarowe)"},
+          "harness": {"type": ["string", "null"], "description": "Wiązka (pozycja BOM, jeśli znana)"},
+          "fuse": {"type": ["string", "null"]},
+          "status": {"enum": ["A", "B", "C", "D", "E"]},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "end": {
+      "type": "object",
+      "required": ["connector", "pin"],
+      "additionalProperties": false,
+      "properties": {
+        "connector": {"type": ["string", "null"]},
+        "pin": {"type": ["string", "integer", "null"]},
+        "splice": {"type": ["string", "null"]},
+        "ground_point": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

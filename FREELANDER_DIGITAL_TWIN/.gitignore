@@ -1,0 +1,20 @@
+# Pliki osób trzecich bez licencji na redystrybucję – pobierane lokalnie przez SOURCES/fetch_sources.py
+SOURCES/downloads/rimmer/
+SOURCES/downloads/SafetyComplianceTestingForFmvss201u2004LandRoverFreelander/
+SOURCES/downloads/sketchfab/
+DOCUMENTATION/private/
+# Artefakty generowane (odtwarzalne skryptami)
+DATABASE/build/
+GAME/data/catalog_bundle.json
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+TESTS/artifacts/
+
+# zdjęcia egzemplarza właściciela (VIN, tablice) – tylko lokalnie
+REFERENCE_PHOTOS/owner/
+# pamięć podręczna brył BREP (ENGINE/cad/check_interference.py, build_engine.py)
+ENGINE/cad/.brep_cache/
+# pliki STEP typów części – generowane lokalnie: python ENGINE/cad/build_engine.py --step
+MODELS_3D/engine_l_series/step/

@@ -1,0 +1,28 @@
+{
+ "schema": "fl-twin/materials/1",
+ "policy": [
+  "Klasa materiału części (np. żeliwo, stop aluminium) jest zapisywana tylko z podaniem źródła; bez źródła = ZAŁOŻENIE (status D).",
+  "Właściwości fizyczne (gęstość, twardość, moduł sprężystości, przewodność, rozszerzalność) są przypisywane WYŁĄCZNIE dla potwierdzonego gatunku materiału konkretnej części. Gatunki materiałów części silnika L-Series nie zostały ustalone w dostępnych źródłach, dlatego pola właściwości mają wartość null (status E).",
+  "Kolor/wygląd w przeglądarce 3D jest tylko wizualizacją klasy materiału i nie niesie informacji o właściwościach mechanicznych."
+ ],
+ "classes": {
+  "cast_iron":  {"name_pl": "Żeliwo (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "cast_iron_exhaust": {"name_pl": "Żeliwo części gorących: kolektor wydechowy, obudowa turbiny (gatunek nieustalony; brunatny kolor – tylko wizualizacja)", "properties": null, "properties_status": "E"},
+  "aluminium":  {"name_pl": "Stop aluminium (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "steel":      {"name_pl": "Stal (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "steel_dark": {"name_pl": "Stal – elementy złączne (klasa wytrzymałości i powłoka nieustalone; ciemny kolor – tylko wizualizacja)", "properties": null, "properties_status": "E"},
+  "rubber":     {"name_pl": "Guma/elastomer z kordem (pasek zębaty)", "properties": null, "properties_status": "E"},
+  "plastic":    {"name_pl": "Tworzywo sztuczne (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "plastic_yellow": {"name_pl": "Tworzywo sztuczne żółte – korek wlewu i uchwyt bagnetu (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "composite":  {"name_pl": "Uszczelka wielowarstwowa (konstrukcja nieustalona)", "properties": null, "properties_status": "E"},
+  "bearing":    {"name_pl": "Panewka/tulejka – materiał ślizgowy (nieustalony)", "properties": null, "properties_status": "E"},
+  "copper":     {"name_pl": "Miedź – podkładki uszczelniające (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "unknown":    {"name_pl": "Nieustalony", "properties": null, "properties_status": "E"}
+ },
+ "identified": [
+  {"part": "cyl_block", "part_no": "LCF104180", "class": "cast_iron", "status": "C",
+   "source": "SRC-WIKI-LSERIES (infobox: Block = cast iron)", "grade": null},
+  {"part": "cyl_head", "part_no": "LDF107830L", "class": "aluminium", "status": "C",
+   "source": "SRC-WIKI-LSERIES (infobox: Head = aluminium alloy)", "grade": null}
+ ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelander I (1999) 2.0 L-Series – cyfrowy bliźniak</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js",
+               "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header id="top">
+  <div class="title">Freelander I MY1999 · 2.0 L-Series (20T2N) · cyfrowy bliźniak</div>
+  <div class="warn" id="warn">Model silnika = rekonstrukcja parametryczna. Większość wymiarów to ZAŁOŻENIA (status D) – patrz panel części i DOCUMENTATION/QA_STATUS.md.</div>
+</header>
+
+<aside id="left">
+  <nav class="tabs">
+    <button data-tab="parts" class="active">Części</button>
+    <button data-tab="systems">Systemy</button>
+    <button data-tab="bom">BOM</button>
+    <button data-tab="specs">Dane</button>
+    <button data-tab="sources">Źródła</button>
+  </nav>
+  <section id="tab-parts" class="tab active">
+    <input id="partSearch" type="search" placeholder="Szukaj części / numeru…">
+    <div id="partTree" class="list"></div>
+  </section>
+  <section id="tab-systems" class="tab">
+    <div class="row"><button id="sysAll">Pokaż wszystkie</button><button id="sysNone">Ukryj wszystkie</button></div>
+    <div id="systemList" class="list"></div>
+  </section>
+  <section id="tab-bom" class="tab">
+    <div class="row">
+      <select id="bomSystem"><option value="">Wszystkie systemy</option></select>
+      <select id="bomFit">
+        <option value="">Każde dopasowanie</option>
+        <option value="yes">pasuje (yes)</option>
+        <option value="needs_vin">wymaga VIN</option>
+        <option value="needs_engine_no">wymaga nr silnika</option>
+        <option value="option_unknown">opcja niepotwierdzona</option>
+        <option value="ambiguous_source">niejednoznaczne źródło</option>
+      </select>
+    </div>
+    <input id="bomSearch" type="search" placeholder="Szukaj w BOM (nazwa, numer, ID)…">
+    <div id="bomInfo" class="muted"></div>
+    <div id="bomList" class="list"></div>
+  </section>
+  <section id="tab-specs" class="tab"><div id="specList" class="list"></div></section>
+  <section id="tab-sources" class="tab"><div id="sourceList" class="list"></div></section>
+</aside>
+
+<main id="view"><canvas id="c"></canvas>
+  <div id="hud"></div>
+  <div id="toast"></div>
+</main>
+
+<aside id="right">
+  <div id="info"><p class="muted">Kliknij element w widoku 3D lub na liście, aby zobaczyć: nazwę, numer części, pozycję BOM, system, materiał, wymiary, status QA, źródło i zależności montażowe.</p></div>
+</aside>
+
+<footer id="bottom">
+  <div class="grp">
+    <button id="play" title="Animacja mechanizmów">▶ Animacja</button>
+    <label>obr./min <input id="rpm" type="range" min="20" max="1200" step="10" value="120"><span id="rpmVal">120</span></label>
+    <label>kąt wału <input id="crank" type="range" min="0" max="719" step="1" value="0"><span id="crankVal">0°</span></label>
+  </div>
+  <div class="grp">
+    <label>rozstrzelenie <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label>przekrój X <input id="clipX" type="range" min="-400" max="400" step="2" value="400"></label>
+    <label>przekrój Y <input id="clipY" type="range" min="-300" max="300" step="2" value="300"></label>
+  </div>
+  <div class="grp">
+    <select id="colorMode">
+      <option value="material">Kolor: materiał</option>
+      <option value="status">Kolor: status QA (A–E)</option>
+      <option value="system">Kolor: system</option>
+    </select>
+    <button id="disassembleAll" title="Demontaż całego silnika w kolejności zależności">Demontaż całkowity</button>
+    <button id="assembleAll" title="Montaż w odwrotnej kolejności">Montaż całkowity</button>
+    <button id="measure" title="Kliknij dwa punkty, aby zmierzyć odległość">📏 Pomiar</button>
+    <button id="vehicle" title="Obrys pojazdu (wymiary C, położenie silnika D)">🚙 Kontekst pojazdu</button>
+    <button id="ghost" title="Półprzezroczysty blok i głowica (widok wnętrza)">Przezroczystość</button>
+    <button id="resetView">Widok</button>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

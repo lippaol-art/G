@@ -1,0 +1,671 @@
+{
+  "schema": "fl-twin/specs/1",
+  "vehicle": "Land Rover Freelander I (L314), MY1999, 5-drzwiowy, LHD, 2.0 L-Series diesel (20T2N), manual PG1, rynek europejski",
+  "confidence_scale": {
+    "A": "Potwierdzone oficjalną dokumentacją producenta (Land Rover) – brak takich wpisów, dopóki nie zdobędziemy legalnej dokumentacji fabrycznej",
+    "B": "Zgodne w >=2 niezależnych źródłach LUB potwierdzone obliczeniem krzyżowym LUB katalogiem części z numerami LR",
+    "C": "Źródła wtórne (serwisy ze specyfikacjami, fora, wiki) – bez potwierdzenia krzyżowego",
+    "D": "Wartość przybliżona / wywnioskowana – oznaczona jako założenie",
+    "E": "Brak danych"
+  },
+  "specs": [
+    {
+      "id": "veh.body",
+      "label": "Nadwozie",
+      "value": "5-drzwiowe kombi (Station Wagon)",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p7",
+        "SRC-CARSALES-1999DI"
+      ],
+      "note": "Kod VIN znak 7 = 'B' (5 door station wagon) wg katalogu Rimmer str. 7."
+    },
+    {
+      "id": "veh.vin_pattern",
+      "label": "Oczekiwany wzorzec VIN egzemplarza",
+      "value": "SALLN?BB8XA??????",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p7"
+      ],
+      "note": "S=Europa, A=UK, L=Land Rover UK, L=marka, N=Freelander, ?=poziom wyposażenia, B=5 drzwi, B=2.0 L Series (TCIE) diesel, 8=LHD manual, X=MY1999, A=Solihull, ostatnie 6 = numer seryjny. Rzeczywisty VIN potrzebny do rozstrzygnięcia punktów zmian w MY1999."
+    },
+    {
+      "id": "veh.length",
+      "label": "Długość całkowita",
+      "value": 4382,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-ULTIMATESPECS-7377",
+        "SRC-AUTODATA-5181"
+      ],
+      "alternatives": [
+        {
+          "value": 4380,
+          "source": "SRC-AUTODATA-5181"
+        }
+      ],
+      "note": "Źródła wtórne zgodne co do ±2 mm. Wikipedia podaje 4445 mm dla 5-drzwiowego 2001-2003 – inny rocznik."
+    },
+    {
+      "id": "veh.width",
+      "label": "Szerokość (bez lusterek)",
+      "value": 1805,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-ULTIMATESPECS-7377",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "veh.height",
+      "label": "Wysokość",
+      "value": 1757,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-ULTIMATESPECS-7377"
+      ],
+      "alternatives": [
+        {
+          "value": 1760,
+          "source": "SRC-AUTODATA-5181"
+        }
+      ]
+    },
+    {
+      "id": "veh.wheelbase",
+      "label": "Rozstaw osi",
+      "value": 2555,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-ULTIMATESPECS-7377"
+      ],
+      "alternatives": [
+        {
+          "value": 2560,
+          "source": "SRC-AUTODATA-5181"
+        },
+        {
+          "value": 2565,
+          "source": "SRC-WIKI-FREELANDER (dla 2001+)"
+        }
+      ],
+      "note": "Rozbieżność 2555-2565 mm między źródłami. Do potwierdzenia pomiarem egzemplarza lub dokumentacją fabryczną."
+    },
+    {
+      "id": "veh.track_front",
+      "label": "Rozstaw kół przednich",
+      "value": 1534,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI"
+      ],
+      "alternatives": [
+        {
+          "value": 1535,
+          "source": "SRC-AUTODATA-5181"
+        }
+      ]
+    },
+    {
+      "id": "veh.track_rear",
+      "label": "Rozstaw kół tylnych",
+      "value": 1545,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "veh.kerb_mass",
+      "label": "Masa własna",
+      "value": 1565,
+      "unit": "kg",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI"
+      ],
+      "alternatives": [
+        {
+          "value": 1545,
+          "source": "SRC-ULTIMATESPECS-7377"
+        },
+        {
+          "value": 1405,
+          "source": "SRC-AUTODATA-5181 (wartość odstająca)"
+        }
+      ],
+      "note": "Specyfikacja australijska; wersja europejska może się różnić."
+    },
+    {
+      "id": "veh.gvm",
+      "label": "Dopuszczalna masa całkowita",
+      "value": 2050,
+      "unit": "kg",
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-AUTODATA-5181"
+      ],
+      "note": "Właściwą wartość podaje tabliczka znamionowa na lewym słupku B (pozycja 3 wg katalogu Rimmer str. 7)."
+    },
+    {
+      "id": "veh.fuel_tank",
+      "label": "Pojemność zbiornika paliwa",
+      "value": 59,
+      "unit": "l",
+      "confidence": "C",
+      "sources": [
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "veh.ident.front_indicators",
+      "label": "Kierunkowskazy przednie MY1999",
+      "value": "pomarańczowe (amber)",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p7"
+      ],
+      "note": "Katalog: od MY2001 przezroczyste; 'up until 1999 they'd been amber'."
+    },
+    {
+      "id": "veh.ident.bumpers",
+      "label": "Kolor zderzaków/nakładek nadkoli MY1999",
+      "value": "Hatton Grey",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p7"
+      ],
+      "note": "Katalog: MY2002 zmiana na czarne w miejsce 'Hatton Grey used in previous years'."
+    },
+    {
+      "id": "wheel.tyre_size",
+      "label": "Rozmiar opon (fabrycznie, felga stalowa)",
+      "value": "195/80 R15",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-ULTIMATESPECS-7377",
+        "SRC-AUTODATA-5181"
+      ],
+      "note": "Egzemplarz ma 'oryginalne felgi' – rozmiar NIEPOTWIERDZONY (możliwe też 215/65 R16 na alufelgach wg tirewheelguide). Pytanie do właściciela."
+    },
+    {
+      "id": "wheel.rim",
+      "label": "Felga (wariant stalowy)",
+      "value": "15x5.5 ET46",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-CARSALES-1999DI",
+        "SRC-TIREWHEELGUIDE-1999"
+      ]
+    },
+    {
+      "id": "wheel.pcd",
+      "label": "Rozstaw śrub",
+      "value": "5x114.3",
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-TIREWHEELGUIDE-1999"
+      ]
+    },
+    {
+      "id": "wheel.thread",
+      "label": "Gwint szpilek/nakrętek",
+      "value": "M12x1.5",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-TIREWHEELGUIDE-1999"
+      ]
+    },
+    {
+      "id": "wheel.tyre_od_nominal",
+      "label": "Średnica zewnętrzna opony 195/80 R15 (nominalna, nieobciążona)",
+      "value": 693.0,
+      "unit": "mm",
+      "confidence": "D",
+      "sources": [
+        "calc"
+      ],
+      "calc": "15 in × 25.4 = 381.0 mm; ściana = 0.80 × 195 = 156.0 mm; D = 381.0 + 2 × 156.0 = 693.0 mm"
+    },
+    {
+      "id": "eng.code",
+      "label": "Oznaczenie silnika",
+      "value": "20T2N (Rover L-Series, 'TCIE')",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-MYMOTORLIST-20T2N",
+        "SRC-RIMMER-CAT-2017:p21"
+      ],
+      "note": "Katalog używa oznaczenia '2.0 L SERIES (TCIE) DIESEL'. Kod 20T2N z serwisu wtórnego."
+    },
+    {
+      "id": "eng.layout",
+      "label": "Układ",
+      "value": "R4, poprzecznie, wtrysk bezpośredni, turbo z intercoolerem",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-RIMMER-CAT-2017:p34 (INTERCOOLER ASSEMBLY PCM100200)"
+      ]
+    },
+    {
+      "id": "eng.bore",
+      "label": "Średnica cylindra",
+      "value": 84.5,
+      "unit": "mm",
+      "confidence": "B",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-ULTIMATESPECS-7377",
+        "SRC-AUTODATA-5181"
+      ],
+      "alternatives": [
+        {
+          "value": 84.45,
+          "source": "SRC-MYMOTORLIST-20T2N"
+        }
+      ],
+      "note": "Potwierdzone krzyżowo pojemnością: patrz eng.displacement. Wartość 84.45 daje 1992 cm3 – niezgodne z 1994 cm3."
+    },
+    {
+      "id": "eng.stroke",
+      "label": "Skok tłoka",
+      "value": 88.9,
+      "unit": "mm",
+      "confidence": "B",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-ULTIMATESPECS-7377",
+        "SRC-AUTODATA-5181",
+        "SRC-MYMOTORLIST-20T2N"
+      ]
+    },
+    {
+      "id": "eng.displacement",
+      "label": "Pojemność skokowa",
+      "value": 1994,
+      "unit": "cm3",
+      "confidence": "B",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES",
+        "calc"
+      ],
+      "calc": "V = 4 × π/4 × 84.5² × 88.9 = 4 × 0.785398 × 7140.25 × 88.9 = 1 994 183 mm³ = 1994.2 cm³ (zgodne). Dla 84.45 mm: 1991.8 cm³ (niezgodne)."
+    },
+    {
+      "id": "eng.compression_ratio",
+      "label": "Stopień sprężania",
+      "value": "19.5:1",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "eng.valvetrain",
+      "label": "Rozrząd",
+      "value": "SOHC, 2 zawory/cyl. (4 dolotowe + 4 wylotowe), popychacze hydrauliczne ×8",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p21 (VALVE inlet ×4 LGH100990L, exhaust ×4 LGH100980L, TAPPET hydraulic ×8 LGR100340L)",
+        "SRC-WIKI-LSERIES"
+      ]
+    },
+    {
+      "id": "eng.firing_order",
+      "label": "Kolejność zapłonu (wtrysku)",
+      "value": "1-3-4-2",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-MOTORCAR-LSERIES"
+      ]
+    },
+    {
+      "id": "eng.injection_pump",
+      "label": "Pompa wtryskowa",
+      "value": "Bosch VP37 (rozdzielaczowa, sterowana elektronicznie), napęd tylnym paskiem od wałka rozrządu",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-MYMOTORLIST-20T2N",
+        "SRC-RIMMER-CAT-2017:p22 (Rear Timing Belt & Gear)"
+      ],
+      "note": "Niektóre serwisy (auto-data) błędnie podają 'common rail' – odrzucone, bo sprzeczne z katalogiem (pompa + tylny pasek)."
+    },
+    {
+      "id": "eng.turbo",
+      "label": "Turbosprężarka",
+      "value": "Garrett (AlliedSignal) GT15 / GT1549S",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-MOTORCAR-LSERIES",
+        "SRC-MYMOTORLIST-20T2N"
+      ],
+      "note": "Katalog: TURBOCHARGER ASSEMBLY (recon. exchange) PMF100490E, siłownik wastegate STC4000."
+    },
+    {
+      "id": "eng.boost",
+      "label": "Ciśnienie doładowania",
+      "value": 14,
+      "unit": "psi",
+      "confidence": "C",
+      "sources": [
+        "SRC-MOTORCAR-LSERIES"
+      ],
+      "calc": "14 psi × 0.0689476 = 0.965 bar (nadciśnienie)"
+    },
+    {
+      "id": "eng.power",
+      "label": "Moc maksymalna",
+      "value": "72 kW (98 KM) @ 4200 obr/min",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-AUTODATA-5181",
+        "SRC-ULTIMATESPECS-7377"
+      ],
+      "alternatives": [
+        {
+          "value": "71 kW",
+          "source": "wyniki wyszukiwania (różne serwisy)"
+        }
+      ]
+    },
+    {
+      "id": "eng.torque",
+      "label": "Moment maksymalny",
+      "value": "210 Nm @ 2000 obr/min",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-WIKI-LSERIES",
+        "SRC-MOTORCAR-LSERIES"
+      ]
+    },
+    {
+      "id": "eng.glow_plugs",
+      "label": "Świece żarowe",
+      "value": "3 (głowica wczesna, do nr silnika 17N000186) lub 4 (głowica późniejsza)",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p21",
+        "SRC-RIMMER-CAT-2017:p44 (GLOW PLUG qty 3/4)"
+      ],
+      "note": "Wariant egzemplarza zależy od numeru silnika – pytanie do właściciela."
+    },
+    {
+      "id": "eng.timing_belt",
+      "label": "Pasek rozrządu przedni (wałek rozrządu) / tylny (pompa wtryskowa)",
+      "value": "przedni: 114 zębów do silnika nr 17N000186 (LHN100610), 112 zębów od nr 17N000187 (LHN100760); tylny: MVF100040",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p10",
+        "SRC-RIMMER-CAT-2017:p22",
+        "SRC-THOMASPERF-BELTS"
+      ],
+      "note": "Ten sam punkt zmiany (nr silnika 17N000186/187) dotyczy śruby napinacza (M8 → M10, p22) i głowicy (3 → 4 świece żarowe, p21). Numer silnika egzemplarza rozstrzyga wariant."
+    },
+    {
+      "id": "eng.oil_capacity",
+      "label": "Pojemność oleju",
+      "value": 4.9,
+      "unit": "l",
+      "confidence": "C",
+      "sources": [
+        "SRC-AUTODATA-5181",
+        "SRC-MYMOTORLIST-20T2N"
+      ]
+    },
+    {
+      "id": "eng.coolant_capacity",
+      "label": "Pojemność układu chłodzenia",
+      "value": 7.2,
+      "unit": "l",
+      "confidence": "C",
+      "sources": [
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "eng.conrod_length",
+      "label": "Rozstaw osi otworów korbowodu",
+      "value": null,
+      "unit": "mm",
+      "confidence": "E",
+      "sources": [],
+      "note": "Nie znaleziono. Źródło SRC-MOTORCAR-LSERIES twierdzi, że Td5 ma te same korbowody – ślad do dalszych poszukiwań. W symulacji użyto ZAŁOŻENIA 145 mm (status D) – patrz ENGINE/README.md."
+    },
+    {
+      "id": "eng.bore_spacing",
+      "label": "Rozstaw cylindrów",
+      "value": null,
+      "unit": "mm",
+      "confidence": "E",
+      "sources": [],
+      "note": "Brak danych. W modelu CAD ZAŁOŻENIE 93 mm (status D)."
+    },
+    {
+      "id": "eng.main_journal_dia",
+      "label": "Średnica czopów głównych",
+      "value": 62.0,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-TD5-JOURNALS",
+        "SRC-WIKI-LSERIES"
+      ],
+      "note": "Wartość dla Td5 (61,9875–62,0125 mm); wg Wikipedii (L-series) Td5 ma te same wymiary wału korbowego co L-Series – przeniesienie pośrednie (C). Strony źródłowe za bramką weryfikacyjną – dane z podsumowań wyników wyszukiwania."
+    },
+    {
+      "id": "eng.crankpin_dia",
+      "label": "Średnica czopów korbowych",
+      "value": 54.0,
+      "unit": "mm",
+      "confidence": "C",
+      "sources": [
+        "SRC-TD5-JOURNALS",
+        "SRC-WIKI-LSERIES"
+      ],
+      "note": "Wartość dla Td5 (53,99–54,01 mm); przeniesienie na L-Series jak wyżej (C)."
+    },
+    {
+      "id": "trans.gearbox",
+      "label": "Skrzynia biegów",
+      "value": "Rover PG1, 5-biegowa manualna",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p7",
+        "SRC-CARSALES-1999DI"
+      ]
+    },
+    {
+      "id": "trans.ratios",
+      "label": "Przełożenia PG1 (1/2/3/4/5/R)",
+      "value": [
+        3.25,
+        1.894,
+        1.222,
+        0.848,
+        0.649,
+        3.0
+      ],
+      "unit": ":1",
+      "confidence": "C",
+      "sources": [
+        "SRC-LRMAN"
+      ],
+      "note": "Strona nie wskazuje silnika; przełożenia całkowite na tej stronie odpowiadają przekładni głównej 4.200 (K1.8) – zgodność z L-Series niepotwierdzona."
+    },
+    {
+      "id": "trans.final_drive",
+      "label": "Przełożenie główne (w skrzyni) – L-Series",
+      "value": 3.647,
+      "unit": ":1",
+      "confidence": "D",
+      "sources": [
+        "SRC-LANDYZONE-FD"
+      ],
+      "note": "Pojedynczy wpis na forum."
+    },
+    {
+      "id": "trans.ird_ratios",
+      "label": "IRD: wejście→wałek pośredni / pośredni→półoś przednia / pośredni→wał napędowy",
+      "value": [
+        0.828,
+        1.762,
+        0.553
+      ],
+      "unit": ":1",
+      "confidence": "C",
+      "sources": [
+        "SRC-LRMAN"
+      ],
+      "note": "Kontrola spójności przód/tył: 0.828×1.762 = 1.4589; 0.828×0.553×3.214 = 1.4716 → różnica 0.87%. Interpretacja kierunku przełożeń niepewna – wymaga dokumentacji fabrycznej."
+    },
+    {
+      "id": "trans.rear_diff_ratio",
+      "label": "Tylny most: wał napędowy → półoś",
+      "value": 3.214,
+      "unit": ":1",
+      "confidence": "C",
+      "sources": [
+        "SRC-LRMAN"
+      ]
+    },
+    {
+      "id": "trans.vcu",
+      "label": "Sprzęgło wiskotyczne (VCU) w wale napędowym",
+      "value": "tak",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p59 (Viscous coupling assembly)",
+        "SRC-IA-TV-572862"
+      ]
+    },
+    {
+      "id": "chassis.front_susp",
+      "label": "Zawieszenie przednie",
+      "value": "niezależne, kolumny ze sprężyną śrubową, wahacz dolny z przegubem kulowym, stabilizator",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p62-63",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "chassis.rear_susp",
+      "label": "Zawieszenie tylne",
+      "value": "niezależne, kolumny ze sprężyną śrubową, wahacz wzdłużny (trailing link), wahacz dolny, wahacz regulacyjny",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p64",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "chassis.steering",
+      "label": "Układ kierowniczy",
+      "value": "zębatkowy ze wspomaganiem hydraulicznym",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p72-74",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "chassis.brakes",
+      "label": "Hamulce",
+      "value": "przód: tarcze; tył: bębny; serwo podciśnieniowe z pompą próżniową",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p67-69",
+        "SRC-AUTODATA-5181"
+      ]
+    },
+    {
+      "id": "chassis.abs",
+      "label": "ABS",
+      "value": "Teves Mk20 z czujnikami pasywnymi (do MY2002)",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-WM-COM"
+      ],
+      "note": "Źródło opisuje MY2001+, stwierdza 'up to 2002 MY ... TEVES Mk 20'. Zastosowanie do MY1999 prawdopodobne, niepotwierdzone. HDC: obecność w MY1999 NIEPOTWIERDZONA."
+    },
+    {
+      "id": "hvac.refrigerant",
+      "label": "Czynnik i napełnienie klimatyzacji",
+      "value": "R134a, 540 ± 25 g (wszystkie modele poza LHD KV6)",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-LRMAN"
+      ]
+    },
+    {
+      "id": "hvac.compressor",
+      "label": "Sprężarka klimatyzacji",
+      "value": "Denso, zmienna wydajność, 7 tłoczków, tarcza skośna (do MY2004); olej ND-8",
+      "unit": null,
+      "confidence": "C",
+      "sources": [
+        "SRC-LRMAN"
+      ]
+    },
+    {
+      "id": "body.sunroof",
+      "label": "Szyberdach",
+      "value": "fabryczny szyberdach 5-drzwiowy (sekcja '5 Door Sunroof')",
+      "unit": null,
+      "confidence": "B",
+      "sources": [
+        "SRC-RIMMER-CAT-2017:p121"
+      ],
+      "note": "Producent mechanizmu (Webasto/Inalfa/inny) – brak danych (E). Egzemplarz: uszkodzony – opis usterki potrzebny."
+    }
+  ]
+}
