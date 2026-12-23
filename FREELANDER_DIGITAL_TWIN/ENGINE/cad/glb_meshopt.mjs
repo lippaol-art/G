@@ -2,7 +2,8 @@
 //   pozycje  – zostają float32; filtr wykładniczy (POS_BITS bitów mantysy, wspólny wykładnik wektora) – błąd ≤ 2^(e − POS_BITS) mm,
 //              gdzie 2^e ≥ największa współrzędna wierzchołka; przy |x| ≤ 512 mm i 18 bitach: ≤ 0,002 mm, czyli 10× mniej
 //              niż najmniejsza tolerancja tessellacji (0,02 mm) – kompresja nie zmienia dokładności widocznej geometrii;
-//   normalne – oktaedryczne int8 (filtr OCTAHEDRAL, 8 bitów) – wpływają tylko na cieniowanie (błąd kierunku ok. 1°);
+//   normalne – oktaedryczne int16 (filtr OCTAHEDRAL, NRM_BITS bitów) – wpływają tylko na cieniowanie (przy 8 bitach błąd kierunku
+//              ok. 1° widać na dużych gładkich osłonach jako plamy, przy 12 bitach jest poniżej 0,1°);
 //   indeksy  – kodek TRIANGLES (bezstratny) po optymalizacji kolejności wierzchołków (meshopt reorderMesh).
 // triangles_encoded liczy trójkąty w zakodowanych buforach (siatki o identycznych buforach – raz).
 // Wynik jest dekodowany dekoderem przeglądarki (GAME/vendor/three/.../meshopt_decoder.module.js) i porównywany z danymi
@@ -19,7 +20,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECODER = path.join(HERE, '..', '..', 'GAME', 'vendor', 'three', 'examples', 'jsm', 'libs', 'meshopt_decoder.module.js');
 const { MeshoptDecoder } = await import(pathToFileURL(DECODER).href);
 
-const POS_BITS = 18, NRM_BITS = 8;
+const POS_BITS = 18, NRM_BITS = Number(process.env.GLB_NRM_BITS || 12);
+const NRM_STRIDE = NRM_BITS > 8 ? 8 : 4, NRM_TYPE = NRM_BITS > 8 ? 5122 : 5120, NRM_MAX = NRM_BITS > 8 ? 32767 : 127;   // int16 / int8
+const NrmArray = NRM_BITS > 8 ? Int16Array : Int8Array;
 const EXT = 'EXT_meshopt_compression', QUANT = 'KHR_mesh_quantization';
 const align4 = (n) => (n + 3) & ~3;
 
@@ -75,10 +78,11 @@ async function decode(src, dst) {
       data = new Uint8Array(bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength));
     }
     const b = { ...a };
-    if (a.componentType === 5120 && a.normalized && a.type === 'VEC3') {      // normalne int8 (krok 4 B) → float32
-      const s8 = new Int8Array(data.buffer, data.byteOffset, data.byteLength), f = new Float32Array(a.count * 3);
+    if ((a.componentType === 5120 || a.componentType === 5122) && a.normalized && a.type === 'VEC3') {      // normalne int8/int16 (4 składowe) → float32
+      const I = a.componentType === 5122 ? Int16Array : Int8Array, mx = a.componentType === 5122 ? 32767 : 127;
+      const s8 = new I(data.buffer, data.byteOffset, data.byteLength / I.BYTES_PER_ELEMENT), f = new Float32Array(a.count * 3);
       for (let i = 0; i < a.count; i++) {
-        const x = s8[4 * i] / 127, y = s8[4 * i + 1] / 127, z = s8[4 * i + 2] / 127, l = Math.hypot(x, y, z) || 1;
+        const x = s8[4 * i] / mx, y = s8[4 * i + 1] / mx, z = s8[4 * i + 2] / mx, l = Math.hypot(x, y, z) || 1;
         f[3 * i] = x / l; f[3 * i + 1] = y / l; f[3 * i + 2] = z / l;
       }
       data = new Uint8Array(f.buffer); b.componentType = 5126; delete b.normalized;
@@ -159,8 +163,8 @@ async function main() {
     // --- kodowanie
     const posF = MeshoptEncoder.encodeFilterExp(pos2, m, 12, POS_BITS, 'SharedVector');
     const posC = MeshoptEncoder.encodeGltfBuffer(posF, m, 12, 'ATTRIBUTES', 0);
-    const nrmF = MeshoptEncoder.encodeFilterOct(nrm4, m, 4, NRM_BITS);
-    const nrmC = MeshoptEncoder.encodeGltfBuffer(nrmF, m, 4, 'ATTRIBUTES', 0);
+    const nrmF = MeshoptEncoder.encodeFilterOct(nrm4, m, NRM_STRIDE, NRM_BITS);
+    const nrmC = MeshoptEncoder.encodeGltfBuffer(nrmF, m, NRM_STRIDE, 'ATTRIBUTES', 0);
     const isz = m <= 65535 ? 2 : 4;
     const idxBytes = isz === 2 ? new Uint8Array(Uint16Array.from(idx).buffer) : new Uint8Array(idx.buffer.slice(0));
     const idxC = MeshoptEncoder.encodeGltfBuffer(idxBytes, idx.length, isz, 'TRIANGLES', 0);
@@ -172,9 +176,9 @@ async function main() {
       maxPosErr = Math.max(maxPosErr, Math.abs(pf[i] - pos2[i]));
       mn[i % 3] = Math.min(mn[i % 3], pf[i]); mx[i % 3] = Math.max(mx[i % 3], pf[i]);
     }
-    const nD = new Int8Array(m * 4); MeshoptDecoder.decodeGltfBuffer(new Uint8Array(nD.buffer), m, 4, nrmC, 'ATTRIBUTES', 'OCTAHEDRAL');
+    const nD = new NrmArray(m * 4); MeshoptDecoder.decodeGltfBuffer(new Uint8Array(nD.buffer), m, NRM_STRIDE, nrmC, 'ATTRIBUTES', 'OCTAHEDRAL');
     for (let i = 0; i < m; i++) {
-      const a = [nD[4 * i] / 127, nD[4 * i + 1] / 127, nD[4 * i + 2] / 127], b = nrm4.subarray(4 * i, 4 * i + 3);
+      const a = [nD[4 * i] / NRM_MAX, nD[4 * i + 1] / NRM_MAX, nD[4 * i + 2] / NRM_MAX], b = nrm4.subarray(4 * i, 4 * i + 3);
       const la = Math.hypot(...a), lb = Math.hypot(b[0], b[1], b[2]);
       if (la > 0 && lb > 0.5) maxNrmDeg = Math.max(maxNrmDeg, Math.acos(Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (la * lb))) * 180 / Math.PI);
     }
@@ -189,11 +193,11 @@ async function main() {
     // --- nowe widoki i akcesory
     const vI = addView(idx.length * isz, idxC, isz, 'TRIANGLES', 'NONE', idx.length, 34963);
     const vP = addView(m * 12, posC, 12, 'ATTRIBUTES', 'EXPONENTIAL', m, 34962);
-    const vN = addView(m * 4, nrmC, 4, 'ATTRIBUTES', 'OCTAHEDRAL', m, 34962);
+    const vN = addView(m * NRM_STRIDE, nrmC, NRM_STRIDE, 'ATTRIBUTES', 'OCTAHEDRAL', m, 34962);
     let imax = 0; for (let i = 0; i < idx.length; i++) imax = Math.max(imax, idx[i]);
     accessors.push({ bufferView: vI, componentType: isz === 2 ? 5123 : 5125, count: idx.length, type: 'SCALAR', min: [0], max: [imax] });
     accessors.push({ bufferView: vP, componentType: 5126, count: m, type: 'VEC3', min: mn, max: mx });
-    accessors.push({ bufferView: vN, componentType: 5120, normalized: true, count: m, type: 'VEC3' });
+    accessors.push({ bufferView: vN, componentType: NRM_TYPE, normalized: true, count: m, type: 'VEC3' });
     const d = { indices: accessors.length - 3, POSITION: accessors.length - 2, NORMAL: accessors.length - 1 };
     done.set(k, d); p.indices = d.indices; p.attributes.POSITION = d.POSITION; p.attributes.NORMAL = d.NORMAL;
     if (iA.count % 3) throw new Error('liczba indeksów nie jest wielokrotnością 3');

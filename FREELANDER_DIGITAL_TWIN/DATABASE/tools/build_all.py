@@ -4,14 +4,14 @@
   1. katalog PDF → surowe wiersze           (tylko gdy jest lokalny PDF; DATABASE/build/rows_all.json)
   2. wiersze → BOM pojazdu (2 770 pozycji)  (DATABASE/build/catalog_l314_my1999.json – lokalnie, poza repozytorium)
   3. BOM pojazdu → BOM silnika              (ENGINE/data/engine_bom_l_series.json – w repozytorium)
-  4. kontrola kolizji i ścianek złożenia     (MODELS_3D/engine_l_series/interference_report.json; ok. 11 min)
+  4. kontrola kolizji i ścianek złożenia     (MODELS_3D/engine_l_series/interference_report.json; ok. 8 min)
      model CAD silnika                      (MODELS_3D/engine_l_series/: GLB, manifest; STEP tylko z --step, lokalnie)
   5. baza SQLite + dane przeglądarki        (DATABASE/build/freelander.sqlite, GAME/data/*.json)
   6. dokumentacja generowana z danych       (DOCUMENTATION/SPECIFICATIONS.md, DOCUMENTATION/QA_STATUS.md)
 
 Bez PDF katalogu kroki 1–3 są pomijane, a BOM silnika z repozytorium pozostaje bez zmian.
 Użycie:  python DATABASE/tools/build_all.py [--step] [--skip-interference] [--skip-catalog]
-Wymagane pakiety: pdfplumber (krok 1), cadquery, trimesh, numpy, scipy (krok 4).
+Wymagane pakiety: pdfplumber (krok 1), cadquery, trimesh, numpy, scipy, manifold3d (krok 4).
 """
 from __future__ import annotations
 

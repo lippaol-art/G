@@ -8,16 +8,20 @@ Etapy:
             niż gwint otworu, otwory przesunięte względem śrub i śruby przechodzące przez inne części;
   moving  – części ruchome w kątach wału 0…690° co 30° (wał, tłoki, korbowody i rolki – 0…330°) oraz zawory przy GMP
             przepłukania każdego cylindra (−15…+15°) względem tłoków;
+  mates   – pary zadeklarowane w `mates` bez rdzenia śrubowego (łożyska, wciski, węże, korki): część wspólna na bryłach B-rep;
+            dozwolone tylko zamierzone wciski i styki z listy OVERLAP_OK oraz gwinty z listy THREADED;
+  mesh    – druga metoda (mesh_check.py, siatki i biblioteka Manifold): wszystkie pary etapów static i moving jeszcze raz oraz
+            pary złączone, których B-rep nie liczy wiarygodnie: łby śrub względem części złączonych, zazębienie gwintu każdej śruby;
   walls   – minimalne grubości ścianek: (1) wewnątrz głowicy między wnękami (kanały, gniazda zaworów, gniazda popychaczy,
             prowadnice, otwory wtryskiwaczy, świec i śrub) – bryły narzędzi przycięte do głowicy; (2) w bloku między
             płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i powierzchnią zewnętrzną;
             błąd < WALL_MIN, ostrzeżenie < WALL_WARN.
-Pary zadeklarowane w `mates` (gwint, wcisk, styk zamierzony, pasek–koło) nie są liczone jako kolizje w etapach static
-i moving; etap probe sprawdza rdzenie złączy względem WSZYSTKICH części.
-Progi: część wspólna > 0,5 mm³ (static, moving), > 0,05 mm³ (probe).
+Pary zadeklarowane w `mates` (gwint, wcisk, styk zamierzony, pasek–koło) nie są liczone w etapach static i moving – sprawdzają je
+etapy mates i mesh; etap probe sprawdza rdzenie złączy względem WSZYSTKICH części.
+Progi: część wspólna > 0,5 mm³ (static, moving, mates), > 0,05 mm³ (probe); mesh: > 0,5 mm³ i średnia grubość > 0,12 mm.
 
 Uruchomienie:
-  python ENGINE/cad/check_interference.py [--cache KATALOG] [--reuse] [--rebuild k1,k2] [--stages static,probe,moving,walls]
+  python ENGINE/cad/check_interference.py [--cache KATALOG] [--reuse] [--rebuild k1,k2] [--stages static,probe,mates,moving,mesh,walls]
                                           [--workers 4] [--report PLIK]
 Raport jest ważny tylko dla źródeł o skrócie `source_sha256` (test projektu porównuje go z bieżącymi plikami).
 """
@@ -29,6 +33,7 @@ import json
 import math
 import multiprocessing as mp
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +45,7 @@ from OCP.gp import gp_Trsf
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assembly as A          # noqa: E402
 import engine_layout as E     # noqa: E402
+import mesh_check as MC       # noqa: E402
 import parts_core as C        # noqa: E402
 import parts_head as H        # noqa: E402
 
@@ -47,7 +53,28 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REPORT = ROOT / "MODELS_3D/engine_l_series/interference_report.json"
 TOL_VOL = 0.5
 TOL_PROBE = 0.05
+TOL_GAP = 0.01               # mm: największa dopuszczalna szczelina na krawędzi bryły
 WALL_MIN, WALL_WARN = 1.5, 2.5     # mm – minimalna / ostrzegawcza grubość ścianki między wnękami głowicy i bloku (D)
+STAGES = ("static", "probe", "mates", "moving", "mesh", "walls")
+
+# Gwinty części bez rdzenia `probe` (otwory mają średnicę wiertła d − P, więc zarys gwintu wchodzi w materiał z założenia)
+THREADED = {frozenset(p) for p in (
+    ("oil_pump_housing", "filter_adaptor"), ("oil_filter", "filter_adaptor"), ("oil_pump_housing", "oil_pressure_switch"),
+    ("oil_pump_housing", "relief_plug"), ("oil_pump_housing", "thermostat_plug"), ("oil_sump", "sump_drain_plug"),
+    ("oil_sump", "oil_temp_sensor"), ("cyl_head", "glow_plug"), ("glow_plug", "glow_nut"), ("pump_drive_shaft", "pump_shaft_nut"),
+    ("injection_pump", "pump_shutoff_solenoid"), ("hp_union_nut", "injector"), ("hp_union_nut", "injector_flylead"),
+    ("hp_union_nut", "injection_pump"), ("conrod", "rod_bolt"), ("rod_bolt", "rod_nut"))}
+T_THREAD = 0.45                    # mm – największa średnia grubość części wspólnej, jaką daje sam zarys gwintu (P ≤ 1,75)
+
+# Zamierzone wciski i zaciski: para typów → (górna granica objętości mm³, powód)
+OVERLAP_OK = {frozenset(k): val for k, val in {
+    ("cam_gear", "timing_belt_front"): (12.0, "docisk paska do koła"), ("crank_gear", "timing_belt_front"): (12.0, "docisk paska do koła"),
+    ("idler", "timing_belt_front"): (12.0, "docisk paska do rolki"), ("tensioner_pulley", "timing_belt_front"): (12.0, "docisk paska do rolki"),
+    ("rear_cam_gear", "timing_belt_rear"): (12.0, "docisk paska do koła"), ("pump_gear", "timing_belt_rear"): (12.0, "docisk paska do koła"),
+    ("rear_tensioner_roller", "timing_belt_rear"): (12.0, "docisk paska do rolki"),
+    ("cam_cover", "filler_grommet"): (4.0, "ściśnięta guma"),
+    ("stem_seal", "valve_in"): (3.0, "zacisk wargi uszczelniacza na trzonku"), ("stem_seal", "valve_ex"): (3.0, "zacisk wargi uszczelniacza na trzonku"),
+}.items()}
 
 SHAPES: dict[str, cq.Shape] = {}
 LBOX: dict[str, np.ndarray] = {}           # 8 narożników prostopadłościanu otaczającego (układ lokalny)
@@ -237,13 +264,20 @@ def run_pairs(jobs, workers):
 
 
 # ----------------------------------------------------------------------------------------------
+def edge_gap(shp):
+    """Największa tolerancja krawędzi bryły = szczelina, którą program CAD „zamknął” na styku ścian. OpenCascade uznaje bryłę
+    za poprawną także przy szczelinie widocznej gołym okiem (narożnik osłony miał 0,88 mm), stąd osobny próg."""
+    from OCP.BRep import BRep_Tool
+    return max((BRep_Tool.Tolerance_s(e.wrapped) for e in shp.Edges()), default=0.0)
+
+
 def main():
     global CACHE_DIR, SRC
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=str(Path(__file__).resolve().parent / ".brep_cache"))
     ap.add_argument("--reuse", action="store_true", help="przyjmij istniejące pliki BREP bez sprawdzania skrótu (iteracje)")
     ap.add_argument("--rebuild", default="", help="klucze typów do przebudowy (po przecinku)")
-    ap.add_argument("--stages", default="static,probe,moving,walls")
+    ap.add_argument("--stages", default=",".join(STAGES))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--report", default=str(DEFAULT_REPORT))
     a = ap.parse_args()
@@ -256,9 +290,14 @@ def main():
     rebuild = tuple(k for k in a.rebuild.split(",") if k)
     info = A.build_shapes(cache_dir=a.cache, reuse=a.reuse, rebuild=rebuild, workers=a.workers, log=log)
     invalid = sorted(k for k, (dt, ok, vol) in info.items() if not ok)
+    gaps = []
     for k in A.PARTS:
         LBOX[k] = corners(shape(k).BoundingBox())
-    log(f"bryły: {len(SHAPES)} ({time.time() - t0:.0f} s); niepoprawne: {invalid}")
+        gaps.append({"part": k, "gap_mm": round(edge_gap(shape(k)), 5)})
+    gaps.sort(key=lambda q: -q["gap_mm"])
+    loose = [q for q in gaps if q["gap_mm"] > TOL_GAP]
+    log(f"bryły: {len(SHAPES)} ({time.time() - t0:.0f} s); niepoprawne: {invalid}; największa szczelina krawędzi {gaps[0]['gap_mm']} mm "
+        f"({gaps[0]['part']}), ponad próg: {[q['part'] for q in loose]}")
 
     grp = groups()
     mates = {frozenset((i["id"], m)) for i in A.INSTS for m in i["mates"]}
@@ -267,6 +306,7 @@ def main():
     report = {"schema": "fl-twin/interference-report/1", "source_sha256": src,
               "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "counts": {"part_types": len(A.PARTS), "instances": len(A.INSTS)}, "invalid_shapes": invalid,
+              "edge_gaps": {"limit_mm": TOL_GAP, "over_limit": loose, "largest": gaps[:5]},
               "thresholds_mm3": {"static_moving": TOL_VOL, "probe": TOL_PROBE}, "wall_thresholds_mm": [WALL_MIN, WALL_WARN]}
     # sprężyny – długość zblokowana a najmniejsza długość pracy
     lmin = E.SPRING_L - E.v("valve_lift")
@@ -351,8 +391,42 @@ def main():
         for f in fail[:60]:
             log(f"  RDZEŃ {f['fastener']} w {f['other']}: {f['vol_mm3']} mm³ {f['box']}")
 
+    # ---------------- mates (pary złączone bez rdzenia śrubowego, B-rep)
+    if "mates" in stages:
+        t = time.time()
+        Mw, lf = wmats(0.0), lifts(0.0)
+        has_probe = {k for k in A.PARTS if A.PARTS[k].get("probe")}
+        jobs, n_fast = [], 0
+        for ia, ib in sorted(tuple(sorted(m)) for m in mates):
+            ka, kb = by[ia]["part"], by[ib]["part"]
+            if ka in has_probe or kb in has_probe or frozenset((ka, kb)) in THREADED:      # powierzchnie śrubowe – etapy probe i mesh
+                n_fast += 1
+                continue
+            if "valve_spring" in (ka, kb) or not boxes_overlap(wbox(ka, Mw[ia]), wbox(kb, Mw[ib])):
+                continue
+            jobs.append(("mates", ia, ka, Mw[ia], ib, kb, Mw[ib], None, None))
+        log(f"mates: {len(jobs)} par (pary gwintowane – etapy probe i mesh: {n_fast})")
+        res, n_poses = run_pairs(jobs, a.workers)
+        fail, okd, err = [], {}, [dict(a=r[1], b=r[2], error=r[5]) for r in res if r[5]]
+        for r in res:
+            if r[3] is None or r[3] <= TOL_VOL:
+                continue
+            tp = frozenset((by[r[1]]["part"], by[r[2]]["part"]))
+            if tp not in OVERLAP_OK or r[3] > OVERLAP_OK[tp][0]:
+                fail.append(dict(a=r[1], b=r[2], vol_mm3=round(r[3], 2), box=r[4]))
+                continue
+            d = okd.setdefault(" × ".join(sorted(tp)), dict(pairs=0, max_mm3=0.0, reason=OVERLAP_OK[tp][1]))
+            d["pairs"] += 1
+            d["max_mm3"] = max(d["max_mm3"], round(r[3], 2))
+        fail.sort(key=lambda d: -d["vol_mm3"])
+        report["mates"] = {"pairs_tested": len(jobs), "pairs_threaded_in_mesh_stage": n_fast, "relative_poses_computed": n_poses, "failures": fail,
+                           "intended_overlaps": okd, "errors": err, "seconds": round(time.time() - t)}
+        log(f"mates: {len(fail)} niezamierzonych części wspólnych, {len(okd)} typów zamierzonych, {len(err)} błędów ({time.time() - t:.0f} s)")
+        for f in fail[:60]:
+            log(f"  STYK {f['a']} × {f['b']}: {f['vol_mm3']} mm³ {f['box']}")
+
     # ---------------- moving
-    if "moving" in stages:
+    if "moving" in stages or "mesh" in stages:
         t = time.time()
         moving_groups = sorted({g for g in grp.values() if g != "STATIC" and not g.startswith("SPRING:")})
         order = {g: k for k, g in enumerate(moving_groups)}
@@ -369,25 +443,26 @@ def main():
             vg = {g for g in cam_like if by[g]["role"] == "valve" and by[g]["cyl"] == c}
             for off in (-15.0, -10.0, -7.0, -4.0, 0.0, 4.0, 7.0, 10.0, 15.0):
                 configs.append(((ov + off) % 720.0, vg, f"ENG.PISTON.{c}"))
-        jobs = []
+        jobs, spring_box = [], {}
+        num = {iid: n_ for n_, iid in enumerate(ids)}
+        base = np.stack([LBOX[by[iid]["part"]] for iid in ids])            # (części, 8 narożników, 4)
+        springs = [iid for iid in ids if by[iid]["part"] == "valve_spring"]
         for th, act, only in configs:
             Mw = wmats(th)
             lf = lifts(th)
-            wbt = {}
-
-            def wbx(iid):
-                if iid not in wbt:
-                    k = by[iid]["part"]
-                    if k == "valve_spring":
-                        c_ = (Mw[iid] @ corners(spring_shape(spring_len(lf[iid])).BoundingBox()).T).T[:, :3]
-                        wbt[iid] = (c_.min(axis=0), c_.max(axis=0))
-                    else:
-                        wbt[iid] = wbox(k, Mw[iid])
-                return wbt[iid]
+            for iid in springs:
+                ln = spring_len(lf[iid])
+                if ln not in spring_box:
+                    spring_box[ln] = corners(spring_shape(ln).BoundingBox())
+                base[num[iid]] = spring_box[ln]
+            pts = np.einsum("nij,nkj->nki", np.stack([Mw[iid] for iid in ids]), base)[:, :, :3]
+            lo, hi = pts.min(axis=1), pts.max(axis=1)
 
             for g in sorted(act, key=order.get):
                 for ia in members[g]:
-                    for ib in ids:
+                    na = num[ia]
+                    near = np.nonzero(np.all(lo[na] < hi - 0.01, axis=1) & np.all(lo < hi[na] - 0.01, axis=1))[0]
+                    for ib in (ids[n_] for n_ in near):                    # pary o rozłącznych prostopadłościanach odpadają od razu
                         gb = grp[ib]
                         if gb == g:
                             continue
@@ -397,8 +472,6 @@ def main():
                             continue                           # para sprawdzona od strony drugiej grupy
                         if frozenset((ia, ib)) in mates or same_valve_skip(ia, ib):
                             continue
-                        if not boxes_overlap(wbx(ia), wbx(ib)):
-                            continue
                         ka, kb = by[ia]["part"], by[ib]["part"]
                         jobs.append((f"moving@{th:g}", ia, ka, Mw[ia], ib, kb, Mw[ib], None,
                                      spring_len(lf[ib]) if kb == "valve_spring" else None))
@@ -406,6 +479,9 @@ def main():
         for j in jobs:
             if j[5] == "valve_spring":
                 spring_shape(j[8])
+        jobs_moving = jobs
+    if "moving" in stages:
+        t = time.time()
         log(f"moving: {len(configs)} konfiguracji, {len(jobs)} par")
         res, n_poses = run_pairs(jobs, a.workers)
         col = sorted([dict(theta=r[0].split("@")[1], a=r[1], b=r[2], vol_mm3=round(r[3], 2), box=r[4]) for r in res
@@ -417,6 +493,68 @@ def main():
         log(f"moving: {len(col)} kolizji, {len(err)} błędów; położeń policzonych: {n_poses} ({time.time() - t:.0f} s)")
         for c in col[:60]:
             log(f"  KOLIZJA θ={c['theta']} {c['a']} × {c['b']}: {c['vol_mm3']} mm³ {c['box']}")
+
+    # ---------------- mesh (druga metoda: siatki, biblioteka Manifold)
+    if "mesh" in stages:
+        t = time.time()
+        Mw, lf = wmats(0.0), lifts(0.0)
+        mk = {iid: (f"valve_spring@{spring_len(lf[iid]):.2f}" if by[iid]["part"] == "valve_spring" else by[iid]["part"]) for iid in ids}
+        wb = {iid: (wbox(mk[iid], Mw[iid]) if "@" not in mk[iid] else
+                    (lambda c_: (c_.min(axis=0), c_.max(axis=0)))((Mw[iid] @ corners(spring_shape(spring_len(lf[iid])).BoundingBox()).T).T[:, :3]))
+              for iid in ids}
+        jobs, fast_ids = [], [i for i in ids if A.PARTS[by[i]["part"]].get("probe")]
+        for ia, ib in itertools.combinations(ids, 2):
+            if not boxes_overlap(wb[ia], wb[ib]):
+                continue
+            if frozenset((ia, ib)) in mates or same_valve_skip(ia, ib):
+                if by[ib]["part"] in A.PARTS and A.PARTS[by[ib]["part"]].get("probe") and not A.PARTS[by[ia]["part"]].get("probe"):
+                    ia, ib = ib, ia
+                pr = A.PARTS[by[ia]["part"]].get("probe")
+                jobs.append(("mate", ia, mk[ia], Mw[ia], ib, mk[ib], Mw[ib], pr[2] if pr else None))
+            else:
+                jobs.append(("static", ia, mk[ia], Mw[ia], ib, mk[ib], Mw[ib], None))
+        n0 = len(jobs)
+        seen = {}
+        for j in jobs_moving:                                  # położenia względne liczone raz (jak w run_pairs)
+            seen.setdefault(pose_key(j), j)
+        jobs += [(j[0], j[1], j[2], j[3], j[4], f"valve_spring@{j[8]:.2f}" if j[5] == "valve_spring" else j[5], j[6], None) for j in seen.values()]
+        keys = {j[2] for j in jobs} | {j[5] for j in jobs}
+        with tempfile.TemporaryDirectory(prefix="mesh_check_") as td:
+            meshes, res, t_mesh = MC.run(keys, jobs, td, a.cache, a.workers)
+        col = [dict(where=r[0], a=r[1], b=r[2], vol_mm3=round(r[3][0], 2), mean_t_mm=round(r[3][1], 3), box=r[3][2])
+               for r in res if r[0] != "mate" and MC.significant(r[3])]
+        heads, other, engaged = [], [], set()
+        for r in res:
+            if r[0] != "mate" or r[5]:
+                continue
+            tp = frozenset((by[r[1]]["part"], by[r[2]]["part"]))
+            if r[4] is not None:                               # złącze z rdzeniem: osobno łeb i trzpień
+                if MC.significant(r[4]):
+                    heads.append(dict(fastener=r[1], other=r[2], vol_mm3=round(r[4][0], 2), mean_t_mm=round(r[4][1], 3), box=r[4][2]))
+                if r[3][0] > 1.0 and r[3][1] > 0.08:
+                    engaged |= {r[1], r[2]}
+                if r[3][1] > T_THREAD and r[3][0] > MC.V_MIN:
+                    other.append(dict(a=r[1], b=r[2], vol_mm3=round(r[3][0], 2), mean_t_mm=round(r[3][1], 3), box=r[3][2]))
+            elif MC.significant(r[3]) and not (tp in THREADED and r[3][1] <= T_THREAD) and not (tp in OVERLAP_OK and r[3][0] <= OVERLAP_OK[tp][0] * 1.5):
+                other.append(dict(a=r[1], b=r[2], vol_mm3=round(r[3][0], 2), mean_t_mm=round(r[3][1], 3), box=r[3][2]))
+        loose = sorted(i for i in fast_ids if i not in engaged)
+        merr = [dict(part=m[0], error=m[5]) for m in meshes if m[5]] + [dict(a=r[1], b=r[2], error=r[5]) for r in res if r[5]]
+        for lst in (col, heads, other):
+            lst.sort(key=lambda d: -d["vol_mm3"])
+        report["mesh"] = {"library": "manifold3d", "tolerance_mm": MC.TOL, "thresholds": {"vol_mm3": MC.V_MIN, "mean_thickness_mm": MC.T_NOISE},
+                          "meshes": len(meshes), "triangles": int(sum(m[1] for m in meshes)), "meshes_closed": [m[0] for m in meshes if m[2]],
+                          "pairs_theta0": n0, "pairs_moving_poses": len(jobs) - n0, "collisions": col, "head_overlaps": heads,
+                          "mate_overlaps": other, "fasteners": len(fast_ids), "fasteners_without_thread": loose, "errors": merr,
+                          "seconds": round(time.time() - t)}
+        log(f"mesh: siatki {len(meshes)} ({t_mesh:.0f} s), pary {n0} + {len(jobs) - n0} położeń ruchu; kolizje {len(col)}, łby {len(heads)}, "
+            f"inne styki {len(other)}, śruby bez gwintu {len(loose)}/{len(fast_ids)}, błędy {len(merr)} ({time.time() - t:.0f} s)")
+        for nm, lst in (("SIATKA", col), ("ŁEB", heads), ("STYK", other)):
+            for c in lst[:40]:
+                log(f"  {nm} {c.get('a') or c.get('fastener')} × {c.get('b') or c.get('other')}: {c['vol_mm3']} mm³, gr. {c['mean_t_mm']} mm {c['box']}")
+        for i in loose[:40]:
+            log(f"  BEZ GWINTU {i}: {by[i]['mates']}")
+        for e in merr[:20]:
+            log(f"  BŁĄD {e}")
 
     # ---------------- walls (ścianki głowicy i bloku)
     if "walls" in stages:
@@ -451,12 +589,15 @@ def main():
 
     report["stages"] = sorted(stages)
     report["seconds_total"] = round(time.time() - t0)
-    ok = (not invalid and report["valve_spring"]["ok"]
+    ok = (not invalid and not loose and report["valve_spring"]["ok"]
           and all(not report.get(s_, {}).get(k_) for s_, k_ in (("static", "collisions"), ("static", "errors"),
                                                                 ("probe", "failures"), ("probe", "errors"),
+                                                                ("mates", "failures"), ("mates", "errors"),
                                                                 ("moving", "collisions"), ("moving", "errors"),
+                                                                ("mesh", "collisions"), ("mesh", "head_overlaps"), ("mesh", "mate_overlaps"),
+                                                                ("mesh", "fasteners_without_thread"), ("mesh", "errors"),
                                                                 ("walls", "failures"))))
-    report["passed"] = bool(ok and stages >= {"static", "probe", "moving", "walls"} and not a.reuse)
+    report["passed"] = bool(ok and stages >= set(STAGES) and not a.reuse)
     report["note"] = ("Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza "
                       "spójność modelu, nie zgodność z rysunkami producenta.")
     Path(a.report).parent.mkdir(parents=True, exist_ok=True)

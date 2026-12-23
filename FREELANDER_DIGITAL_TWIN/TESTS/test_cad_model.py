@@ -44,6 +44,7 @@ def test_glb_encoding_declared(manifest):
     if "EXT_meshopt_compression" in enc["encoding"]:
         assert {"EXT_meshopt_compression", "KHR_mesh_quantization"} <= set(g["extensionsRequired"])
         assert enc["max_position_error_mm"] <= 0.002 and enc["meshes"] == len(g["meshes"]) == manifest["stats"]["part_types"]
+        assert enc["max_normal_error_deg"] <= 0.2                                   # normalne z powierzchni CAD (int16)
     else:
         assert "EXT_meshopt_compression" not in g.get("extensionsUsed", [])
 
@@ -79,11 +80,21 @@ def test_interference_report_current_and_clean(manifest):
     rep = json.loads((OUT / "interference_report.json").read_text(encoding="utf-8"))
     assert rep["source_sha256"] == manifest["source_sha256"]
     assert rep["passed"] is True
-    assert set(rep["stages"]) >= {"static", "probe", "moving", "walls"}
+    assert set(rep["stages"]) >= {"static", "probe", "mates", "moving", "mesh", "walls"}
     assert not rep["invalid_shapes"]
+    assert rep["edge_gaps"]["limit_mm"] <= 0.01 and rep["edge_gaps"]["over_limit"] == []
     for stage, key in (("static", "collisions"), ("static", "errors"), ("probe", "failures"), ("probe", "errors"),
-                       ("moving", "collisions"), ("moving", "errors"), ("walls", "failures")):
+                       ("mates", "failures"), ("mates", "errors"), ("moving", "collisions"), ("moving", "errors"),
+                       ("mesh", "collisions"), ("mesh", "head_overlaps"), ("mesh", "mate_overlaps"),
+                       ("mesh", "fasteners_without_thread"), ("mesh", "errors"), ("walls", "failures")):
         assert rep[stage][key] == [], (stage, key, rep[stage][key][:3])
+    # etapy naprawdę objęły złożenie (pusty etap też nie ma błędów): każde złącze z rdzeniem, wszystkie typy części i pary
+    n_fast = sum(1 for i in manifest["instances"] if manifest["parts"][i["part"]].get("fastener_core_probe_mm"))
+    assert rep["mesh"]["fasteners"] == n_fast and n_fast >= 150
+    assert rep["mesh"]["meshes"] >= len(manifest["parts"])
+    assert rep["mates"]["pairs_tested"] > 100 and rep["mates"]["pairs_threaded_in_mesh_stage"] > 200
+    assert rep["mesh"]["pairs_theta0"] >= rep["static"]["pairs_tested"] + rep["mates"]["pairs_tested"]
+    assert rep["mesh"]["pairs_moving_poses"] > 1000
     assert rep["valve_spring"]["ok"] and rep["valve_spring"]["coil_bind_margin_mm"] > 0.5
     assert manifest["interference"]["passed"] is True
 

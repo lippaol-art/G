@@ -159,7 +159,7 @@ def injection_pump():
     for c in FIRING:
         y, z = pump_outlet(c)
         outlets.append(L.yz_prism(L.poly(L.hex_outline(17.0, y, z, 30.0)), PUMP_OUTLET_X + 12.0, PUMP_HEAD_X[0] + 0.5))
-        outlets.append(L.cyl("X", 12.0, 12.5, (PUMP_OUTLET_X, y, z)))
+        outlets.append(L.axis_to(L.thread_solid(12.0, 1.5, 12.5), (1, 0, 0)).translate(Vec(PUMP_OUTLET_X, y, z)))   # gwint M12×1,5 króćca
     plug = L.yz_prism(L.poly(L.hex_outline(22.0, 0.0, 0.0, 0.0)), PUMP_OUTLET_X + 14.0, PUMP_HEAD_X[0] + 0.5)
     sol_boss = L.cyl("Z", 30.0, 14.0, (PUMP_SOL_X, 0.0, PUMP_SOL_Z - 14.0))
     ports = [_rot_x(L.cyl("Z", 22.0, 12.0, (PUMP_FEED_X, 0.0, 46.0)), PUMP_PORT_ROT),
@@ -247,7 +247,7 @@ def injector_lead():
     grips = [L.box(gx - 0.4, gx + 0.4, py - 3.5, py + 3.5, z0 + 4.0 + 1.6 * k, z0 + 4.8 + 1.6 * k) for gx in (px - 9.5, px + 9.5) for k in range(3)]
     out = L.cut(out, socket, *grips)
     pins = [L.cyl("Z", 1.6, 9.5, (px + s * 3.2, py, z1 - 11.5)) for s in (-1, 1)]
-    return L.fuse(out, *pins)
+    return L.cut(L.fuse(out, *pins), L.cyl_between((-5.0, -5.0, LEAD_Z), LEAD_P0, 9.0))             # czoło na króćcu czujnika
 
 
 def injector_washer():
@@ -396,7 +396,9 @@ def hp_union_nut():
     """Nakrętka przewodu wtryskowego M12×1,5, sz. 17, dł. 14 (oś +Z; z = 0 – strona gwintu, z = 14 – strona rury)."""
     hexp = L.xy_prism(L.poly(L.hex_outline(17.0)), 0.0, NUT_LEN)
     ch = L.revolve([(0.0, 0.0), (8.6, 0.0), (9.9, 1.2), (9.9, NUT_LEN - 1.2), (8.6, NUT_LEN), (0.0, NUT_LEN)])
-    return L.cut(hexp.intersect(ch), L.cyl("Z", 12.0, NUT_ENGAGE + 0.5, (0, 0, -0.5)), L.cyl("Z", 6.4, NUT_LEN + 2.0, (0, 0, -1.0)))
+    thread = L.thread_solid(12.1, 1.5, NUT_ENGAGE + 1.5, z0=-1.5, tip_chamfer=False, run_out=False)        # negatyw gwintu z luzem 0,05
+    lead_in = L.revolve([(0.0, -0.01), (6.6, -0.01), (0.0, 6.59)])
+    return L.cut(hexp.intersect(ch), thread, lead_in, L.cyl("Z", 6.4, NUT_LEN + 2.0, (0, 0, -1.0)))
 
 
 def hp_nut_frames(cyl):

@@ -32,15 +32,20 @@ suwmiarka). Proszę nie podawać danych osobowych – VIN i numer silnika wystar
 
 ## Zdjęcia (do rekonstrukcji kolejnych systemów)
 
-12. Komora silnika z góry (z osłoną i bez), strona rozrządu, strona kolektorów, strona przeciwna, silnik od spodu. Szczególnie: okolica
-    pompy wspomagania i pompy cieczy (położenie pompy cieczy w modelu jest założeniem – D), króciec wylotu cieczy na
-    głowicy, przód silnika z prowadzeniem paska osprzętu (bez tablic rejestracyjnych i numeru VIN w kadrze).
+12. Komora silnika z góry z osłoną – **otrzymano 2026-12-22** (góra modelu przebudowana według tego zdjęcia). Potrzebne jeszcze:
+    * zdjęcie **bez osłony** (trzy wkręty): wtryskiwacze, przewody wtryskowe, pompa wtryskowa, króciec wylotu cieczy, korek
+      wlewu oleju;
+    * wymiary osłony miarką: szerokość, głębokość oraz odległość otworu z żółtym elementem od krawędzi przedniej i lewej
+      (model: ok. 477 × 376 mm, odczyt ze zdjęcia ±15–20 mm);
+    * czy żółty element w otworze osłony to **uchwyt bagnetu** (tak przyjęto), i gdzie wlewa się olej;
+    * czy przewód dolotowy z przodu był wymieniany (na zdjęciu jest dwuczęściowy, katalog podaje jednoczęściowy);
+    * okolica pompy wspomagania i pompy cieczy (położenie pompy cieczy w modelu jest założeniem – D), prowadzenie paska
+      osprzętu, silnik od spodu (bez tablic rejestracyjnych i numeru VIN w kadrze).
 13. Tabliczka znamionowa, numer silnika, wnętrze (fotele, deska), bagażnik, koła, opony, szyberdach.
-14. **Strona kolektorów silnika** (najważniejsze otwarte pytanie konstrukcyjne): zdjęcie silnika od strony kolektorów
-    i od strony przeciwnej. Rozstrzyga: (a) który kolektor jest wyżej – dolotowy czy wydechowy – i gdzie jest komora
-    kolektora dolotowego; (b) po której stronie bloku leży pompa wtryskowa (rysunki JLR pokazują króciec wylotu cieczy
-    na tylnej ścianie głowicy przy stronie kolektorów, co w modelu koliduje z paskiem pompy – obecnie odstępstwo D);
-    (c) gdzie wisi turbosprężarka (przy którym końcu kolektora wydechowego); (d) po której stronie jest rozrusznik.
+14. **Tył silnika** (strona przegrody, najłatwiej z góry zza silnika albo od spodu): kolektory, turbosprężarka, EGR.
+    Strony silnika są już ustalone (C): kolektory i turbosprężarka z tyłu, pompa wtryskowa i wtryskiwacze z przodu.
+    Zdjęcie rozstrzygnie: (a) przy którym końcu kolektora wydechowego wisi turbosprężarka i dokąd spływa z niej olej;
+    (b) przebieg rury i zaworu EGR; (c) po której stronie jest rozrusznik.
 15. Podwozie: zawieszenie przednie i tylne, wał napędowy, tylny most (jeśli samochód będzie na podnośniku).
 
 ## Dokumentacja

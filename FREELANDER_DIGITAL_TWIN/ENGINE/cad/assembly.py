@@ -218,12 +218,12 @@ def _finish_fastener_functions():
         PARTS[key]["function_pl"] = "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: " + "; ".join(uses) + "."
 
 
-def dowel_part(key, pn, d, length, hollow_id=None, use="", system="FAST"):
+def dowel_part(key, pn, d, length, hollow_id=None, use="", system="FAST", note=""):
     if key not in PARTS:
         part(key, (lambda: F.dowel(d, length, hollow_id=hollow_id)),
              name_pl=f"Kołek ustalający {'tulejkowy ' if hollow_id else ''}⌀{d}×{length}" + (f" ({pn})" if pn else ""),
              name_en=f"Dowel {d}x{length}", part_no=pn, material="steel", system=system,
-             reason="Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D.",
+             reason=f"Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. {note}".strip(),
              function_pl=f"Ustala wzajemne położenie łączonych części (pasowanie). {use}".strip())
     return key
 
@@ -309,7 +309,8 @@ def _core():
     dowel_part("dowel_gbx_upper", "FRC2482", 10.0, 20.0, use="Obudowa sprzęgła–blok, górne.")
     for i, (y, z) in enumerate(C.GEARBOX_DOWELS_UP, 1):
         inst(f"ENG.DOWEL.GBXU{i}", "dowel_gbx_upper", "U-BLOCK", Tm(E.BLOCK_X1, y, z) @ rot_to((1, 0, 0)))
-    dowel_part("dowel_gbx_lower", "BDU1649L", 14.0, 22.0, use="Obudowa sprzęgła–blok, dolne (strona lewa).")
+    dowel_part("dowel_gbx_lower", "BDU1649L", 14.0, 22.0, use="Obudowa sprzęgła–blok, dolne (strona lewa).",
+               note="Położenie umowne: 103 mm od osi wału, czyli w obrysie koła zamachowego (promień 140 mm, D) – prawdziwe miejsce nieznane.")
     for i, (y, z) in enumerate(C.GEARBOX_DOWELS_LOW, 1):
         inst(f"ENG.DOWEL.GBXL{i}", "dowel_gbx_lower", "U-BLOCK", Tm(E.BLOCK_X1 - 1.0, y, z) @ rot_to((1, 0, 0)))
 
@@ -812,11 +813,11 @@ def _fuel():
              reason="Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.", function_pl="Zbiera przelew paliwa z wtryskiwacza.")
     part("leakoff_washer", A.leakoff_washer, name_pl="Podkładka uszczelniająca przelewu", name_en="Leak-off sealing washer", part_no="ERR1304",
          material="copper", reason="Numer i ilość 8 (B); ⌀8,2/⌀13×1,5 – D.", function_pl="Uszczelnia połączenie śruby drążonej przelewu.")
-    part("leakoff_bolt", A.leakoff_bolt, name_pl="Śruba drążona przelewu M8×1", name_en="Leak-off banjo bolt", part_no="MSP100730L",
+    part("leakoff_bolt", A.leakoff_bolt, probe=(3.2, -18.0, 0.0), name_pl="Śruba drążona przelewu M8×1", name_en="Leak-off banjo bolt", part_no="MSP100730L",
          material="steel", reason="Z zestawu MSP100730L (B); M8×1×18 – D.", function_pl="Mocuje końcówkę przelewu do wtryskiwacza; kanał przelewu przez śrubę.")
     part("injector_clamp", A.injector_clamp, name_pl="Docisk wtryskiwacza (widełki)", name_en="Injector clamp", part_no="MUX100060L",
          material="steel", reason="Numer (B); widły w wybraniu wtryskiwacza, śruba od przodu – rysunek LB0141 (C); wymiary – D.", function_pl="Dociska wtryskiwacz do gniazda w głowicy.")
-    part("injector_clamp_screw", A.injector_clamp_screw, name_pl="Śruba docisku wtryskiwacza M8×25", name_en="Injector clamp screw",
+    part("injector_clamp_screw", A.injector_clamp_screw, probe=(3.2, -25.0, 0.0), name_pl="Śruba docisku wtryskiwacza M8×25", name_en="Injector clamp screw",
          part_no="FT108255L", material="steel_dark", reason="Numer (B); dekoder FT: M8×25 (D).", function_pl="Dociska widełki wtryskiwacza do głowicy.")
     for c, xc in enumerate(E.XC, 1):
         Wf = world(E.INJ_TIP(xc), A.INJ_EUL)
@@ -1389,7 +1390,7 @@ def valve_lift(kind, cyl, theta):
 # ----------------------------------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-_NOT_GEOMETRY = {"build_engine.py", "check_interference.py"}
+_NOT_GEOMETRY = {"build_engine.py", "check_interference.py", "mesh_check.py"}
 
 
 def source_files():

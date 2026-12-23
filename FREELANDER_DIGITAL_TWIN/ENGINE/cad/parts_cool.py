@@ -135,7 +135,7 @@ WP_NOSE_R, WP_NOSE_BORE_R = 12.0, 12.5             # nosek pompy i przejście w 
 WP_NOSE_X0 = WX_F - 4.0                            # czoło noska (wystaje 4 mm ponad przylgę pompy wspomagania)
 WP_ORING = (-206.5, -203.5, 10.2)                  # rowek ERR6711 na nosku: x0, x1, promień dna
 WP_GROOVE = (42.0, 44.4, 1.6)                      # rowki pierścieni D czołowych: r wewn., r zewn., głębokość
-WP_PLATE = (-215.0, -176.0, 108.0, 216.0, -100.0)  # płyta wspornika: x0, x1, z0, z1, y tylnej powierzchni
+WP_PLATE = (-215.0, -176.0, 108.0, 221.0, -100.0)  # płyta wspornika: x0, x1, z0, z1, y tylnej powierzchni
 WP_PORT_GROOVE = (7.6, 10.0, 1.6)
 X_FL0, X_FL1 = WX_R, WX_R + WP_FLANGE_T            # kołnierz pompy: −150 … −144
 X_CV1 = X_FL1 + WP_COVER_T                         # tylna powierzchnia kołnierza pokrywy: −140
@@ -174,7 +174,9 @@ def wp_housing():
     plate = L.xz_prism(L.rect((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, 8.0), yb, E.WP_PAD_FACE)
     px, pz = E.WP_PORT
     neck = L.cyl("Y", 24.0, E.WP_PAD_FACE - (WY + 22.0), (px, WY + 22.0, pz))
-    out = L.fuse(body, *lugs, plate, neck)
+    bx3, bz3 = E.WP_BOLTS[2]                                                                              # łapa śruby 3 za króćcem przelotu
+    arm = L.xz_prism(L.circle_hull([(bx3, bz3, 11.0), (px, pz + 2.0, 14.0), (x1 - 9.0, bz3, 11.0)]), yb, E.WP_PAD_FACE)
+    out = L.fuse(body, *lugs, plate, neck, arm)
     cuts = [L.cyl("X", 2 * WP_CHAMBER_R, WX_R - (WX_F + WP_FRONT_T) + 1.0, (WX_F + WP_FRONT_T, WY, WZ)),   # komora
             L.cyl("X", 2 * WP_NOSE_BORE_R, WP_FRONT_T + 2.0, (WX_F - 1.0, WY, WZ)),                        # przejście noska
             L.cyl("Y", E.WP_PORT_D, E.WP_PAD_FACE + 1.0 - (WY + 16.0), (px, WY + 16.0, pz)),             # przelot do bloku

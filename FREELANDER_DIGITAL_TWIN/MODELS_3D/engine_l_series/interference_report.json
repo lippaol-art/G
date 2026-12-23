@@ -1,12 +1,38 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "50b76af31f668c7cf9e91cd551e123beffa3058c14d9cc6cde930bfd42360b23",
- "generated_utc": "2026-12-22T21:10:05+00:00",
+ "source_sha256": "74d5f1f9763654f99e33ba0f283fccff819e36f9876522d63587e22c95f405e8",
+ "generated_utc": "2026-12-23T12:13:34+00:00",
  "counts": {
-  "part_types": 212,
-  "instances": 534
+  "part_types": 226,
+  "instances": 552
  },
  "invalid_shapes": [],
+ "edge_gaps": {
+  "limit_mm": 0.01,
+  "over_limit": [],
+  "largest": [
+   {
+    "part": "crank_pulley_bolt",
+    "gap_mm": 0.00527
+   },
+   {
+    "part": "head_bolt",
+    "gap_mm": 0.00445
+   },
+   {
+    "part": "glow_plug",
+    "gap_mm": 0.00395
+   },
+   {
+    "part": "screw_lyg10012l",
+    "gap_mm": 0.00193
+   },
+   {
+    "part": "screw_injpump_m8x30",
+    "gap_mm": 0.00073
+   }
+  ]
+ },
  "thresholds_mm3": {
   "static_moving": 0.5,
   "probe": 0.05
@@ -24,18 +50,79 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1675,
-  "pairs_skipped_mates": 619,
+  "pairs_tested": 1746,
+  "relative_poses_computed": 1569,
+  "pairs_skipped_mates": 642,
   "collisions": [],
   "errors": [],
-  "seconds": 77
+  "seconds": 62
  },
  "probe": {
-  "fasteners": 161,
-  "pairs_tested": 646,
+  "fasteners": 176,
+  "pairs_tested": 763,
   "failures": [],
   "errors": [],
-  "seconds": 15
+  "seconds": 12
+ },
+ "mates": {
+  "pairs_tested": 194,
+  "pairs_threaded_in_mesh_stage": 427,
+  "relative_poses_computed": 151,
+  "failures": [],
+  "intended_overlaps": {
+   "stem_seal × valve_ex": {
+    "pairs": 4,
+    "max_mm3": 1.79,
+    "reason": "zacisk wargi uszczelniacza na trzonku"
+   },
+   "stem_seal × valve_in": {
+    "pairs": 4,
+    "max_mm3": 1.05,
+    "reason": "zacisk wargi uszczelniacza na trzonku"
+   },
+   "rear_cam_gear × timing_belt_rear": {
+    "pairs": 1,
+    "max_mm3": 0.67,
+    "reason": "docisk paska do koła"
+   },
+   "rear_tensioner_roller × timing_belt_rear": {
+    "pairs": 1,
+    "max_mm3": 1.98,
+    "reason": "docisk paska do rolki"
+   },
+   "crank_gear × timing_belt_front": {
+    "pairs": 1,
+    "max_mm3": 4.87,
+    "reason": "docisk paska do koła"
+   },
+   "idler × timing_belt_front": {
+    "pairs": 1,
+    "max_mm3": 4.95,
+    "reason": "docisk paska do rolki"
+   },
+   "tensioner_pulley × timing_belt_front": {
+    "pairs": 1,
+    "max_mm3": 4.87,
+    "reason": "docisk paska do rolki"
+   },
+   "pump_gear × timing_belt_rear": {
+    "pairs": 1,
+    "max_mm3": 0.65,
+    "reason": "docisk paska do koła"
+   },
+   "cam_cover × filler_grommet": {
+    "pairs": 1,
+    "max_mm3": 2.1,
+    "reason": "ściśnięta guma"
+   },
+   "cam_gear × timing_belt_front": {
+    "pairs": 1,
+    "max_mm3": 9.71,
+    "reason": "docisk paska do koła"
+   }
+  },
+  "errors": [],
+  "seconds": 17
  },
  "moving": {
   "configurations": [
@@ -340,213 +427,67 @@
     "only": "ENG.PISTON.4"
    }
   ],
-  "pairs_tested": 11800,
+  "pairs_tested": 10012,
+  "relative_poses_computed": 6263,
   "collisions": [],
   "errors": [],
-  "seconds": 414
+  "seconds": 190
+ },
+ "mesh": {
+  "library": "manifold3d",
+  "tolerance_mm": 0.02,
+  "thresholds": {
+   "vol_mm3": 0.5,
+   "mean_thickness_mm": 0.12
+  },
+  "meshes": 228,
+  "triangles": 1887924,
+  "meshes_closed": [
+   "camshaft",
+   "head_bolt"
+  ],
+  "pairs_theta0": 2388,
+  "pairs_moving_poses": 6729,
+  "collisions": [],
+  "head_overlaps": [],
+  "mate_overlaps": [],
+  "fasteners": 176,
+  "fasteners_without_thread": [],
+  "errors": [],
+  "seconds": 57
  },
  "walls": {
   "min_mm": 1.5,
   "warn_mm": 2.5,
-  "pairs_tested": 302,
+  "pairs_tested": 769,
   "failures": [],
   "warnings": [
    {
     "group": "głowica",
-    "a": "INJ.1",
-    "b": "INSERT.1.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.2",
-    "b": "INSERT.2.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.3",
-    "b": "INSERT.3.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.4",
-    "b": "INSERT.4.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.1",
-    "b": "INSERT.1.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.2",
-    "b": "INSERT.2.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.3",
-    "b": "INSERT.3.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.4",
-    "b": "INSERT.4.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INSERT.1.IN",
-    "b": "INSERT.1.EX",
-    "wall_mm": 2.15,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INSERT.2.IN",
-    "b": "INSERT.2.EX",
-    "wall_mm": 2.15,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INSERT.3.IN",
-    "b": "INSERT.3.EX",
-    "wall_mm": 2.15,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INSERT.4.IN",
-    "b": "INSERT.4.EX",
-    "wall_mm": 2.15,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
     "a": "PORT.1.IN",
     "b": "HBOLT.4",
-    "wall_mm": 2.264,
+    "wall_mm": 2.106,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.2.IN",
     "b": "HBOLT.4",
-    "wall_mm": 2.264,
+    "wall_mm": 2.106,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.3.IN",
     "b": "HBOLT.8",
-    "wall_mm": 2.264,
+    "wall_mm": 2.106,
     "status": "UWAGA"
    },
    {
     "group": "głowica",
     "a": "PORT.4.IN",
     "b": "HBOLT.8",
-    "wall_mm": 2.264,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.1",
-    "b": "PORT.1.EX",
-    "wall_mm": 2.484,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.2",
-    "b": "PORT.2.EX",
-    "wall_mm": 2.484,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.3",
-    "b": "PORT.3.EX",
-    "wall_mm": 2.484,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.4",
-    "b": "PORT.4.EX",
-    "wall_mm": 2.484,
-    "status": "UWAGA"
-   }
-  ],
-  "thinnest": [
-   {
-    "group": "głowica",
-    "a": "INJ.1",
-    "b": "INSERT.1.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.2",
-    "b": "INSERT.2.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.3",
-    "b": "INSERT.3.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.4",
-    "b": "INSERT.4.EX",
-    "wall_mm": 1.876,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.1",
-    "b": "INSERT.1.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.2",
-    "b": "INSERT.2.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.3",
-    "b": "INSERT.3.IN",
-    "wall_mm": 1.988,
-    "status": "UWAGA"
-   },
-   {
-    "group": "głowica",
-    "a": "INJ.4",
-    "b": "INSERT.4.IN",
-    "wall_mm": 1.988,
+    "wall_mm": 2.106,
     "status": "UWAGA"
    },
    {
@@ -575,6 +516,120 @@
     "a": "INSERT.4.IN",
     "b": "INSERT.4.EX",
     "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.1",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.2",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.3",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.4",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   }
+  ],
+  "thinnest": [
+   {
+    "group": "głowica",
+    "a": "PORT.1.IN",
+    "b": "HBOLT.4",
+    "wall_mm": 2.106,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "PORT.2.IN",
+    "b": "HBOLT.4",
+    "wall_mm": 2.106,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "PORT.3.IN",
+    "b": "HBOLT.8",
+    "wall_mm": 2.106,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "PORT.4.IN",
+    "b": "HBOLT.8",
+    "wall_mm": 2.106,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INSERT.1.IN",
+    "b": "INSERT.1.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INSERT.2.IN",
+    "b": "INSERT.2.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INSERT.3.IN",
+    "b": "INSERT.3.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INSERT.4.IN",
+    "b": "INSERT.4.EX",
+    "wall_mm": 2.15,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.1",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.2",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.3",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
+    "status": "UWAGA"
+   },
+   {
+    "group": "głowica",
+    "a": "INJ.4",
+    "b": "TUNNEL",
+    "wall_mm": 2.256,
     "status": "UWAGA"
    }
   ],
@@ -582,70 +637,72 @@
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "HDOWEL.1",
-    "wall_mm": 3.95,
+    "b": "HEADFEED",
+    "wall_mm": 2.625,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "HDOWEL.2",
-    "wall_mm": 3.95,
-    "status": "OK"
-   },
-   {
-    "group": "blok",
-    "a": "TAP.WP.2",
-    "b": "DRAIN.1",
-    "wall_mm": 4.608,
+    "b": "DRAIN.F1",
+    "wall_mm": 2.8,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "EXTERIOR",
-    "wall_mm": 5.0,
+    "b": "DRAIN.F2",
+    "wall_mm": 2.8,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "BORE.1",
-    "wall_mm": 5.75,
+    "b": "DRAIN.F3",
+    "wall_mm": 2.8,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "BORE.2",
-    "wall_mm": 5.75,
+    "b": "DRAIN.F4",
+    "wall_mm": 2.8,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "BORE.3",
-    "wall_mm": 5.75,
+    "b": "DRAIN.F5",
+    "wall_mm": 2.8,
     "status": "OK"
    },
    {
     "group": "blok",
     "a": "JACKET",
-    "b": "BORE.4",
-    "wall_mm": 5.75,
+    "b": "DRAIN.F6",
+    "wall_mm": 2.8,
+    "status": "OK"
+   },
+   {
+    "group": "blok",
+    "a": "DRAIN.R1",
+    "b": "HBOLT.2",
+    "wall_mm": 3.385,
     "status": "OK"
    }
   ],
-  "seconds": 10,
+  "seconds": 25,
   "note": "Głowica: płaszcz wodny niezamodelowany – ścianki do płaszcza głowicy nie są sprawdzane. Blok: płaszcz wodny (D) względem cylindrów, gwintów, kanałów oleju, gniazd i obrysu zewnętrznego bez nadlewów (zachowawczo); gniazda zaślepek rdzeni i otwory wodne płyty połączone z płaszczem celowo – pominięte."
  },
  "stages": [
+  "mates",
+  "mesh",
   "moving",
   "probe",
   "static",
   "walls"
  ],
- "seconds_total": 595,
+ "seconds_total": 461,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

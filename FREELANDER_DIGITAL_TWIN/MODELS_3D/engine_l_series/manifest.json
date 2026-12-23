@@ -1,20 +1,20 @@
 {
  "schema": "fl-twin/engine-manifest/2",
  "engine": "L-Series 2.0 Di (20T2N) – Freelander I MY1999",
- "frame": "Układ silnika: X = oś wału korbowego (-X = przód/pasek rozrządu, +X = koło zamachowe), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = strona kolektorów dolotowego i wydechowego – rysunki JLR LB0041/LB0012A i wspólna uszczelka LKJ100790, C). Początek: oś wału w środku długości.",
- "source_sha256": "50b76af31f668c7cf9e91cd551e123beffa3058c14d9cc6cde930bfd42360b23",
+ "frame": "Układ silnika: X = oś wału korbowego (-X = przód silnika/pasek rozrządu = prawa strona pojazdu, +X = koło zamachowe/skrzynia = lewa strona), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = tył pojazdu: oba kolektory i turbosprężarka; −Y = przód pojazdu: wtryskiwacze, świece, pompa wtryskowa, wylot cieczy). Podstawa: wspólna uszczelka kolektorów LKJ100790, rysunki JLR LB0011 (głowica) i LB0108 (kolektor dolotowy), zdjęcie komory silnika właściciela, wpisy forum LandyZone – C. Początek: oś wału w środku długości.",
+ "source_sha256": "74d5f1f9763654f99e33ba0f283fccff819e36f9876522d63587e22c95f405e8",
  "glb": "engine_l_series.glb",
- "glb_sha256": "2bff25b9f9f8e86e83a90227d33c64dbcffd33d824717842d092b676bc29f8af",
- "glb_bytes": 8118224,
+ "glb_sha256": "143502b2e9463f30566f5209fbba27b85339ec33487554f46fa8dbfd1abe60ba",
+ "glb_bytes": 9784816,
  "glb_encoding": {
   "encoding": "EXT_meshopt_compression + KHR_mesh_quantization",
   "position_bits": 18,
-  "normal_bits": 8,
-  "meshes": 212,
-  "triangles_encoded": 1285543,
+  "normal_bits": 12,
+  "meshes": 226,
+  "triangles_encoded": 1361726,
   "max_position_error_mm": 0.001953125,
-  "max_normal_error_deg": 1.17,
-  "raw_bytes": 42151260
+  "max_normal_error_deg": 0.06,
+  "raw_bytes": 45379088
  },
  "glb_root_node": "ENGINE_L_SERIES",
  "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
@@ -76,7 +76,11 @@
   },
   {
    "system": "AIRX",
-   "note": "Kolektory dolotowy i wydechowy, turbosprężarka, przewody oleju turbiny – w opracowaniu."
+   "note": "Kolektor wydechowy z tulejkami, zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektor dolotowy, kanał dolotowy, uszczelki, przewód dolotowy, odpowietrzenie skrzyni korbowej)."
+  },
+  {
+   "system": "FUEL",
+   "note": "Szyna paliwowa z przewodami zasilania i powrotu (rurka przelewu MSP100840L kończy się swobodnie, króćce pompy są niepodłączone) – w opracowaniu."
   },
   {
    "system": "ELEC",
@@ -96,14 +100,14 @@
   "report": "interference_report.json"
  },
  "stats": {
-  "part_types": 212,
-  "instances": 534,
-  "units": 126,
-  "triangles_types": 1329155,
-  "triangles_instances": 3280359,
+  "part_types": 226,
+  "instances": 552,
+  "units": 134,
+  "triangles_types": 1420100,
+  "triangles_instances": 3463032,
   "qa_part_types": {
    "C": 2,
-   "D": 210
+   "D": 224
   }
  },
  "parts": {
@@ -137,11 +141,11 @@
    ],
    "bbox_mm": [
     480.0,
-    341.93,
+    330.5,
     305.45
    ],
-   "volume_mm3": 9190584.376,
-   "triangles": 82130,
+   "volume_mm3": 9450028.892,
+   "triangles": 79082,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_block.step"
   },
@@ -508,7 +512,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D.",
+   "qa_reason": "Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. Położenie umowne: 103 mm od osi wału, czyli w obrysie koła zamachowego (promień 140 mm, D) – prawdziwe miejsce nieznane.",
    "params": [],
    "bbox_mm": [
     14.0,
@@ -538,7 +542,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia).",
+   "qa_reason": "5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona.",
    "params": [],
    "bbox_mm": [
     22.0,
@@ -568,7 +572,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia).",
+   "qa_reason": "5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona.",
    "params": [],
    "bbox_mm": [
     22.0,
@@ -598,7 +602,7 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia).",
+   "qa_reason": "5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona.",
    "params": [],
    "bbox_mm": [
     22.0,
@@ -1068,8 +1072,8 @@
     336.0,
     373.0
    ],
-   "volume_mm3": 193682.179,
-   "triangles": 4550,
+   "volume_mm3": 194157.926,
+   "triangles": 4290,
    "tessellation_tol_mm": 0.08,
    "step": "step/backplate.step"
   },
@@ -1257,8 +1261,8 @@
     84.4,
     72.0
    ],
-   "volume_mm3": 209529.148,
-   "triangles": 10534,
+   "volume_mm3": 209396.244,
+   "triangles": 10496,
    "tessellation_tol_mm": 0.08,
    "step": "step/piston.step"
   },
@@ -1470,8 +1474,8 @@
     84.8,
     166.0
    ],
-   "volume_mm3": 81987.214,
-   "triangles": 2194,
+   "volume_mm3": 81810.377,
+   "triangles": 2162,
    "tessellation_tol_mm": 0.08,
    "step": "step/conrod.step"
   },
@@ -1667,17 +1671,17 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); zarys i otwory – D.",
+   "qa_reason": "Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); otwory i obrys zmierzone na zdjęciach trzech uszczelek (±1–2 mm; długość 420 mm i ⌀85,5 – katalog Ajusa 10101510: C); przeznaczenie otworów – interpretacja (D).",
    "params": [
     "head_gasket_t"
    ],
    "bbox_mm": [
-    446.0,
-    193.0,
+    420.0,
+    152.0,
     1.2
    ],
-   "volume_mm3": 67116.305,
-   "triangles": 11332,
+   "volume_mm3": 33818.548,
+   "triangles": 11524,
    "tessellation_tol_mm": 0.08,
    "step": "step/head_gasket.step"
   },
@@ -1703,15 +1707,15 @@
    "material_status": "C",
    "material_source": "Wikipedia: Rover L-series engine (infobox: Head = aluminium alloy)",
    "qa_status": "D",
-   "qa_reason": "Układ SOHC 8 zaworów (C); kanały, gniazda, prowadnice, otwory wtryskiwaczy i świec, gwinty złączy – wymiary D. Brak płaszcza wodnego i kanału oleju do wałka (w opracowaniu).",
+   "qa_reason": "Układ SOHC 8 zaworów (C); kształt zewnętrzny wg rysunku JLR LB0011 (kolumny śrub, wnęki wtryskiwaczy, skrzynka wylotu cieczy i blok ucha przy końcu od rozrządu – topologia C); otwory płaszczyzny wg uszczelki (C); wymiary D. Płaszcz wodny niezamodelowany (tylko komora wylotu i otwory przelotowe).",
    "params": [],
    "bbox_mm": [
     493.0,
-    186.0,
-    140.0
+    170.3,
+    131.3
    ],
-   "volume_mm3": 8903330.818,
-   "triangles": 69588,
+   "volume_mm3": 6505520.322,
+   "triangles": 66754,
    "tessellation_tol_mm": 0.08,
    "step": "step/cyl_head.step"
   },
@@ -1814,20 +1818,20 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); gwint M14×1,5 i długość – D.",
+   "qa_reason": "Numer (B); położenie na przedniej ścianie wg rysunku LB0011 (C); gwint M14×1,5 i długość – D.",
    "params": [],
    "bbox_mm": [
     24.25,
     21.0,
-    20.8
+    18.8
    ],
-   "volume_mm3": 4937.463,
-   "triangles": 3672,
-   "tessellation_tol_mm": 0.046,
+   "volume_mm3": 4667.861,
+   "triangles": 3054,
+   "tessellation_tol_mm": 0.045,
    "step": "step/head_plug_bolt.step",
    "fastener_core_probe_mm": {
     "r": 5.6,
-    "z0": -12.0,
+    "z0": -10.0,
     "z1": 0.0
    }
   },
@@ -1903,7 +1907,7 @@
    "key": "cam_carrier",
    "name_pl": "Nośnik wałka rozrządu (górna połowa łożysk)",
    "name_en": "Camshaft carrier",
-   "function_pl": "Górne połówki łożysk wałka rozrządu; mocowanie pokrywy wałka.",
+   "function_pl": "Górne połówki łożysk wałka rozrządu; mocowanie pokrywy wałka. Zakrywa łby śrub głowicy.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": null,
@@ -1917,15 +1921,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Kształt i wymiary – D.",
+   "qa_reason": "Kształt wg rysunku JLR LB0011 (C): ramka z mostkami łożysk, 4 wybrania na wtryskiwacze i niskie ucha od przodu, kolumny śrub na pełną wysokość od strony kolektorów; wymiary – D.",
    "params": [],
    "bbox_mm": [
-    448.0,
-    80.0,
-    33.7
+    453.5,
+    114.1,
+    41.0
    ],
-   "volume_mm3": 399838.945,
-   "triangles": 12548,
+   "volume_mm3": 405679.258,
+   "triangles": 13266,
    "tessellation_tol_mm": 0.08,
    "step": "step/cam_carrier.step"
   },
@@ -2459,9 +2463,9 @@
   },
   "cam_cover": {
    "key": "cam_cover",
-   "name_pl": "Pokrywa wałka rozrządu",
+   "name_pl": "Pokrywa wałka rozrządu z komorą odpowietrzenia",
    "name_en": "Camshaft cover",
-   "function_pl": "Zamyka komorę wałka i popychaczy; utrzymuje olej w głowicy; odpowietrzenie skrzyni korbowej.",
+   "function_pl": "Zamyka komorę wałka i popychaczy; utrzymuje olej w głowicy; odpowietrzenie skrzyni korbowej (króciec przewodu ERR6161).",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "LDR102190L",
@@ -2479,15 +2483,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); kształt, wieże śrub i gniazdo bagnetowe korka – D.",
+   "qa_reason": "Numer (B); układ – szyjka wlewu przy końcu od rozrządu, komora odpowietrzenia z króćcem przy końcu od skrzyni – rysunek JLR LB0008a (C); otwory i obrys wg uszczelki (C); wysokości i ścianki – D.",
    "params": [],
    "bbox_mm": [
-    442.0,
-    103.5,
-    54.0
+    455.0,
+    114.1,
+    50.05
    ],
-   "volume_mm3": 354727.288,
-   "triangles": 22143,
+   "volume_mm3": 243028.183,
+   "triangles": 15270,
    "tessellation_tol_mm": 0.08,
    "step": "step/cam_cover.step"
   },
@@ -2513,15 +2517,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); przekrój – D.",
+   "qa_reason": "Numer (B); otwory, krawędzie i 4 wycięcia na wtryskiwacze zmierzone na zdjęciach dwóch sprzedawców (zgodność ok. 1 mm, skala z rozstawu 93 mm – C); grubość 3 mm – D.",
    "params": [],
    "bbox_mm": [
-    437.6,
-    79.6,
-    2.5
+    455.0,
+    114.1,
+    3.0
    ],
-   "volume_mm3": 6988.722,
-   "triangles": 3808,
+   "volume_mm3": 121289.565,
+   "triangles": 6608,
    "tessellation_tol_mm": 0.08,
    "step": "step/cam_cover_gasket.step"
   },
@@ -2568,7 +2572,7 @@
    "key": "oil_filler_cap",
    "name_pl": "Korek wlewu oleju (żółty) z uszczelką",
    "name_en": "Oil filler cap",
-   "function_pl": "Zamyka wlew oleju (zamek bagnetowy, uszczelka LUD100040).",
+   "function_pl": "Zamyka wlew oleju (zamek bagnetowy, uszczelka LUD100040); w tym modelu dostępny po zdjęciu osłony silnika.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "LQC100270L",
@@ -2582,27 +2586,27 @@
    "bom_note": null,
    "system": "ENG",
    "system_source": "bom",
-   "material_class": "plastic",
+   "material_class": "plastic_yellow",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i kolor (B); wymiary i zamek bagnetowy – D.",
+   "qa_reason": "Numer i kolor (B); 6 występów uchwytu – rysunek LB0008a i zdjęcie z domeny publicznej (C); wymiary i zamek bagnetowy – D.",
    "params": [],
    "bbox_mm": [
-    45.0,
-    45.0,
-    38.0
+    58.0,
+    52.51,
+    39.2
    ],
-   "volume_mm3": 36995.428,
-   "triangles": 1270,
+   "volume_mm3": 40133.947,
+   "triangles": 2372,
    "tessellation_tol_mm": 0.08,
    "step": "step/oil_filler_cap.step"
   },
   "engine_cover": {
    "key": "engine_cover",
-   "name_pl": "Osłona wygłuszająca silnika",
+   "name_pl": "Osłona silnika „DIRECT INJECTION”",
    "name_en": "Engine cover",
-   "function_pl": "Górna osłona akustyczna silnika.",
+   "function_pl": "Górna osłona akustyczna silnika i pompy wtryskowej.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "ERR5558",
@@ -2620,23 +2624,23 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); kształt – D.",
+   "qa_reason": "Numer (B); kształt wg zdjęcia komory silnika właściciela i rysunku JLR LB0008a (wyższy pas środkowy, 7 rowków, napis, znak, otwór bagnetu, wycięcie na przewód dolotowy, 3 wkręty – C); wymiary z jednego ujęcia ±15–20 mm – D.",
    "params": [],
    "bbox_mm": [
-    428.0,
-    170.0,
-    31.5
+    476.5,
+    377.46,
+    183.57
    ],
-   "volume_mm3": 283573.832,
-   "triangles": 5108,
+   "volume_mm3": 764496.297,
+   "triangles": 10168,
    "tessellation_tol_mm": 0.08,
    "step": "step/engine_cover.step"
   },
   "filler_grommet": {
    "key": "filler_grommet",
-   "name_pl": "Przelotka korka wlewu w osłonie",
+   "name_pl": "Pierścień gumowy szyjki wlewu oleju",
    "name_en": "Oil filler grommet",
-   "function_pl": "Uszczelnia i wycisza przejście szyjki wlewu przez osłonę silnika.",
+   "function_pl": "Uszczelnia i wycisza przestrzeń między szyjką wlewu a osłoną silnika.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "LWY100020L",
@@ -2654,15 +2658,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); wymiary – D.",
+   "qa_reason": "Numer (B); położenie na szyjce – rysunek LB0008a (C); wymiary – D.",
    "params": [],
    "bbox_mm": [
-    64.0,
-    64.0,
-    8.0
+    72.02,
+    72.02,
+    13.7
    ],
-   "volume_mm3": 9537.875,
-   "triangles": 816,
+   "volume_mm3": 31538.681,
+   "triangles": 2958,
    "tessellation_tol_mm": 0.08,
    "step": "step/filler_grommet.step"
   },
@@ -2670,7 +2674,7 @@
    "key": "screw_sn106165l",
    "name_pl": "Wkręt z łbem walcowym (gniazdo Torx) M6×16 (SN106165L)",
    "name_en": "Screw M6x16 (SN106165L)",
-   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: osłona silnika do pokrywy wałka.",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: osłona silnika do kolektora i kanału dolotowego.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "SN106165L",
@@ -2707,7 +2711,7 @@
   },
   "lifting_bracket": {
    "key": "lifting_bracket",
-   "name_pl": "Ucho do podnoszenia silnika",
+   "name_pl": "Ucho do podnoszenia silnika (przednie)",
    "name_en": "Engine lifting bracket",
    "function_pl": "Punkt zaczepienia zawiesia przy wyjmowaniu silnika.",
    "function_status": "C",
@@ -2727,50 +2731,50 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); kształt i położenie – D.",
+   "qa_reason": "Numer (B); położenie na bloku głowicy przy końcu od rozrządu i 2 śruby – rysunek JLR LB0011 (C); wymiary – D.",
    "params": [],
    "bbox_mm": [
-    6.0,
-    40.0,
-    118.0
+    62.0,
+    43.0,
+    26.0
    ],
-   "volume_mm3": 18951.773,
-   "triangles": 832,
+   "volume_mm3": 15097.142,
+   "triangles": 880,
    "tessellation_tol_mm": 0.08,
    "step": "step/lifting_bracket.step"
   },
-  "screw_lift_bracket": {
-   "key": "screw_lift_bracket",
-   "name_pl": "Śruba z kołnierzem M10×20 ucha do podnoszenia (numer nieustalony)",
-   "name_en": "Screw M10.0x20.0",
+  "screw_sh108161p": {
+   "key": "screw_sh108161p",
+   "name_pl": "Śruba z łbem sześciokątnym M8×16 (SH108161P)",
+   "name_en": "Screw M8x16 (SH108161P)",
    "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: ucho do podnoszenia do głowicy.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
-   "part_no": null,
+   "part_no": "SH108161P",
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Numer katalogowy nieustalony – w wykazie części brak pozycji odpowiadającej temu złączu; wymiary dobrane do otworu w modelu (D).",
+   "bom_note": "Numer z karty katalogu JLR Classic 60393 (głowica); brak w wykazie części z katalogu Rimmer.",
    "system": "FAST",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel_dark",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE: stal ocynkowana kl. 8.8",
    "qa_status": "D",
-   "qa_reason": "Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Brak pozycji w katalogu projektu – wymiary dobrane do otworu (D).",
+   "qa_reason": "Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Numer i M8×16: karta katalogu JLR Classic 60393 (C).",
    "params": [],
    "bbox_mm": [
-    21.8,
-    21.8,
-    30.0
+    15.01,
+    13.0,
+    21.3
    ],
-   "volume_mm3": 3655.336,
-   "triangles": 6786,
-   "tessellation_tol_mm": 0.052,
-   "step": "step/screw_lift_bracket.step",
+   "volume_mm3": 1427.05,
+   "triangles": 6194,
+   "tessellation_tol_mm": 0.035,
+   "step": "step/screw_sh108161p.step",
    "fastener_core_probe_mm": {
-    "r": 4.0,
-    "z0": -20.0,
+    "r": 3.2,
+    "z0": -16,
     "z1": 0.0
    }
   },
@@ -3617,7 +3621,7 @@
     177.14,
     195.65
    ],
-   "volume_mm3": 165911.506,
+   "volume_mm3": 165908.118,
    "triangles": 2368,
    "tessellation_tol_mm": 0.08,
    "step": "step/timing_cover_outer_upper.step"
@@ -4594,7 +4598,7 @@
     287.2,
     311.45
    ],
-   "volume_mm3": 171313.509,
+   "volume_mm3": 171389.952,
    "triangles": 3294,
    "tessellation_tol_mm": 0.08,
    "step": "step/rear_cover_outer.step"
@@ -4701,8 +4705,8 @@
     155.22,
     145.79
    ],
-   "volume_mm3": 1509785.34,
-   "triangles": 10552,
+   "volume_mm3": 1508985.531,
+   "triangles": 25240,
    "tessellation_tol_mm": 0.08,
    "step": "step/injection_pump.step"
   },
@@ -4831,21 +4835,21 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i ilość 3 (B); dwusprężynowy w oprawie – kształt D.",
+   "qa_reason": "Numer i ilość 3 (B); zasilanie osiowo od góry, boczny przelew, wybranie pod docisk – rysunek JLR LB0141 (C); wymiary D.",
    "params": [],
    "bbox_mm": [
-    39.0,
-    26.0,
-    180.0
+    20.0,
+    22.5,
+    174.0
    ],
-   "volume_mm3": 54956.995,
-   "triangles": 3494,
+   "volume_mm3": 37929.085,
+   "triangles": 9472,
    "tessellation_tol_mm": 0.08,
    "step": "step/injector.step"
   },
   "injector_flylead": {
    "key": "injector_flylead",
-   "name_pl": "Wtryskiwacz nr 1 z przewodem (czujnik ruchu iglicy – interpretacja)",
+   "name_pl": "Wtryskiwacz nr 1 z czujnikiem ruchu iglicy (interpretacja)",
    "name_en": "Fuel injector with flylead",
    "function_pl": "Jak wtryskiwacz; dodatkowo sygnał początku wtrysku dla sterownika (interpretacja).",
    "function_status": "C",
@@ -4868,14 +4872,48 @@
    "qa_reason": "Numer i ilość 1 (B); przewód = czujnik ruchu iglicy – interpretacja niepotwierdzona; kształt D.",
    "params": [],
    "bbox_mm": [
-    68.0,
-    49.0,
-    180.0
+    25.18,
+    25.18,
+    174.0
    ],
-   "volume_mm3": 58064.003,
-   "triangles": 5334,
+   "volume_mm3": 38431.108,
+   "triangles": 9714,
    "tessellation_tol_mm": 0.08,
    "step": "step/injector_flylead.step"
+  },
+  "injector_lead": {
+   "key": "injector_lead",
+   "name_pl": "Przewód z wtyczką czujnika wtryskiwacza 1 (część zespołu MSC100610)",
+   "name_en": "Injector sensor lead with connector",
+   "function_pl": "Łączy czujnik ruchu iglicy z wiązką silnika (interpretacja).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "MSC100610",
+   "bom_id": "FL-FUEL-14BE6",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "bom_note": null,
+   "system": "FUEL",
+   "system_source": "bom",
+   "material_class": "plastic",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Część zespołu MSC100610 („z przewodem” – B); kształt wtyczki, liczba styków i trasa – D.",
+   "params": [],
+   "bbox_mm": [
+    35.59,
+    33.59,
+    39.0
+   ],
+   "volume_mm3": 3192.242,
+   "triangles": 2500,
+   "tessellation_tol_mm": 0.075,
+   "step": "step/injector_lead.step"
   },
   "injector_washer": {
    "key": "injector_washer",
@@ -4911,10 +4949,10 @@
    "tessellation_tol_mm": 0.029,
    "step": "step/injector_washer.step"
   },
-  "leakoff_banjo": {
-   "key": "leakoff_banjo",
-   "name_pl": "Końcówka przelewu (dwa króćce)",
-   "name_en": "Leak-off banjo",
+  "leakoff_banjo_1": {
+   "key": "leakoff_banjo_1",
+   "name_pl": "Końcówka przelewu wtryskiwacza 1 (1 króćec)",
+   "name_en": "Leak-off banjo 1",
    "function_pl": "Zbiera przelew paliwa z wtryskiwacza.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
@@ -4933,23 +4971,23 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Z zestawu MSP100730L (B); wymiary – D.",
+   "qa_reason": "Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.",
    "params": [],
    "bbox_mm": [
-    32.0,
     15.0,
-    8.0
+    8.0,
+    23.5
    ],
-   "volume_mm3": 1461.918,
-   "triangles": 1814,
-   "tessellation_tol_mm": 0.043,
-   "step": "step/leakoff_banjo.step"
+   "volume_mm3": 1226.577,
+   "triangles": 1084,
+   "tessellation_tol_mm": 0.035,
+   "step": "step/leakoff_banjo_1.step"
   },
-  "leakoff_banjo_end": {
-   "key": "leakoff_banjo_end",
-   "name_pl": "Końcówka przelewu skrajna (jeden króciec)",
-   "name_en": "Leak-off banjo, end",
-   "function_pl": "Zbiera przelew paliwa z wtryskiwacza nr 1.",
+  "leakoff_banjo_2": {
+   "key": "leakoff_banjo_2",
+   "name_pl": "Końcówka przelewu wtryskiwacza 2 (2 króćce)",
+   "name_en": "Leak-off banjo 2",
+   "function_pl": "Zbiera przelew paliwa z wtryskiwacza.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "MSP100730L",
@@ -4967,17 +5005,85 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Z zestawu MSP100730L (B); wymiary – D.",
+   "qa_reason": "Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.",
    "params": [],
    "bbox_mm": [
-    23.5,
-    15.0,
-    8.0
+    23.73,
+    8.0,
+    23.5
+   ],
+   "volume_mm3": 1461.918,
+   "triangles": 1798,
+   "tessellation_tol_mm": 0.041,
+   "step": "step/leakoff_banjo_2.step"
+  },
+  "leakoff_banjo_3": {
+   "key": "leakoff_banjo_3",
+   "name_pl": "Końcówka przelewu wtryskiwacza 3 (3 króćce)",
+   "name_en": "Leak-off banjo 3",
+   "function_pl": "Zbiera przelew paliwa z wtryskiwacza.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "MSP100730L",
+   "bom_id": "FL-FUEL-CDAFD",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "bom_note": null,
+   "system": "FUEL",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    29.54,
+    8.0,
+    30.23
+   ],
+   "volume_mm3": 1697.259,
+   "triangles": 2456,
+   "tessellation_tol_mm": 0.052,
+   "step": "step/leakoff_banjo_3.step"
+  },
+  "leakoff_banjo_4": {
+   "key": "leakoff_banjo_4",
+   "name_pl": "Końcówka przelewu wtryskiwacza 4 (1 króćec)",
+   "name_en": "Leak-off banjo 4",
+   "function_pl": "Zbiera przelew paliwa z wtryskiwacza.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "MSP100730L",
+   "bom_id": "FL-FUEL-CDAFD",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 3
+   },
+   "bom_note": null,
+   "system": "FUEL",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    23.73,
+    8.0,
+    16.26
    ],
    "volume_mm3": 1226.577,
    "triangles": 1092,
-   "tessellation_tol_mm": 0.035,
-   "step": "step/leakoff_banjo_end.step"
+   "tessellation_tol_mm": 0.036,
+   "step": "step/leakoff_banjo_4.step"
   },
   "leakoff_washer": {
    "key": "leakoff_washer",
@@ -5035,17 +5141,22 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Z zestawu MSP100730L (B); M8×1×20 – D.",
+   "qa_reason": "Z zestawu MSP100730L (B); M8×1×18 – D.",
    "params": [],
    "bbox_mm": [
     13.86,
     12.0,
-    24.8
+    22.8
    ],
-   "volume_mm3": 1269.146,
-   "triangles": 6560,
-   "tessellation_tol_mm": 0.037,
-   "step": "step/leakoff_bolt.step"
+   "volume_mm3": 1197.213,
+   "triangles": 5816,
+   "tessellation_tol_mm": 0.035,
+   "step": "step/leakoff_bolt.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -18.0,
+    "z1": 0.0
+   }
   },
   "injector_clamp": {
    "key": "injector_clamp",
@@ -5069,16 +5180,16 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); kształt – D.",
+   "qa_reason": "Numer (B); widły w wybraniu wtryskiwacza, śruba od przodu – rysunek LB0141 (C); wymiary – D.",
    "params": [],
    "bbox_mm": [
-    42.87,
-    29.38,
-    17.69
+    29.0,
+    39.0,
+    11.0
    ],
-   "volume_mm3": 2801.091,
-   "triangles": 860,
-   "tessellation_tol_mm": 0.066,
+   "volume_mm3": 5037.476,
+   "triangles": 836,
+   "tessellation_tol_mm": 0.06,
    "step": "step/injector_clamp.step"
   },
   "injector_clamp_screw": {
@@ -5113,7 +5224,12 @@
    "volume_mm3": 2389.85,
    "triangles": 9346,
    "tessellation_tol_mm": 0.05,
-   "step": "step/injector_clamp_screw.step"
+   "step": "step/injector_clamp_screw.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -25.0,
+    "z1": 0.0
+   }
   },
   "hp_union_nut": {
    "key": "hp_union_nut",
@@ -5126,7 +5242,7 @@
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Część zespołów przewodów wtryskowych (w katalogu projektu brak osobnego numeru).",
+   "bom_note": "Część zestawów przewodów wtryskowych MSP101070 / MSP101080 (brak osobnego numeru).",
    "system": "FUEL",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel",
@@ -5140,8 +5256,8 @@
     17.0,
     14.0
    ],
-   "volume_mm3": 2150.189,
-   "triangles": 696,
+   "volume_mm3": 2290.038,
+   "triangles": 3894,
    "tessellation_tol_mm": 0.035,
    "step": "step/hp_union_nut.step"
   },
@@ -5156,22 +5272,22 @@
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
+   "bom_note": "Z zestawu MSP101070 (prawy): 2 zestawy przewodów po 2 szt. – karta katalogu JLR Classic 60401; przypisanie cylindrów do zestawów – interpretacja.",
    "system": "FUEL",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
+   "qa_reason": "⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    154.57,
-    235.72,
-    259.03
+    158.5,
+    126.73,
+    265.33
    ],
-   "volume_mm3": 19021.179,
-   "triangles": 30396,
+   "volume_mm3": 11830.688,
+   "triangles": 14484,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_1.step"
   },
@@ -5186,22 +5302,22 @@
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
+   "bom_note": "Z zestawu MSP101070 (prawy): 2 zestawy przewodów po 2 szt. – karta katalogu JLR Classic 60401; przypisanie cylindrów do zestawów – interpretacja.",
    "system": "FUEL",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
+   "qa_reason": "⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    142.43,
-    269.66,
-    259.03
+    124.83,
+    92.79,
+    264.16
    ],
-   "volume_mm3": 19021.179,
-   "triangles": 30804,
+   "volume_mm3": 11830.688,
+   "triangles": 21420,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_2.step"
   },
@@ -5216,22 +5332,22 @@
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
+   "bom_note": "Z zestawu MSP101080 (lewy): 2 zestawy przewodów po 2 szt. – karta katalogu JLR Classic 60401; przypisanie cylindrów do zestawów – interpretacja.",
    "system": "FUEL",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
+   "qa_reason": "⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    175.78,
-    235.72,
-    292.97
+    70.78,
+    126.73,
+    230.22
    ],
-   "volume_mm3": 19021.179,
-   "triangles": 30600,
+   "volume_mm3": 11830.688,
+   "triangles": 25500,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_3.step"
   },
@@ -5246,22 +5362,22 @@
    "bom_id": null,
    "bom_qty": null,
    "bom_source": null,
-   "bom_note": "Katalog: MSP101070/MSP101080 „fuel rail feed to injectors” – przypisanie do przewodów wtryskowych niepewne.",
+   "bom_note": "Z zestawu MSP101080 (lewy): 2 zestawy przewodów po 2 szt. – karta katalogu JLR Classic 60401; przypisanie cylindrów do zestawów – interpretacja.",
    "system": "FUEL",
    "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
    "material_class": "steel",
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne).",
+   "qa_reason": "⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne).",
    "params": [],
    "bbox_mm": [
-    204.0,
-    269.66,
-    292.97
+    164.5,
+    92.79,
+    231.39
    ],
-   "volume_mm3": 19021.179,
-   "triangles": 20400,
+   "volume_mm3": 11830.688,
+   "triangles": 13260,
    "tessellation_tol_mm": 0.08,
    "step": "step/hp_pipe_4.step"
   },
@@ -5286,13 +5402,13 @@
    "qa_reason": "Kształt – D.",
    "params": [],
    "bbox_mm": [
-    50.0,
+    26.0,
     12.0,
     10.0
    ],
-   "volume_mm3": 4655.027,
-   "triangles": 1052,
-   "tessellation_tol_mm": 0.063,
+   "volume_mm3": 2324.303,
+   "triangles": 640,
+   "tessellation_tol_mm": 0.036,
    "step": "step/hp_clip.step"
   },
   "leakoff_pipe_1": {
@@ -5317,15 +5433,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
+   "qa_reason": "Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D.",
    "params": [],
    "bbox_mm": [
-    76.0,
-    6.64,
-    16.3
+    86.29,
+    9.52,
+    29.87
    ],
-   "volume_mm3": 666.48,
-   "triangles": 5100,
+   "volume_mm3": 844.308,
+   "triangles": 4692,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_1.step"
   },
@@ -5351,15 +5467,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
+   "qa_reason": "Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D.",
    "params": [],
    "bbox_mm": [
-    70.0,
-    6.52,
-    15.78
+    86.29,
+    9.52,
+    29.87
    ],
-   "volume_mm3": 621.038,
-   "triangles": 5712,
+   "volume_mm3": 844.308,
+   "triangles": 4692,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_2.step"
   },
@@ -5385,21 +5501,21 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i ilość 3 (B); ⌀4×⌀2,5 – D.",
+   "qa_reason": "Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D.",
    "params": [],
    "bbox_mm": [
-    76.0,
-    6.64,
-    16.3
+    86.29,
+    9.52,
+    29.87
    ],
-   "volume_mm3": 666.48,
-   "triangles": 5100,
+   "volume_mm3": 844.308,
+   "triangles": 4692,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_pipe_3.step"
   },
   "leakoff_return_pipe": {
    "key": "leakoff_return_pipe",
-   "name_pl": "Rurka przelewu do pompy",
+   "name_pl": "Rurka przelewu do szyny paliwowej",
    "name_en": "Leak-off return pipe",
    "function_pl": "Odprowadza przelew z wtryskiwaczy do powrotu paliwa.",
    "function_status": "C",
@@ -5419,112 +5535,17 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer (B); trasa D.",
+   "qa_reason": "Numer (B); trasa D; szyna paliwowa PEP103060 niezamodelowana – dolny koniec rurki jest swobodny.",
    "params": [],
    "bbox_mm": [
-    34.0,
-    229.14,
-    215.54
+    19.29,
+    31.62,
+    91.56
    ],
-   "volume_mm3": 3638.72,
-   "triangles": 15096,
+   "volume_mm3": 849.607,
+   "triangles": 4080,
    "tessellation_tol_mm": 0.08,
    "step": "step/leakoff_return_pipe.step"
-  },
-  "pump_ret_banjo": {
-   "key": "pump_ret_banjo",
-   "name_pl": "Oczko powrotu paliwa na pompie",
-   "name_en": "Pump return banjo",
-   "function_pl": "Łączy przelew z wtryskiwaczy i przelew pompy z przewodem powrotnym do zbiornika (przewód niezamodelowany).",
-   "function_status": "C",
-   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
-   "part_no": null,
-   "bom_id": null,
-   "bom_qty": null,
-   "bom_source": null,
-   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
-   "system": "FUEL",
-   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
-   "material_class": "steel",
-   "material_status": "D",
-   "material_source": "ZAŁOŻENIE",
-   "qa_status": "D",
-   "qa_reason": "Kształt i wymiary – D.",
-   "params": [],
-   "bbox_mm": [
-    46.0,
-    20.0,
-    10.0
-   ],
-   "volume_mm3": 2317.2,
-   "triangles": 2508,
-   "tessellation_tol_mm": 0.061,
-   "step": "step/pump_ret_banjo.step"
-  },
-  "pump_ret_washer": {
-   "key": "pump_ret_washer",
-   "name_pl": "Podkładka miedziana ⌀12 śruby powrotu",
-   "name_en": "Return banjo copper washer",
-   "function_pl": "Uszczelnia oczko powrotu z obu stron.",
-   "function_status": "C",
-   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
-   "part_no": null,
-   "bom_id": null,
-   "bom_qty": null,
-   "bom_source": null,
-   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
-   "system": "FUEL",
-   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
-   "material_class": "copper",
-   "material_status": "D",
-   "material_source": "ZAŁOŻENIE",
-   "qa_status": "D",
-   "qa_reason": "⌀12,4/⌀18×1,5 – D.",
-   "params": [],
-   "bbox_mm": [
-    18.0,
-    18.0,
-    1.5
-   ],
-   "volume_mm3": 200.559,
-   "triangles": 408,
-   "tessellation_tol_mm": 0.031,
-   "step": "step/pump_ret_washer.step"
-  },
-  "pump_ret_bolt": {
-   "key": "pump_ret_bolt",
-   "name_pl": "Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy)",
-   "name_en": "Pump return banjo bolt (overflow valve)",
-   "function_pl": "Mocuje oczko powrotu; w pompach rozdzielaczowych pełni też rolę zaworu przelewowego (kanał przez śrubę).",
-   "function_status": "C",
-   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
-   "part_no": null,
-   "bom_id": null,
-   "bom_qty": null,
-   "bom_source": null,
-   "bom_note": "W katalogu projektu brak osobnego numeru (połączenie dodane, bo rurka MSP100840L musi się kończyć na pompie).",
-   "system": "FUEL",
-   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
-   "material_class": "steel",
-   "material_status": "D",
-   "material_source": "ZAŁOŻENIE",
-   "qa_status": "D",
-   "qa_reason": "M12×1,5×22, sz. 17 – D.",
-   "params": [],
-   "bbox_mm": [
-    19.63,
-    17.0,
-    29.2
-   ],
-   "volume_mm3": 3436.903,
-   "triangles": 5092,
-   "tessellation_tol_mm": 0.047,
-   "step": "step/pump_ret_bolt.step",
-   "fastener_core_probe_mm": {
-    "r": 4.8,
-    "z0": -22.0,
-    "z1": 0.0
-   }
   },
   "glow_plug": {
    "key": "glow_plug",
@@ -5621,12 +5642,12 @@
    "qa_reason": "Numer (B); przebieg – D.",
    "params": [],
    "bbox_mm": [
-    350.49,
-    20.93,
-    20.28
+    357.5,
+    18.0,
+    26.28
    ],
-   "volume_mm3": 19093.812,
-   "triangles": 9388,
+   "volume_mm3": 17995.928,
+   "triangles": 9192,
    "tessellation_tol_mm": 0.08,
    "step": "step/glow_harness.step"
   },
@@ -5793,10 +5814,10 @@
    "bbox_mm": [
     9.4,
     9.4,
-    36.0
+    35.8
    ],
-   "volume_mm3": 310.58,
-   "triangles": 31286,
+   "volume_mm3": 310.503,
+   "triangles": 31826,
    "tessellation_tol_mm": 0.046,
    "step": "step/relief_spring.step"
   },
@@ -5829,8 +5850,8 @@
     17.0,
     23.0
    ],
-   "volume_mm3": 4190.435,
-   "triangles": 658,
+   "volume_mm3": 3974.694,
+   "triangles": 4234,
    "tessellation_tol_mm": 0.042,
    "step": "step/relief_plug.step"
   },
@@ -5897,8 +5918,8 @@
     25.4,
     24.0
    ],
-   "volume_mm3": 5913.051,
-   "triangles": 416,
+   "volume_mm3": 5640.019,
+   "triangles": 4540,
    "tessellation_tol_mm": 0.048,
    "step": "step/thermostat_plug.step"
   },
@@ -5961,12 +5982,12 @@
    "qa_reason": "Numer (B); kształt i wymiary – D.",
    "params": [],
    "bbox_mm": [
-    20.6,
+    20.64,
     36.0,
-    20.6
+    20.64
    ],
-   "volume_mm3": 8537.049,
-   "triangles": 840,
+   "volume_mm3": 7425.403,
+   "triangles": 11094,
    "tessellation_tol_mm": 0.056,
    "step": "step/filter_adaptor.step"
   },
@@ -5999,8 +6020,8 @@
     49.0,
     24.0
    ],
-   "volume_mm3": 11783.315,
-   "triangles": 1382,
+   "volume_mm3": 11541.277,
+   "triangles": 5210,
    "tessellation_tol_mm": 0.073,
    "step": "step/oil_pressure_switch.step"
   },
@@ -6033,8 +6054,8 @@
     81.0,
     94.0
    ],
-   "volume_mm3": 527763.905,
-   "triangles": 5240,
+   "volume_mm3": 522760.777,
+   "triangles": 5444,
    "tessellation_tol_mm": 0.08,
    "step": "step/oil_filter.step"
   },
@@ -6286,8 +6307,8 @@
     21.0,
     24.0
    ],
-   "volume_mm3": 4406.675,
-   "triangles": 920,
+   "volume_mm3": 4189.81,
+   "triangles": 5150,
    "tessellation_tol_mm": 0.046,
    "step": "step/sump_drain_plug.step"
   },
@@ -6354,8 +6375,8 @@
     49.0,
     19.0
    ],
-   "volume_mm3": 7975.723,
-   "triangles": 810,
+   "volume_mm3": 7816.811,
+   "triangles": 4378,
    "tessellation_tol_mm": 0.068,
    "step": "step/oil_temp_sensor.step"
   },
@@ -6502,7 +6523,7 @@
   },
   "dipstick_tube": {
    "key": "dipstick_tube",
-   "name_pl": "Rurka bagnetu z lejkiem i wspornikiem",
+   "name_pl": "Rurka bagnetu ze wspornikiem",
    "name_en": "Dipstick tube",
    "function_pl": "Prowadzi bagnet do miski.",
    "function_status": "C",
@@ -6525,12 +6546,12 @@
    "qa_reason": "Numer (B); kształt i trasa – D.",
    "params": [],
    "bbox_mm": [
-    19.11,
-    44.48,
-    373.83
+    123.5,
+    140.0,
+    430.07
    ],
-   "volume_mm3": 16214.765,
-   "triangles": 2528,
+   "volume_mm3": 24125.538,
+   "triangles": 6322,
    "tessellation_tol_mm": 0.08,
    "step": "step/dipstick_tube.step"
   },
@@ -6559,14 +6580,48 @@
    "qa_reason": "Numer (B); kształt i trasa – D.",
    "params": [],
    "bbox_mm": [
-    20.49,
-    119.8,
-    603.26
+    79.0,
+    214.62,
+    607.25
    ],
-   "volume_mm3": 13901.991,
-   "triangles": 6476,
+   "volume_mm3": 9018.972,
+   "triangles": 2750,
    "tessellation_tol_mm": 0.08,
    "step": "step/dipstick.step"
+  },
+  "dipstick_handle": {
+   "key": "dipstick_handle",
+   "name_pl": "Uchwyt bagnetu (żółty, część zespołu ERR6219)",
+   "name_en": "Dipstick handle",
+   "function_pl": "Uchwyt do wyciągania bagnetu, dostępny przez otwór w osłonie silnika.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR6219",
+   "bom_id": "FL-LUB-1EE3A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 22,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "LUB",
+   "system_source": "bom",
+   "material_class": "plastic_yellow",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); kształt i trasa – D.",
+   "params": [],
+   "bbox_mm": [
+    31.0,
+    31.0,
+    32.0
+   ],
+   "volume_mm3": 7920.226,
+   "triangles": 1580,
+   "tessellation_tol_mm": 0.065,
+   "step": "step/dipstick_handle.step"
   },
   "screw_fs106181ml": {
    "key": "screw_fs106181ml",
@@ -6611,7 +6666,7 @@
    "key": "screw_fs108122",
    "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M8×12 (FS108122)",
    "name_en": "Screw M8x12 (FS108122)",
-   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: wspornik rurki bagnetu do bloku.",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: wspornik rurki bagnetu do głowicy.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "FS108122",
@@ -6923,8 +6978,8 @@
     43.0,
     54.0
    ],
-   "volume_mm3": 4418.646,
-   "triangles": 9792,
+   "volume_mm3": 4187.7,
+   "triangles": 8772,
    "tessellation_tol_mm": 0.08,
    "step": "step/cooler_pipe_a.step"
   },
@@ -7091,15 +7146,15 @@
    "material_status": "D",
    "material_source": "ZAŁOŻENIE",
    "qa_status": "D",
-   "qa_reason": "Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); kształt wg zdjęcia sprzedawcy (kołnierz z 4 otworami, uszczelka profilowa, boczny króciec węża, 3 nadlewy gwintowane) – proporcje C/D, wymiary D; kierunek króćca (−X) i gwinty nadlewów M10×1 – ZAŁOŻENIE.",
+   "qa_reason": "Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); położenie na przedniej ścianie głowicy przy końcu od rozrządu i króciec skierowany ku skrzyni biegów – rysunki JLR LB0011, LB0038A i LL0066 (C); kształt wg zdjęcia sprzedawcy (C), wymiary D; gwinty nadlewów M10×1 – ZAŁOŻENIE.",
    "params": [],
    "bbox_mm": [
-    81.0,
-    49.0,
-    56.0
+    98.0,
+    70.0,
+    61.0
    ],
-   "volume_mm3": 41511.064,
-   "triangles": 6376,
+   "volume_mm3": 64163.314,
+   "triangles": 6450,
    "tessellation_tol_mm": 0.08,
    "step": "step/outlet_elbow.step"
   },
@@ -7128,13 +7183,13 @@
    "qa_reason": "Numer (B); profil 2,4 × 1,6 w rowku kołnierza (po zaciśnięciu) – D.",
    "params": [],
    "bbox_mm": [
-    38.4,
-    1.6,
-    38.4
+    47.0,
+    1.5,
+    41.0
    ],
-   "volume_mm3": 467.257,
-   "triangles": 448,
-   "tessellation_tol_mm": 0.065,
+   "volume_mm3": 443.867,
+   "triangles": 472,
+   "tessellation_tol_mm": 0.075,
    "step": "step/outlet_seal.step"
   },
   "screw_fs108207l": {
@@ -7201,12 +7256,12 @@
    "qa_reason": "Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C.",
    "params": [],
    "bbox_mm": [
-    65.0,
+    86.0,
     115.0,
     116.71
    ],
-   "volume_mm3": 307661.413,
-   "triangles": 9698,
+   "volume_mm3": 318657.882,
+   "triangles": 9728,
    "tessellation_tol_mm": 0.08,
    "step": "step/wp_housing.step"
   },
@@ -7482,6 +7537,447 @@
    "triangles": 612,
    "tessellation_tol_mm": 0.08,
    "step": "step/wp_dring_cover.step"
+  },
+  "manifold_gasket": {
+   "key": "manifold_gasket",
+   "name_pl": "Uszczelka kolektorów (wspólna: dolot i wydech)",
+   "name_en": "Manifold gasket",
+   "function_pl": "Uszczelnia kolektor dolotowy i wydechowy na jednej ścianie głowicy.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "LKJ100790",
+   "bom_id": "FL-SEAL-1936A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "SEAL",
+   "system_source": "bom",
+   "material_class": "composite",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); 8 okien w rzędzie W-D-D-W-W-D-D-W i 12 otworów – zdjęcie sprzedawcy i rysunek JLR LB0108 (C); wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    426.0,
+    1.5,
+    64.0
+   ],
+   "volume_mm3": 30149.947,
+   "triangles": 4864,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/manifold_gasket.step"
+  },
+  "inlet_manifold": {
+   "key": "inlet_manifold",
+   "name_pl": "Kolektor dolotowy z komorą",
+   "name_en": "Inlet manifold",
+   "function_pl": "Rozprowadza powietrze doładowane z kanału dolotowego do 4 kanałów w głowicy; słupki podpierają osłonę silnika.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "LKB106700L",
+   "bom_id": "FL-AIRX-80CD9",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); kształt wg zdjęcia sprzedawcy: komora z 8 żebrami, dwie grupy kanałów, czerpnia pośrodku, 2 słupki osłony silnika, korek na końcu (C); wymiary odczytane ze zdjęcia ±15 mm – D.",
+   "params": [],
+   "bbox_mm": [
+    304.0,
+    114.84,
+    256.9
+   ],
+   "volume_mm3": 787553.095,
+   "triangles": 13272,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/inlet_manifold.step"
+  },
+  "screw_ft108301ml": {
+   "key": "screw_ft108301ml",
+   "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M8×30 (FT108301ML)",
+   "name_en": "Screw M8x30 (FT108301ML)",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: kolektor dolotowy do głowicy.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "FT108301ML",
+   "bom_id": "FL-FAST-12F2F",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel_dark",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE: stal ocynkowana kl. 8.8",
+   "qa_status": "D",
+   "qa_reason": "Gwint i długość: dekoder numeru (D): analogia do rodziny FS – niepotwierdzona. Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D).",
+   "params": [],
+   "bbox_mm": [
+    17.9,
+    17.9,
+    38.0
+   ],
+   "volume_mm3": 2596.645,
+   "triangles": 10774,
+   "tessellation_tol_mm": 0.055,
+   "step": "step/screw_ft108301ml.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -30,
+    "z1": 0.0
+   }
+  },
+  "stud_te108101l": {
+   "key": "stud_te108101l",
+   "name_pl": "Szpilka M8×50 kolektora (TE108101L)",
+   "name_en": "Manifold stud M8x50",
+   "function_pl": "Wkręcona w głowicę; ustala i dociska kolektor przez nakrętkę FN108046.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "TE108101L",
+   "bom_id": "FL-FAST-62E87",
+   "bom_qty": "2",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość (B: 2 dla dolotu, 4 dla wydechu); M8×50 z dekodera numeru (założenie „długość × 5”) – D.",
+   "params": [],
+   "bbox_mm": [
+    8.0,
+    8.0,
+    50.0
+   ],
+   "volume_mm3": 2169.728,
+   "triangles": 18036,
+   "tessellation_tol_mm": 0.062,
+   "step": "step/stud_te108101l.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -14.0,
+    "z1": 36.0
+   }
+  },
+  "nut_fn108046": {
+   "key": "nut_fn108046",
+   "name_pl": "Nakrętka M8 z kołnierzem (FN108046)",
+   "name_en": "Flange nut M8",
+   "function_pl": "Dociska kolektor na szpilce.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "FN108046",
+   "bom_id": "FL-FAST-BA28D",
+   "bom_qty": "2",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel_dark",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość (B); M8 z dekodera, kształt wg DIN 6923 – D.",
+   "params": [],
+   "bbox_mm": [
+    17.9,
+    17.9,
+    8.0
+   ],
+   "volume_mm3": 982.158,
+   "triangles": 3352,
+   "tessellation_tol_mm": 0.032,
+   "step": "step/nut_fn108046.step"
+  },
+  "duct_gasket": {
+   "key": "duct_gasket",
+   "name_pl": "Uszczelka kanału dolotowego i EGR",
+   "name_en": "Gasket, inlet duct",
+   "function_pl": "Uszczelnia kanał dolotowy na kolektorze (otwór powietrza i otwór spalin EGR).",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "WAL100120",
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "Numeru brak w wykazie części silnika z katalogu Rimmer – numer z kart katalogu JLR Classic i ofert sprzedawców.",
+   "system": "AIRX",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "composite",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer – sprzedawcy (C); proporcje ze zdjęcia (C), skala z założonej średnicy otworów śrub 9,0 mm – D.",
+   "params": [],
+   "bbox_mm": [
+    176.1,
+    1.5,
+    52.0
+   ],
+   "volume_mm3": 6968.66,
+   "triangles": 1536,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/duct_gasket.step"
+  },
+  "intake_duct": {
+   "key": "intake_duct",
+   "name_pl": "Kanał dolotowy (nad pokrywą wałka)",
+   "name_en": "Inlet duct",
+   "function_pl": "Prowadzi powietrze z przodu silnika, pod osłoną, do kolektora dolotowego z tyłu; tu dołączane są spaliny EGR.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "LKB106420L",
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "Numeru brak w wykazie części silnika z katalogu Rimmer – numer z kart katalogu JLR Classic i ofert sprzedawców.",
+   "system": "AIRX",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "aluminium",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer – sprzedawcy i karta JLR (C); kształt wg zdjęcia sprzedawcy: prostokątny kołnierz, odnoga spalin EGR, okrągły króciec, ucho wkrętu osłony (C); położenie pod środkowym pasem osłony – zdjęcie właściciela (C); wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    176.1,
+    221.9,
+    89.58
+   ],
+   "volume_mm3": 228476.767,
+   "triangles": 8702,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/intake_duct.step"
+  },
+  "screw_fs108305l": {
+   "key": "screw_fs108305l",
+   "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M8×30 (FS108305L)",
+   "name_en": "Screw M8x30 (FS108305L)",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: kanał dolotowy do kolektora.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "FS108305L",
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "Numer z karty katalogu JLR Classic 60337 (EGR i kanał dolotowy); brak w wykazie części z katalogu Rimmer.",
+   "system": "FAST",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel_dark",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE: stal ocynkowana kl. 8.8",
+   "qa_status": "D",
+   "qa_reason": "Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Numer: karta katalogu JLR Classic (C).",
+   "params": [],
+   "bbox_mm": [
+    17.9,
+    17.9,
+    38.0
+   ],
+   "volume_mm3": 2596.645,
+   "triangles": 10774,
+   "tessellation_tol_mm": 0.055,
+   "step": "step/screw_fs108305l.step",
+   "fastener_core_probe_mm": {
+    "r": 3.2,
+    "z0": -30,
+    "z1": 0.0
+   }
+  },
+  "intake_hose": {
+   "key": "intake_hose",
+   "name_pl": "Przewód dolotowy (od chłodnicy powietrza)",
+   "name_en": "Hose, intercooler to inlet duct",
+   "function_pl": "Doprowadza schłodzone powietrze doładowane do kanału dolotowego.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PNH101720",
+   "bom_id": "FL-AIRX-D822C",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 34,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B; dla nadwozi od XA640926, wcześniej PNH101470); przebieg z przodu silnika ku skrzyni biegów – zdjęcie właściciela (C), wymiary D. Na zdjęciu przewód jest dzielony i ma dodatkowe opaski – katalog podaje jeden przewód; oryginalność niepotwierdzona.",
+   "params": [],
+   "bbox_mm": [
+    290.49,
+    180.01,
+    121.15
+   ],
+   "volume_mm3": 392136.801,
+   "triangles": 3876,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/intake_hose.step"
+  },
+  "intake_hose_clip": {
+   "key": "intake_hose_clip",
+   "name_pl": "Opaska ślimakowa przewodu dolotowego",
+   "name_en": "Hose clip",
+   "function_pl": "Zaciska przewód na króćcu kanału dolotowego.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": null,
+   "bom_id": null,
+   "bom_qty": null,
+   "bom_source": null,
+   "bom_note": "Numer nieustalony – w wykazie części silnika brak opaski przypisanej do tego przewodu.",
+   "system": "AIRX",
+   "system_source": "klasyfikacja projektu (brak pozycji w katalogu)",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Kształt i wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    65.8,
+    74.2,
+    14.0
+   ],
+   "volume_mm3": 3845.004,
+   "triangles": 944,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/intake_hose_clip.step"
+  },
+  "breather_hose": {
+   "key": "breather_hose",
+   "name_pl": "Przewód odpowietrzenia pokrywy wałka",
+   "name_en": "Breather hose",
+   "function_pl": "Odprowadza gazy ze skrzyni korbowej do zaworu podciśnienia i dalej do dolotu.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR6161",
+   "bom_id": "FL-ENG-D396A",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "ENG",
+   "system_source": "bom",
+   "material_class": "rubber",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); początek na króćcu pokrywy wałka (LB0008a – C); dalszy przebieg D.",
+   "params": [],
+   "bbox_mm": [
+    243.6,
+    259.0,
+    78.0
+   ],
+   "volume_mm3": 82516.57,
+   "triangles": 8384,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/breather_hose.step"
+  },
+  "breather_clip": {
+   "key": "breather_clip",
+   "name_pl": "Opaska przewodu odpowietrzenia",
+   "name_en": "Breather hose clip",
+   "function_pl": "Zaciska przewód na króćcu.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "PYC101400",
+   "bom_id": "FL-FAST-B65C2",
+   "bom_qty": "2",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 21,
+    "column": 2
+   },
+   "bom_note": null,
+   "system": "FAST",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 2 (B); kształt – D.",
+   "params": [],
+   "bbox_mm": [
+    28.2,
+    36.1,
+    11.0
+   ],
+   "volume_mm3": 1303.345,
+   "triangles": 456,
+   "tessellation_tol_mm": 0.057,
+   "step": "step/breather_clip.step"
+  },
+  "depression_valve": {
+   "key": "depression_valve",
+   "name_pl": "Zawór regulacji podciśnienia w skrzyni korbowej",
+   "name_en": "Depression control valve",
+   "function_pl": "Ogranicza podciśnienie w skrzyni korbowej przy odsysaniu gazów do dolotu.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "LLN100140L",
+   "bom_id": "FL-AIRX-B2241",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "plastic",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); okrągła puszka z bocznym i dolnym króćcem – zdjęcie sprzedawcy (C); położenie wg zdjęcia właściciela ±30 mm; wymiary – D.",
+   "params": [],
+   "bbox_mm": [
+    78.6,
+    70.2,
+    52.25
+   ],
+   "volume_mm3": 65066.416,
+   "triangles": 2632,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/depression_valve.step"
   }
  },
  "instances": [
@@ -7789,8 +8285,8 @@
    "unit": "U-RESTRICTOR",
    "parent": null,
    "pos_mm": [
-    -216.0,
-    -44.0,
+    -199.2,
+    6.2,
     229.45
    ],
    "rot_deg": [
@@ -7811,7 +8307,7 @@
    "parent": null,
    "pos_mm": [
     -186.0,
-    -62.0,
+    -51.4,
     236.05
    ],
    "rot_deg": [
@@ -7832,7 +8328,7 @@
    "parent": null,
    "pos_mm": [
     186.0,
-    62.0,
+    -51.4,
     236.05
    ],
    "rot_deg": [
@@ -9306,8 +9802,8 @@
    "parent": null,
    "pos_mm": [
     234.0,
-    0.0,
-    -64.0
+    37.6183,
+    -51.7771
    ],
    "rot_deg": [
     0.0,
@@ -9331,7 +9827,7 @@
    "pos_mm": [
     234.0,
     60.8676,
-    -19.7771
+    19.7771
    ],
    "rot_deg": [
     0.0,
@@ -9354,8 +9850,8 @@
    "parent": null,
    "pos_mm": [
     234.0,
-    37.6183,
-    51.7771
+    0.0,
+    64.0
    ],
    "rot_deg": [
     0.0,
@@ -9378,8 +9874,8 @@
    "parent": null,
    "pos_mm": [
     234.0,
-    -37.6183,
-    51.7771
+    -60.8676,
+    19.7771
    ],
    "rot_deg": [
     0.0,
@@ -9402,8 +9898,8 @@
    "parent": null,
    "pos_mm": [
     234.0,
-    -60.8676,
-    -19.7771
+    -37.6183,
+    -51.7771
    ],
    "rot_deg": [
     0.0,
@@ -10852,8 +11348,8 @@
    "parent": null,
    "pos_mm": [
     -186.0,
-    -62.0,
-    375.85
+    -51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10876,8 +11372,8 @@
    "parent": null,
    "pos_mm": [
     -186.0,
-    62.0,
-    375.85
+    51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10900,8 +11396,8 @@
    "parent": null,
    "pos_mm": [
     -93.0,
-    -62.0,
-    375.85
+    -51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10924,8 +11420,8 @@
    "parent": null,
    "pos_mm": [
     -93.0,
-    62.0,
-    375.85
+    51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10948,8 +11444,8 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    -62.0,
-    375.85
+    -51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10972,8 +11468,8 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    62.0,
-    375.85
+    51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -10996,8 +11492,8 @@
    "parent": null,
    "pos_mm": [
     93.0,
-    -62.0,
-    375.85
+    -51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -11020,8 +11516,8 @@
    "parent": null,
    "pos_mm": [
     93.0,
-    62.0,
-    375.85
+    51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -11044,8 +11540,8 @@
    "parent": null,
    "pos_mm": [
     186.0,
-    -62.0,
-    375.85
+    -51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -11068,8 +11564,8 @@
    "parent": null,
    "pos_mm": [
     186.0,
-    62.0,
-    375.85
+    51.4,
+    367.95
    ],
    "rot_deg": [
     0.0,
@@ -11092,8 +11588,8 @@
    "parent": null,
    "pos_mm": [
     -216.0,
-    -35.0,
-    285.0
+    -30.0,
+    284.65
    ],
    "rot_deg": [
     0.0,
@@ -11113,8 +11609,8 @@
    "parent": null,
    "pos_mm": [
     216.0,
-    -35.0,
-    285.0
+    -30.0,
+    284.65
    ],
    "rot_deg": [
     0.0,
@@ -11133,13 +11629,13 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    225.5,
-    55.0,
-    256.0
+    0.0,
+    -77.5,
+    262.65
    ],
    "rot_deg": [
-    0.0,
     90.0,
+    0.0,
     0.0
    ],
    "role": "static",
@@ -11156,13 +11652,13 @@
    "unit": "U-HEAD",
    "parent": null,
    "pos_mm": [
-    224.0,
-    55.0,
-    256.0
+    0.0,
+    -76.0,
+    262.65
    ],
    "rot_deg": [
-    0.0,
     90.0,
+    0.0,
     0.0
    ],
    "role": "static",
@@ -11178,7 +11674,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    25.0,
+    33.5,
     367.95
    ],
    "rot_deg": [
@@ -11199,7 +11695,7 @@
    "parent": null,
    "pos_mm": [
     0.0,
-    -25.0,
+    -33.5,
     367.95
    ],
    "rot_deg": [
@@ -11241,8 +11737,8 @@
    "parent": null,
    "pos_mm": [
     -186.0,
-    -25.0,
-    389.35
+    -33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11265,8 +11761,8 @@
    "parent": null,
    "pos_mm": [
     -186.0,
-    25.0,
-    389.35
+    33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11289,8 +11785,8 @@
    "parent": null,
    "pos_mm": [
     -93.0,
-    -25.0,
-    389.35
+    -33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11313,8 +11809,8 @@
    "parent": null,
    "pos_mm": [
     -93.0,
-    25.0,
-    389.35
+    33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11337,8 +11833,8 @@
    "parent": null,
    "pos_mm": [
     93.0,
-    -25.0,
-    389.35
+    -33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11361,8 +11857,8 @@
    "parent": null,
    "pos_mm": [
     93.0,
-    25.0,
-    389.35
+    33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11385,8 +11881,8 @@
    "parent": null,
    "pos_mm": [
     186.0,
-    -25.0,
-    389.35
+    -33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -11409,8 +11905,8 @@
    "parent": null,
    "pos_mm": [
     186.0,
-    25.0,
-    389.35
+    33.5,
+    393.95
    ],
    "rot_deg": [
     0.0,
@@ -13267,9 +13763,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -204.0,
-    -33.5,
-    436.05
+    -217.3,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13291,9 +13787,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -122.4,
-    -33.5,
-    436.05
+    -162.6,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13315,9 +13811,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -40.8,
-    -33.5,
-    436.05
+    -71.8,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13339,9 +13835,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    40.8,
-    -33.5,
-    436.05
+    20.8,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13363,9 +13859,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    122.4,
-    -33.5,
-    436.05
+    113.7,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13387,9 +13883,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    204.0,
-    -33.5,
-    436.05
+    218.8,
+    -52.9,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13411,9 +13907,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -204.0,
-    33.5,
-    436.05
+    -216.9,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13435,9 +13931,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -122.4,
-    33.5,
-    436.05
+    -159.2,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13459,9 +13955,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    -40.8,
-    33.5,
-    436.05
+    -68.4,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13483,9 +13979,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    40.8,
-    33.5,
-    436.05
+    24.9,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13507,9 +14003,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    122.4,
-    33.5,
-    436.05
+    118.7,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13531,9 +14027,9 @@
    "unit": "U-CAMCOVER-BOLTS",
    "parent": null,
    "pos_mm": [
-    204.0,
-    33.5,
-    436.05
+    221.7,
+    45.2,
+    418.95
    ],
    "rot_deg": [
     0.0,
@@ -13555,9 +14051,9 @@
    "unit": "U-FILLERCAP",
    "parent": null,
    "pos_mm": [
-    -140.0,
-    0.0,
-    457.25
+    -144.3,
+    -3.0,
+    445.0
    ],
    "rot_deg": [
     0.0,
@@ -13590,37 +14086,16 @@
    "mates": []
   },
   {
-   "id": "ENG.ENGINECOVER.GROMMET",
-   "node": "ENG_ENGINECOVER_GROMMET",
+   "id": "ENG.CAMCOVER.GROMMET",
+   "node": "ENG_CAMCOVER_GROMMET",
    "bom_instance": "FL-SEAL-2497B#1",
    "part": "filler_grommet",
-   "unit": "U-ENGINECOVER",
+   "unit": "U-CAMCOVER",
    "parent": null,
    "pos_mm": [
-    -140.0,
-    0.0,
-    475.65
-   ],
-   "rot_deg": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "role": "static",
-   "cyl": null,
-   "mates": []
-  },
-  {
-   "id": "ENG.ENGINECOVER.SCREW1",
-   "node": "ENG_ENGINECOVER_SCREW1",
-   "bom_instance": "FL-FAST-1AEC6#1",
-   "part": "screw_sn106165l",
-   "unit": "U-ENGINECOVER-SCREWS",
-   "parent": null,
-   "pos_mm": [
-    -183.5,
-    0.0,
-    454.65
+    -144.3,
+    -3.0,
+    445.0
    ],
    "rot_deg": [
     0.0,
@@ -13630,7 +14105,30 @@
    "role": "static",
    "cyl": null,
    "mates": [
-    "ENG.CAMCOVER",
+    "ENG.CAMCOVER"
+   ]
+  },
+  {
+   "id": "ENG.ENGINECOVER.SCREW1",
+   "node": "ENG_ENGINECOVER_SCREW1",
+   "bom_instance": "FL-FAST-1AEC6#1",
+   "part": "screw_sn106165l",
+   "unit": "U-ENGINECOVER-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -105.0,
+    112.0,
+    487.2
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.INMANIFOLD",
     "ENG.ENGINECOVER"
    ]
   },
@@ -13642,9 +14140,9 @@
    "unit": "U-ENGINECOVER-SCREWS",
    "parent": null,
    "pos_mm": [
-    149.5,
-    26.0,
-    454.65
+    105.0,
+    112.0,
+    487.2
    ],
    "rot_deg": [
     0.0,
@@ -13654,7 +14152,7 @@
    "role": "static",
    "cyl": null,
    "mates": [
-    "ENG.CAMCOVER",
+    "AIR.INMANIFOLD",
     "ENG.ENGINECOVER"
    ]
   },
@@ -13666,9 +14164,9 @@
    "unit": "U-ENGINECOVER-SCREWS",
    "parent": null,
    "pos_mm": [
-    149.5,
-    -26.0,
-    454.65
+    9.0,
+    -124.0,
+    481.2
    ],
    "rot_deg": [
     0.0,
@@ -13678,7 +14176,7 @@
    "role": "static",
    "cyl": null,
    "mates": [
-    "ENG.CAMCOVER",
+    "AIR.DUCT",
     "ENG.ENGINECOVER"
    ]
   },
@@ -13707,17 +14205,17 @@
    "id": "ENG.LIFTBRACKET.BOLT1",
    "node": "ENG_LIFTBRACKET_BOLT1",
    "bom_instance": null,
-   "part": "screw_lift_bracket",
+   "part": "screw_sh108161p",
    "unit": "U-LIFTBRACKET",
    "parent": null,
    "pos_mm": [
-    230.0,
-    80.0,
-    315.0
+    -213.5,
+    -88.0,
+    357.45
    ],
    "rot_deg": [
-    0.0,
     90.0,
+    0.0,
     0.0
    ],
    "role": "static",
@@ -13731,17 +14229,17 @@
    "id": "ENG.LIFTBRACKET.BOLT2",
    "node": "ENG_LIFTBRACKET_BOLT2",
    "bom_instance": null,
-   "part": "screw_lift_bracket",
+   "part": "screw_sh108161p",
    "unit": "U-LIFTBRACKET",
    "parent": null,
    "pos_mm": [
-    230.0,
-    80.0,
-    343.0
+    -170.5,
+    -88.0,
+    357.45
    ],
    "rot_deg": [
-    0.0,
     90.0,
+    0.0,
     0.0
    ],
    "role": "static",
@@ -14840,8 +15338,8 @@
    "parent": null,
    "pos_mm": [
     -257.0,
-    -85.0,
-    345.0
+    -85.1,
+    331.0
    ],
    "rot_deg": [
     0.0,
@@ -15452,8 +15950,8 @@
    "parent": null,
    "pos_mm": [
     240.0,
-    28.6,
-    250.8
+    29.8,
+    250.4
    ],
    "rot_deg": [
     0.0,
@@ -15769,12 +16267,12 @@
    "unit": "U-INJECTOR-1",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    14.0,
+    -139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15785,6 +16283,29 @@
    ]
   },
   {
+   "id": "FUEL.INJECTOR.1.LEAD",
+   "node": "FUEL_INJECTOR_1_LEAD",
+   "bom_instance": "FL-FUEL-14BE6#2",
+   "part": "injector_lead",
+   "unit": "U-INJECTOR-1",
+   "parent": null,
+   "pos_mm": [
+    -139.5,
+    -20.0,
+    235.15
+   ],
+   "rot_deg": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "FUEL.INJECTOR.1"
+   ]
+  },
+  {
    "id": "FUEL.INJECTOR.1.WASHER",
    "node": "FUEL_INJECTOR_1_WASHER",
    "bom_instance": "FL-SEAL-B157C#1",
@@ -15792,12 +16313,12 @@
    "unit": "U-INJECTOR-1",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    14.0,
+    -139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15816,11 +16337,11 @@
    "parent": null,
    "pos_mm": [
     -139.5,
-    0.0,
-    0.0
+    -20.0,
+    235.15
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15838,12 +16359,12 @@
    "unit": "U-INJECTOR-1",
    "parent": null,
    "pos_mm": [
-    -163.5,
-    71.4,
-    378.5
+    -139.5,
+    -64.5974,
+    339.1503
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15858,16 +16379,16 @@
    "id": "FUEL.LEAKOFF.1.BANJO",
    "node": "FUEL_LEAKOFF_1_BANJO",
    "bom_instance": "FL-FUEL-CDAFD#1",
-   "part": "leakoff_banjo_end",
+   "part": "leakoff_banjo_1",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    14.0,
+    -139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15878,19 +16399,19 @@
    ]
   },
   {
-   "id": "FUEL.LEAKOFF.1.WASHER_LO",
-   "node": "FUEL_LEAKOFF_1_WASHER_LO",
+   "id": "FUEL.LEAKOFF.1.WASHER_IN",
+   "node": "FUEL_LEAKOFF_1_WASHER_IN",
    "bom_instance": "FL-SEAL-6C295#1",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    90.0713,
-    398.2854
+    -139.5,
+    -60.2949,
+    364.601
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -15899,19 +16420,19 @@
    "mates": []
   },
   {
-   "id": "FUEL.LEAKOFF.1.WASHER_HI",
-   "node": "FUEL_LEAKOFF_1_WASHER_HI",
+   "id": "FUEL.LEAKOFF.1.WASHER_OUT",
+   "node": "FUEL_LEAKOFF_1_WASHER_OUT",
    "bom_instance": "FL-SEAL-6C295#2",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    94.0862,
-    406.8953
+    -139.5,
+    -69.5873,
+    362.6259
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -15927,12 +16448,12 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -141.0,
-    94.7201,
-    408.2548
+    -139.5,
+    -71.0545,
+    362.314
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -15950,12 +16471,12 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    14.0,
+    -46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15973,12 +16494,12 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    14.0,
+    -46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -15996,12 +16517,12 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -43.5,
-    0.0,
-    0.0
+    -46.5,
+    -20.0,
+    235.15
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16019,12 +16540,12 @@
    "unit": "U-INJECTOR-2",
    "parent": null,
    "pos_mm": [
-    -67.5,
-    71.4,
-    378.5
+    -46.5,
+    -64.5974,
+    339.1503
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16039,16 +16560,16 @@
    "id": "FUEL.LEAKOFF.2.BANJO",
    "node": "FUEL_LEAKOFF_2_BANJO",
    "bom_instance": "FL-FUEL-CDAFD#3",
-   "part": "leakoff_banjo",
+   "part": "leakoff_banjo_2",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    14.0,
+    -46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16059,19 +16580,19 @@
    ]
   },
   {
-   "id": "FUEL.LEAKOFF.2.WASHER_LO",
-   "node": "FUEL_LEAKOFF_2_WASHER_LO",
+   "id": "FUEL.LEAKOFF.2.WASHER_IN",
+   "node": "FUEL_LEAKOFF_2_WASHER_IN",
    "bom_instance": "FL-SEAL-6C295#3",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    90.0713,
-    398.2854
+    -46.5,
+    -60.2949,
+    364.601
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16080,19 +16601,19 @@
    "mates": []
   },
   {
-   "id": "FUEL.LEAKOFF.2.WASHER_HI",
-   "node": "FUEL_LEAKOFF_2_WASHER_HI",
+   "id": "FUEL.LEAKOFF.2.WASHER_OUT",
+   "node": "FUEL_LEAKOFF_2_WASHER_OUT",
    "bom_instance": "FL-SEAL-6C295#4",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    94.0862,
-    406.8953
+    -46.5,
+    -69.5873,
+    362.6259
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16108,12 +16629,12 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    -45.0,
-    94.7201,
-    408.2548
+    -46.5,
+    -71.0545,
+    362.314
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16131,12 +16652,12 @@
    "unit": "U-INJECTOR-3",
    "parent": null,
    "pos_mm": [
-    45.0,
-    14.0,
+    46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16154,12 +16675,12 @@
    "unit": "U-INJECTOR-3",
    "parent": null,
    "pos_mm": [
-    45.0,
-    14.0,
+    46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16178,11 +16699,11 @@
    "parent": null,
    "pos_mm": [
     46.5,
-    0.0,
-    0.0
+    -20.0,
+    235.15
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16200,12 +16721,12 @@
    "unit": "U-INJECTOR-3",
    "parent": null,
    "pos_mm": [
-    22.5,
-    71.4,
-    378.5
+    46.5,
+    -64.5974,
+    339.1503
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16220,16 +16741,16 @@
    "id": "FUEL.LEAKOFF.3.BANJO",
    "node": "FUEL_LEAKOFF_3_BANJO",
    "bom_instance": "FL-FUEL-CDAFD#5",
-   "part": "leakoff_banjo",
+   "part": "leakoff_banjo_3",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    45.0,
-    14.0,
+    46.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16240,19 +16761,19 @@
    ]
   },
   {
-   "id": "FUEL.LEAKOFF.3.WASHER_LO",
-   "node": "FUEL_LEAKOFF_3_WASHER_LO",
+   "id": "FUEL.LEAKOFF.3.WASHER_IN",
+   "node": "FUEL_LEAKOFF_3_WASHER_IN",
    "bom_instance": "FL-SEAL-6C295#5",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    45.0,
-    90.0713,
-    398.2854
+    46.5,
+    -60.2949,
+    364.601
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16261,19 +16782,19 @@
    "mates": []
   },
   {
-   "id": "FUEL.LEAKOFF.3.WASHER_HI",
-   "node": "FUEL_LEAKOFF_3_WASHER_HI",
+   "id": "FUEL.LEAKOFF.3.WASHER_OUT",
+   "node": "FUEL_LEAKOFF_3_WASHER_OUT",
    "bom_instance": "FL-SEAL-6C295#6",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    45.0,
-    94.0862,
-    406.8953
+    46.5,
+    -69.5873,
+    362.6259
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16289,12 +16810,12 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    45.0,
-    94.7201,
-    408.2548
+    46.5,
+    -71.0545,
+    362.314
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16312,12 +16833,12 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    141.0,
-    14.0,
+    139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16335,12 +16856,12 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    141.0,
-    14.0,
+    139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16358,12 +16879,12 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    142.5,
-    0.0,
-    0.0
+    139.5,
+    -20.0,
+    235.15
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16381,12 +16902,12 @@
    "unit": "U-INJECTOR-4",
    "parent": null,
    "pos_mm": [
-    118.5,
-    71.4,
-    378.5
+    139.5,
+    -64.5974,
+    339.1503
    ],
    "rot_deg": [
-    0.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16401,16 +16922,16 @@
    "id": "FUEL.LEAKOFF.4.BANJO",
    "node": "FUEL_LEAKOFF_4_BANJO",
    "bom_instance": "FL-FUEL-CDAFD#7",
-   "part": "leakoff_banjo",
+   "part": "leakoff_banjo_4",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    141.0,
-    14.0,
+    139.5,
+    -20.0,
     235.15
    ],
    "rot_deg": [
-    -25.0,
+    12.0,
     0.0,
     0.0
    ],
@@ -16421,19 +16942,19 @@
    ]
   },
   {
-   "id": "FUEL.LEAKOFF.4.WASHER_LO",
-   "node": "FUEL_LEAKOFF_4_WASHER_LO",
+   "id": "FUEL.LEAKOFF.4.WASHER_IN",
+   "node": "FUEL_LEAKOFF_4_WASHER_IN",
    "bom_instance": "FL-SEAL-6C295#7",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    141.0,
-    90.0713,
-    398.2854
+    139.5,
+    -60.2949,
+    364.601
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16442,19 +16963,19 @@
    "mates": []
   },
   {
-   "id": "FUEL.LEAKOFF.4.WASHER_HI",
-   "node": "FUEL_LEAKOFF_4_WASHER_HI",
+   "id": "FUEL.LEAKOFF.4.WASHER_OUT",
+   "node": "FUEL_LEAKOFF_4_WASHER_OUT",
    "bom_instance": "FL-SEAL-6C295#8",
    "part": "leakoff_washer",
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    141.0,
-    94.0862,
-    406.8953
+    139.5,
+    -69.5873,
+    362.6259
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16470,12 +16991,12 @@
    "unit": "U-LEAKOFF",
    "parent": null,
    "pos_mm": [
-    141.0,
-    94.7201,
-    408.2548
+    139.5,
+    -71.0545,
+    362.314
    ],
    "rot_deg": [
-    -25.0,
+    102.0,
     0.0,
     0.0
    ],
@@ -16515,8 +17036,8 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    -143.0294,
-    196.9706
+    -176.9706,
+    163.0294
    ],
    "rot_deg": [
     0.0,
@@ -16538,13 +17059,13 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    -126.0,
-    86.6903,
-    391.0349
+    -139.5,
+    -53.8896,
+    394.5881
    ],
    "rot_deg": [
+    12.0,
     0.0,
-    90.0,
     0.0
    ],
    "role": "static",
@@ -16584,8 +17105,8 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    -176.9706,
-    196.9706
+    -143.0294,
+    163.0294
    ],
    "rot_deg": [
     0.0,
@@ -16607,13 +17128,13 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    -30.0,
-    86.6903,
-    391.0349
+    -46.5,
+    -53.8896,
+    394.5881
    ],
    "rot_deg": [
+    12.0,
     0.0,
-    90.0,
     0.0
    ],
    "role": "static",
@@ -16653,8 +17174,8 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    -143.0294,
-    163.0294
+    -176.9706,
+    196.9706
    ],
    "rot_deg": [
     0.0,
@@ -16676,13 +17197,13 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    60.0,
-    86.6903,
-    391.0349
+    46.5,
+    -53.8896,
+    394.5881
    ],
    "rot_deg": [
+    12.0,
     0.0,
-    90.0,
     0.0
    ],
    "role": "static",
@@ -16722,8 +17243,8 @@
    "parent": null,
    "pos_mm": [
     27.0,
-    -176.9706,
-    163.0294
+    -143.0294,
+    196.9706
    ],
    "rot_deg": [
     0.0,
@@ -16745,13 +17266,13 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    156.0,
-    86.6903,
-    391.0349
+    139.5,
+    -53.8896,
+    394.5881
    ],
    "rot_deg": [
+    12.0,
     0.0,
-    90.0,
     0.0
    ],
    "role": "static",
@@ -16769,9 +17290,9 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    -24.0,
+    -40.0,
     -125.0,
-    250.0
+    256.0
    ],
    "rot_deg": [
     0.0,
@@ -16782,9 +17303,7 @@
    "cyl": null,
    "mates": [
     "FUEL.HPPIPE.1",
-    "FUEL.HPPIPE.2",
-    "FUEL.HPPIPE.3",
-    "FUEL.HPPIPE.4"
+    "FUEL.HPPIPE.2"
    ]
   },
   {
@@ -16795,9 +17314,9 @@
    "unit": "U-HPPIPES",
    "parent": null,
    "pos_mm": [
-    -24.0,
+    -12.5,
     -125.0,
-    376.0
+    256.0
    ],
    "rot_deg": [
     0.0,
@@ -16807,8 +17326,6 @@
    "role": "static",
    "cyl": null,
    "mates": [
-    "FUEL.HPPIPE.1",
-    "FUEL.HPPIPE.2",
     "FUEL.HPPIPE.3",
     "FUEL.HPPIPE.4"
    ]
@@ -16905,96 +17422,7 @@
    "role": "static",
    "cyl": null,
    "mates": [
-    "FUEL.LEAKOFF.4.BANJO",
-    "FUEL.PUMP.RETBANJO"
-   ]
-  },
-  {
-   "id": "FUEL.PUMP.RETBANJO",
-   "node": "FUEL_PUMP_RETBANJO",
-   "bom_instance": null,
-   "part": "pump_ret_banjo",
-   "unit": "U-LEAKOFF",
-   "parent": null,
-   "pos_mm": [
-    134.0,
-    -134.8542,
-    233.9253
-   ],
-   "rot_deg": [
-    -25.0,
-    0.0,
-    0.0
-   ],
-   "role": "static",
-   "cyl": null,
-   "mates": [
-    "FUEL.LEAKRETURN"
-   ]
-  },
-  {
-   "id": "FUEL.PUMP.RETWASHER_LO",
-   "node": "FUEL_PUMP_RETWASHER_LO",
-   "bom_instance": null,
-   "part": "pump_ret_washer",
-   "unit": "U-LEAKOFF",
-   "parent": null,
-   "pos_mm": [
-    134.0,
-    -135.4881,
-    232.5659
-   ],
-   "rot_deg": [
-    -25.0,
-    0.0,
-    0.0
-   ],
-   "role": "static",
-   "cyl": null,
-   "mates": []
-  },
-  {
-   "id": "FUEL.PUMP.RETWASHER_HI",
-   "node": "FUEL_PUMP_RETWASHER_HI",
-   "bom_instance": null,
-   "part": "pump_ret_washer",
-   "unit": "U-LEAKOFF",
-   "parent": null,
-   "pos_mm": [
-    134.0,
-    -130.628,
-    242.9884
-   ],
-   "rot_deg": [
-    -25.0,
-    0.0,
-    0.0
-   ],
-   "role": "static",
-   "cyl": null,
-   "mates": []
-  },
-  {
-   "id": "FUEL.PUMP.RETBOLT",
-   "node": "FUEL_PUMP_RETBOLT",
-   "bom_instance": null,
-   "part": "pump_ret_bolt",
-   "unit": "U-LEAKOFF",
-   "parent": null,
-   "pos_mm": [
-    134.0,
-    -129.9941,
-    244.3479
-   ],
-   "rot_deg": [
-    -25.0,
-    0.0,
-    0.0
-   ],
-   "role": "static",
-   "cyl": null,
-   "mates": [
-    "FUEL.PUMP"
+    "FUEL.LEAKOFF.3.BANJO"
    ]
   },
   {
@@ -17026,8 +17454,8 @@
    "unit": "U-GLOWPLUG-1",
    "parent": null,
    "pos_mm": [
-    -139.5,
-    -19.0,
+    -146.0,
+    -26.0,
     234.65
    ],
    "rot_deg": [
@@ -17049,8 +17477,8 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    -139.5,
-    -96.3705,
+    -146.0,
+    -103.3705,
     299.5715
    ],
    "rot_deg": [
@@ -17072,8 +17500,8 @@
    "unit": "U-GLOWPLUG-2",
    "parent": null,
    "pos_mm": [
-    -46.5,
-    -19.0,
+    -53.0,
+    -26.0,
     234.65
    ],
    "rot_deg": [
@@ -17095,8 +17523,8 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    -46.5,
-    -96.3705,
+    -53.0,
+    -103.3705,
     299.5715
    ],
    "rot_deg": [
@@ -17118,8 +17546,8 @@
    "unit": "U-GLOWPLUG-3",
    "parent": null,
    "pos_mm": [
-    46.5,
-    -19.0,
+    40.0,
+    -26.0,
     234.65
    ],
    "rot_deg": [
@@ -17141,8 +17569,8 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    46.5,
-    -96.3705,
+    40.0,
+    -103.3705,
     299.5715
    ],
    "rot_deg": [
@@ -17164,8 +17592,8 @@
    "unit": "U-GLOWPLUG-4",
    "parent": null,
    "pos_mm": [
-    139.5,
-    -19.0,
+    133.0,
+    -26.0,
     234.65
    ],
    "rot_deg": [
@@ -17187,8 +17615,8 @@
    "unit": "U-GLOWHARNESS",
    "parent": null,
    "pos_mm": [
-    139.5,
-    -96.3705,
+    133.0,
+    -103.3705,
     299.5715
    ],
    "rot_deg": [
@@ -18400,6 +18828,29 @@
    ]
   },
   {
+   "id": "LUB.DIPSTICK.HANDLE",
+   "node": "LUB_DIPSTICK_HANDLE",
+   "bom_instance": "FL-LUB-1EE3A#2",
+   "part": "dipstick_handle",
+   "unit": "U-DIPSTICK",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "LUB.DIPSTICK"
+   ]
+  },
+  {
    "id": "LUB.DIPTUBE",
    "node": "LUB_DIPTUBE",
    "bom_instance": "FL-LUB-160C8#1",
@@ -18430,19 +18881,19 @@
    "unit": "U-DIPTUBE",
    "parent": null,
    "pos_mm": [
-    -202.8,
-    98.5,
-    160.0
+    -93.0,
+    -82.0,
+    276.65
    ],
    "rot_deg": [
-    -90.0,
+    90.0,
     0.0,
     0.0
    ],
    "role": "static",
    "cyl": null,
    "mates": [
-    "ENG.BLOCK",
+    "ENG.HEAD",
     "LUB.DIPTUBE"
    ]
   },
@@ -19199,12 +19650,12 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    163.0,
-    103.0,
-    319.95
+    -216.0,
+    -87.0,
+    310.15
    ],
    "rot_deg": [
-    -90.0,
+    90.0,
     0.0,
     0.0
    ],
@@ -19223,12 +19674,12 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    203.0,
-    103.0,
-    319.95
+    -160.0,
+    -87.0,
+    310.15
    ],
    "rot_deg": [
-    -90.0,
+    90.0,
     0.0,
     0.0
    ],
@@ -19247,12 +19698,12 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    203.0,
-    103.0,
-    359.95
+    -163.5,
+    -87.0,
+    265.15
    ],
    "rot_deg": [
-    -90.0,
+    90.0,
     0.0,
     0.0
    ],
@@ -19271,12 +19722,12 @@
    "unit": "U-WOUTLET-SCREWS",
    "parent": null,
    "pos_mm": [
-    163.0,
-    103.0,
-    359.95
+    -207.0,
+    -87.0,
+    265.15
    ],
    "rot_deg": [
-    -90.0,
+    90.0,
     0.0,
     0.0
    ],
@@ -19414,7 +19865,7 @@
    "pos_mm": [
     -200.0,
     -100.0,
-    205.0
+    210.0
    ],
    "rot_deg": [
     90.0,
@@ -19436,9 +19887,9 @@
    "unit": "U-WPHOUSING-BOLTS",
    "parent": null,
    "pos_mm": [
-    -186.0,
+    -140.0,
     -100.0,
-    165.0
+    208.0
    ],
    "rot_deg": [
     90.0,
@@ -19694,6 +20145,465 @@
     "COOL.WPUMP.PUMP",
     "COOL.WPUMP.HOUSING"
    ]
+  },
+  {
+   "id": "AIR.MANIFOLDGASKET",
+   "node": "AIR_MANIFOLDGASKET",
+   "bom_instance": "FL-SEAL-1936A#1",
+   "part": "manifold_gasket",
+   "unit": "U-MANIFOLDGASKET",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "AIR.INMANIFOLD",
+   "node": "AIR_INMANIFOLD",
+   "bom_instance": "FL-AIRX-80CD9#1",
+   "part": "inlet_manifold",
+   "unit": "U-INMANIFOLD",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "AIR.INMANIFOLD.SCREW1",
+   "node": "AIR_INMANIFOLD_SCREW1",
+   "bom_instance": "FL-FAST-12F2F#1",
+   "part": "screw_ft108301ml",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -110.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.SCREW2",
+   "node": "AIR_INMANIFOLD_SCREW2",
+   "bom_instance": "FL-FAST-12F2F#2",
+   "part": "screw_ft108301ml",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -55.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.SCREW3",
+   "node": "AIR_INMANIFOLD_SCREW3",
+   "bom_instance": "FL-FAST-12F2F#3",
+   "part": "screw_ft108301ml",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    55.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.SCREW4",
+   "node": "AIR_INMANIFOLD_SCREW4",
+   "bom_instance": "FL-FAST-12F2F#4",
+   "part": "screw_ft108301ml",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    110.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.STUD1",
+   "node": "AIR_INMANIFOLD_STUD1",
+   "bom_instance": "FL-FAST-62E87#1",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    -81.0,
+    78.0,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.NUT1",
+   "node": "AIR_INMANIFOLD_NUT1",
+   "bom_instance": "FL-FAST-BA28D#1",
+   "part": "nut_fn108046",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -81.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.INMANIFOLD.STUD1",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.STUD2",
+   "node": "AIR_INMANIFOLD_STUD2",
+   "bom_instance": "FL-FAST-62E87#2",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    81.0,
+    78.0,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.INMANIFOLD.NUT2",
+   "node": "AIR_INMANIFOLD_NUT2",
+   "bom_instance": "FL-FAST-BA28D#2",
+   "part": "nut_fn108046",
+   "unit": "U-INMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    81.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.INMANIFOLD.STUD2",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.DUCTGASKET",
+   "node": "AIR_DUCTGASKET",
+   "bom_instance": null,
+   "part": "duct_gasket",
+   "unit": "U-DUCT",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "AIR.DUCT",
+   "node": "AIR_DUCT",
+   "bom_instance": null,
+   "part": "intake_duct",
+   "unit": "U-DUCT",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "AIR.DUCT.SCREW1",
+   "node": "AIR_DUCT_SCREW1",
+   "bom_instance": null,
+   "part": "screw_fs108305l",
+   "unit": "U-DUCT-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    44.2,
+    50.0,
+    456.9
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.INMANIFOLD",
+    "AIR.DUCT"
+   ]
+  },
+  {
+   "id": "AIR.DUCT.SCREW2",
+   "node": "AIR_DUCT_SCREW2",
+   "bom_instance": null,
+   "part": "screw_fs108305l",
+   "unit": "U-DUCT-SCREWS",
+   "parent": null,
+   "pos_mm": [
+    -44.6,
+    50.0,
+    487.9
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.INMANIFOLD",
+    "AIR.DUCT"
+   ]
+  },
+  {
+   "id": "AIR.HOSE",
+   "node": "AIR_HOSE",
+   "bom_instance": "FL-AIRX-D822C#1",
+   "part": "intake_hose",
+   "unit": "U-INTAKEHOSE",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.DUCT"
+   ]
+  },
+  {
+   "id": "AIR.HOSE.CLIP",
+   "node": "AIR_HOSE_CLIP",
+   "bom_instance": null,
+   "part": "intake_hose_clip",
+   "unit": "U-INTAKEHOSE",
+   "parent": null,
+   "pos_mm": [
+    -30.0,
+    -137.0138,
+    439.7306
+   ],
+   "rot_deg": [
+    -161.111637,
+    -66.74186,
+    -110.426025
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.HOSE"
+   ]
+  },
+  {
+   "id": "AIR.BREATHER",
+   "node": "AIR_BREATHER",
+   "bom_instance": "FL-ENG-D396A#1",
+   "part": "breather_hose",
+   "unit": "U-BREATHER",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.CAMCOVER",
+    "AIR.VALVE"
+   ]
+  },
+  {
+   "id": "AIR.BREATHER.CLIP1",
+   "node": "AIR_BREATHER_CLIP1",
+   "bom_instance": "FL-FAST-B65C2#1",
+   "part": "breather_clip",
+   "unit": "U-BREATHER",
+   "parent": null,
+   "pos_mm": [
+    70.0,
+    34.0,
+    445.0
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    180.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.BREATHER"
+   ]
+  },
+  {
+   "id": "AIR.BREATHER.CLIP2",
+   "node": "AIR_BREATHER_CLIP2",
+   "bom_instance": "FL-FAST-B65C2#2",
+   "part": "breather_clip",
+   "unit": "U-BREATHER",
+   "parent": null,
+   "pos_mm": [
+    287.6,
+    271.7,
+    497.0
+   ],
+   "rot_deg": [
+    90.0,
+    0.0,
+    -53.130102
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.BREATHER"
+   ]
+  },
+  {
+   "id": "AIR.VALVE",
+   "node": "AIR_VALVE",
+   "bom_instance": "FL-AIRX-B2241#1",
+   "part": "depression_valve",
+   "unit": "U-BREATHER",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
   }
  ],
  "units": {
@@ -19713,13 +20623,129 @@
    "id": "U-ENGINECOVER",
    "name_pl": "Osłona silnika",
    "requires_removed": [
-    "U-ENGINECOVER-SCREWS",
-    "U-FILLERCAP"
+    "U-ENGINECOVER-SCREWS"
    ],
    "explode_mm": [
     0,
     0,
-    260
+    380
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-INTAKEHOSE": {
+   "id": "U-INTAKEHOSE",
+   "name_pl": "Przewód dolotowy z opaską",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    -190,
+    60
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-BREATHER": {
+   "id": "U-BREATHER",
+   "name_pl": "Przewód odpowietrzenia z opaskami i zaworem podciśnienia",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    70,
+    90,
+    170
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-DUCT-SCREWS": {
+   "id": "U-DUCT-SCREWS",
+   "name_pl": "Śruby kanału dolotowego",
+   "requires_removed": [
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    -60,
+    200
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-DUCT": {
+   "id": "U-DUCT",
+   "name_pl": "Kanał dolotowy z uszczelką",
+   "requires_removed": [
+    "U-DUCT-SCREWS",
+    "U-INTAKEHOSE"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    230
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-INMANIFOLD-FIX": {
+   "id": "U-INMANIFOLD-FIX",
+   "name_pl": "Śruby i nakrętki kolektora dolotowego",
+   "requires_removed": [
+    "U-DUCT",
+    "U-BREATHER"
+   ],
+   "explode_mm": [
+    0,
+    110,
+    -40
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-INMANIFOLD": {
+   "id": "U-INMANIFOLD",
+   "name_pl": "Kolektor dolotowy",
+   "requires_removed": [
+    "U-INMANIFOLD-FIX",
+    "U-DUCT",
+    "U-BREATHER",
+    "U-ENGINECOVER"
+   ],
+   "explode_mm": [
+    0,
+    230,
+    40
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-MANIFOLDGASKET": {
+   "id": "U-MANIFOLDGASKET",
+   "name_pl": "Uszczelka kolektorów",
+   "requires_removed": [
+    "U-INMANIFOLD"
+   ],
+   "explode_mm": [
+    0,
+    120,
+    0
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-MANIFOLDSTUDS": {
+   "id": "U-MANIFOLDSTUDS",
+   "name_pl": "Szpilki kolektora dolotowego",
+   "requires_removed": [
+    "U-MANIFOLDGASKET"
+   ],
+   "explode_mm": [
+    0,
+    60,
+    0
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -19727,18 +20753,6 @@
   "U-FILLERCAP": {
    "id": "U-FILLERCAP",
    "name_pl": "Korek wlewu oleju",
-   "requires_removed": [],
-   "explode_mm": [
-    0,
-    0,
-    200
-   ],
-   "procedure_status": "D",
-   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
-  },
-  "U-CAMCOVER-BOLTS": {
-   "id": "U-CAMCOVER-BOLTS",
-   "name_pl": "Śruby pokrywy wałka",
    "requires_removed": [
     "U-ENGINECOVER"
    ],
@@ -19750,17 +20764,35 @@
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
   },
+  "U-CAMCOVER-BOLTS": {
+   "id": "U-CAMCOVER-BOLTS",
+   "name_pl": "Śruby pokrywy wałka",
+   "requires_removed": [
+    "U-ENGINECOVER",
+    "U-DUCT",
+    "U-BREATHER"
+   ],
+   "explode_mm": [
+    0,
+    0,
+    130
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
   "U-CAMCOVER": {
    "id": "U-CAMCOVER",
    "name_pl": "Pokrywa wałka z uszczelką",
    "requires_removed": [
     "U-CAMCOVER-BOLTS",
-    "U-FILLERCAP"
+    "U-FILLERCAP",
+    "U-BREATHER",
+    "U-DUCT"
    ],
    "explode_mm": [
     0,
     0,
-    200
+    100
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20230,8 +21262,8 @@
    ],
    "explode_mm": [
     0,
-    40,
-    170
+    -34,
+    160
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20244,8 +21276,8 @@
    ],
    "explode_mm": [
     0,
-    -80,
-    90
+    -92,
+    77
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20259,8 +21291,8 @@
    ],
    "explode_mm": [
     0,
-    40,
-    170
+    -34,
+    160
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20273,8 +21305,8 @@
    ],
    "explode_mm": [
     0,
-    -80,
-    90
+    -92,
+    77
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20288,8 +21320,8 @@
    ],
    "explode_mm": [
     0,
-    40,
-    170
+    -34,
+    160
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20302,8 +21334,8 @@
    ],
    "explode_mm": [
     0,
-    -80,
-    90
+    -92,
+    77
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20317,8 +21349,8 @@
    ],
    "explode_mm": [
     0,
-    40,
-    170
+    -34,
+    160
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20331,8 +21363,8 @@
    ],
    "explode_mm": [
     0,
-    -80,
-    90
+    -92,
+    77
    ],
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
@@ -20620,8 +21652,7 @@
    "id": "U-HEADBOLT-01",
    "name_pl": "Śruba głowicy 1",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20630,14 +21661,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-02": {
    "id": "U-HEADBOLT-02",
    "name_pl": "Śruba głowicy 2",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20646,14 +21676,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-03": {
    "id": "U-HEADBOLT-03",
    "name_pl": "Śruba głowicy 3",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20662,14 +21691,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-04": {
    "id": "U-HEADBOLT-04",
    "name_pl": "Śruba głowicy 4",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20678,14 +21706,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-05": {
    "id": "U-HEADBOLT-05",
    "name_pl": "Śruba głowicy 5",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20694,14 +21721,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-06": {
    "id": "U-HEADBOLT-06",
    "name_pl": "Śruba głowicy 6",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20710,14 +21736,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-07": {
    "id": "U-HEADBOLT-07",
    "name_pl": "Śruba głowicy 7",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20726,14 +21751,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-08": {
    "id": "U-HEADBOLT-08",
    "name_pl": "Śruba głowicy 8",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20742,14 +21766,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-09": {
    "id": "U-HEADBOLT-09",
    "name_pl": "Śruba głowicy 9",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20758,14 +21781,13 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-HEADBOLT-10": {
    "id": "U-HEADBOLT-10",
    "name_pl": "Śruba głowicy 10",
    "requires_removed": [
-    "U-CAMCOVER",
-    "U-ENGINECOVER",
+    "U-CARRIER",
     "U-HPPIPES"
    ],
    "explode_mm": [
@@ -20774,17 +21796,17 @@
     260
    ],
    "procedure_status": "D",
-   "procedure_note": "Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
+   "procedure_note": "Łby śrub leżą pod nośnikiem wałka (rysunek LB0011 – C), dlatego najpierw nośnik. Kolejność luzowania/dokręcania i momenty śrub głowicy: brak danych (E) – wymagana instrukcja serwisowa."
   },
   "U-LIFTBRACKET": {
    "id": "U-LIFTBRACKET",
    "name_pl": "Ucho do podnoszenia ze śrubami",
    "requires_removed": [
-    "U-TCOVER-R"
+    "U-ENGINECOVER"
    ],
    "explode_mm": [
-    80,
     0,
+    -110,
     40
    ],
    "procedure_status": "D",
@@ -20812,10 +21834,17 @@
     "U-GLOWHARNESS",
     "U-RTENSIONER",
     "U-WOUTLET",
+    "U-DIPTUBE",
+    "U-MANIFOLDSTUDS",
+    "U-CAMSHAFT",
     "U-INJECTOR-1",
     "U-INJECTOR-2",
     "U-INJECTOR-3",
-    "U-INJECTOR-4"
+    "U-INJECTOR-4",
+    "U-GLOWPLUG-1",
+    "U-GLOWPLUG-2",
+    "U-GLOWPLUG-3",
+    "U-GLOWPLUG-4"
    ],
    "explode_mm": [
     0,
@@ -20936,11 +21965,12 @@
    "id": "U-DIPTUBE",
    "name_pl": "Rurka bagnetu ze śrubą",
    "requires_removed": [
-    "U-DIPSTICK"
+    "U-DIPSTICK",
+    "U-ENGINECOVER"
    ],
    "explode_mm": [
     0,
-    80,
+    -110,
     60
    ],
    "procedure_status": "D",
@@ -21026,7 +22056,7 @@
    "requires_removed": [],
    "explode_mm": [
     0,
-    70,
+    -70,
     0
    ],
    "procedure_status": "D",
@@ -21040,7 +22070,7 @@
    ],
    "explode_mm": [
     0,
-    150,
+    -150,
     0
    ],
    "procedure_status": "D",

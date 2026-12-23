@@ -179,16 +179,12 @@ def manifold_gasket():
 def _runner(x0, x1, off):
     """Grupa kanałów: ćwiartka walca eliptycznego od spodu komory do kołnierza; off – odsunięcie do wnętrza."""
     cy, cz, a, b = 88.0, 386.0, 85.0 - off, 126.0 - off
-    n = 9
-    arc = [(cy + a * math.sin(t), cz - b * math.cos(t)) for t in np.linspace(0.0, math.pi / 2, n)]
+    segs = L.ellipse_arcs(cy, cz, a, b, 0.0, math.pi / 2, 3)                    # łuki styczne – gładki zarys i czyste zaokrąglenia
     ya, zt = MI_Y0 + (0.0 if off == 0 else -1.0), 400.0
     yw = 95.0 + off
     zf = 308.0 - off
-    segs = []
-    for i in range(0, n - 1, 2):                                                # łuki przez 3 punkty – gładki zarys
-        segs.append(("A", arc[i], arc[i + 1], arc[i + 2]))
     top = [(cy + a, zt), (yw, zt), (yw, zf + 10.0), (yw - 7.0, zf), (ya, zf), (ya, cz - b)]
-    pts = [arc[-1]] + top + [arc[0]]
+    pts = [segs[-1][3]] + top + [segs[0][1]]
     segs += [("L", pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
     s = L.yz_prism(segs, x0 + off, x1 - off)
     return s
@@ -288,7 +284,7 @@ def manifold_fix_frames():
 # Przewód dolotowy PNH101720 i opaski
 # ----------------------------------------------------------------------------------------------
 HOSE_OD, HOSE_ID = 64.0, SPIGOT_OD
-HOSE_INSERT = 34.0                            # długość przewodu na króćcu
+HOSE_INSERT = 20.0                            # długość przewodu na króćcu (kończy się przed uchem śruby osłony) – D
 HOSE_CORNER_Y = -266.0                        # przewód przed osłoną silnika (zdjęcie właściciela, ±20 mm) – D
 HOSE_END = (228.0, -266.0, 384.0)
 HOSE_BEND = 58.0

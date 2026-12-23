@@ -54,7 +54,7 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Dokument | Dostęp | Wykorzystanie |
 |---|---|---|
 | Katalog części Rimmer Bros 07/2017 (203 str.) | publiczny PDF, lokalnie | numery części LR, ilości, punkty zmian VIN/numeru silnika, struktura zespołów → lista części (status B dla tożsamości części) |
-| Katalog części JLR Classic – silnik 2.0L I4 8v TCIE (28 sekcji z rysunkami rozstrzelonymi) | publiczne strony producenta; rysunki © JLR obejrzane, **nie zapisane w repozytorium** | nazwy i numery pozycji; układ części z rysunków (interpretacja – C): oba kolektory po stronie +Y ze wspólną uszczelką LKJ100790 (8 otworów S-L-L-S-S-L-L-S) → zawory W-D-D-W-W-D-D-W; tuleje LKS100150L pod nakrętkami szpilek kolektora wydechowego. Rysunki LB0041 i LB0042 pokazują inny silnik (4 wyloty kanałów; tłoki 16-zaworowe) – odrzucone jako dowód. Rysunki pokazują układ, nie wymiary |
+| Katalog części JLR Classic – silnik 2.0L I4 8v TCIE (28 sekcji z rysunkami rozstrzelonymi) | publiczne strony producenta; rysunki © JLR obejrzane, **nie zapisane w repozytorium** | nazwy i numery pozycji; układ części z rysunków (interpretacja – C): oba kolektory po stronie +Y ze wspólną uszczelką LKJ100790 (8 otworów S-L-L-S-S-L-L-S) → zawory W-D-D-W-W-D-D-W; tuleje LKS100150L pod nakrętkami szpilek kolektora wydechowego; wtryskiwacze, świece i wylot cieczy z przodu głowicy (LB0011); 5 pokryw łożysk głównych po 2 śruby (LB0104). Rysunki LB0041, LB0042 i LB0012A pokazują inny silnik (np. 4 wyloty kanałów; tłoki 16-zaworowe) – odrzucone jako dowód. Rysunki pokazują układ, nie wymiary |
 | Raport NHTSA 4617 (FMVSS 201U, Freelander MY2004) | domena publiczna (USA), lokalnie | wnętrze/słupki – skan, **OCR jeszcze nie wykonany** |
 | Wikipedia (L-series, Freelander), serwisy specyfikacji, lrman.ru | strony WWW | dane techniczne (status C; B gdy zgodne źródła lub obliczenie) |
 | LRL0157ENG – instrukcja remontu silnika L-Series | © Land Rover, brak legalnej darmowej kopii | **kluczowa dla statusu A/B silnika** – zalecany legalny zakup/dostęp (TOPIx) |
@@ -70,25 +70,26 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Lista części pojazdu z katalogu: 2 770 pozycji, 28 systemów, deterministyczne ID `FL-<SYSTEM>-<HEX>`, dopasowanie do egzemplarza z uzasadnieniem | lokalnie (`DATABASE/build/`), w repo narzędzia i liczby; dopasowanie: 2 548 pasuje, 192 opcja niepotwierdzona, 13 niejednoznaczne źródło, 9 wymaga numeru silnika, 8 wymaga VIN |
 | Lista części silnika: 341 pozycji z numerami oryginalnymi i stronami katalogu | `ENGINE/data/engine_bom_l_series.json` |
 | Specyfikacja ze statusami i źródłami | `DATABASE/data/specs.json` → [SPECIFICATIONS.md](SPECIFICATIONS.md) |
-| Model parametryczny silnika: 212 typów części (bryły STEP generowane lokalnie), 534 instancje (161 złączy z gwintem helikalnym), 126 zespołów demontażowych z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **210 typów status D, 2 status C** |
+| Model parametryczny silnika: 226 typów części (bryły STEP generowane lokalnie), 552 instancji (176 złączy z gwintem helikalnym), 134 zespoły demontażowe z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych (dwie metody, także pary złączone) i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **224 typy status D, 2 status C** |
 | Baza SQLite (systemy, źródła, specyfikacja, BOM, numery, części CAD, zespoły, zależności, instancje, parametry) | `DATABASE/build/freelander.sqlite` (generowana) |
 | Przeglądarka/symulator 3D dla Windows | `START_WINDOWS.bat` → `GAME/` |
 | Symulacja kinematyki 720° (tłoki, prędkości, wznios zaworów) | `ENGINE/sim/` – status D (długość korbowodu i krzywki założone) |
-| Testy: 44 (dane, CAD, powiązania BOM ↔ 3D i ilości złączy względem katalogu, ponowny import STEP, raport kolizji aktualny i czysty, kodowanie GLB, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka – 14 sprawdzeń) | `TESTS/` – wszystkie przechodzą |
+| Testy: 44 (dane, CAD, powiązania BOM ↔ 3D i ilości złączy względem katalogu, ponowny import STEP, raport kolizji aktualny i czysty, kodowanie GLB, zgodność krzywek z animacją, filtr katalogu, parser, schemat instalacji elektrycznej, przeglądarka – 14 sprawdzeń) | `TESTS/` – 44 przechodzą (23.12.2026, z plikami STEP z `build_engine.py --step`); bez tych plików ponowny import STEP jest pomijany |
 
 ## 6. Czego brakuje (brak geometrii – status E)
 
 Nadwozie i jego elementy, wnętrze, drzwi, szyby, szyberdach, oświetlenie, skrzynia PG1, IRD, wał napędowy z VCU,
 tylny most, półosie, zawieszenie przednie i tylne, układ kierowniczy, hamulce, ABS, klimatyzacja, ogrzewanie,
-koła, instalacja elektryczna (przewody), a w silniku: wnętrze pompy wtryskowej, turbosprężarki, pompy oleju
-i wody, alternatora, rozrusznika (tylko obwiednie), czujniki, wiązki, przewody paliwowe i chłodzące, intercooler.
+koła, instalacja elektryczna (przewody), a w silniku: wnętrze pompy wtryskowej, kolektor wydechowy, EGR, turbosprężarka,
+alternator, rozrusznik, pompa wspomagania i sprężarka klimatyzacji z napędem, czujniki, wiązki, szyna paliwowa,
+przewody chłodzące, chłodnica powietrza.
 Liczby pozycji katalogowych na system: [QA_STATUS.md](QA_STATUS.md).
 
 ## 7. Ograniczenia
 
 * Brak dokumentacji fabrycznej z wymiarami → żaden element nie ma statusu A; geometria silnika poza średnicą
-  cylindra i skokiem (B) to założenia (D). Liczba łożysk głównych (5) jest założeniem; katalog podaje 8 śrub
-  pokryw i 8 kołków ustalających.
+  cylindra i skokiem (B) to założenia (D). Liczba łożysk głównych: 5 (C – rysunek JLR LB0104, 5 pokryw po
+  2 śruby); katalog Rimmer podaje 8 śrub pokryw i 8 kołków ustalających – różnica niewyjaśniona.
 * Katalog Rimmer obejmuje części dostępne w sprzedaży w 2017 r. – nie jest pełnym katalogiem fabrycznym.
 * Dopasowanie pozycji do egzemplarza jest automatyczne (reguły tekstowe) – wymaga przeglądu; 8 pozycji wymaga VIN,
   9 numeru silnika (zmiana przy 17N000186/187: pasek 114/112 zębów, śruba napinacza M8/M10, 3 lub 4 świece).

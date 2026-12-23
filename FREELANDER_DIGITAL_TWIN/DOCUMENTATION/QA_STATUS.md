@@ -6,14 +6,14 @@ Zasada: status części = najsłabszy status wymiarów użytych do jej geometrii
 
 ## Model CAD silnika L-Series
 
-Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: **126**.
+Typy części: **226**, instancje w złożeniu: **552**, zespoły demontażowe: **134**.
 
 | Status | Typów części |
 |---|---|
 | A | 0 |
 | B | 0 |
 | C | 2 |
-| D | 210 |
+| D | 224 |
 | E | 0 |
 
 | Część (CAD) | Nazwa | Nr części | Status | Uzasadnienie | Materiał (status) | Funkcja (status) |
@@ -29,10 +29,10 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `dowel_pump_lh` | Kołek ustalający ⌀8.0×12.0 (LYU100300L) | LYU100300L | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
 | `dowel_backplate` | Kołek ustalający ⌀10.0×14.0 (CAM7824L) | CAM7824L | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
 | `dowel_gbx_upper` | Kołek ustalający ⌀10.0×20.0 (FRC2482) | FRC2482 | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
-| `dowel_gbx_lower` | Kołek ustalający ⌀14.0×22.0 (BDU1649L) | BDU1649L | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
-| `main_cap` | Pokrywa łożyska głównego | — | **D** | Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia). | cast_iron (D) | C |
-| `main_cap_thrust` | Pokrywa łożyska głównego oporowego (nr 3) | — | **D** | Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia). | cast_iron (D) | C |
-| `main_cap_front` | Pokrywa łożyska głównego nr 1 (gwint wspornika smoka) | — | **D** | Liczba pokryw 5 i kształt – założenie (D). Katalog: 8 śrub BDU1934L i 8 kołków 12H4547 – rozbieżność z 5 pokrywami × 2 (do wyjaśnienia). | cast_iron (D) | C |
+| `dowel_gbx_lower` | Kołek ustalający ⌀14.0×22.0 (BDU1649L) | BDU1649L | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. Położenie umowne: 103 mm od osi wału, czyli w obrysie koła zamachowego (promień 140 mm, D) – prawdziwe miejsce nieznane. | steel (D) | C |
+| `main_cap` | Pokrywa łożyska głównego | — | **D** | 5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona. | cast_iron (D) | C |
+| `main_cap_thrust` | Pokrywa łożyska głównego oporowego (nr 3) | — | **D** | 5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona. | cast_iron (D) | C |
+| `main_cap_front` | Pokrywa łożyska głównego nr 1 (gwint wspornika smoka) | — | **D** | 5 pokryw po 2 śruby – rysunek JLR LB0104 (C); kształt i wymiary – założenie (D). Katalog Rimmer: 8 śrub BDU1934L i 8 kołków 12H4547 – różnica w ilości niewyjaśniona. | cast_iron (D) | C |
 | `main_shell_upper` | Panewka główna górna (z rowkiem i otworem) | LEB101060L | **D** | Zestaw LEB101060L (B); wymiary – D. | bearing (D) | C |
 | `main_shell_lower` | Panewka główna dolna | LEB101060L | **D** | Zestaw LEB101060L (B); wymiary – D. | bearing (D) | C |
 | `thrust_washer` | Półpierścień oporowy wału | BHM1592L | **D** | Zestaw BHM1592L (B); grubość 2,3 mm i liczba (2 dolne) – D. | bearing (D) | C |
@@ -62,14 +62,14 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `bigend_shell` | Panewka korbowodowa (połówka) | ERR6376 | **D** | Numer i ilość 8 (B); wymiary – D. | bearing (D) | C |
 | `rod_bolt` | Śruba korbowodu M9×1 | ERR6954L | **D** | Numer i ilość 8 (B); gwint M9×1 – D. | steel_dark (D) | C |
 | `rod_nut` | Nakrętka korbowodu M9×1 | CAM6263L | **D** | Numer i ilość 8 (B); wymiary – D. | steel_dark (D) | C |
-| `head_gasket` | Uszczelka pod głowicę 1,20 mm (2 otwory ID) z pierścieniami ogniowymi | LVB100920 | **D** | Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); zarys i otwory – D. | composite (D) | C |
-| `cyl_head` | Głowica cylindrów | LDF107830L | **D** | Układ SOHC 8 zaworów (C); kanały, gniazda, prowadnice, otwory wtryskiwaczy i świec, gwinty złączy – wymiary D. Brak płaszcza wodnego i kanału oleju do wałka (w opracowaniu). | aluminium (C) | C |
+| `head_gasket` | Uszczelka pod głowicę 1,20 mm (2 otwory ID) z pierścieniami ogniowymi | LVB100920 | **D** | Numer i grubość 1,20 mm (B, katalog: 3 grubości 1,05/1,20/1,35); otwory i obrys zmierzone na zdjęciach trzech uszczelek (±1–2 mm; długość 420 mm i ⌀85,5 – katalog Ajusa 10101510: C); przeznaczenie otworów – interpretacja (D). | composite (D) | C |
+| `cyl_head` | Głowica cylindrów | LDF107830L | **D** | Układ SOHC 8 zaworów (C); kształt zewnętrzny wg rysunku JLR LB0011 (kolumny śrub, wnęki wtryskiwaczy, skrzynka wylotu cieczy i blok ucha przy końcu od rozrządu – topologia C); otwory płaszczyzny wg uszczelki (C); wymiary D. Płaszcz wodny niezamodelowany (tylko komora wylotu i otwory przelotowe). | aluminium (C) | C |
 | `head_bolt` | Śruba głowicy M11×1,5×225 (Torx zewnętrzny) | LDG100040L | **D** | Gwint M11×1,5 i długość 225 mm – zamienniki Reinz 14-32007-01 (C; Elring podaje 230 mm); łeb i długość gwintu – D. | steel_dark (D) | C |
 | `head_core_plug` | Zaślepka rdzenia głowicy ⌀28 | LYB100430L | **D** | Numer i ilość 2 (B); średnica i położenie – D. | steel (D) | C |
-| `head_plug_bolt` | Korek kanału głowicy M14×1,5 | DBM572L | **D** | Numer (B); gwint M14×1,5 i długość – D. | steel_dark (D) | C |
+| `head_plug_bolt` | Korek kanału głowicy M14×1,5 | DBM572L | **D** | Numer (B); położenie na przedniej ścianie wg rysunku LB0011 (C); gwint M14×1,5 i długość – D. | steel_dark (D) | C |
 | `washer_alu1403l` | Podkładka uszczelniająca ⌀14 (aluminium) | ALU1403L | **D** | Numer (B); wymiary – D. | aluminium (D) | C |
 | `dowel_carrier` | Kołek ustalający ⌀8.0×11.0 (LYU100350L) | LYU100350L | **D** | Średnica dobrana do otworu w modelu, długość z głębokości gniazd – D. | steel (D) | C |
-| `cam_carrier` | Nośnik wałka rozrządu (górna połowa łożysk) | — | **D** | Kształt i wymiary – D. | aluminium (D) | C |
+| `cam_carrier` | Nośnik wałka rozrządu (górna połowa łożysk) | — | **D** | Kształt wg rysunku JLR LB0011 (C): ramka z mostkami łożysk, 4 wybrania na wtryskiwacze i niskie ucha od przodu, kolumny śrub na pełną wysokość od strony kolektorów; wymiary – D. | aluminium (D) | C |
 | `screw_fb106075l` | Śruba z łbem sześciokątnym z kołnierzem M6×35 (FB106075L) | FB106075L | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FB106081L = M6 × 40 mm, FB110091L = M10 × 45 mm (cyfry długości × 5); Rimmer Bros (odczyt 2026-12-22): FB110101 = M10 × 50, FB110186 = M10 × 90 – zgodne z regułą. Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
 | `camshaft` | Wałek rozrządu | LGC105230L | **D** | Fazy krzywek z kolejności zapłonu (C); promień bazowy 17,5, wznios 9 mm, czopy – D. | cast_iron (D) | C |
 | `cam_seal` | Uszczelniacz wałka rozrządu 30×42×7 | LZB100271 | **D** | Zestaw LZB100271 (B); wymiary – D. | rubber (D) | C |
@@ -85,15 +85,15 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `tappet` | Popychacz hydrauliczny szklankowy | LGR100340L | **D** | Numer (B); wymiary – D. | steel (D) | C |
 | `valve_collet_in` | Klin zaworu (dolot) | WAM2578L | **D** | Numer i ilość 16 (B); stożek 7°, 3 występy – D. | steel (D) | C |
 | `valve_collet_ex` | Klin zaworu (wydech) | WAM2578L | **D** | Numer i ilość 16 (B); stożek 7°, 3 występy – D. | steel (D) | C |
-| `cam_cover` | Pokrywa wałka rozrządu | LDR102190L | **D** | Numer (B); kształt, wieże śrub i gniazdo bagnetowe korka – D. | aluminium (D) | C |
-| `cam_cover_gasket` | Uszczelka pokrywy wałka | LVP100400 | **D** | Numer (B); przekrój – D. | rubber (D) | C |
+| `cam_cover` | Pokrywa wałka rozrządu z komorą odpowietrzenia | LDR102190L | **D** | Numer (B); układ – szyjka wlewu przy końcu od rozrządu, komora odpowietrzenia z króćcem przy końcu od skrzyni – rysunek JLR LB0008a (C); otwory i obrys wg uszczelki (C); wysokości i ścianki – D. | aluminium (D) | C |
+| `cam_cover_gasket` | Uszczelka pokrywy wałka | LVP100400 | **D** | Numer (B); otwory, krawędzie i 4 wycięcia na wtryskiwacze zmierzone na zdjęciach dwóch sprzedawców (zgodność ok. 1 mm, skala z rozstawu 93 mm – C); grubość 3 mm – D. | rubber (D) | C |
 | `screw_fb106105l` | Śruba z łbem sześciokątnym z kołnierzem M6×50 (FB106105L) | FB106105L | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FB106081L = M6 × 40 mm, FB110091L = M10 × 45 mm (cyfry długości × 5); Rimmer Bros (odczyt 2026-12-22): FB110101 = M10 × 50, FB110186 = M10 × 90 – zgodne z regułą. Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
-| `oil_filler_cap` | Korek wlewu oleju (żółty) z uszczelką | LQC100270L | **D** | Numer i kolor (B); wymiary i zamek bagnetowy – D. | plastic (D) | C |
-| `engine_cover` | Osłona wygłuszająca silnika | ERR5558 | **D** | Numer (B); kształt – D. | plastic (D) | C |
-| `filler_grommet` | Przelotka korka wlewu w osłonie | LWY100020L | **D** | Numer (B); wymiary – D. | rubber (D) | C |
+| `oil_filler_cap` | Korek wlewu oleju (żółty) z uszczelką | LQC100270L | **D** | Numer i kolor (B); 6 występów uchwytu – rysunek LB0008a i zdjęcie z domeny publicznej (C); wymiary i zamek bagnetowy – D. | plastic_yellow (D) | C |
+| `engine_cover` | Osłona silnika „DIRECT INJECTION” | ERR5558 | **D** | Numer (B); kształt wg zdjęcia komory silnika właściciela i rysunku JLR LB0008a (wyższy pas środkowy, 7 rowków, napis, znak, otwór bagnetu, wycięcie na przewód dolotowy, 3 wkręty – C); wymiary z jednego ujęcia ±15–20 mm – D. | plastic (D) | C |
+| `filler_grommet` | Pierścień gumowy szyjki wlewu oleju | LWY100020L | **D** | Numer (B); położenie na szyjce – rysunek LB0008a (C); wymiary – D. | rubber (D) | C |
 | `screw_sn106165l` | Wkręt z łbem walcowym (gniazdo Torx) M6×16 (SN106165L) | SN106165L | **D** | Gwint i długość: dekoder numeru (D): analogia do rodziny FS – niepotwierdzona. Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
-| `lifting_bracket` | Ucho do podnoszenia silnika | ERR5726L | **D** | Numer (B); kształt i położenie – D. | steel (D) | C |
-| `screw_lift_bracket` | Śruba z kołnierzem M10×20 ucha do podnoszenia (numer nieustalony) | — | **D** | Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Brak pozycji w katalogu projektu – wymiary dobrane do otworu (D). | steel_dark (D) | C |
+| `lifting_bracket` | Ucho do podnoszenia silnika (przednie) | ERR5726L | **D** | Numer (B); położenie na bloku głowicy przy końcu od rozrządu i 2 śruby – rysunek JLR LB0011 (C); wymiary – D. | steel (D) | C |
+| `screw_sh108161p` | Śruba z łbem sześciokątnym M8×16 (SH108161P) | SH108161P | **D** | Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Numer i M8×16: karta katalogu JLR Classic 60393 (C). | steel_dark (D) | C |
 | `crank_gear` | Koło zębate wału (22 z.) | LHH100670 | **D** | Numer (B); liczba zębów 22 i zarys – D; piasta = bieżnia uszczelniacza przedniego (D). | steel (D) | C |
 | `crank_damper` | Koło pasowe wału z tłumikiem drgań | LHG100740 | **D** | Numer (B); 6 rowków PK, średnica i budowa – D. | cast_iron (D) | C |
 | `crank_damper_rubber` | Pierścień gumowy tłumika | LHG100740 | **D** | Część LHG100740; wymiary – D. | rubber (D) | C |
@@ -152,28 +152,28 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `pump_drive_shaft` | Wałek napędowy pompy wtryskowej (stożek, wpust, gwint M12×1,5) | ERR5634E | **D** | W zespole pompy ERR5634E (B); wymiary – D. | steel (D) | C |
 | `pump_shutoff_solenoid` | Elektrozawór odcięcia paliwa | MAM100020L | **D** | Numer (B); gwint M19×1,5 – D. | steel (D) | C |
 | `screw_injpump_m8x30` | Śruba z kołnierzem M8×30 mocowania pompy (numer nieustalony) | — | **D** | Gwint i długość: wymiary przyjęte z otworu w modelu (numer spoza dekodowanych rodzin). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Brak pozycji w katalogu projektu (D). | steel_dark (D) | C |
-| `injector` | Wtryskiwacz (bez przewodu) | MSC100620 | **D** | Numer i ilość 3 (B); dwusprężynowy w oprawie – kształt D. | steel (D) | C |
-| `injector_flylead` | Wtryskiwacz nr 1 z przewodem (czujnik ruchu iglicy – interpretacja) | MSC100610 | **D** | Numer i ilość 1 (B); przewód = czujnik ruchu iglicy – interpretacja niepotwierdzona; kształt D. | steel (D) | C |
+| `injector` | Wtryskiwacz (bez przewodu) | MSC100620 | **D** | Numer i ilość 3 (B); zasilanie osiowo od góry, boczny przelew, wybranie pod docisk – rysunek JLR LB0141 (C); wymiary D. | steel (D) | C |
+| `injector_flylead` | Wtryskiwacz nr 1 z czujnikiem ruchu iglicy (interpretacja) | MSC100610 | **D** | Numer i ilość 1 (B); przewód = czujnik ruchu iglicy – interpretacja niepotwierdzona; kształt D. | steel (D) | C |
+| `injector_lead` | Przewód z wtyczką czujnika wtryskiwacza 1 (część zespołu MSC100610) | MSC100610 | **D** | Część zespołu MSC100610 („z przewodem” – B); kształt wtyczki, liczba styków i trasa – D. | plastic (D) | C |
 | `injector_washer` | Podkładka uszczelniająca wtryskiwacza | ERR4621 | **D** | Numer (B); ⌀17,1/⌀7,6 – D. | copper (D) | C |
-| `leakoff_banjo` | Końcówka przelewu (dwa króćce) | MSP100730L | **D** | Z zestawu MSP100730L (B); wymiary – D. | steel (D) | C |
-| `leakoff_banjo_end` | Końcówka przelewu skrajna (jeden króciec) | MSP100730L | **D** | Z zestawu MSP100730L (B); wymiary – D. | steel (D) | C |
+| `leakoff_banjo_1` | Końcówka przelewu wtryskiwacza 1 (1 króćec) | MSP100730L | **D** | Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D. | steel (D) | C |
+| `leakoff_banjo_2` | Końcówka przelewu wtryskiwacza 2 (2 króćce) | MSP100730L | **D** | Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D. | steel (D) | C |
+| `leakoff_banjo_3` | Końcówka przelewu wtryskiwacza 3 (3 króćce) | MSP100730L | **D** | Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D. | steel (D) | C |
+| `leakoff_banjo_4` | Końcówka przelewu wtryskiwacza 4 (1 króćec) | MSP100730L | **D** | Z zestawu MSP100730L (B); układ króćców wg rysunku LB0141 (C); wymiary – D. | steel (D) | C |
 | `leakoff_washer` | Podkładka uszczelniająca przelewu | ERR1304 | **D** | Numer i ilość 8 (B); ⌀8,2/⌀13×1,5 – D. | copper (D) | C |
-| `leakoff_bolt` | Śruba drążona przelewu M8×1 | MSP100730L | **D** | Z zestawu MSP100730L (B); M8×1×20 – D. | steel (D) | C |
-| `injector_clamp` | Docisk wtryskiwacza (widełki) | MUX100060L | **D** | Numer (B); kształt – D. | steel (D) | C |
+| `leakoff_bolt` | Śruba drążona przelewu M8×1 | MSP100730L | **D** | Z zestawu MSP100730L (B); M8×1×18 – D. | steel (D) | C |
+| `injector_clamp` | Docisk wtryskiwacza (widełki) | MUX100060L | **D** | Numer (B); widły w wybraniu wtryskiwacza, śruba od przodu – rysunek LB0141 (C); wymiary – D. | steel (D) | C |
 | `injector_clamp_screw` | Śruba docisku wtryskiwacza M8×25 | FT108255L | **D** | Numer (B); dekoder FT: M8×25 (D). | steel_dark (D) | C |
 | `hp_union_nut` | Nakrętka przewodu wtryskowego M12×1,5 | — | **D** | M12×1,5, sz. 17 – D. | steel (D) | C |
-| `hp_pipe_1` | Przewód wtryskowy cylindra 1 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
-| `hp_pipe_2` | Przewód wtryskowy cylindra 2 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
-| `hp_pipe_3` | Przewód wtryskowy cylindra 3 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
-| `hp_pipe_4` | Przewód wtryskowy cylindra 4 | — | **D** | ⌀6×2 (D); trasa D: nad pokrywą wałka, z pętlami wyrównującymi – wszystkie 4 przewody mają tę samą długość osi 757 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_1` | Przewód wtryskowy cylindra 1 | — | **D** | ⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_2` | Przewód wtryskowy cylindra 2 | — | **D** | ⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_3` | Przewód wtryskowy cylindra 3 | — | **D** | ⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne). | steel (D) | C |
+| `hp_pipe_4` | Przewód wtryskowy cylindra 4 | — | **D** | ⌀6×2 (D); trasa D: od głowicy rozdzielacza pompy w górę przed głowicą silnika i łukiem do wtryskiwacza od góry; wszystkie 4 przewody mają tę samą długość osi 471 mm (założenie konstrukcyjne). | steel (D) | C |
 | `hp_clip` | Obejma przewodów wtryskowych | — | **D** | Kształt – D. | plastic (D) | C |
-| `leakoff_pipe_1` | Rurka przelewu 1–2 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
-| `leakoff_pipe_2` | Rurka przelewu 2–3 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
-| `leakoff_pipe_3` | Rurka przelewu 3–4 | MSP100850L | **D** | Numer i ilość 3 (B); ⌀4×⌀2,5 – D. | plastic (D) | C |
-| `leakoff_return_pipe` | Rurka przelewu do pompy | MSP100840L | **D** | Numer (B); trasa D. | plastic (D) | C |
-| `pump_ret_banjo` | Oczko powrotu paliwa na pompie | — | **D** | Kształt i wymiary – D. | steel (D) | C |
-| `pump_ret_washer` | Podkładka miedziana ⌀12 śruby powrotu | — | **D** | ⌀12,4/⌀18×1,5 – D. | copper (D) | C |
-| `pump_ret_bolt` | Śruba drążona powrotu M12×1,5 (zawór przelewowy pompy) | — | **D** | M12×1,5×22, sz. 17 – D. | steel (D) | C |
+| `leakoff_pipe_1` | Rurka przelewu 1–2 | MSP100850L | **D** | Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D. | plastic (D) | C |
+| `leakoff_pipe_2` | Rurka przelewu 2–3 | MSP100850L | **D** | Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D. | plastic (D) | C |
+| `leakoff_pipe_3` | Rurka przelewu 3–4 | MSP100850L | **D** | Numer i ilość 3 (B); przebieg od górnego króćca do bocznego następnej końcówki – rysunek LB0141 (C); ⌀4×⌀2,4 – D. | plastic (D) | C |
+| `leakoff_return_pipe` | Rurka przelewu do szyny paliwowej | MSP100840L | **D** | Numer (B); trasa D; szyna paliwowa PEP103060 niezamodelowana – dolny koniec rurki jest swobodny. | plastic (D) | C |
 | `glow_plug` | Świeca żarowa M10×1 | NCC100050L | **D** | Numer (B); M10×1, dł. 105 (zamiennik Kamoka KP024 – D); 4 świece (katalog: 3 lub 4 zależnie od nr silnika). | steel (D) | C |
 | `glow_nut` | Nakrętka zacisku świecy M4 | NH104041L | **D** | Numer (B); dekoder NH: M4 (D). | steel_dark (D) | C |
 | `glow_harness` | Wiązka świec żarowych | NCD100080L | **D** | Numer (B); przebieg – D. | copper (D) | C |
@@ -202,8 +202,9 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `pickup_pipe` | Smok – rura ssawna z sitem | ERR6229 | **D** | Numer (B); kształt i trasa – D. | steel (D) | C |
 | `pickup_oring` | Pierścień uszczelniający rury smoka | CDU1344L | **D** | Numer (B); kształt i trasa – D. | rubber (D) | C |
 | `pickup_bracket` | Wspornik rury smoka | ERR6229 | **D** | Numer (B); kształt i trasa – D. | steel (D) | C |
-| `dipstick_tube` | Rurka bagnetu z lejkiem i wspornikiem | ERR5646L | **D** | Numer (B); kształt i trasa – D. | steel (D) | C |
+| `dipstick_tube` | Rurka bagnetu ze wspornikiem | ERR5646L | **D** | Numer (B); kształt i trasa – D. | steel (D) | C |
 | `dipstick` | Bagnet poziomu oleju | ERR6219 | **D** | Numer (B); kształt i trasa – D. | steel (D) | C |
+| `dipstick_handle` | Uchwyt bagnetu (żółty, część zespołu ERR6219) | ERR6219 | **D** | Numer (B); kształt i trasa – D. | plastic_yellow (D) | C |
 | `screw_fs106181ml` | Śruba z łbem sześciokątnym z kołnierzem M6×18 (FS106181ML) | FS106181ML | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
 | `screw_fs108122` | Śruba z łbem sześciokątnym z kołnierzem M8×12 (FS108122) | FS108122 | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
 | `oil_cooler` | Chłodnica oleju (płaszczowo-rurowa) | PBC101260 | **D** | Numer (B); budowa i wymiary – D (obieg cieczy – założenie do weryfikacji). | aluminium (D) | C |
@@ -218,7 +219,7 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `oring_esr1594l` | Pierścień uszczelniający końcówki rury olejowej | ESR1594L | **D** | Numer i ilość 4 (B); przekrój – D. | rubber (D) | C |
 | `cooling_jet` | Dysza chłodzenia tłoka | ERR5197 | **D** | Numer i ilość 4 (B); położenie poza obwiednią ruchu korbowodu, kąt 25° – D. | steel (D) | C |
 | `screw_lfh100170l` | Śruba drążona dyszy chłodzenia M8 | LFH100170L | **D** | Numer i ilość 4 (B); M8×18 – D. | steel_dark (D) | C |
-| `outlet_elbow` | Króciec wylotu cieczy (kolano) z głowicy | PEQ100710L | **D** | Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); kształt wg zdjęcia sprzedawcy (kołnierz z 4 otworami, uszczelka profilowa, boczny króciec węża, 3 nadlewy gwintowane) – proporcje C/D, wymiary D; kierunek króćca (−X) i gwinty nadlewów M10×1 – ZAŁOŻENIE. | aluminium (D) | C |
+| `outlet_elbow` | Króciec wylotu cieczy (kolano) z głowicy | PEQ100710L | **D** | Numer i skład zespołu (B: katalog – kolano z uszczelką i śrubami); położenie na przedniej ścianie głowicy przy końcu od rozrządu i króciec skierowany ku skrzyni biegów – rysunki JLR LB0011, LB0038A i LL0066 (C); kształt wg zdjęcia sprzedawcy (C), wymiary D; gwinty nadlewów M10×1 – ZAŁOŻENIE. | aluminium (D) | C |
 | `outlet_seal` | Uszczelka króćca wylotu cieczy | PES100130L | **D** | Numer (B); profil 2,4 × 1,6 w rowku kołnierza (po zaciśnięciu) – D. | rubber (D) | C |
 | `screw_fs108207l` | Śruba z łbem sześciokątnym z kołnierzem M8×20 (FS108207L) | FS108207L | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
 | `wp_housing` | Obudowa ze wspornikiem pompy cieczy (wersja z klimatyzacją) | ERR6249 | **D** | Numer, wariant z klimatyzacją i 2 kołki ERR3286 w zestawie (B: katalog). Kształt korpusu, komory, przylgi pompy wspomagania (5 gwintów M8 – interpretacja fragmentu wpisu na forum „5 bolts”, C/D) i płyty z 3 otworami M8 – D; część wspornikowa pod osprzęt – kształt nieznany, niezamodelowana. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C. | aluminium (D) | C |
@@ -230,6 +231,19 @@ Typy części: **212**, instancje w złożeniu: **534**, zespoły demontażowe: 
 | `wp_dring_housing` | Pierścień D obudowa – kołnierz pompy (komplet PFQ10001L, 1/3) | PFQ10001L | **D** | Numer kompletu (B); miejsce (rowek czołowy obudowy) – interpretacja (D); przekrój po zaciśnięciu – D. | rubber (D) | C |
 | `wp_cover` | Pokrywa tylna pompy cieczy z króćcem wlotu | PEN100440L | **D** | Numer i 5 śrub 4378449 (B). Kształt wg zdjęcia w katalogu (C): kołnierz z 5 uszami, kopułka z 4 żebrami, osiowy króciec; wymiary – D; boczny nadlew ze zdjęcia (funkcja nieznana) – niezamodelowany. Położenie na bloku (przód, strona −Y – przeciwna kolektorom, oś równoległa do wału) – ZAŁOŻENIE (D) z wolnej przestrzeni w modelu i fragmentów wpisów na forum widocznych w wynikach wyszukiwania (strony niedostępne): „water pump hidden behind the power steering pump” – C. | aluminium (D) | C |
 | `wp_dring_cover` | Pierścień D pokrywa – kołnierz pompy (komplet PFQ10001L, 2/3) | PFQ10001L | **D** | Numer kompletu (B); miejsce (rowek czołowy pokrywy) – interpretacja (D); przekrój po zaciśnięciu – D. | rubber (D) | C |
+| `manifold_gasket` | Uszczelka kolektorów (wspólna: dolot i wydech) | LKJ100790 | **D** | Numer (B); 8 okien w rzędzie W-D-D-W-W-D-D-W i 12 otworów – zdjęcie sprzedawcy i rysunek JLR LB0108 (C); wymiary – D. | composite (D) | C |
+| `inlet_manifold` | Kolektor dolotowy z komorą | LKB106700L | **D** | Numer (B); kształt wg zdjęcia sprzedawcy: komora z 8 żebrami, dwie grupy kanałów, czerpnia pośrodku, 2 słupki osłony silnika, korek na końcu (C); wymiary odczytane ze zdjęcia ±15 mm – D. | aluminium (D) | C |
+| `screw_ft108301ml` | Śruba z łbem sześciokątnym z kołnierzem M8×30 (FT108301ML) | FT108301ML | **D** | Gwint i długość: dekoder numeru (D): analogia do rodziny FS – niepotwierdzona. Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). | steel_dark (D) | C |
+| `stud_te108101l` | Szpilka M8×50 kolektora (TE108101L) | TE108101L | **D** | Numer i ilość (B: 2 dla dolotu, 4 dla wydechu); M8×50 z dekodera numeru (założenie „długość × 5”) – D. | steel (D) | C |
+| `nut_fn108046` | Nakrętka M8 z kołnierzem (FN108046) | FN108046 | **D** | Numer i ilość (B); M8 z dekodera, kształt wg DIN 6923 – D. | steel_dark (D) | C |
+| `duct_gasket` | Uszczelka kanału dolotowego i EGR | WAL100120 | **D** | Numer – sprzedawcy (C); proporcje ze zdjęcia (C), skala z założonej średnicy otworów śrub 9,0 mm – D. | composite (D) | C |
+| `intake_duct` | Kanał dolotowy (nad pokrywą wałka) | LKB106420L | **D** | Numer – sprzedawcy i karta JLR (C); kształt wg zdjęcia sprzedawcy: prostokątny kołnierz, odnoga spalin EGR, okrągły króciec, ucho wkrętu osłony (C); położenie pod środkowym pasem osłony – zdjęcie właściciela (C); wymiary – D. | aluminium (D) | C |
+| `screw_fs108305l` | Śruba z łbem sześciokątnym z kołnierzem M8×30 (FS108305L) | FS108305L | **D** | Gwint i długość: dekoder numeru (C): Katalog Rimmer s.22: FS108256 = gwint M8, FS110306 = gwint M10; tytuły LR Direct: FS106106 M6×10, FS108206 M8×20, FS106127L M6×12, FS106206 M6×20, FS108126M M8×12, FS108161L M8×16, FS106125L M6×12, FS108257L M8×25; Rimmer Bros (odczyt 2026-12-22): FS110306 = M10 × 30, FS106257 = „M6 x 24” (reguła daje M6×25 – rozbieżność 1 mm). Łeb wg normy (DIN 6921 / ISO 4014/4017) – ZAŁOŻENIE (D). Numer: karta katalogu JLR Classic (C). | steel_dark (D) | C |
+| `intake_hose` | Przewód dolotowy (od chłodnicy powietrza) | PNH101720 | **D** | Numer (B; dla nadwozi od XA640926, wcześniej PNH101470); przebieg z przodu silnika ku skrzyni biegów – zdjęcie właściciela (C), wymiary D. Na zdjęciu przewód jest dzielony i ma dodatkowe opaski – katalog podaje jeden przewód; oryginalność niepotwierdzona. | rubber (D) | C |
+| `intake_hose_clip` | Opaska ślimakowa przewodu dolotowego | — | **D** | Kształt i wymiary – D. | steel (D) | C |
+| `breather_hose` | Przewód odpowietrzenia pokrywy wałka | ERR6161 | **D** | Numer (B); początek na króćcu pokrywy wałka (LB0008a – C); dalszy przebieg D. | rubber (D) | C |
+| `breather_clip` | Opaska przewodu odpowietrzenia | PYC101400 | **D** | Numer i ilość 2 (B); kształt – D. | steel (D) | C |
+| `depression_valve` | Zawór regulacji podciśnienia w skrzyni korbowej | LLN100140L | **D** | Numer (B); okrągła puszka z bocznym i dolnym króćcem – zdjęcie sprzedawcy (C); położenie wg zdjęcia właściciela ±30 mm; wymiary – D. | plastic (D) | C |
 
 Procedury demontażu: wszystkie **D** – kolejność wynika z geometrii modelu i logiki konstrukcji; wymaga weryfikacji z instrukcją LRL0157ENG. Momenty dokręcania: **E** (brak danych).
 
@@ -248,8 +262,8 @@ Pozycji: **341**. Dopasowanie do egzemplarza:
 | Status QA | Pozycji |
 |---|---|
 | C | 2 |
-| D | 176 |
-| E | 163 |
+| D | 185 |
+| E | 154 |
 
 ## Lista części całego pojazdu (lokalna – nie jest publikowana w repozytorium)
 
@@ -286,4 +300,4 @@ Pozycji: **2770** w 28 systemach. Pochodzi z katalogu Rimmer Bros (prawa autorsk
 | 27 | Elementy mocujące (FAST) | 643 | 624 | 0 | 4 | 12 | 3 |
 | 28 | Uszczelki, łożyska, tuleje i drobne elementy (SEAL) | 192 | 192 | 0 | 0 | 0 | 0 |
 
-Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 178) mają status **D**.
+Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 187) mają status **D**.

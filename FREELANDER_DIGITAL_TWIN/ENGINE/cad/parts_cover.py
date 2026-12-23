@@ -159,6 +159,7 @@ CV_ARCH = (-18.0, -217.0, 51.0)               # wycięcie na przewód dolotowy: 
 CV_POCKET_Z = 424.0                           # dno kieszeni z otworem na uchwyt bagnetu – D
 CV_POCKET_HOLE = (-128.0, -169.0, 50.0)       # otwór ⌀50 (zdjęcie)
 CV_GROOVES_Y = [20.0 - 11.4 * k for k in range(7)]   # 7 rowków (zdjęcie: y od ok. +18 do −49)
+CV_FLAT_Y = -20.0                             # od tylnej krawędzi do tego y góra osłony jest płaszczyzną; dalej splajn styczny – D
 # przekroje powierzchni zewnętrznej (y, z): boki i pas środkowy; prawa część zwisa niżej (LB0008a)
 _SIDE = [(-55.0, 500.0), (-95.0, 492.5), (-130.0, 477.0), (-160.0, 457.0), (-190.0, 431.0), (-212.0, 407.0)]
 _BAND = [(-60.0, 508.0), (-100.0, 502.0), (-130.0, 492.0), (-160.0, 476.0), (-190.0, 450.0), (-212.0, 420.0)]
@@ -173,7 +174,7 @@ def _curve(pts, off):
 
     p = np.array(pts, float)
     s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
-    cs = CubicSpline(s, p, bc_type="natural")
+    cs = CubicSpline(s, p, bc_type=((1, np.array([-1.0, 0.0])), (2, np.zeros(2))))     # początek styczny do płaskiej góry
     q, d = cs(s), cs(s, 1)
     n = np.stack([-d[:, 1], d[:, 0]], axis=1)            # krzywa biegnie ku −y: normalna w stronę +y/−z = do wnętrza
     n /= np.linalg.norm(n, axis=1)[:, None]
@@ -185,8 +186,7 @@ def _section(x, kind, off):
     """Zamknięty przekrój (płaszczyzna YZ w x) obszaru pod powierzchnią osłony; off – odsunięcie do wnętrza."""
     zt = CV_Z + (CV_BAND_H if kind == "B" else 0.0)
     yr = CV_Y[1]
-    head = [(100.0, zt), (40.0, zt), (-20.0, zt)]
-    pts = head + (_BAND if kind == "B" else _SIDE) + {"L": _TAIL_L, "B": _TAIL_B, "R": _TAIL_R}[kind]
+    pts = [(CV_FLAT_Y, zt)] + (_BAND if kind == "B" else _SIDE) + {"L": _TAIL_L, "B": _TAIL_B, "R": _TAIL_R}[kind]
     c = _curve(pts, off)
     r = 9.0 - min(off, 6.0)
     y0, z1 = yr - off, zt - off
@@ -230,10 +230,10 @@ def cover_z(x, y):
 
     band = CV_BAND[0] <= x <= CV_BAND[1]
     zt = CV_Z + (CV_BAND_H if band else 0.0)
-    if y >= -20.0:
+    if y >= CV_FLAT_Y:
         return zt
-    p = np.array([(-20.0, zt)] + (_BAND + _TAIL_B if band else _SIDE + (_TAIL_L if x < CV_BAND[0] else _TAIL_R)), float)
-    return float(CubicSpline(-p[:, 0], p[:, 1], bc_type="natural")(-y))
+    p = np.array([(CV_FLAT_Y, zt)] + (_BAND + _TAIL_B if band else _SIDE + (_TAIL_L if x < CV_BAND[0] else _TAIL_R)), float)
+    return float(CubicSpline(-p[:, 0], p[:, 1], bc_type=((1, 0.0), (2, 0.0)))(-y))
 
 
 def _text(txt, size, depth, at, normal=(0.0, 0.0, 1.0)):

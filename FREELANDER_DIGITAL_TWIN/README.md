@@ -4,8 +4,8 @@ Techniczna rekonstrukcja konkretnego egzemplarza: Freelander I, rok modelowy 199
 kierownica po lewej stronie (LHD), silnik 2.0 L-Series (20T2N), skrzynia manualna PG1, fabryczna klimatyzacja,
 ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka materiałowa szara.
 
-> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (212 typów części, 534 instancje – w tym
-> 161 złączy z gwintem, 126 zespołów demontażowych, kinematyka, kontrola kolizji: 0 kolizji w 60 położeniach wału),
+> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (226 typów części, 552 instancji – w tym
+> 176 złączy z gwintem, 134 zespoły demontażowe, kinematyka, kontrola kolizji dwiema metodami: 0 kolizji w 60 położeniach wału),
 > lista części całego pojazdu z katalogu (2 770 pozycji w 28 systemach – lokalnie)
 > oraz przeglądarka 3D z demontażem. **Wszystkie bryły mają status D** (wymiary w większości założone), bo nie ma
 > legalnie dostępnej dokumentacji fabrycznej z wymiarami. Nadwozie, skrzynia, zawieszenie, hamulce, instalacja
@@ -13,12 +13,14 @@ ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka mater
 
 ![Silnik L-Series w przeglądarce (bez przezroczystości)](DOCUMENTATION/img/viewer_engine_solid.jpg)
 
-![Głowica po zdjęciu pokrywy wałka: wałek z krzywkami, pokrywy łożysk, śruby głowicy, wtryskiwacze z przewodami](DOCUMENTATION/img/viewer_head_detail.jpg)
+![Góra silnika: osłona „DIRECT INJECTION”, przewód dolotowy, bagnet i odpowietrzenie – układ według zdjęcia komory silnika właściciela](DOCUMENTATION/img/viewer_engine_top.jpg)
+
+![Głowica po zdjęciu osłony i pokrywy wałka: wałek z krzywkami, nośnik, wtryskiwacze z przewodami, kolektor dolotowy](DOCUMENTATION/img/viewer_head_detail.jpg)
 
 ![Przeglądarka – widok rozstrzelony, kolory statusu QA](DOCUMENTATION/img/viewer_exploded_status.png)
 
-Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): kolektory, turbosprężarka, płaszcz wodny
-głowicy i węże chłodzenia, alternator, rozrusznik, napęd osprzętu – lista w [ENGINE/README.md](ENGINE/README.md).
+Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): kolektor wydechowy, EGR, turbosprężarka,
+płaszcz wodny głowicy i węże chłodzenia, szyna paliwowa, alternator, rozrusznik, napęd osprzętu – lista w [ENGINE/README.md](ENGINE/README.md).
 
 ## Uruchomienie na Windows (bez instalacji)
 
@@ -49,9 +51,9 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 |---|---|
 | `DATABASE/` | dane źródłowe (JSON) i narzędzia: systemy, specyfikacja, materiały, ekstrakcja katalogu, baza SQLite |
 | `ENGINE/` | podprojekt silnika L-Series: parametry CAD, generator modelu, lista części silnika, symulacja kinematyki |
-| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (8,1 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (212 brył STEP) generowany lokalnie |
+| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (9,8 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (226 brył STEP) generowany lokalnie |
 | `GAME/` | przeglądarka/symulator (HTML + JavaScript, three.js w `vendor/`), serwer PowerShell |
-| `SOURCES/` | katalog źródeł (`sources_catalog.json`, 50 pozycji), skrypt pobierania, pliki z licencją pozwalającą na redystrybucję |
+| `SOURCES/` | katalog źródeł (`sources_catalog.json`, 57 pozycji), skrypt pobierania, pliki z licencją pozwalającą na redystrybucję |
 | `REFERENCE_PHOTOS/` | zdjęcia referencyjne z Wikimedia Commons (wolne licencje, z atrybucją) |
 | `DOCUMENTATION/` | raport z badań, specyfikacja, status QA, architektura, plan, pytania do właściciela |
 | `TESTS/` | testy automatyczne (pytest + test przeglądarki Playwright) |
@@ -60,10 +62,10 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 ## Przebudowa i testy (opcjonalnie, wymaga Pythona 3.11+)
 
 ```
-pip install cadquery trimesh numpy scipy pdfplumber pytest
+pip install cadquery trimesh numpy scipy manifold3d pdfplumber pytest
 python SOURCES/fetch_sources.py --only rimmer_catalog   # katalog części (lokalnie, nie jest publikowany)
 python DATABASE/tools/build_all.py                       # katalog → BOM → CAD → baza → dokumentacja
-python -m pytest TESTS                                   # 44 testy (test przeglądarki wymaga Node.js + playwright)
+python -m pytest TESTS                                   # 44 testy (przeglądarka wymaga Node.js + playwright, test STEP – plików z opcji --step; bez nich te testy są pomijane)
 ```
 
 ## Zasady

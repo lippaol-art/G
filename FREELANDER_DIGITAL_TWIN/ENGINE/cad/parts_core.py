@@ -34,7 +34,7 @@ CAP_BOLT_TAP = 28.0                       # głębokość gwintu śrub pokryw ł
 CKP_YZ = (40.0, 117.9)                    # oś czujnika położenia wału (y, z): r = 124,5 = promień otworów wieńca
                                           # impulsowego w czole koła zamachowego (czujnik osiowy) – D
 CKP_BORE = (18.5, 25.0)                   # otwór korpusu czujnika w bloku: średnica, głębokość – D
-GEARBOX_BOLTS = [(-88.0, 40.0), (88.0, 40.0), (-80.0, 205.0), (0.0, -62.0)]   # M12 obudowy sprzęgła – D
+GEARBOX_BOLTS = [(-80.0, 205.0), (80.0, 205.0)]   # M12 obudowy sprzęgła: tylko górne – dolna część bloku leży w obrysie koła zamachowego – D
 # (górna prawa śruba obudowy sprzęgła pominięta: w tym miejscu leży tylna osłona paska pompy – konflikt założeń D)
 COOLER_BOSSES = [(-108.0, 95.0, 10), (78.0, 95.0, 10), (-10.0, 95.0, 8)]   # (x, z, M) na ścianie −Y – D (nad skrzynią korbową);
 # łapy odsunięte od końców chłodnicy tak, by łby M10 nie zachodziły na nadlewy śrub pokryw (M6×25, gwint 18 mm)
@@ -287,6 +287,8 @@ def water_jacket_tool():
                    z0 - 1.0, z1 + 1.0) for (x, y) in E.HEAD_BOLTS]
     keep += [L.box(x - JACKET_DRAIN_HW, x + JACKET_DRAIN_HW, -90.0, JACKET_DRAIN_Y, z0 - 1.0, z1 + 1.0) for x in E.HG_FRONT_X]
     keep.append(L.cyl("X", 2 * CKP_KEEP_R, E.BLOCK_X1 - 186.0, (186.0, *CKP_YZ)))
+    # nadlewy ⌀18 ślepych gwintów śrub obudowy pompy cieczy wewnątrz płaszcza (ścianka 5 mm za dnem gwintu)
+    keep += [L.cyl("Y", 18.0, E.WP_BOLT_TAP + 8.0, (bx, E.WP_PAD_FACE - 1.0, bz)) for (bx, bz) in E.WP_BOLTS]
     return L.cut(outer, *keep)
 
 
@@ -363,7 +365,7 @@ def block_wall_tools():
 
 # pary sąsiednich wnęk poza płaszczem: gwinty obudowy pompy cieczy, spływy oleju, zasilanie głowicy, otwory wodne płyty
 WP_WALL_PAIRS = [("TAP.WP.1", "HEADFEED"), ("TAP.WP.2", "HEADFEED"), ("TAP.WP.3", "HEADFEED"), ("TAP.WP.3", "HBOLT.1"),
-                 ("WPORT", "HBOLT.1")]
+                 ("TAP.WP.3", "WPORT"), ("WPORT", "HBOLT.1")]
 
 
 def _deck_pairs():
@@ -468,6 +470,7 @@ def cyl_block():
         cuts.append(L.hole_tool(14.0, 12.0, (X1, y, z), (-1, 0, 0), point=False))
     for (y, z) in BACKPLATE_CSK:
         cuts.append(L.tapped_hole_tool(8.0, 1.25, 14.0, (X1, y, z), (-1, 0, 0)))
+        cuts.append(L.hole_tool(6.75, 4.0, (X1, y, z), (-1, 0, 0), csink=12.0, point=False))         # stożek łba wchodzi w blok (płyta 2,5 mm)
     cuts.append(L.tapped_hole_tool(6.0, 1.0, 12.0, (X1, *BACKPLATE_PAN), (-1, 0, 0)))
     for (y, z) in GEARBOX_BOLTS:
         cuts.append(L.tapped_hole_tool(12.0, 1.75, 24.0, (X1, y, z), (-1, 0, 0)))                       # śruby obudowy sprzęgła (skrzynia)
@@ -737,6 +740,7 @@ def backplate():
     cuts = [L.hole_tool(8.6, t + 3, (X1 + t + 1.2, y, z), (-1, 0, 0), csink=16.4 + 2.4, point=False) for (y, z) in BACKPLATE_CSK]
     cuts += [L.cyl("X", 2 * h[2], t + 4, (X1 - 1, h[0], h[1])) for h in holes]
     cuts.append(L.cyl("X", 84.0, t + 4, (X1 - 1, *E.STARTER_AXIS)))
+    cuts.append(L.cyl("X", 14.0, 3.0, (X1 + t, *BACKPLATE_PAN)))                        # przerwa w przetłoczeniu pod łeb wkrętu SS106120ML
     zf = E.SKIRT_Z - E.SUMP_FLANGE_T                                                   # wycięcia pod łby tylnych śrub miski
     for (x, y) in E.SUMP_BOLTS:
         if x > X1 - 12.0:

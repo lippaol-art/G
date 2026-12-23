@@ -138,6 +138,47 @@ def precise_volume(shp, eps=1e-6):
     return float(props.Mass())
 
 
+def tessellate_normals(shp, tol, ang):
+    """Siatka (wierzchołki, normalne, trójkąty) z normalnymi policzonymi z powierzchni CAD w każdym wierzchołku. Normalne uśredniane
+    z trójkątów dają na dużych, łagodnych powierzchniach wachlarzowe cienie, bo triangulacja CAD ma tam długie, wąskie trójkąty.
+    Wierzchołki są osobne dla każdej ściany B-rep, więc ostre krawędzie zostają ostre. Zwraca też liczbę normalnych zastępczych."""
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepLib import BRepLib_ToolTriangulatedShape
+    from OCP.TopAbs import TopAbs_REVERSED
+    from OCP.TopLoc import TopLoc_Location
+    shp.mesh(tol, ang)
+    vs, ns, fs, off, fixed = [], [], [], 0, 0
+    for f in shp.Faces():
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(f.wrapped, loc)
+        if tri is None:
+            continue
+        BRepLib_ToolTriangulatedShape.ComputeNormals_s(f.wrapped, tri)
+        T, nn, nt = loc.Transformation(), tri.NbNodes(), tri.NbTriangles()
+        R = np.array([[T.Value(r, c) for c in range(1, 5)] for r in range(1, 4)])
+        p = np.array([(q.X(), q.Y(), q.Z()) for q in (tri.Node(i) for i in range(1, nn + 1))]).reshape(-1, 3) @ R[:, :3].T + R[:, 3]
+        n = np.array([(q.X(), q.Y(), q.Z()) for q in (tri.Normal(i) for i in range(1, nn + 1))]).reshape(-1, 3) @ R[:, :3].T
+        t = np.array([tri.Triangle(i).Get() for i in range(1, nt + 1)], dtype=np.int64).reshape(-1, 3) - 1
+        if f.wrapped.Orientation() == TopAbs_REVERSED:
+            t, n = t[:, [0, 2, 1]], -n
+        # kontrola względem trójkątów: normalna z punktu osobliwego albo odwrócona → średnia z trójkątów ważona polem
+        g = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+        avg = np.zeros_like(p)
+        for k in range(3):
+            np.add.at(avg, t[:, k], g)
+        ln = np.linalg.norm(avg, axis=1)
+        avg = np.divide(avg, ln[:, None], out=np.zeros_like(avg), where=ln[:, None] > 1e-12)
+        bad = (ln > 1e-12) & ((np.einsum("ij,ij->i", n, avg) < 0.5) | ~np.isfinite(n).all(axis=1) | (np.linalg.norm(n, axis=1) < 0.5))
+        n[bad] = avg[bad]
+        fixed += int(bad.sum())
+        vs.append(p)
+        ns.append(n)
+        fs.append(t + off)
+        off += nn
+    n = np.vstack(ns)
+    return np.vstack(vs), n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None], np.vstack(fs), fixed
+
+
 def compress_glb(raw: bytes):
     """GLB → EXT_meshopt_compression (ENGINE/cad/glb_meshopt.mjs; skrypt sam dekoduje wynik i sprawdza błąd pozycji).
     Zwraca (bajty, opis kodowania). Bez Node.js – GLB nieskompresowany i ostrzeżenie."""
@@ -173,10 +214,8 @@ def _mesh_one(key):
     valid, volume = bool(shp.isValid()), precise_volume(shp)
     if _STEP_DIR:
         cq.exporters.export(cq.Workplane().add(shp), str(Path(_STEP_DIR) / f"{key}.step"))
-    verts, tris = shp.tessellate(tol, ang)
-    vv = np.array([(p.x, p.y, p.z) for p in verts], dtype=np.float64)
-    ff = np.array(tris, dtype=np.int64).reshape(-1, 3)
-    return dict(key=key, verts=vv, faces=ff, bbox=[bb.xlen, bb.ylen, bb.zlen], volume=volume,
+    vv, nn, ff, fixed = tessellate_normals(shp, tol, ang)
+    return dict(key=key, verts=vv, normals=nn, normals_fixed=fixed, faces=ff, bbox=[bb.xlen, bb.ylen, bb.zlen], volume=volume,
                 valid=valid, tol=tol, seconds=round(time.time() - t, 1))
 
 
@@ -360,7 +399,8 @@ def main():
             if f.stem not in A.PARTS:
                 f.unlink()                       # pliki typów usuniętych ze złożenia
     meshes = {m["key"]: m for m in mesh_all(list(A.PARTS), a.workers)}
-    log(f"siatki: {sum(len(m['faces']) for m in meshes.values())} trójkątów w {len(meshes)} typach ({time.time() - t0:.0f} s)")
+    log(f"siatki: {sum(len(m['faces']) for m in meshes.values())} trójkątów w {len(meshes)} typach; normalne z powierzchni CAD: "
+        f"{sum(len(m['verts']) for m in meshes.values())}, zastępcze: {sum(m['normals_fixed'] for m in meshes.values())} ({time.time() - t0:.0f} s)")
 
     parts, err_p = part_records(meshes)
     insts, err_i = instance_records(parts)
@@ -373,7 +413,7 @@ def main():
         m = meshes[key]
         mc = parts[key]["material_class"]
         rgba, metal, rough = MAT[mc]
-        mesh = trimesh.Trimesh(vertices=m["verts"], faces=m["faces"], process=False)
+        mesh = trimesh.Trimesh(vertices=m["verts"], faces=m["faces"], vertex_normals=m["normals"], process=False)
         mesh.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
             name=mc, baseColorFactor=linear_rgba(rgba), metallicFactor=metal, roughnessFactor=rough))
         scene.geometry[key] = mesh

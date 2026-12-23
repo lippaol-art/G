@@ -91,7 +91,7 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `piston_cooling_jets` | 4 | **B** | Katalog Rimmer s.21: JET ASSEMBLY, piston cooling ×4 (ERR5197) |
 | `head_gasket_options` | 1.05, 1.2, 1.35 | **B** | Katalog Rimmer s.23: LVB100910/LVB100920/LVB100930 (1/2/3 otwory identyfikacyjne) |
 | `head_gasket_t` | 1.2 | **D** | ZAŁOŻENIE: środkowa z 3 grubości; właściwa zależy od wystawania tłoków (pomiar) |
-| `bore_spacing` | 93.0 | **D** | ZAŁOŻENIE (specs.json:eng.bore_spacing = brak danych) |
+| `bore_spacing` | 93.0 | **C** | Pomiar ze zdjęć 3 uszczelek pod głowicę (LVB100910/920/930, zdjęcia sprzedawców): układ odniesienia z 4 otworów cylindrów ⌀85,5 (Ajusa 10101510: 420 × 152 × 1,2 mm, ⌀85,5); wynik: 92,77 ± 0,09 / 93,00 ± 0,13 / 92,46 ± 0,09 mm – przyjęto 93,0. Odlewany rozstaw cylindrów niepotwierdzony rysunkiem. |
 | `conrod_length` | 145.0 | **D** | ZAŁOŻENIE (specs.json:eng.conrod_length = brak danych) |
 | `piston_clearance` | 0.1 | **D** | ZAŁOŻENIE: luz tłok–cylinder |
 | `piston_compression_h` | 46.0 | **D** | ZAŁOŻENIE: wysokość od osi sworznia do denka |
@@ -102,15 +102,16 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `pin_l` | 70.0 | **D** | ZAŁOŻENIE |
 | `ring_count` | 3 | **C** | Typowo 3 pierścienie w dieslu; zestaw LFP101751L – liczba pierścieni w zestawie niepotwierdzona |
 | `ring_widths` | 2.5, 2.0, 3.0 | **D** | ZAŁOŻENIE |
-| `main_journals` | 5 | **D** | ZAŁOŻENIE: 5 łożysk głównych. Uwaga: katalog s.21 podaje 8 śrub pokryw (BDU1934L) i 8 kołków (12H4547) – układ pokryw niepotwierdzony |
+| `main_journals` | 5 | **C** | Rysunek JLR LB0104 (blok 2.0 TCIE): 5 pokryw łożysk głównych po 2 śruby. Uwaga: katalog Rimmer s.21 podaje 8 śrub (BDU1934L) i 8 kołków (12H4547) |
 | `main_journal_d` | 62.0 | **C** | Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio) |
 | `crankpin_d` | 54.0 | **C** | Td5 (wg SRC-WIKI-LSERIES: te same wymiary wału co L-Series): czop główny 61,9875–62,0125 mm, czop korbowy 53,99–54,01 mm – SRC-TD5-JOURNALS (podsumowania wyników wyszukiwania; strony za bramką weryfikacyjną – nieodczytane bezpośrednio) |
 | `journal_w` | 24.0 | **D** | ZAŁOŻENIE |
 | `bearing_shell_t` | 1.8 | **D** | ZAŁOŻENIE |
 | `block_skirt_z` | -70.0 | **D** | ZAŁOŻENIE: dolna płaszczyzna bloku |
 | `block_width` | 190.0 | **D** | ZAŁOŻENIE |
+| `head_width` | 152.0 | **C** | Pomiar ze zdjęć 3 uszczelek pod głowicę (LVB100910/920/930, zdjęcia sprzedawców): układ odniesienia z 4 otworów cylindrów ⌀85,5 (Ajusa 10101510: 420 × 152 × 1,2 mm, ⌀85,5); obrys uszczelki 419,7–420,8 × 152,6–156,4 mm (Ajusa: 420 × 152) – szerokość głowicy przyjęta równa obrysowi |
 | `block_end_margin` | 38.0 | **D** | ZAŁOŻENIE: odległość skrajnej osi cylindra od czoła bloku poza połową rozstawu |
-| `head_h` | 165.0 | **D** | ZAŁOŻENIE: głowica + nośnik wałka |
+| `head_h` | 172.3 | **D** | ZAŁOŻENIE: głowica 131,3 mm (do płaszczyzny osi wałka) + nośnik wałka 41 mm; wysokość nośnika z proporcji rysunku JLR LB0011 (rozstaw śrub na rysunku ↔ wysokość, ok. 41–42 mm), wysokość głowicy – wynik założonych długości zaworów i popychaczy |
 | `inlet_valve_d` | 37.2 | **C** | SRC-XREF-VALVES: AE V94018 (OE LGH100990L) – grzybek 37,2 mm |
 | `exhaust_valve_d` | 32.5 | **C** | SRC-XREF-VALVES: FAI EV100980 i Freccia R6120/RNT (OE LGH100980) – grzybek 32,5 mm (AE V94019: 32,6) |
 | `valve_x_offset` | 20.5 | **D** | ZAŁOŻENIE: zawory w rzędzie wzdłuż X (popychacze szklankowe bez dźwigienek – katalog). Rozstaw 41 mm wynika z geometrii: grzybki 37,2 i 32,5 mm (C) muszą się zmieścić bez nakładania (≥ 34,9 mm + ścianki gniazd) w otworze 84,5 mm. Kolejność wzdłuż głowicy W-D-D-W-W-D-D-W (cylindry 2 i 4 w odbiciu lustrzanym; kanały obu kolektorów po jednej stronie – C) |
@@ -164,10 +165,10 @@ Wartości ze statusem **D** są założeniami konstrukcyjnymi modelu (brak legal
 | `rod_bolt_d` | 9.0 | **D** | ZAŁOŻENIE: gwint śruby korbowodu M9×1 |
 | `flywheel_ring_teeth` | 118 | **D** | ZAŁOŻENIE: liczba zębów wieńca (DAM8566L – brak danych) |
 | `flywheel_ring_module` | 2.5 | **D** | ZAŁOŻENIE |
-| `injector_tilt_deg` | 25.0 | **D** | ZAŁOŻENIE: pochylenie wtryskiwacza w stronę +Y (strony kolektorów); wtryskiwacz leży po tej stronie rzędu zaworów, świeca po przeciwnej; omija otwory popychaczy |
-| `injector_len` | 168.0 | **D** | ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza |
-| `head_bolt_seat_h` | 140.0 | **D** | ZAŁOŻENIE: wysokość gniazd śrub głowicy nad płaszczyzną dolną głowicy (przy dł. śruby 225 mm – C) |
-| `glow_plug_tilt_deg` | 50.0 | **D** | ZAŁOŻENIE: pochylenie świecy żarowej w stronę −Y (przeciwną kolektorom); strona wg kierunku rozstrzelonej świecy na rysunku JLR LB0012A – interpretacja (C/D), kąt D |
+| `injector_tilt_deg` | 12.0 | **D** | ZAŁOŻENIE: pochylenie wtryskiwacza ku −Y (przodowi silnika). Strona i oś przy pokrywie: 4 półokrągłe wycięcia R ≈ 14 mm na krawędzi −Y uszczelki pokrywy wałka LVP100400 (pomiar z 2 zdjęć: rozstaw 93 mm, y ≈ −56,8) – C; rysunek JLR LB0011: skośne podstawy z otworem wtryskiwacza i śruby docisku po stronie −Y – C. Położenie w osi cylindra i kąt (oś łączy końcówkę rozpylacza ze środkami wycięć) – D |
+| `injector_len` | 174.0 | **D** | ZAŁOŻENIE: długość wtryskiwacza od końcówki rozpylacza (proporcje z rysunku JLR LB0141: 170–180 mm przy ⌀7 rozpylacza) |
+| `head_bolt_seat_h` | 131.3 | **D** | ZAŁOŻENIE: śruby głowicy opierają się na płaszczyźnie podziału głowica/nośnik (rysunek JLR LB0011: otwory śrub w górnej płaszczyźnie głowicy – C); wysokość = położenie osi wałka (D) |
+| `glow_plug_tilt_deg` | 50.0 | **D** | ZAŁOŻENIE: pochylenie świecy żarowej ku −Y (ta sama strona co wtryskiwacze – rysunek JLR LB0011: łukowe wybrania u dołu wnęk między kolumnami śrub, C); kąt z odczytu rysunku ok. 44–50° |
 | `thrust_journal_w` | 26.8 | **D** | ZAŁOŻENIE: szerokość czopa oporowego (środkowy) = korpus łożyska 22 + 2 × półpierścień 2,3 + luz osiowy 0,2 (typowa wartość, niepotwierdzona dla L-Series) |
 
-Parametry CAD wg statusu: A: 0, B: 10, C: 18, D: 61, E: 0
+Parametry CAD wg statusu: A: 0, B: 10, C: 21, D: 59, E: 0

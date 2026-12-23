@@ -6,25 +6,26 @@ Osobny podprojekt silnika. Systemy: 2 `ENG`, 3 `FUEL`, 4 `LUB`, 5 `COOL`, 6 `AIR
 
 | Plik | Zawartość |
 |---|---|
-| `cad/params_l_series.json` | 89 parametrów wymiarowych: 10 B, 18 C, 61 D – każdy z polem `status` i `source` |
+| `cad/params_l_series.json` | 90 parametrów wymiarowych: 10 B, 21 C, 59 D – każdy z polem `status` i `source` |
 | `cad/engine_layout.py` | układ współrzędnych silnika i wymiary pochodne wspólne dla części (osie, płaszczyzny, rozstawy) |
 | `cad/cadlib.py`, `cad/fasteners.py` | biblioteka brył: gwinty helikalne, sprężyny, otwory gwintowane, śruby/nakrętki/kołki |
-| `cad/parts_core.py`, `parts_recip.py`, `parts_head.py`, `parts_timing.py`, `parts_aux.py`, `parts_lube.py`, `parts_cool.py` | bryły części (blok i wał, tłoki i korbowody, głowica i rozrząd zaworowy, rozrząd paskowy, układ wtryskowy, smarowanie, chłodzenie) |
+| `cad/parts_core.py`, `parts_recip.py`, `parts_head.py`, `parts_cover.py`, `parts_timing.py`, `parts_aux.py`, `parts_intake.py`, `parts_lube.py`, `parts_cool.py` | bryły części (blok i wał, tłoki i korbowody, głowica i rozrząd zaworowy, pokrywa wałka z korkiem wlewu i osłona silnika, rozrząd paskowy, układ wtryskowy, dolot i odpowietrzenie, smarowanie, chłodzenie) |
 | `cad/assembly.py` | **jedno źródło** złożenia: typy części (numer, materiał, status QA, uzasadnienie, funkcja), instancje z położeniem, zespoły demontażu z zależnościami, rola w ruchu |
 | `cad/check_interference.py` | kontrola złożenia → `MODELS_3D/engine_l_series/interference_report.json` |
+| `cad/mesh_check.py` | druga, niezależna metoda kontroli części wspólnych: siatki i biblioteka [Manifold](https://github.com/elalish/manifold) (`manifold3d`, Apache-2.0) |
 | `cad/build_engine.py` | GLB z hierarchią węzłów + manifest; z `--step` także lokalne pliki STEP (poza repozytorium); objętości z całkowania o dokładności 10⁻⁶ (domyślne `Volume()` myliło się do 10⁻³ przy powierzchniach B-spline) |
-| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 40,3 → 7,8 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne ≤ 1,2°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
+| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 45,4 → 9,8 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne int16 ≤ 0,06°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
 | `cad/vendor/meshopt_encoder.mjs` | koder meshoptimizer 1.3.0 (MIT, licencja w `LICENSE_meshoptimizer.md`) |
 | `data/engine_bom_l_series.json` | 341 pozycji listy części silnika z katalogu Rimmer (numery LR, ilości, strona, dopasowanie do MY1999) |
 | `sim/kinematics.py` | kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
 | `sim/out/kinematics_720.csv` | wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
 
-Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 212 siatek w typach części, 3,28 mln trójkątów
-w scenie, GLB 8,1 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
-z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
+Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 226 siatek w typach części, 3,46 mln trójkątów
+w scenie, GLB 9,8 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
+z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; normalne do cieniowania są liczone z powierzchni CAD, nie z trójkątów; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
 `DOCUMENTATION/QA_STATUS.md` (generowane).
 
-## Co jest zamodelowane (212 typów części, 534 instancje, 126 zespołów demontażu)
+## Co jest zamodelowane (226 typów części, 552 instancji, 134 zespoły demontażu)
 
 * **Blok i dół silnika:** blok z kanałami olejowymi, zaślepkami i kołkami, 5 pokryw łożysk głównych (wycięcia pod
   noski panewek, gniazda języczków półpierścieni), 10 panewek głównych, 2 półpierścienie oporowe, wał korbowy
@@ -34,24 +35,31 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   spływu oleju, 3 pierścienie, sworzeń, 2 pierścienie osadcze, korbowód i pokrywa (wycięcia pod noski panewek),
   tulejka główki, 2 panewki, 2 śruby, 2 nakrętki; dysze chłodzenia tłoków ze śrubami drążonymi.
 * **Głowica i rozrząd zaworowy:** głowica (kanały z gardzielami, gniazda popychaczy, prowadnice, gniazda
-  wstawiane, otwory wtryskiwaczy i świec), zawory wzdłuż głowicy w kolejności W-D-D-W-W-D-D-W (cylindry 2 i 4
+  wstawiane; ściana przednia z kolumnami śrub, skośnymi podstawami wtryskiwaczy, wnękami świec, przylgą wylotu
+  cieczy i blokiem ucha do podnoszenia), zawory wzdłuż głowicy w kolejności W-D-D-W-W-D-D-W (cylindry 2 i 4
   w odbiciu lustrzanym), wszystkie 8 kanałów wychodzi na jedną ścianę (+Y) z przylgą kolektorów i 12 gwintami M8
   (4 szpilki kolektora wydechowego, 2 ucha wydechowe, 6 mocowań dolotu – układ wg zdjęcia uszczelki LKJ100790,
-  D), uszczelka 1,20 mm, 10 śrub, nośnik wałka, wałek z krzywkami
+  D), uszczelka 1,20 mm, 10 śrub w płaszczyźnie podziału głowica/nośnik, nośnik wałka, wałek z krzywkami
   i uszczelniaczami, 8 popychaczy, 8 zaworów, 8 sprężyn, talerzyki, 16 klinów, uszczelniacze trzonków, pokrywa
-  wałka z uszczelką (pętle wokół śrub), korek wlewu, osłona silnika.
+  wałka z uszczelką (4 półokrągłe wycięcia nad wtryskiwaczami), żółty korek wlewu oleju, ucho do podnoszenia.
+* **Osłona silnika ERR5558** (według zdjęcia komory silnika właściciela): środkowy garb z 7 rowkami, owalny znaczek,
+  napis „DIRECT INJECTION”, trzy wkręty, wnęka z otworem na żółty uchwyt bagnetu, łuk na przewód dolotowy.
+* **Dolot i odpowietrzenie:** uszczelka kolektorów LKJ100790, kolektor dolotowy LKB106700L z komorą nad kanałami,
+  kanał LKB106420L nad pokrywą wałka z uszczelką WAL100120, przewód PNH101720 od chłodnicy powietrza (początek),
+  przewód odpowietrzenia ERR6161 i zawór regulacji podciśnienia LLN100140L.
 * **Rozrząd paskowy:** przód – koło wału z wpustem, koło wałka z tłumikiem, napinacz ze sprężyną skrętną, rolka
   prowadząca, pasek, koło pasowe z tłumikiem, osłony; tył (napęd pompy) – piasta i koło wałka, koło pompy,
   napinacz, pasek, osłony.
 * **Układ wtryskowy:** pompa rozdzielaczowa z elektrozaworem i **osobnym, obracającym się wałkiem napędowym**,
-  4 wtryskiwacze z dociskami i podkładkami, przewody wtryskowe z nakrętkami i obejmami, przewody przelewowe,
-  4 świece żarowe z wiązką.
-* **Smarowanie:** pompa oleju (obudowa, wirniki), miska, smok, bagnet z rurką, filtr i króciec, zawór redukcyjny,
+  4 wtryskiwacze od przodu głowicy (−Y) z dociskami i podkładkami, 4 przewody wtryskowe równej długości (470,7 mm
+  w modelu, D) z nakrętkami i obejmami, przewody przelewowe z końcówkami, 4 świece żarowe z wiązką.
+* **Smarowanie:** pompa oleju (obudowa, wirniki), miska, smok, bagnet z żółtym uchwytem w rurce w kształcie S
+  (przód silnika, wspornik na głowicy), filtr i króciec, zawór redukcyjny,
   termostat oleju, włącznik ciśnienia, chłodnica oleju z rurami (pokrywy na 6 śrubach 4378449 = M6×25 wg
   sprzedawcy – C), czujnik temperatury, dławik zasilania głowicy.
 * **Chłodzenie (część silnikowa):** płaszcz wodny bloku (cylindry syjamskie, kolumny śrub głowicy, nadlew gniazda
   czujnika położenia wału, przeloty do 6 zaślepek bocznych i zaślepki tylnej), króciec wylotu cieczy PEQ100710L
-  z uszczelką profilową PES100130L i 4 śrubami FS108207L (M8×20), termostat cieczy w pokrywie chłodnicy oleju.
+  na przedniej ścianie głowicy przy rozrządzie z uszczelką profilową PES100130L i 4 śrubami FS108207L (M8×20), termostat cieczy w pokrywie chłodnicy oleju.
   Kształt króćca wg zdjęcia sprzedawcy części, wymiary D.
   **Zespół pompy cieczy** (skład i numery – katalog, B): obudowa ze wspornikiem ERR6249 (wersja z klimatyzacją)
   z 2 kołkami ERR3286 ustalającymi pompę wspomagania i 3 śrubami M8×20 do bloku (bez numeru w katalogu – D),
@@ -60,31 +68,53 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   przelot obudowa–blok), pokrywa tylna PEN100440L z osiowym króćcem wlotu i 4 żebrami, 5 śrub 4378449 (M6×25 – C).
   W bloku: 3 nadlewy z gwintami M8 i nadlew przelotu ⌀12 do płaszcza wodnego. Kształty pompy i pokrywy wg zdjęć
   w katalogu (C), położenie i wymiary – D (szczegóły w „Znane niepewności”).
-* **Złącza:** 161 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
-  sprawdzany względem otworów (etap `probe`).
+* **Złącza:** 176 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
+  sprawdzany względem otworów (etap `probe`), a gwint musi zazębiać się z częścią, w którą śruba wchodzi (etap `mesh`).
 
 **Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** płaszcz wodny głowicy, przewody i węże,
-część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); kolektory, turbosprężarka (AIRX); alternator z pompą podciśnienia, rozrusznik,
-czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
+część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); kolektor wydechowy, EGR, turbosprężarka, wspornik kanału
+dolotowego, chłodnica powietrza, filtr powietrza (AIRX); szyna paliwowa z przewodami (FUEL); alternator z pompą
+podciśnienia, rozrusznik, czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
 tych zespołów usunięto, bo nie odpowiadały budowie części.
 
-**Statusy QA typów części: 210 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
+**Statusy QA typów części: 224 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
 i większość wymiarów części to założenia rekonstrukcyjne – nie ma legalnie dostępnych rysunków producenta.
 
-## Kontrola złożenia (`check_interference.py`, ok. 10 min na 4 rdzeniach)
+## Kontrola złożenia (`check_interference.py`, ok. 8 min na 4 rdzeniach)
 
 | Etap | Co sprawdza | Ostatni wynik |
 |---|---|---|
-| `static` | wszystkie pary instancji (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji (1675 par) |
-| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (161 złączy) |
-| `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji (11 800 par) |
-| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 302 pary, 0 błędów; głowica: najcieńsza 1,88 mm (wtryskiwacz – gniazdo wydechowe), 20 uwag; blok: najcieńsza 3,95 mm (płaszcz – gniazdo tulei ustalającej głowicy), gwint M8 obudowy pompy – spływ oleju 4,61 mm |
+| budowa brył | każda bryła poprawna w OpenCascade i bez szczelin na krawędziach (największa tolerancja krawędzi ≤ 0,01 mm) | 0 niepoprawnych, 0 szczelin ponad próg (226 typów części) |
+| `static` | wszystkie pary instancji niezadeklarowane jako złączone (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji (1 746 par) |
+| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (176 złączy) |
+| `mates` | pary złączone bez gwintu (łożyska, wciski, uszczelki, węże na króćcach, pasek–koło) na bryłach CAD; dozwolone tylko zamierzone dociski wypisane w kodzie z górną granicą objętości (pasek na kole, warga uszczelniacza zaworu, ściśnięta guma) | 0 niezamierzonych części wspólnych (194 pary) |
+| `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji (10 012 par w 60 położeniach; to samo położenie względne liczone raz) |
+| `mesh` | druga metoda (siatki 0,02 mm, `mesh_check.py`): wszystkie pary z etapów `static`, `mates` i `moving` jeszcze raz, do tego łby śrub względem części złączonych i zazębienie gwintu każdej śruby; część wspólna > 0,5 mm³ o średniej grubości > 0,12 mm = błąd | 0 kolizji (2 388 par i 6 729 położeń ruchu); 176 z 176 złączy trafia w gwint |
+| `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 769 par, 0 błędów; głowica: najcieńsza 2,106 mm (PORT.1.IN – HBOLT.4), 12 uwag 2,106–2,256 mm; blok: najcieńsza 2,625 mm (JACKET – HEADFEED) |
 
 Sprężyna zaworu: najmniejsza długość pracy 29,0 mm, długość zblokowana 27,0 mm – zapas 2,0 mm.
 Raport ma skrót źródeł (`source_sha256`); test projektu odrzuca raport niezgodny z bieżącymi plikami.
 Brak kolizji oznacza spójność modelu rekonstrukcyjnego, **nie** zgodność z rysunkami producenta.
 
-Błędy konstrukcyjne znalezione tą kontrolą i poprawione w modelu (wszystkie wartości nadal D):
+Do 23.12.2026 kontrola pomijała pary zadeklarowane jako złączone (641), więc wynik „0 kolizji” ich nie obejmował. Audyt drugą metodą
+znalazł tam rzeczywiste błędy; są poprawione, a etapy `mates` i `mesh` zostały w kontroli na stałe:
+
+* przewód dolotowy zachodził na ucho przedniej śruby osłony (989 mm³) – krótszy odcinek na króćcu (34 → 20 mm);
+* śruba 3 obudowy pompy cieczy przechodziła przez ściankę komory (727 mm³) – śruby poza obrysem komory, dodana łapa; pierwsza wersja
+  tej poprawki przebijała gwintem płaszcz wodny bloku, co wykrył etap `walls` – dodany nadlew ⌀18, zostaje 5,0 mm ścianki;
+* łby śrub korbowodów wcinały się w pierścień stopy (8 × ok. 60 mm³) – podtoczenie ⌀17;
+* łeb wkrętu płyty tylnej stał na przetłoczeniu, a stożki 4 wkrętów wchodziły w blok bez pogłębień;
+* kołnierz śruby osłony tylnego paska wcinał się w ściankę, króciec filtra oleju – w pełny materiał filtra, świece żarowe nie miały
+  w głowicy gniazda stożkowego, sprężyna zaworu redukcyjnego była o 0,1 mm za długa;
+* śruba 1 tylnego uszczelniacza trafiała w założony otwór obudowy sprzęgła i nie miała gwintu – rozstaw obrócony o 36°; trzy z czterech
+  założonych otworów M12 obudowy sprzęgła leżały w obrysie koła zamachowego, więc zostały dwa górne (prawdziwe położenia nieznane);
+* korki, czujniki oleju, króciec filtra, króćce pompy wtryskowej i nakrętki przewodów miały gładkie walce – teraz mają gwinty.
+
+Ponowny import plików STEP (test projektu) wykrył dwie bryły ze szczelinami na krawędziach, które OpenCascade uznawał za poprawne:
+osłona silnika 0,88 mm (naroże płytkiego pola; wierzch osłony był splajnem falującym do 0,4 mm, teraz jest płaszczyzną) i kolektor
+dolotowy 0,04 mm (zarys kanału z łuków niestycznych, teraz łuki są styczne). Pomiar szczelin jest odtąd częścią kontroli.
+
+Błędy konstrukcyjne znalezione wcześniej etapami `static`, `probe`, `moving` i `walls` i poprawione w modelu (wszystkie wartości nadal D):
 przeciwciężary wału uderzały w płaszcz tłoka w DMP (promień 80 → 72 mm), gniazda zaworów nachodziły na siebie
 i na otwór wtryskiwacza (ścianka gniazda 3,5 → 2,0 mm, końcówka wtryskiwacza przesunięta), kanały przebijały
 gniazda sprężyn zaworów (nowy przebieg kanału z gardzielą), śruby koła zamachowego wychodziły w bieżnię
@@ -112,16 +142,19 @@ przylgi (położenie liczone od szerokości bloku zamiast głowicy).
 
 ## Znane niepewności
 
-* liczba łożysk głównych (założono 5) wobec 8 śrub pokryw w katalogu (BDU1934L) – układ niepotwierdzony;
+* łożyska główne: rysunek bloku w katalogu JLR (LB0104) pokazuje 5 pokryw po 2 śruby, czyli 10 śrub (C –
+  interpretacja rysunku); katalog Rimmer podaje 8 śrub (BDU1934L) i 8 kołków – różnica w ilości niewyjaśniona;
 * rozbieżności i niejasności w katalogu Rimmer 2017 (pozycje oznaczone filtrem jako pasujące):
   * LFH100160L występuje dwa razy (str. 21 „bolt, crankshaft pulley”, str. 22 „bolt, crankshaft gear”) – model
     przyjmuje jedną śrubę mocującą koło pasowe i koło zębate;
   * LQX100120L (korek termostatu oleju) i LRH100000L (podkładka) występują na str. 22 i 34 – model ma po 1 szt.;
-  * PEP103060 („fuel rail ass’y, feed and return”, str. 44; także str. 33) oraz MSP101070/MSP101080 („pipe
-    assembly, fuel rail feed to RH/LH injectors”, str. 44) opisują listwę paliwową, a pompa rozdzielaczowa VP37
-    zasila każdy wtryskiwacz osobnym przewodem. Interpretacja (niepotwierdzona): pozycje mogą dotyczyć innego
-    silnika; model ma 4 przewody wysokiego ciśnienia bez numeru katalogowego;
-  * LPY100100 („adaptor, oil drain”, str. 22) – funkcja i miejsce montażu nieustalone, część nie jest zamodelowana;
+  * MSP101070/MSP101080 („pipe assembly, fuel rail feed to RH/LH injectors”, str. 44): w katalogu JLR (rysunek
+    LB0141) to dwa zestawy przewodów wysokiego ciśnienia od pompy do wtryskiwaczy (prawy i lewy). Model ma 4 przewody
+    przypisane do tych numerów po 2 szt.; przebieg – D. PEP103060 („fuel rail ass’y, feed and return”) to według
+    tego samego rysunku szyna zasilania i powrotu niskiego ciśnienia – jeszcze niezamodelowana;
+  * LPY100100 („adaptor, oil drain”, str. 22): w katalogu JLR leży w grupie miski olejowej (rysunek EABYDA1A).
+    Prawdopodobnie przyłącza spływ oleju z turbosprężarki do miski (interpretacja, C/D). Otwór powrotu w ścianie
+    bloku jest założeniem i może być błędny – do sprawdzenia przy turbosprężarce;
 * pompa cieczy – zamodelowana jako interpretacja (D). Pewne (B, katalog): numery i skład zespołu – pompa
   PEB102420L, komplet pierścieni D PFQ10001L, pierścień noska ERR6711 („'O' ring, water pump nose”), pokrywa tylna
   PEN100440L na 5 śrubach 4378449, obudowa ze wspornikiem ERR6249 (z klimatyzacją; bez – ERR6641L) z 2 kołkami
@@ -148,38 +181,48 @@ przylgi (położenie liczone od szerokości bloku zamiast głowicy).
 * położenie końcówki wtryskiwacza i świecy, ścianka gniazd zaworów, przebieg kanałów, średnica podziałowa śrub
   koła zamachowego, promień przeciwciężarów i luz osiowy wału zostały dobrane tak, by złożenie było spójne
   (kontrola powyżej) – to założenia D, nie wymiary fabryczne;
-* **strona kolektorów i układ kanałów** (przebudowa 2026-12-22): uszczelka LKJ100790 jest wspólna dla kolektora
-  dolotowego i wydechowego (katalog Rimmer: „gasket, manifold to head” w grupie kolektora dolotowego; JLR Classic:
-  „Gasket-inlet manifold”, rysunek LB0108), ma 8 otworów w kolejności małe-duże-duże-małe-małe-duże-duże-małe
-  (rysunek LB0108 i zdjęcie sprzedawcy), a rysunki głowicy LB0012A i silnika LB0041 pokazują 8 wylotów na jednej
-  ścianie – stąd oba kolektory po stronie +Y i zawory W-D-D-W-W-D-D-W (C – interpretacja rysunków rozstrzelonych,
-  bez wymiarów). Wysokości i przekroje wylotów, rozmieszczenie 12 gwintów, kąty wtryskiwaczy (25° w stronę +Y)
-  i świec (50° w stronę −Y) – D;
-* **strona pompy wtryskowej – rozstrzygnięta (C), przebudowa w toku (2026-12-22).** Pompa stoi z **przodu** silnika
-  (−Y, od strony chłodnicy), turbosprężarka i oba kolektory z tyłu (+Y, od przegrody). Dowody: fragment fabrycznego
-  opisu systemu przytoczony na forum LandyZone („The fuel injection pump is a vane type pump, which is located on the
-  front of the engine”, „driven by a belt from a pulley on the camshaft”,
-  [wątek](https://www.landyzone.co.uk/land-rover/1999-freelander-2-0-di-power-loss.335373/)); opis położenia turbosprężarki
-  i zaworu EGR z tyłu silnika ([wątek](https://landyzone.co.uk/land-rover/need-some-knowledge-about-fl1.395710));
-  zdjęcie komory silnika od właściciela (prywatne, nie ma go w repozytorium). Pompa, tylny pasek i jego osłony są już
-  na stronie −Y;
-* **błąd wcześniejszej interpretacji rysunków:** rysunki JLR LB0041 („Engine Stripped”) i LB0042 („Engine Short”) nie
-  przedstawiają silnika L-Series: LB0041 ma 4 wyloty kanałów i 8 szpilek (uszczelka LKJ100790 ma 8 otworów), a tłoki na
-  LB0042 mają po 4 wybrania zaworów (silnik 16-zaworowy). Elementy ustawione na ich podstawie – króciec wylotu cieczy
-  i ucho do podnoszenia przy tylnym narożniku, bagnet przy przednim narożniku +Y – są **do poprawienia**. Dla tego
-  silnika obowiązują m.in. LB0104 (blok), LB0011 (głowica), LB0008a (pokrywy), LB0108 (kolektor dolotowy), LB0141
-  (wtryskiwacze), LB0038A (pompa cieczy z króćcem wylotu);
-* **stan przejściowy tego etapu:** wtryskiwacze są jeszcze po stronie +Y, więc przewody wtryskowe przechodzą nad
-  pokrywą wałka – według rysunku LB0141 i układu z pompą z przodu wtryskiwacze powinny być po stronie −Y, z krótkimi
-  przewodami. Osłona silnika ERR5558 jest prostopadłościanem i nie odpowiada osłonie w samochodzie właściciela
-  (napis „DIRECT INJECTION”, owalny znaczek, środkowy garb, wycięcie na wąż dolotu). Góra silnika jest przebudowywana
-  według zdjęcia i rysunku LB0008a;
+* **strony silnika (C):** oba kolektory i turbosprężarka są z **tyłu** (+Y, od przegrody), a pompa wtryskowa,
+  wtryskiwacze, świece i wylot cieczy z **przodu** (−Y, od chłodnicy). Dowody:
+  * uszczelka LKJ100790 jest wspólna dla dolotu i wydechu (JLR Classic: „Gasket-inlet manifold”, rysunek LB0108)
+    i ma 8 otworów w kolejności małe-duże-duże-małe-małe-duże-duże-małe (rysunek i zdjęcie sprzedawcy) → zawory
+    W-D-D-W-W-D-D-W;
+  * rysunek głowicy LB0011: skośne podstawy wtryskiwaczy i wnęki świec po stronie przeciwnej do kolektorów; cztery
+    półokrągłe wycięcia na tej samej krawędzi uszczelki pokrywy LVP100400;
+  * fragment fabrycznego opisu przytoczony na forum LandyZone („The fuel injection pump is a vane type pump, which is
+    located on the front of the engine”,
+    [wątek](https://www.landyzone.co.uk/land-rover/1999-freelander-2-0-di-power-loss.335373/)) i opis położenia
+    turbosprężarki i EGR z tyłu ([wątek](https://landyzone.co.uk/land-rover/need-some-knowledge-about-fl1.395710));
+  * zdjęcie komory silnika od właściciela (prywatne, nie ma go w repozytorium).
+  Wysokości i przekroje kanałów, rozmieszczenie 12 gwintów, kąty wtryskiwaczy (12° ku przodowi) i świec (50° ku
+  przodowi) – D;
+* **góra silnika według zdjęcia właściciela (2026-12-22).** Osłona, przewód dolotowy, przewód odpowietrzenia, zawór
+  podciśnienia i uchwyt bagnetu mają położenie i proporcje odczytane z jednego zdjęcia zrobionego pod kątem;
+  skala przyjęta z rozstawu wkrętów osłony – dokładność szacowana na ±15–20 mm (D). Do sprawdzenia miarką:
+  szerokość i głębokość osłony, odległość otworu z żółtym elementem od krawędzi. Nie potwierdzone:
+  * czy żółty element w otworze osłony to uchwyt bagnetu (tak przyjęto), a korek wlewu jest pod osłoną;
+  * czy dwuczęściowy przewód dolotowy w samochodzie właściciela jest fabryczny – katalog JLR podaje dla L-Series
+    jeden przewód (PNH101470 do VIN XA640925, PNH101720 od XA640926); model kończy go na pierwszej opasce;
+* **kształty z rysunków i zdjęć (C), wymiary D:** kolektor dolotowy i kanał – zdjęcia sprzedawców i rysunek LB0108;
+  uszczelka WAL100120 – proporcje ze zdjęcia, skala z założonego otworu ⌀9; rurka bagnetu – rysunek EABYDA1A i zdjęcie
+  silnika z [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L_Series.jpg) (domena publiczna); żółty korek
+  LQC100270L – to samo zdjęcie (katalog JLR podaje też czarny LQC100190L; wariant zależy od numeru silnika);
+* **uszczelki jako źródło wymiarów (C):** rozstaw cylindrów 93 mm z 3 zdjęć uszczelek pod głowicę (92,46–93,00 mm
+  przy średnicy otworów 85,5 mm, [Ajusa 10101510](https://spareto.com/products/ajusa-gasket-cylinder-head/10101510):
+  420 × 152 × 1,2 mm), obrys głowicy i położenie wtryskiwaczy z uszczelek
+  ([LVB100920](https://rimmerbros.com/Item--i-LVB100920), [LVP100400](https://www.lrdirect.com/lvp100400-gasket-rocker));
+  błąd odczytu zdjęć ok. ±1–2 mm;
+* **odrzucone rysunki:** LB0041 („Engine Stripped”), LB0042 („Engine Short”) i LB0012A z tego samego katalogu nie
+  przedstawiają silnika L-Series: LB0041 ma 4 wyloty kanałów i 8 szpilek (uszczelka LKJ100790 ma 8 otworów), tłoki na
+  LB0042 mają po 4 wybrania zaworów. Króciec wylotu cieczy, ucho do podnoszenia i bagnet ustawione wcześniej na ich
+  podstawie zostały przestawione. Dla tego silnika obowiązują m.in. LB0104 (blok), LB0011 (głowica), LB0008a
+  (pokrywy), LB0108 (kolektor dolotowy), EABYHC1A (kolektor wydechowy), LB0141 (wtryskiwacze), LB0038A (pompa cieczy
+  z króćcem wylotu), LB0069A (turbosprężarka), EABYDA1A (miska i bagnet);
 * momenty dokręcania, luzy, masy części: E.
 
 ## Przebudowa
 
 ```
-python ENGINE/cad/check_interference.py      # kontrola złożenia → raport (ok. 10 min, 4 procesy)
+python ENGINE/cad/check_interference.py      # kontrola złożenia → raport (ok. 8 min, 4 procesy; wymaga pip install manifold3d)
 python ENGINE/cad/build_engine.py            # GLB + manifest (bryły z pamięci podręcznej BREP)
 python ENGINE/cad/build_engine.py --step     # dodatkowo lokalne pliki STEP (MODELS_3D/engine_l_series/step/)
 python ENGINE/sim/kinematics.py --rpm 4000 --plot

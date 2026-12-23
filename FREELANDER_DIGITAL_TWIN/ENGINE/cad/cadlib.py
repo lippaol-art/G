@@ -92,6 +92,40 @@ def rect(cx, cy, w, h, r=0.0) -> list:
     return rpoly(pts, r) if r > 0 else poly(pts)
 
 
+def ellipse_arcs(cu, cv, a, b, t0, t1, n: int = 2) -> list:
+    """Łuk elipsy (cu + a·sin t, cv − b·cos t) jako 2n łuków okręgu stycznych do siebie (biarki). Łuki przez 3 punkty nie są
+    styczne w węzłach, a zaokrąglenie takiego łańcucha zostawia w narożach szczeliny (zmierzone 0,04 mm)."""
+    def pt(t):
+        return np.array([cu + a * math.sin(t), cv - b * math.cos(t)])
+
+    def tan(t):
+        d = np.array([a * math.cos(t), b * math.sin(t)])
+        return d / np.linalg.norm(d)
+
+    def arc(p, q, tp):                                  # łuk z p do q styczny w p do tp
+        w = q - p
+        nrm = np.array([-tp[1], tp[0]])
+        r = (w @ w) / (2.0 * (w @ nrm))
+        c = p + nrm * r
+        m = (p - c) + (q - c)
+        m = c + m / np.linalg.norm(m) * abs(r)
+        return ("A", tuple(p), tuple(m), tuple(q))
+
+    out = []
+    ts = np.linspace(t0, t1, n + 1)
+    for ta, tb in zip(ts[:-1], ts[1:]):
+        p, q, u, w = pt(ta), pt(tb), tan(ta), tan(tb)
+        v, s = q - p, u + w
+        k = 2.0 * (1.0 - u @ w)
+        d = (-(v @ s) + math.sqrt((v @ s) ** 2 + k * (v @ v))) / k
+        m = (p + q + d * (u - w)) / 2.0
+        a1 = arc(p, m, u)
+        tm = q - w * d - m                              # styczna w punkcie wspólnym
+        a2 = arc(m, q, tm / np.linalg.norm(tm))
+        out += [a1, a2]
+    return out
+
+
 def circle_hull(circles) -> list:
     """Dokładna otoczka wypukła okręgów [(u, v, r)]: łuki + odcinki styczne (obieg przeciwny do ruchu wskazówek)."""
     from scipy.spatial import ConvexHull

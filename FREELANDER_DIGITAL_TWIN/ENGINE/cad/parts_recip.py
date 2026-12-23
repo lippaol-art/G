@@ -148,7 +148,8 @@ def conrod():
         cuts.append(L.hole_tool(17.0, 0.6, (0, y, SHOULDER_Z), (0, 0, -1), point=False))
     cuts.append(L.box(-W2 - 1, W2 + 1, -RBE - 30, RBE + 30, -50.0, 0.0))
     cuts.append(L.box(TANG_X[0] - 0.3, TANG_X[1] + 0.3, -RBE - 1.6, -RBE + 0.2, 0.0, 3.4))   # wycięcie pod nosek panewki
-    return L.try_chamfer(L.cut(rod, *cuts), "|X", 0.6)
+    rod = L.try_chamfer(L.cut(rod, *cuts), "|X", 0.6)
+    return L.cut(rod, *[L.cyl("Z", 17.0, 16.0, (0, y, SHOULDER_Z - 0.6)) for y in (-ROD_BOLT_Y, ROD_BOLT_Y)])      # miejsce na łeb przy pierścieniu stopy
 
 
 def conrod_cap():

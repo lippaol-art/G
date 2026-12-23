@@ -136,7 +136,7 @@ WPUMP_AXIS = (-144.0, 165.0)                       # (y, z) osi pompy cieczy i p
 WP_X_PAS = -214.0                                  # czoło przednie obudowy (przylga pompy wspomagania) – D
 WP_X_REAR = -150.0                                 # czoło tylne obudowy (przylga kołnierza pompy cieczy) – D
 WP_PAD_FACE = -90.0                                # przylga obudowy na nadlewach bloku (y) – D
-WP_BOLTS = [(-205.0, 120.0), (-200.0, 205.0), (-186.0, 165.0)]   # (x, z) śrub M8 obudowa → blok (oś +Y) – D
+WP_BOLTS = [(-205.0, 120.0), (-200.0, 210.0), (-140.0, 208.0)]   # (x, z) śrub M8 obudowa → blok (oś +Y), poza obrysem komory – D
 WP_BOLT_TAP = 13.0                                 # głębokość gwintu M8 w bloku (żeliwo: wkręcenie 10 mm) – D
 WP_PORT = (-165.0, 195.0)                          # (x, z) przelotu cieczy obudowa → płaszcz bloku – D
 WP_PORT_D = 12.0
@@ -235,7 +235,7 @@ OILPUMP_BOLT_M6X40 = (-40.0, 72.0)
 OILPUMP_BOLT_M10 = (40.0, 72.0)
 OILPUMP_DOWELS = [(76.0, 60.0), (-76.0, 60.0)]                                       # RH (+Y), LH (−Y) – D
 REARSEAL_R = 64.0
-REARSEAL_SCREWS = [(REARSEAL_R * math.cos(math.radians(a)), REARSEAL_R * math.sin(math.radians(a))) for a in (-90, -18, 54, 126, 198)]
+REARSEAL_SCREWS = [(REARSEAL_R * math.cos(math.radians(a)), REARSEAL_R * math.sin(math.radians(a))) for a in (-54, 18, 90, 162, 234)]   # bez śruby na dole – D
 FLYWHEEL_BOLT_PCD = 66.0   # D: śruby (gwintowane do r = 37,5) nie mogą przebić bieżni uszczelniacza tylnego ⌀80 (min. ścianka 2,5 mm)
 FLYWHEEL_BOLTS = [(FLYWHEEL_BOLT_PCD / 2 * math.cos(math.radians(30 + 60 * k)), FLYWHEEL_BOLT_PCD / 2 * math.sin(math.radians(30 + 60 * k)))
                   for k in range(6)]
@@ -378,7 +378,7 @@ RCOVER_INNER_X = (BLOCK_X1 + 4.0, BLOCK_X1 + 6.5)  # 228 … 230,5: płyta tylne
 RCOVER_LUG_FACE = BLOCK_X1 + 8.0                   # 232: czoła nadlewów pod zaczepy osłony tylnej zewnętrznej
 RCOVER_BACK_X = BLOCK_X1 + 38.0                    # 262: wewnętrzna powierzchnia ściany tylnej osłony zewnętrznej
 RCOVER_SKIRT_X = BLOCK_X1 + 9.5                    # 233,5: krawędź ścianek osłony zewnętrznej (uszczelka do 230,5)
-RCOVER_LUGS = [(56.7, 337.7), (28.6, 250.8), (-54.4, 179.7), (-160.7, 117.0), (-218.5, 203.5)]   # FS106205L ×5 (zaczepy)
+RCOVER_LUGS = [(56.7, 337.7), (29.8, 250.4), (-54.4, 179.7), (-160.7, 117.0), (-218.5, 203.5)]   # FS106205L ×5 (zaczepy)
 RCOVER_TOWERS = [(-70.0, 296.0)]         # FS106205L ×1 – kominek wewnątrz pętli paska (górny róg osłony od strony pompy
                                          # nie ma pod sobą materiału głowicy: |y| ≤ 76)
 RCOVER_INNER_SCREWS = [(20.0, 330.0), (-80.0, 262.0)]                                                   # FS106127ML ×2

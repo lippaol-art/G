@@ -14,10 +14,14 @@ Kolejność według wpływu na dokładność. Każdy krok kończy się testem i 
 * OCR raportu NHTSA 4617 (wnętrze, słupki) – dane C dla wnętrza.
 
 ## 3. Silnik – uzupełnienie
-* Pompa wtryskowa VP37, turbosprężarka GT15, pompa oleju i wody, alternator z pompą podciśnienia – z obwiedni na
-  zespoły wewnętrzne (wymaga zdjęć/rysunków; bez nich pozostaną obwiedniami D).
-* Śruby pokryw łożysk głównych (8 × BDU1934L) i kołki (8 × 12H4547) – po ustaleniu układu łożysk.
-* Wiązka i czujniki silnika, przewody paliwowe i chłodzące, intercooler, osłona tylnego paska.
+* Gotowe (2026-12-22): góra silnika według zdjęcia właściciela – osłona, pokrywa wałka, głowica z wtryskiwaczami
+  z przodu, kolektor dolotowy z kanałem i przewodem, odpowietrzenie, bagnet.
+* Następne: kolektor wydechowy ERR6154 z tulejami LKS100150L, EGR, turbosprężarka z przewodami oleju i spływem do
+  miski (ERR6511L/LPY100100L), wspornik kanału dolotowego LKF100750L.
+* Szyna paliwowa PEP103060 z przewodami, węże chłodzenia, wiązka i czujniki silnika, chłodnica powietrza.
+* Napęd osprzętu, alternator z pompą podciśnienia, rozrusznik, pompa wspomagania, sprężarka klimatyzacji, łapy silnika.
+* Pompa wtryskowa VP37 – wnętrze (wymaga zdjęć/rysunków).
+* Różnica w ilości śrub pokryw łożysk głównych (katalog: 8 × BDU1934L i 8 × 12H4547, model: 5 pokryw × 2).
 
 ## 4. Pozostałe systemy (geometria od zera)
 * Napęd: sprzęgło, PG1, IRD, wał napędowy z VCU, tylny most, półosie (najpierw dane z katalogu + zdjęcia).

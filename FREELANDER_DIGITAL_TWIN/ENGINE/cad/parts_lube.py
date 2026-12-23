@@ -291,14 +291,14 @@ RELIEF_SPRING_Z = (RELIEF_Z[0] + 12.0 + 4.0, RELIEF_Z[1] - 2.0 - 6.0)   # od czo
 def relief_spring():
     rx, ry = RELIEF_POS
     z0, z1 = RELIEF_SPRING_Z
-    return L.helical_spring(8.0, 1.4, z1 - z0, 6.0).translate(Vec(rx, ry, z0))
+    return L.helical_spring(8.0, 1.4, z1 - z0 - 0.2, 6.0).translate(Vec(rx, ry, z0))
 
 
 def relief_plug():
     rx, ry = RELIEF_POS
     z0 = RELIEF_Z[0]
-    th = L.cyl("Z", 15.8, 12.0, (0, 0, z0))
-    spigot = L.cyl("Z", 6.0, 4.0, (0, 0, z0 + 12.0))
+    th = L.thread_solid(16.0, 1.5, 12.0, z0=z0)
+    spigot = L.cyl("Z", 6.0, 5.0, (0, 0, z0 + 11.0))
     head = L.xy_prism(L.hex_outline(17.0), z0 - 7.0, z0)
     head = head.intersect(L.revolve([(0, z0 - 7.0), (8.0, z0 - 7.0), (9.9, z0 - 5.1), (9.9, z0), (0, z0)], axis="Z"))
     return L.fuse(th, spigot, head).translate(Vec(rx, ry, 0))
@@ -317,7 +317,7 @@ def oil_thermostat():
 def thermostat_plug():
     y, z = THERMO_YZ
     x0 = THERMO_X[0]
-    th = L.cyl("X", 17.8, 13.5, (x0 - 1.5, 0, 0))
+    th = L.axis_to(L.thread_solid(18.0, 1.5, 13.5), (1, 0, 0)).translate(Vec(x0 - 1.5, 0, 0))
     head = L.yz_prism(L.hex_outline(22.0), x0 - 1.5 - 6.0, x0 - 1.5)
     collar = L.cyl("X", 24.0, 1.0, (x0 - 1.5 - 1.0, 0, 0))
     return L.fuse(th, head, collar).translate(Vec(0, y, z))
@@ -330,14 +330,16 @@ def thermostat_plug_washer():
 
 # ---- filtr ERR5542 i króciec CAM5331L ----
 FILTER_D, FILTER_L = 93.2, 81.0       # wymiary ERR5542 wg odpowiednika OC312 – ZAŁOŻENIE (powiązanie niepotwierdzone)
+UNF_D, UNF_P = 13.0 / 16.0 * 25.4, 25.4 / 16.0      # gwint 13/16"-16 UNF filtra
 
 
 def oil_filter():
     """ERR5542 – filtr puszkowy: puszka ⌀93,2 × 81 z zawinięciem, płyta denna z gwintem 13/16"-16 UNF i 6 otworami
     wlotowymi, uszczelka ⌀72/⌀62. Lokalnie: oś +Z od czoła uszczelki."""
     R = FILTER_D / 2
-    can = L.revolve([(10.3, 2.0), (R - 1.2, 2.0), (R - 1.2, 3.0), (R + 0.4, 3.6), (R + 0.4, 7.0), (R, 7.6),
-                     (R, FILTER_L - 6.0), (R - 6.0, FILTER_L), (0, FILTER_L), (0, 16.0), (10.3, 16.0)], axis="Z")
+    can = L.revolve([(UNF_D / 2 - UNF_P / 2, 2.0), (R - 1.2, 2.0), (R - 1.2, 3.0), (R + 0.4, 3.6), (R + 0.4, 7.0), (R, 7.6),
+                     (R, FILTER_L - 6.0), (R - 6.0, FILTER_L), (0, FILTER_L), (0, 22.0), (14.0, 22.0), (14.0, 10.0),
+                     (UNF_D / 2 - UNF_P / 2, 10.0)], axis="Z")
     gasket = L.tube("Z", 72.0, 62.0, 3.0, (0, 0, 0))
     holes = [L.cyl("Z", 8.0, 6.0, (22.0 * math.cos(math.radians(30 + 60 * k)), 22.0 * math.sin(math.radians(30 + 60 * k)), 1.0))
              for k in range(6)]
@@ -356,16 +358,15 @@ def oil_filter_placed():
 def filter_adaptor():
     """CAM5331L – króciec drążony: M20×1,5 (w obudowę, 18) + 13/16"-16 UNF (w filtr, 18), gniazdo 6-kątne 10."""
     fx, fz = FILTER_C
-    body = L.revolve([(5.0, -18.0), (9.6, -18.0), (10.0, -17.6), (10.0, 0.0), (10.3, 0.0), (10.3, 17.4), (9.9, 18.0),
-                      (5.0, 18.0)], axis="Z")
-    body = L.cut(body, L.xy_prism(L.hex_outline(12.0), 12.0, 18.5))
+    body = L.fuse(L.thread_solid(20.0, 1.5, 17.0, z0=-18.0), L.cyl("Z", 18.2, 3.0, (0, 0, -1.5)), L.thread_solid(UNF_D, UNF_P, 17.0, z0=1.0))
+    body = L.cut(body, L.cyl("Z", 10.0, 38.0, (0, 0, -19.0)), L.xy_prism(L.hex_outline(12.0), 12.0, 18.5))
     return L.frame_to(body, (fx, FILTER_FACE_Y, fz), (0, -1, 0))
 
 
 # ---- włącznik ciśnienia oleju NUC10003 ----
 def oil_pressure_switch():
     """NUC10003 – włącznik ciśnienia: gwint M14×1,5 (D), sześciokąt 24, korpus z izolatorem, końcówka 6,3 mm."""
-    th = L.cyl("Z", 13.8, 14.0, (0, 0, -12.0))
+    th = L.fuse(L.thread_solid(14.0, 1.5, 12.0, z0=-12.0), L.cyl("Z", 12.0, 3.0, (0, 0, -1.0)))
     washer = L.tube("Z", 20.0, 14.2, 1.5, (0, 0, 0))
     hexa = L.xy_prism(L.hex_outline(24.0), 1.5, 9.5).intersect(L.revolve([(0, 1.5), (13.2, 1.5), (13.9, 2.2), (13.9, 9.5), (0, 9.5)], axis="Z"))
     body = L.revolve([(0, 9.5), (10.5, 9.5), (10.5, 22.0), (7.0, 26.0), (4.0, 26.0), (4.0, 30.0), (0, 30.0)], axis="Z")
@@ -433,10 +434,10 @@ def oil_sump():
 def sump_drain_plug():
     dx, dy = DRAIN_POS
     z0 = SUMP_WELL_Z - 6.0 - 2.0                                                    # oparcie łba (pod podkładką)
-    th = L.cyl("Z", 13.8, 14.0, (0, 0, z0 + 2.0))
+    th = L.thread_solid(14.0, 1.5, 14.0, z0=z0 + 2.0)
     head = L.xy_prism(L.hex_outline(17.0), z0 - 8.0, z0).intersect(L.revolve([(0, z0 - 8.0), (8.4, z0 - 8.0), (9.8, z0 - 6.6), (9.8, z0), (0, z0)], axis="Z"))
     collar = L.cyl("Z", 21.0, 1.0, (0, 0, z0 - 1.0))
-    neck = L.cyl("Z", 12.0, 2.0, (0, 0, z0))
+    neck = L.cyl("Z", 12.0, 3.0, (0, 0, z0))
     return L.fuse(th, head, collar, neck).translate(Vec(dx, dy, 0))
 
 
@@ -447,8 +448,8 @@ def sump_plug_washer():
 
 def oil_temp_sensor():
     """ERR6397 – czujnik temperatury oleju: M12×1,5 (D), sześciokąt 19, korpus, złącze."""
-    th = L.cyl("Z", 11.8, 12.0, (0, 0, -12.0))
-    probe = L.cyl("Z", 6.0, 6.0, (0, 0, -18.0))
+    th = L.thread_solid(12.0, 1.5, 12.0, z0=-12.0)
+    probe = L.cyl("Z", 6.0, 7.0, (0, 0, -18.0))
     hexa = L.xy_prism(L.hex_outline(19.0), 0.0, 7.0)
     body = L.revolve([(0, 7.0), (8.5, 7.0), (8.5, 17.0), (6.5, 19.0), (0, 19.0)], axis="Z")
     plug = L.box(-7.0, 7.0, -5.0, 5.0, 19.0, 31.0)

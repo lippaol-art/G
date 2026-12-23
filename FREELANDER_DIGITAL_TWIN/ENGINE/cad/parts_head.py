@@ -242,7 +242,9 @@ def head_cavity_tools():
         t[f"TAP.INJ.{c}"] = L.tapped_hole_tool(8.0, 1.25, INJ_SCREW_TAP, E.inj_point(xc, E.INJ_PAD_T, E.INJ_CLAMP_OUT), inj_dir(-1.0))
         t[f"GLOW.{c}"] = L.fuse(
             L.cyl_between(E.glow_point(xc, -3.0), E.glow_point(xc, 22.0), 5.6),
-            L.cyl_between(E.glow_point(xc, 21.0), E.glow_point(xc, 45.0), 9.0),
+            L.frame_to(L.revolve([(0.0, 20.3), (2.8, 20.3), (4.5, 22.09), (0.0, 22.09)]), E.glow_point(xc, 0.0),
+                       (0.0, E.INJ_SIDE * math.sin(E.GLOW_TILT), math.cos(E.GLOW_TILT))),                      # gniazdo stożkowe świecy
+            L.cyl_between(E.glow_point(xc, 22.0), E.glow_point(xc, 45.0), 9.0),
             L.cyl_between(E.glow_point(xc, 44.0), E.glow_point(xc, 140.0), 16.0))          # łukowe wybranie: klucz, zacisk przewodu
     for i, (x, y) in enumerate(E.HEAD_BOLTS, start=1):
         t[f"HBOLT.{i}"] = L.cyl("Z", 12.2, E.HEAD_BOLT_SEAT_Z - Z0 + 2, (x, y, Z0 - 1))
