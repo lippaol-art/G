@@ -59,8 +59,8 @@ Materiały: klasa ze źródłem lub D; właściwości tylko dla potwierdzonego g
 ## Technologia i uzasadnienie
 
 * **CadQuery 2.x (OpenCascade)** – parametryczne bryły B-rep, eksport STEP (wymiana z CAD), tessellacja do GLB;
-* **glTF 2.0 / GLB** z instancjonowaniem (226 siatek dla 552 instancji, 3,46 mln trójkątów
-  w scenie); kompresja EXT_meshopt_compression (`ENGINE/cad/glb_meshopt.mjs`, meshoptimizer – MIT): 45,4 MB → 9,8 MB,
+* **glTF 2.0 / GLB** z instancjonowaniem (228 siatek dla 567 instancji, 3,60 mln trójkątów
+  w scenie); kompresja EXT_meshopt_compression (`ENGINE/cad/glb_meshopt.mjs`, meshoptimizer – MIT): 46,3 MB → 10,0 MB,
   pozycje float32 z błędem ≤ 0,002 mm (tolerancja siatki 0,02–0,08 mm), skrypt sprawdza wynik dekoderem przeglądarki; normalne z powierzchni CAD (int16);
 * **Manifold (Apache-2.0)** – druga, niezależna od OpenCascade metoda kontroli kolizji i zazębienia gwintów (tylko przy budowaniu);
 * **three.js 0.187 (MIT)** dołączony lokalnie – działa offline; przeglądarka bez kompilacji (ES modules + import map);

@@ -16,8 +16,9 @@ Kolejność według wpływu na dokładność. Każdy krok kończy się testem i 
 ## 3. Silnik – uzupełnienie
 * Gotowe (2026-12-22): góra silnika według zdjęcia właściciela – osłona, pokrywa wałka, głowica z wtryskiwaczami
   z przodu, kolektor dolotowy z kanałem i przewodem, odpowietrzenie, bagnet.
-* Następne: kolektor wydechowy ERR6154 z tulejami LKS100150L, EGR, turbosprężarka z przewodami oleju i spływem do
-  miski (ERR6511L/LPY100100L), wspornik kanału dolotowego LKF100750L.
+* Gotowe (2026-12-23): kolektor wydechowy ERR6154 z tulejkami, nakrętkami i śrubami.
+* Następne: turbosprężarka z przewodami oleju i spływem do
+  miski (ERR6511L/LPY100100L), EGR, wspornik kanału dolotowego LKF100750L.
 * Szyna paliwowa PEP103060 z przewodami, węże chłodzenia, wiązka i czujniki silnika, chłodnica powietrza.
 * Napęd osprzętu, alternator z pompą podciśnienia, rozrusznik, pompa wspomagania, sprężarka klimatyzacji, łapy silnika.
 * Pompa wtryskowa VP37 – wnętrze (wymaga zdjęć/rysunków).

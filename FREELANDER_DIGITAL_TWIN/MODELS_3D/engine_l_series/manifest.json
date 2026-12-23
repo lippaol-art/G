@@ -2,19 +2,19 @@
  "schema": "fl-twin/engine-manifest/2",
  "engine": "L-Series 2.0 Di (20T2N) – Freelander I MY1999",
  "frame": "Układ silnika: X = oś wału korbowego (-X = przód silnika/pasek rozrządu = prawa strona pojazdu, +X = koło zamachowe/skrzynia = lewa strona), Z = oś cylindrów (w górę), Y = poprzecznie (+Y = tył pojazdu: oba kolektory i turbosprężarka; −Y = przód pojazdu: wtryskiwacze, świece, pompa wtryskowa, wylot cieczy). Podstawa: wspólna uszczelka kolektorów LKJ100790, rysunki JLR LB0011 (głowica) i LB0108 (kolektor dolotowy), zdjęcie komory silnika właściciela, wpisy forum LandyZone – C. Początek: oś wału w środku długości.",
- "source_sha256": "74d5f1f9763654f99e33ba0f283fccff819e36f9876522d63587e22c95f405e8",
+ "source_sha256": "3bf70298882cbf573a75fb5d7900a095a9f9102a649ce750098801a53daa0e97",
  "glb": "engine_l_series.glb",
- "glb_sha256": "143502b2e9463f30566f5209fbba27b85339ec33487554f46fa8dbfd1abe60ba",
- "glb_bytes": 9784816,
+ "glb_sha256": "fa6883e105f50d8a6ed6142f32c2b2a39853dcd6ce47386a528796d7ae1b2d40",
+ "glb_bytes": 9978176,
  "glb_encoding": {
   "encoding": "EXT_meshopt_compression + KHR_mesh_quantization",
   "position_bits": 18,
   "normal_bits": 12,
-  "meshes": 226,
-  "triangles_encoded": 1361726,
+  "meshes": 228,
+  "triangles_encoded": 1392513,
   "max_position_error_mm": 0.001953125,
   "max_normal_error_deg": 0.06,
-  "raw_bytes": 45379088
+  "raw_bytes": 46296744
  },
  "glb_root_node": "ENGINE_L_SERIES",
  "glb_root_transform": "skala 0.001 (mm→m) i obrót Z-up→Y-up: (x, y, z)_silnik → (x, z, -y)_glTF",
@@ -76,7 +76,7 @@
   },
   {
    "system": "AIRX",
-   "note": "Kolektor wydechowy z tulejkami, zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektor dolotowy, kanał dolotowy, uszczelki, przewód dolotowy, odpowietrzenie skrzyni korbowej)."
+   "note": "Zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektory dolotowy i wydechowy, kanał dolotowy, uszczelki, przewód dolotowy, odpowietrzenie skrzyni korbowej)."
   },
   {
    "system": "FUEL",
@@ -100,14 +100,14 @@
   "report": "interference_report.json"
  },
  "stats": {
-  "part_types": 226,
-  "instances": 552,
-  "units": 134,
-  "triangles_types": 1420100,
-  "triangles_instances": 3463032,
+  "part_types": 228,
+  "instances": 567,
+  "units": 136,
+  "triangles_types": 1450887,
+  "triangles_instances": 3602755,
   "qa_part_types": {
    "C": 2,
-   "D": 224
+   "D": 226
   }
  },
  "parts": {
@@ -7597,12 +7597,12 @@
    "qa_reason": "Numer (B); kształt wg zdjęcia sprzedawcy: komora z 8 żebrami, dwie grupy kanałów, czerpnia pośrodku, 2 słupki osłony silnika, korek na końcu (C); wymiary odczytane ze zdjęcia ±15 mm – D.",
    "params": [],
    "bbox_mm": [
-    304.0,
+    309.87,
     114.84,
-    256.9
+    256.4
    ],
-   "volume_mm3": 787553.095,
-   "triangles": 13272,
+   "volume_mm3": 775932.479,
+   "triangles": 13168,
    "tessellation_tol_mm": 0.08,
    "step": "step/inlet_manifold.step"
   },
@@ -7610,7 +7610,7 @@
    "key": "screw_ft108301ml",
    "name_pl": "Śruba z łbem sześciokątnym z kołnierzem M8×30 (FT108301ML)",
    "name_en": "Screw M8x30 (FT108301ML)",
-   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: kolektor dolotowy do głowicy.",
+   "function_pl": "Złącze gwintowe – docisk łączonych części siłą napięcia wstępnego. Zastosowanie: kolektor dolotowy do głowicy; kolektor wydechowy (uszy skrajnych kołnierzy) do głowicy.",
    "function_status": "C",
    "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
    "part_no": "FT108301ML",
@@ -7978,6 +7978,74 @@
    "triangles": 2632,
    "tessellation_tol_mm": 0.08,
    "step": "step/depression_valve.step"
+  },
+  "exhaust_manifold": {
+   "key": "exhaust_manifold",
+   "name_pl": "Kolektor wydechowy",
+   "name_en": "Exhaust manifold",
+   "function_pl": "Zbiera spaliny z 4 cylindrów i prowadzi je do turbosprężarki; króciec pośrodku oddaje część spalin do układu EGR.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "ERR6154",
+   "bom_id": "FL-AIRX-669DA",
+   "bom_qty": "1",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 52,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "cast_iron_exhaust",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE: żeliwo (kształt odlewu na rysunku)",
+   "qa_status": "D",
+   "qa_reason": "Numer (B); układ odczytany z rysunku JLR EABYHC1A przez nałożenie rzutu modelu na rysunek: 3 kołnierze (1/2/1), rura zbiorcza z tyłu, kołnierz turbosprężarki przy skrzyni biegów z przylgą do góry, króciec EGR, 2 listwy z otworami i 2 półki o nieustalonym przeznaczeniu (C); wymiary ±3 mm w płaszczyźnie kołnierzy, ±10 mm w głębokości, grubość ścianek założona – D.",
+   "params": [],
+   "bbox_mm": [
+    505.13,
+    194.1,
+    95.1
+   ],
+   "volume_mm3": 647205.454,
+   "triangles": 30279,
+   "tessellation_tol_mm": 0.08,
+   "step": "step/exhaust_manifold.step"
+  },
+  "manifold_spacer": {
+   "key": "manifold_spacer",
+   "name_pl": "Tulejka pod nakrętkę szpilki kolektorów",
+   "name_en": "Spacer, manifold nut and stud",
+   "function_pl": "Przenosi docisk nakrętki jednocześnie na ucho kolektora dolotowego i kołnierz kolektora wydechowego.",
+   "function_status": "C",
+   "function_source": "Opis funkcji z ogólnej wiedzy o budowie silników wysokoprężnych (nie z dokumentacji producenta); interpretacje oznaczono w tekście.",
+   "part_no": "LKS100150L",
+   "bom_id": "FL-AIRX-52528",
+   "bom_qty": "4",
+   "bom_source": {
+    "id": "SRC-RIMMER-CAT-2017",
+    "page_printed": 44,
+    "column": 1
+   },
+   "bom_note": null,
+   "system": "AIRX",
+   "system_source": "bom",
+   "material_class": "steel",
+   "material_status": "D",
+   "material_source": "ZAŁOŻENIE",
+   "qa_status": "D",
+   "qa_reason": "Numer i ilość 4 (B); opis katalogu JLR „Spacer-exhaust manifold stud nut” (C); ⌀18 × 10 mm dobrane do długości szpilki M8×50 – D.",
+   "params": [],
+   "bbox_mm": [
+    18.0,
+    18.0,
+    10.0
+   ],
+   "volume_mm3": 1949.934,
+   "triangles": 612,
+   "tessellation_tol_mm": 0.033,
+   "step": "step/manifold_spacer.step"
   }
  },
  "instances": [
@@ -20604,6 +20672,363 @@
    "role": "static",
    "cyl": null,
    "mates": []
+  },
+  {
+   "id": "AIR.EXMANIFOLD",
+   "node": "AIR_EXMANIFOLD",
+   "bom_instance": "FL-AIRX-669DA#1",
+   "part": "exhaust_manifold",
+   "unit": "U-EXMANIFOLD",
+   "parent": null,
+   "pos_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": []
+  },
+  {
+   "id": "AIR.EXMANIFOLD.STUD1",
+   "node": "AIR_EXMANIFOLD_STUD1",
+   "bom_instance": "FL-FAST-87980#1",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    -147.0,
+    78.0,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SPACER1",
+   "node": "AIR_EXMANIFOLD_SPACER1",
+   "bom_instance": "FL-AIRX-52528#1",
+   "part": "manifold_spacer",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -147.0,
+    93.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD1",
+    "AIR.EXMANIFOLD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.NUT1",
+   "node": "AIR_EXMANIFOLD_NUT1",
+   "bom_instance": "FL-FAST-B374C#1",
+   "part": "nut_fn108046",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -147.0,
+    103.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD1",
+    "AIR.EXMANIFOLD.SPACER1"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.STUD2",
+   "node": "AIR_EXMANIFOLD_STUD2",
+   "bom_instance": "FL-FAST-87980#2",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    -39.0,
+    78.0,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SPACER2",
+   "node": "AIR_EXMANIFOLD_SPACER2",
+   "bom_instance": "FL-AIRX-52528#2",
+   "part": "manifold_spacer",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -39.0,
+    93.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD2",
+    "AIR.EXMANIFOLD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.NUT2",
+   "node": "AIR_EXMANIFOLD_NUT2",
+   "bom_instance": "FL-FAST-B374C#2",
+   "part": "nut_fn108046",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -39.0,
+    103.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD2",
+    "AIR.EXMANIFOLD.SPACER2"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.STUD3",
+   "node": "AIR_EXMANIFOLD_STUD3",
+   "bom_instance": "FL-FAST-87980#3",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    39.0,
+    78.0,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SPACER3",
+   "node": "AIR_EXMANIFOLD_SPACER3",
+   "bom_instance": "FL-AIRX-52528#3",
+   "part": "manifold_spacer",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    39.0,
+    93.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD3",
+    "AIR.EXMANIFOLD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.NUT3",
+   "node": "AIR_EXMANIFOLD_NUT3",
+   "bom_instance": "FL-FAST-B374C#3",
+   "part": "nut_fn108046",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    39.0,
+    103.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD3",
+    "AIR.EXMANIFOLD.SPACER3"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.STUD4",
+   "node": "AIR_EXMANIFOLD_STUD4",
+   "bom_instance": "FL-FAST-87980#4",
+   "part": "stud_te108101l",
+   "unit": "U-MANIFOLDSTUDS",
+   "parent": null,
+   "pos_mm": [
+    147.0,
+    78.0,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SPACER4",
+   "node": "AIR_EXMANIFOLD_SPACER4",
+   "bom_instance": "FL-AIRX-52528#4",
+   "part": "manifold_spacer",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    147.0,
+    93.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD4",
+    "AIR.EXMANIFOLD",
+    "AIR.INMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.NUT4",
+   "node": "AIR_EXMANIFOLD_NUT4",
+   "bom_instance": "FL-FAST-B374C#4",
+   "part": "nut_fn108046",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    147.0,
+    103.5,
+    298.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "AIR.EXMANIFOLD.STUD4",
+    "AIR.EXMANIFOLD.SPACER4"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SCREW1",
+   "node": "AIR_EXMANIFOLD_SCREW1",
+   "bom_instance": "FL-FAST-DDF5C#1",
+   "part": "screw_ft108301ml",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    -200.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.EXMANIFOLD"
+   ]
+  },
+  {
+   "id": "AIR.EXMANIFOLD.SCREW2",
+   "node": "AIR_EXMANIFOLD_SCREW2",
+   "bom_instance": "FL-FAST-DDF5C#2",
+   "part": "screw_ft108301ml",
+   "unit": "U-EXMANIFOLD-FIX",
+   "parent": null,
+   "pos_mm": [
+    200.0,
+    93.5,
+    252.65
+   ],
+   "rot_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "role": "static",
+   "cyl": null,
+   "mates": [
+    "ENG.HEAD",
+    "AIR.EXMANIFOLD"
+   ]
   }
  ],
  "units": {
@@ -20690,12 +21115,39 @@
    "procedure_status": "D",
    "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
   },
+  "U-EXMANIFOLD-FIX": {
+   "id": "U-EXMANIFOLD-FIX",
+   "name_pl": "Nakrętki, tulejki i śruby kolektora wydechowego",
+   "requires_removed": [],
+   "explode_mm": [
+    0,
+    150,
+    -30
+   ],
+   "procedure_status": "D",
+   "procedure_note": "Kolejność logiczna (geometria modelu) – do weryfikacji z instrukcją serwisową; momenty dokręcania: brak danych w projekcie (E)."
+  },
+  "U-EXMANIFOLD": {
+   "id": "U-EXMANIFOLD",
+   "name_pl": "Kolektor wydechowy",
+   "requires_removed": [
+    "U-EXMANIFOLD-FIX"
+   ],
+   "explode_mm": [
+    0,
+    300,
+    -110
+   ],
+   "procedure_status": "D",
+   "procedure_note": "W modelu listwy kolektora zasłaniają śruby kolektora dolotowego, dlatego wydechowy schodzi pierwszy (wniosek z geometrii – D)."
+  },
   "U-INMANIFOLD-FIX": {
    "id": "U-INMANIFOLD-FIX",
    "name_pl": "Śruby i nakrętki kolektora dolotowego",
    "requires_removed": [
     "U-DUCT",
-    "U-BREATHER"
+    "U-BREATHER",
+    "U-EXMANIFOLD"
    ],
    "explode_mm": [
     0,
@@ -20726,7 +21178,8 @@
    "id": "U-MANIFOLDGASKET",
    "name_pl": "Uszczelka kolektorów",
    "requires_removed": [
-    "U-INMANIFOLD"
+    "U-INMANIFOLD",
+    "U-EXMANIFOLD"
    ],
    "explode_mm": [
     0,
@@ -20738,7 +21191,7 @@
   },
   "U-MANIFOLDSTUDS": {
    "id": "U-MANIFOLDSTUDS",
-   "name_pl": "Szpilki kolektora dolotowego",
+   "name_pl": "Szpilki kolektorów",
    "requires_removed": [
     "U-MANIFOLDGASKET"
    ],

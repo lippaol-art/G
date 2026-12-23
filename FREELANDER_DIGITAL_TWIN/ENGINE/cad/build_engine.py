@@ -54,6 +54,7 @@ Z_UP_TO_Y_UP = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]
 # właściwości fizyczne: DATABASE/data/materials.json. glTF wymaga barwy liniowej – przelicza ją linear_rgba().
 MAT = {
     "cast_iron": ((0.45, 0.46, 0.47, 1.0), 0.35, 0.62),
+    "cast_iron_exhaust": ((0.43, 0.36, 0.31, 1.0), 0.25, 0.78),
     "aluminium": ((0.82, 0.83, 0.85, 1.0), 0.75, 0.46),
     "steel": ((0.74, 0.75, 0.77, 1.0), 0.85, 0.36),
     "steel_dark": ((0.42, 0.43, 0.45, 1.0), 0.75, 0.46),

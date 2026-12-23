@@ -1,10 +1,10 @@
 {
  "schema": "fl-twin/interference-report/1",
- "source_sha256": "74d5f1f9763654f99e33ba0f283fccff819e36f9876522d63587e22c95f405e8",
- "generated_utc": "2026-12-23T12:13:34+00:00",
+ "source_sha256": "3bf70298882cbf573a75fb5d7900a095a9f9102a649ce750098801a53daa0e97",
+ "generated_utc": "2026-12-23T12:47:44+00:00",
  "counts": {
-  "part_types": 226,
-  "instances": 552
+  "part_types": 228,
+  "instances": 567
  },
  "invalid_shapes": [],
  "edge_gaps": {
@@ -50,24 +50,24 @@
  },
  "static": {
   "theta_deg": 0.0,
-  "pairs_tested": 1746,
-  "relative_poses_computed": 1569,
-  "pairs_skipped_mates": 642,
+  "pairs_tested": 1778,
+  "relative_poses_computed": 1601,
+  "pairs_skipped_mates": 666,
   "collisions": [],
   "errors": [],
-  "seconds": 62
+  "seconds": 82
  },
  "probe": {
-  "fasteners": 176,
-  "pairs_tested": 763,
+  "fasteners": 182,
+  "pairs_tested": 799,
   "failures": [],
   "errors": [],
-  "seconds": 12
+  "seconds": 17
  },
  "mates": {
-  "pairs_tested": 194,
-  "pairs_threaded_in_mesh_stage": 427,
-  "relative_poses_computed": 151,
+  "pairs_tested": 202,
+  "pairs_threaded_in_mesh_stage": 443,
+  "relative_poses_computed": 159,
   "failures": [],
   "intended_overlaps": {
    "stem_seal × valve_ex": {
@@ -80,16 +80,6 @@
     "max_mm3": 1.05,
     "reason": "zacisk wargi uszczelniacza na trzonku"
    },
-   "rear_cam_gear × timing_belt_rear": {
-    "pairs": 1,
-    "max_mm3": 0.67,
-    "reason": "docisk paska do koła"
-   },
-   "rear_tensioner_roller × timing_belt_rear": {
-    "pairs": 1,
-    "max_mm3": 1.98,
-    "reason": "docisk paska do rolki"
-   },
    "crank_gear × timing_belt_front": {
     "pairs": 1,
     "max_mm3": 4.87,
@@ -98,6 +88,16 @@
    "idler × timing_belt_front": {
     "pairs": 1,
     "max_mm3": 4.95,
+    "reason": "docisk paska do rolki"
+   },
+   "rear_cam_gear × timing_belt_rear": {
+    "pairs": 1,
+    "max_mm3": 0.67,
+    "reason": "docisk paska do koła"
+   },
+   "rear_tensioner_roller × timing_belt_rear": {
+    "pairs": 1,
+    "max_mm3": 1.98,
     "reason": "docisk paska do rolki"
    },
    "tensioner_pulley × timing_belt_front": {
@@ -122,7 +122,7 @@
    }
   },
   "errors": [],
-  "seconds": 17
+  "seconds": 20
  },
  "moving": {
   "configurations": [
@@ -431,7 +431,7 @@
   "relative_poses_computed": 6263,
   "collisions": [],
   "errors": [],
-  "seconds": 190
+  "seconds": 195
  },
  "mesh": {
   "library": "manifold3d",
@@ -440,21 +440,21 @@
    "vol_mm3": 0.5,
    "mean_thickness_mm": 0.12
   },
-  "meshes": 228,
-  "triangles": 1887924,
+  "meshes": 230,
+  "triangles": 1932146,
   "meshes_closed": [
    "camshaft",
    "head_bolt"
   ],
-  "pairs_theta0": 2388,
+  "pairs_theta0": 2444,
   "pairs_moving_poses": 6729,
   "collisions": [],
   "head_overlaps": [],
   "mate_overlaps": [],
-  "fasteners": 176,
+  "fasteners": 182,
   "fasteners_without_thread": [],
   "errors": [],
-  "seconds": 57
+  "seconds": 66
  },
  "walls": {
   "min_mm": 1.5,
@@ -691,7 +691,7 @@
     "status": "OK"
    }
   ],
-  "seconds": 25,
+  "seconds": 30,
   "note": "Głowica: płaszcz wodny niezamodelowany – ścianki do płaszcza głowicy nie są sprawdzane. Blok: płaszcz wodny (D) względem cylindrów, gwintów, kanałów oleju, gniazd i obrysu zewnętrznego bez nadlewów (zachowawczo); gniazda zaślepek rdzeni i otwory wodne płyty połączone z płaszczem celowo – pominięte."
  },
  "stages": [
@@ -702,7 +702,7 @@
   "static",
   "walls"
  ],
- "seconds_total": 461,
+ "seconds_total": 534,
  "passed": true,
  "note": "Kontrola geometryczna modelu rekonstrukcyjnego (wymiary w większości status D) – brak kolizji oznacza spójność modelu, nie zgodność z rysunkami producenta."
 }

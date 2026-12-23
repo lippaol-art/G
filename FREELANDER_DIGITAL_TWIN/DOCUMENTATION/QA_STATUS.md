@@ -6,14 +6,14 @@ Zasada: status części = najsłabszy status wymiarów użytych do jej geometrii
 
 ## Model CAD silnika L-Series
 
-Typy części: **226**, instancje w złożeniu: **552**, zespoły demontażowe: **134**.
+Typy części: **228**, instancje w złożeniu: **567**, zespoły demontażowe: **136**.
 
 | Status | Typów części |
 |---|---|
 | A | 0 |
 | B | 0 |
 | C | 2 |
-| D | 224 |
+| D | 226 |
 | E | 0 |
 
 | Część (CAD) | Nazwa | Nr części | Status | Uzasadnienie | Materiał (status) | Funkcja (status) |
@@ -244,6 +244,8 @@ Typy części: **226**, instancje w złożeniu: **552**, zespoły demontażowe: 
 | `breather_hose` | Przewód odpowietrzenia pokrywy wałka | ERR6161 | **D** | Numer (B); początek na króćcu pokrywy wałka (LB0008a – C); dalszy przebieg D. | rubber (D) | C |
 | `breather_clip` | Opaska przewodu odpowietrzenia | PYC101400 | **D** | Numer i ilość 2 (B); kształt – D. | steel (D) | C |
 | `depression_valve` | Zawór regulacji podciśnienia w skrzyni korbowej | LLN100140L | **D** | Numer (B); okrągła puszka z bocznym i dolnym króćcem – zdjęcie sprzedawcy (C); położenie wg zdjęcia właściciela ±30 mm; wymiary – D. | plastic (D) | C |
+| `exhaust_manifold` | Kolektor wydechowy | ERR6154 | **D** | Numer (B); układ odczytany z rysunku JLR EABYHC1A przez nałożenie rzutu modelu na rysunek: 3 kołnierze (1/2/1), rura zbiorcza z tyłu, kołnierz turbosprężarki przy skrzyni biegów z przylgą do góry, króciec EGR, 2 listwy z otworami i 2 półki o nieustalonym przeznaczeniu (C); wymiary ±3 mm w płaszczyźnie kołnierzy, ±10 mm w głębokości, grubość ścianek założona – D. | cast_iron_exhaust (D) | C |
+| `manifold_spacer` | Tulejka pod nakrętkę szpilki kolektorów | LKS100150L | **D** | Numer i ilość 4 (B); opis katalogu JLR „Spacer-exhaust manifold stud nut” (C); ⌀18 × 10 mm dobrane do długości szpilki M8×50 – D. | steel (D) | C |
 
 Procedury demontażu: wszystkie **D** – kolejność wynika z geometrii modelu i logiki konstrukcji; wymaga weryfikacji z instrukcją LRL0157ENG. Momenty dokręcania: **E** (brak danych).
 
@@ -262,8 +264,8 @@ Pozycji: **341**. Dopasowanie do egzemplarza:
 | Status QA | Pozycji |
 |---|---|
 | C | 2 |
-| D | 185 |
-| E | 154 |
+| D | 190 |
+| E | 149 |
 
 ## Lista części całego pojazdu (lokalna – nie jest publikowana w repozytorium)
 
@@ -300,4 +302,4 @@ Pozycji: **2770** w 28 systemach. Pochodzi z katalogu Rimmer Bros (prawa autorsk
 | 27 | Elementy mocujące (FAST) | 643 | 624 | 0 | 4 | 12 | 3 |
 | 28 | Uszczelki, łożyska, tuleje i drobne elementy (SEAL) | 192 | 192 | 0 | 0 | 0 | 0 |
 
-Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 187) mają status **D**.
+Wszystkie pozycje BOM pojazdu poza silnikiem mają status QA **E** (brak geometrii); pozycje powiązane z modelem CAD silnika (liczba: 192) mają status **D**.

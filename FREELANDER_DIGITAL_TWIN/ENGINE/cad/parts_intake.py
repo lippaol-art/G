@@ -21,6 +21,7 @@ import numpy as np
 import cadlib as L
 import engine_layout as E
 import parts_cover as K
+import parts_exhaust as X
 import parts_head as H
 
 Vec = cq.Vector
@@ -139,8 +140,8 @@ def duct_screw_frames():
 # ----------------------------------------------------------------------------------------------
 # Kolektor dolotowy LKB106700L i uszczelka LKJ100790
 # ----------------------------------------------------------------------------------------------
-MF_Y0 = E.HEAD_HW + 2.0                       # przylga głowicy (y)
-MG_T = 1.5                                    # grubość uszczelki kolektorów – D
+MF_Y0 = E.MANIFOLD_Y                          # przylga głowicy (y)
+MG_T = E.MANIFOLD_GASKET_T                    # grubość uszczelki kolektorów – D
 MI_Y0 = MF_Y0 + MG_T                          # przylga kolektora
 MI_FLANGE_T = 11.0
 MI_GROUPS = [(-138.0, -48.0), (48.0, 138.0)]  # zakres x dwóch grup kanałów (cyl. 1–2 i 3–4)
@@ -154,7 +155,7 @@ MI_POSTS = K.CV_SCREWS_REAR                   # słupki pod tylne wkręty osłon
 MI_POST_D = 27.0
 MI_LOWER = [(x, z) for (x, z) in E.INL_SCREWS + E.INL_STUDS]      # dolny rząd: 4 śruby FT108301ML i 2 szpilki TE108101L (BOM – B)
 MI_HALF = [(x, z) for (x, z) in E.EXH_STUDS]                      # otwarte ucha (półksiężyce) przy szpilkach kolektora wydechowego
-MI_SEAT_Y = MI_Y0 + MI_FLANGE_T + 3.0          # oparcie łbów i nakrętek dolnego rzędu (nadlewy ⌀20; M8×30 → 14,5 mm w głowicy) – D
+MI_SEAT_Y = MI_Y0 + E.MANIFOLD_SEAT_T          # oparcie łbów i nakrętek dolnego rzędu (nadlewy ⌀20; M8×30 → 14,5 mm w głowicy) – D
 STUD_SET = 14.0                               # długość wkręcenia szpilki TE108101L w głowicę – D
 
 
@@ -224,16 +225,17 @@ def inlet_manifold():
             pass
         adds.append(run)
         cuts.append(_runner(x0, x1, MI_WALL))
-        low = [(x, z, 10.5) for (x, z) in MI_LOWER if x0 < x < x1]
-        adds.append(L.xz_prism(L.circle_hull([(x0 + 5.0, 266.0, 8.0), (x1 - 5.0, 266.0, 8.0), (x0 + 5.0, 304.0, 8.0), (x1 - 5.0, 304.0, 8.0)] + low),
+        adds.append(L.xz_prism(L.circle_hull([(x0 + 5.0, 266.0, 8.0), (x1 - 5.0, 266.0, 8.0), (x0 + 5.0, 304.0, 8.0), (x1 - 5.0, 304.0, 8.0)]),
                                MI_Y0, MI_Y0 + t))
+        for (x, z) in MI_LOWER:                                                 # osobne ucha dolnego rzędu (między nimi miejsce na półki wydechu)
+            if x0 < x < x1:
+                adds.append(L.xz_prism(L.circle_hull([(x, z, 9.4), (x, 268.0, 11.0)]), MI_Y0, MI_Y0 + t))
     for (x, z) in MI_HALF:                                                      # otwarte ucha przy szpilkach wydechu
         gx = min((q for g in MI_GROUPS for q in g), key=lambda q: abs(q - x))
         d = 1.0 if gx in [g[0] for g in MI_GROUPS] else -1.0                    # kierunek ku środkowi grupy
-        ear = L.xz_prism(L.circle_hull([(x, z, 11.0), (x + d * 16.0, z, 11.0)]), MI_Y0, MI_Y0 + t)
-        adds.append(L.cut(ear, L.box(*sorted((x - d * 2.0, x - d * 30.0)), MI_Y0 - 1.0, MI_Y0 + t + 1.0, z - 20.0, z + 20.0)))
+        adds.append(L.xz_prism(L.circle_hull([(x, z, 11.0), (x + d * 16.0, z, 11.0)]), MI_Y0, MI_SEAT_Y))
         cuts.append(L.cyl("Y", 10.0, 40.0, (x, MI_Y0 - 1.0, z)))
-        cuts.append(L.cyl("Y", 19.0, 40.0, (x, MI_Y0 + t, z)))                  # miejsce na tulejkę LKS100150L
+        cuts.append(L.cyl("Y", 19.0, 40.0, (x, MI_SEAT_Y, z)))                  # miejsce na tulejkę LKS100150L i nakrętkę
     for (x, z) in MI_LOWER:
         adds.append(L.cyl("Y", 20.0, MI_SEAT_Y - MI_Y0, (x, MI_Y0, z)))
         cuts.append(L.cyl("Y", 9.0, 60.0, (x, MI_Y0 - 1.0, z)))
@@ -261,6 +263,7 @@ def inlet_manifold():
     adds.append(L.cyl("X", 27.0, 12.0, (x0 - 6.0, 128.0, 428.0)))
     adds.append(L.cyl("X", 23.0, 5.0, (x0 - 11.0, 128.0, 428.0)))
     adds.append(L.box(-26.0, 6.0, 97.0, 120.0, 366.0, 376.0))
+    cuts += X.flange_clearance(1.0, MI_Y0 - 1.0, MI_SEAT_Y + 1.0)               # szczelina 1 mm do kołnierzy kolektora wydechowego
     out = L.fuse(*adds)
     cuts += [_plenum(MI_WALL), _hood(MI_WALL)]
     cuts.append(L.box(-40.0, 42.0, 106.0, 150.0, 440.0, 455.0))                 # przelot czerpnia → komora

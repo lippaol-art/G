@@ -4,8 +4,8 @@ Techniczna rekonstrukcja konkretnego egzemplarza: Freelander I, rok modelowy 199
 kierownica po lewej stronie (LHD), silnik 2.0 L-Series (20T2N), skrzynia manualna PG1, fabryczna klimatyzacja,
 ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka materiałowa szara.
 
-> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (226 typów części, 552 instancji – w tym
-> 176 złączy z gwintem, 134 zespoły demontażowe, kinematyka, kontrola kolizji dwiema metodami: 0 kolizji w 60 położeniach wału),
+> **Stan uczciwie:** gotowy jest model parametryczny **silnika L-Series** (228 typów części, 567 instancji – w tym
+> 182 złącza z gwintem, 136 zespołów demontażowych, kinematyka, kontrola kolizji dwiema metodami: 0 kolizji w 60 położeniach wału),
 > lista części całego pojazdu z katalogu (2 770 pozycji w 28 systemach – lokalnie)
 > oraz przeglądarka 3D z demontażem. **Wszystkie bryły mają status D** (wymiary w większości założone), bo nie ma
 > legalnie dostępnej dokumentacji fabrycznej z wymiarami. Nadwozie, skrzynia, zawieszenie, hamulce, instalacja
@@ -19,7 +19,7 @@ ABS i szyberdach (uszkodzony), oryginalne felgi, nadwozie szare, tapicerka mater
 
 ![Przeglądarka – widok rozstrzelony, kolory statusu QA](DOCUMENTATION/img/viewer_exploded_status.png)
 
-Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): kolektor wydechowy, EGR, turbosprężarka,
+Osprzęt silnika jeszcze bez geometrii (świadomie, zamiast brył-zastępników): EGR, turbosprężarka,
 płaszcz wodny głowicy i węże chłodzenia, szyna paliwowa, alternator, rozrusznik, napęd osprzętu – lista w [ENGINE/README.md](ENGINE/README.md).
 
 ## Uruchomienie na Windows (bez instalacji)
@@ -51,7 +51,7 @@ Otwarcie `index.html` bezpośrednio z dysku nie zadziała – przeglądarki blok
 |---|---|
 | `DATABASE/` | dane źródłowe (JSON) i narzędzia: systemy, specyfikacja, materiały, ekstrakcja katalogu, baza SQLite |
 | `ENGINE/` | podprojekt silnika L-Series: parametry CAD, generator modelu, lista części silnika, symulacja kinematyki |
-| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (9,8 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (226 brył STEP) generowany lokalnie |
+| `MODELS_3D/engine_l_series/` | wynik: `engine_l_series.glb` (10,0 MB, kompresja meshopt), `manifest.json`, `interference_report.json`; `step/` (228 brył STEP) generowany lokalnie |
 | `GAME/` | przeglądarka/symulator (HTML + JavaScript, three.js w `vendor/`), serwer PowerShell |
 | `SOURCES/` | katalog źródeł (`sources_catalog.json`, 57 pozycji), skrypt pobierania, pliki z licencją pozwalającą na redystrybucję |
 | `REFERENCE_PHOTOS/` | zdjęcia referencyjne z Wikimedia Commons (wolne licencje, z atrybucją) |

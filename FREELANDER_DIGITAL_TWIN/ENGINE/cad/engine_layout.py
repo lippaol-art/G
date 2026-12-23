@@ -276,6 +276,9 @@ PORT_MID_DX = {"IN": 25.5, "EX": 27.0}   # x punktu środkowego osi kanału wzgl
 PORT_Z = {"IN": HEAD_Z0 + 48.0, "EX": HEAD_Z0 + 35.0}   # wysokość osi wylotu: wydech 13 mm niżej (zdjęcie uszczelki – D)
 MANIFOLD_TAP_Z = (HEAD_Z0 + 16.0, HEAD_Z0 + 62.0)       # wysokość dolnego i górnego rzędu gwintów M8 – D
 PORT_MOUTH = {"IN": (34.0, 27.0, 9.0), "EX": (29.0, 21.0, 7.0)}  # wylot w ścianie: szer. (x), wys. (z), promień naroży – D
+MANIFOLD_Y = HEAD_HW + 2.0                # przylga kolektorów na głowicy (y)
+MANIFOLD_GASKET_T = 1.5                  # grubość uszczelki LKJ100790 – D
+MANIFOLD_SEAT_T = 14.0                   # grubość obu kolektorów w miejscu tulejek LKS100150L (wspólna płaszczyzna oparcia) – D
 MANIFOLD_FACE = (-214.0, 214.0, HEAD_Z0 + 7.5, HEAD_Z0 + 73.5)  # obrobiona przylga kolektorów na ścianie +Y (x0, x1, z0, z1)
 MANIFOLD_TAP = 16.0                      # głębokość gwintu M8 w głowicy – D
 # 12 mocowań (katalog Rimmer, C: dolot – 4 śruby FT108301ML + 2 szpilki TE108101L z nakrętkami FN108046; wydech –

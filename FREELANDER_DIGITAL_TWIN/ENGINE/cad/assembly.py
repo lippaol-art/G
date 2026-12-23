@@ -31,6 +31,7 @@ import fasteners as F
 import parts_aux as A
 import parts_core as C
 import parts_cover as V
+import parts_exhaust as X
 import parts_head as H
 import parts_intake as N
 import parts_lube as P
@@ -48,8 +49,8 @@ PENDING = [
     ("COOL", "Płaszcz wodny głowicy, przewody i węże (górny, dolny, nagrzewnicy, odpowietrzenia), część wspornikowa obudowy pompy "
              "pod osprzęt – w opracowaniu (zamodelowane: płaszcz wodny bloku, zespół pompy cieczy z obudową, pokrywą, pierścieniami "
              "i śrubami, króciec wylotu z uszczelką, termostat w pokrywie chłodnicy oleju)."),
-    ("AIRX", "Kolektor wydechowy z tulejkami, zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, "
-             "chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektor dolotowy, kanał dolotowy, "
+    ("AIRX", "Zawór i chłodnica EGR, turbosprężarka z przewodami oleju, wspornik kanału dolotowego, "
+             "chłodnica powietrza, filtr i przewody powietrza – w opracowaniu (zamodelowane: kolektory dolotowy i wydechowy, kanał dolotowy, "
              "uszczelki, przewód dolotowy, odpowietrzenie skrzyni korbowej)."),
     ("FUEL", "Szyna paliwowa z przewodami zasilania i powrotu (rurka przelewu MSP100840L kończy się swobodnie, króćce pompy są "
              "niepodłączone) – w opracowaniu."),
@@ -1116,7 +1117,7 @@ def _intake():
     scr, studs = N.manifold_fix_frames()
     ms = fastener("FT108301ML", "kolektor dolotowy do głowicy")
     for i, (o, d) in enumerate(scr, 1):
-        inst(f"AIR.INMANIFOLD.SCREW{i}", ms, "U-INMANIFOLD-FIX", head_frame(o, d), mates=["ENG.HEAD", "AIR.INMANIFOLD"])
+        inst(f"AIR.INMANIFOLD.SCREW{i}", ms, "U-INMANIFOLD-FIX", head_frame(o, d), mates=["ENG.HEAD", "AIR.INMANIFOLD"], bom_use="screw, manifold to head")
     part("stud_te108101l", lambda: F.stud(8.0, 50.0, N.STUD_SET), probe=(3.2, -N.STUD_SET, 50.0 - N.STUD_SET),
          name_pl="Szpilka M8×50 kolektora (TE108101L)", name_en="Manifold stud M8x50", part_no="TE108101L", material="steel",
          reason="Numer i ilość (B: 2 dla dolotu, 4 dla wydechu); M8×50 z dekodera numeru (założenie „długość × 5”) – D.",
@@ -1124,9 +1125,10 @@ def _intake():
     part("nut_fn108046", lambda: F.flange_nut(8.0), name_pl="Nakrętka M8 z kołnierzem (FN108046)", name_en="Flange nut M8", part_no="FN108046",
          material="steel_dark", reason="Numer i ilość (B); M8 z dekodera, kształt wg DIN 6923 – D.", function_pl="Dociska kolektor na szpilce.")
     for i, (x, z) in enumerate(studs, 1):
-        inst(f"AIR.INMANIFOLD.STUD{i}", "stud_te108101l", "U-MANIFOLDSTUDS", frame((x, N.MF_Y0, z), (0, 1, 0)), mates=["ENG.HEAD"])
+        inst(f"AIR.INMANIFOLD.STUD{i}", "stud_te108101l", "U-MANIFOLDSTUDS", frame((x, N.MF_Y0, z), (0, 1, 0)), mates=["ENG.HEAD"],
+             bom_use="stud, manifold to head")
         inst(f"AIR.INMANIFOLD.NUT{i}", "nut_fn108046", "U-INMANIFOLD-FIX", frame((x, N.MI_SEAT_Y, z), (0, 1, 0)),
-             mates=[f"AIR.INMANIFOLD.STUD{i}", "AIR.INMANIFOLD"])
+             mates=[f"AIR.INMANIFOLD.STUD{i}", "AIR.INMANIFOLD"], bom_use="nut, manifold to head")
     note = "Numeru brak w wykazie części silnika z katalogu Rimmer – numer z kart katalogu JLR Classic i ofert sprzedawców."
     part("duct_gasket", N.duct_gasket, name_pl="Uszczelka kanału dolotowego i EGR", name_en="Gasket, inlet duct", part_no="WAL100120", material="composite",
          system="AIRX", bom_note=note, reason="Numer – sprzedawcy (C); proporcje ze zdjęcia (C), skala z założonej średnicy otworów śrub 9,0 mm – D.",
@@ -1168,6 +1170,35 @@ def _intake():
 
 
 # ----------------------------------------------------------------------------------------------
+# Wydech: kolektor ERR6154 na wspólnej uszczelce kolektorów
+# ----------------------------------------------------------------------------------------------
+def _exhaust():
+    part("exhaust_manifold", X.exhaust_manifold, name_pl="Kolektor wydechowy", name_en="Exhaust manifold", part_no="ERR6154", material="cast_iron_exhaust",
+         reason="Numer (B); układ odczytany z rysunku JLR EABYHC1A przez nałożenie rzutu modelu na rysunek: 3 kołnierze (1/2/1), rura zbiorcza z tyłu, "
+                "kołnierz turbosprężarki przy skrzyni biegów z przylgą do góry, króciec EGR, 2 listwy z otworami i 2 półki o nieustalonym przeznaczeniu (C); "
+                "wymiary ±3 mm w płaszczyźnie kołnierzy, ±10 mm w głębokości, grubość ścianek założona – D.",
+         function_pl="Zbiera spaliny z 4 cylindrów i prowadzi je do turbosprężarki; króciec pośrodku oddaje część spalin do układu EGR.",
+         material_source="ZAŁOŻENIE: żeliwo (kształt odlewu na rysunku)")
+    inst("AIR.EXMANIFOLD", "exhaust_manifold", "U-EXMANIFOLD")
+    part("manifold_spacer", X.manifold_spacer, name_pl="Tulejka pod nakrętkę szpilki kolektorów", name_en="Spacer, manifold nut and stud", part_no="LKS100150L",
+         material="steel", reason="Numer i ilość 4 (B); opis katalogu JLR „Spacer-exhaust manifold stud nut” (C); ⌀18 × 10 mm dobrane do długości szpilki M8×50 – D.",
+         function_pl="Przenosi docisk nakrętki jednocześnie na ucho kolektora dolotowego i kołnierz kolektora wydechowego.")
+    studs, screws = X.manifold_fix_frames()
+    ys, h = X.XM_Y0 + X.XM_T, X.SPACER[2]
+    for i, (x, z) in enumerate(studs, 1):
+        inst(f"AIR.EXMANIFOLD.STUD{i}", "stud_te108101l", "U-MANIFOLDSTUDS", frame((x, N.MF_Y0, z), (0, 1, 0)), mates=["ENG.HEAD"],
+             bom_use="stud, manifold to cylinder head")
+        inst(f"AIR.EXMANIFOLD.SPACER{i}", "manifold_spacer", "U-EXMANIFOLD-FIX", frame((x, ys, z), (0, 1, 0)),
+             mates=[f"AIR.EXMANIFOLD.STUD{i}", "AIR.EXMANIFOLD", "AIR.INMANIFOLD"])
+        inst(f"AIR.EXMANIFOLD.NUT{i}", "nut_fn108046", "U-EXMANIFOLD-FIX", frame((x, ys + h, z), (0, 1, 0)),
+             mates=[f"AIR.EXMANIFOLD.STUD{i}", f"AIR.EXMANIFOLD.SPACER{i}"], bom_use="nut, manifold to cylinder head")
+    es = fastener("FT108301ML", "kolektor wydechowy (uszy skrajnych kołnierzy) do głowicy")
+    for i, (x, z) in enumerate(screws, 1):
+        inst(f"AIR.EXMANIFOLD.SCREW{i}", es, "U-EXMANIFOLD-FIX", head_frame((x, ys, z), (0, -1, 0)), mates=["ENG.HEAD", "AIR.EXMANIFOLD"],
+             bom_use="screw, manifold to cylinder head")
+
+
+# ----------------------------------------------------------------------------------------------
 # Jednostki demontażu (kolejność logiczna – D)
 # ----------------------------------------------------------------------------------------------
 def _units():
@@ -1177,10 +1208,13 @@ def _units():
     unit("U-BREATHER", "Przewód odpowietrzenia z opaskami i zaworem podciśnienia", ["U-ENGINECOVER"], explode=(70, 90, 170))
     unit("U-DUCT-SCREWS", "Śruby kanału dolotowego", ["U-ENGINECOVER"], explode=(0, -60, 200))
     unit("U-DUCT", "Kanał dolotowy z uszczelką", ["U-DUCT-SCREWS", "U-INTAKEHOSE"], explode=(0, 0, 230))
-    unit("U-INMANIFOLD-FIX", "Śruby i nakrętki kolektora dolotowego", ["U-DUCT", "U-BREATHER"], explode=(0, 110, -40))
+    unit("U-EXMANIFOLD-FIX", "Nakrętki, tulejki i śruby kolektora wydechowego", explode=(0, 150, -30))
+    unit("U-EXMANIFOLD", "Kolektor wydechowy", ["U-EXMANIFOLD-FIX"], explode=(0, 300, -110),
+         note="W modelu listwy kolektora zasłaniają śruby kolektora dolotowego, dlatego wydechowy schodzi pierwszy (wniosek z geometrii – D).")
+    unit("U-INMANIFOLD-FIX", "Śruby i nakrętki kolektora dolotowego", ["U-DUCT", "U-BREATHER", "U-EXMANIFOLD"], explode=(0, 110, -40))
     unit("U-INMANIFOLD", "Kolektor dolotowy", ["U-INMANIFOLD-FIX", "U-DUCT", "U-BREATHER", "U-ENGINECOVER"], explode=(0, 230, 40))
-    unit("U-MANIFOLDGASKET", "Uszczelka kolektorów", ["U-INMANIFOLD"], explode=(0, 120, 0))
-    unit("U-MANIFOLDSTUDS", "Szpilki kolektora dolotowego", ["U-MANIFOLDGASKET"], explode=(0, 60, 0))
+    unit("U-MANIFOLDGASKET", "Uszczelka kolektorów", ["U-INMANIFOLD", "U-EXMANIFOLD"], explode=(0, 120, 0))
+    unit("U-MANIFOLDSTUDS", "Szpilki kolektorów", ["U-MANIFOLDGASKET"], explode=(0, 60, 0))
     unit("U-FILLERCAP", "Korek wlewu oleju", ["U-ENGINECOVER"], explode=(0, 0, 150))
     unit("U-CAMCOVER-BOLTS", "Śruby pokrywy wałka", ["U-ENGINECOVER", "U-DUCT", "U-BREATHER"], explode=(0, 0, 130))
     unit("U-CAMCOVER", "Pokrywa wałka z uszczelką", ["U-CAMCOVER-BOLTS", "U-FILLERCAP", "U-BREATHER", "U-DUCT"], explode=(0, 0, 100))
@@ -1307,6 +1341,7 @@ def build():
     _lube()
     _cool()
     _intake()
+    _exhaust()
     _units()
     _finish_fastener_functions()
     ids = set()
@@ -1426,7 +1461,7 @@ def get_shape(key, cache_dir=None, reuse=False, rebuild=(), src_hash=None):
 
 
 _HEAVY_FIRST = ["cyl_block", "cyl_head", "crankshaft", "ring_gear", "oil_pump_housing", "flywheel", "cam_carrier", "camshaft",
-                "engine_cover", "timing_belt_front", "timing_belt_rear", "oil_sump", "intake_duct", "inlet_manifold", "head_gasket", "cam_cover", "glow_plug"]
+                "engine_cover", "timing_belt_front", "timing_belt_rear", "oil_sump", "intake_duct", "inlet_manifold", "exhaust_manifold", "head_gasket", "cam_cover", "glow_plug"]
 
 
 def _build_one(args):

@@ -70,7 +70,7 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 | Lista części pojazdu z katalogu: 2 770 pozycji, 28 systemów, deterministyczne ID `FL-<SYSTEM>-<HEX>`, dopasowanie do egzemplarza z uzasadnieniem | lokalnie (`DATABASE/build/`), w repo narzędzia i liczby; dopasowanie: 2 548 pasuje, 192 opcja niepotwierdzona, 13 niejednoznaczne źródło, 9 wymaga numeru silnika, 8 wymaga VIN |
 | Lista części silnika: 341 pozycji z numerami oryginalnymi i stronami katalogu | `ENGINE/data/engine_bom_l_series.json` |
 | Specyfikacja ze statusami i źródłami | `DATABASE/data/specs.json` → [SPECIFICATIONS.md](SPECIFICATIONS.md) |
-| Model parametryczny silnika: 226 typów części (bryły STEP generowane lokalnie), 552 instancji (176 złączy z gwintem helikalnym), 134 zespoły demontażowe z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych (dwie metody, także pary złączone) i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **224 typy status D, 2 status C** |
+| Model parametryczny silnika: 228 typów części (bryły STEP generowane lokalnie), 567 instancji (182 złącza z gwintem helikalnym), 136 zespołów demontażowych z zależnościami, kinematyka, kontrola kolizji statycznych/ruchomych (dwie metody, także pary złączone) i grubości ścianek głowicy oraz bloku (płaszcz wodny) | `MODELS_3D/engine_l_series/` – **226 typów status D, 2 status C** |
 | Baza SQLite (systemy, źródła, specyfikacja, BOM, numery, części CAD, zespoły, zależności, instancje, parametry) | `DATABASE/build/freelander.sqlite` (generowana) |
 | Przeglądarka/symulator 3D dla Windows | `START_WINDOWS.bat` → `GAME/` |
 | Symulacja kinematyki 720° (tłoki, prędkości, wznios zaworów) | `ENGINE/sim/` – status D (długość korbowodu i krzywki założone) |
@@ -80,7 +80,7 @@ rekonstrukcji od zera po zdobyciu danych (pomiary, zdjęcia, dokumentacja).
 
 Nadwozie i jego elementy, wnętrze, drzwi, szyby, szyberdach, oświetlenie, skrzynia PG1, IRD, wał napędowy z VCU,
 tylny most, półosie, zawieszenie przednie i tylne, układ kierowniczy, hamulce, ABS, klimatyzacja, ogrzewanie,
-koła, instalacja elektryczna (przewody), a w silniku: wnętrze pompy wtryskowej, kolektor wydechowy, EGR, turbosprężarka,
+koła, instalacja elektryczna (przewody), a w silniku: wnętrze pompy wtryskowej, EGR, turbosprężarka,
 alternator, rozrusznik, pompa wspomagania i sprężarka klimatyzacji z napędem, czujniki, wiązki, szyna paliwowa,
 przewody chłodzące, chłodnica powietrza.
 Liczby pozycji katalogowych na system: [QA_STATUS.md](QA_STATUS.md).

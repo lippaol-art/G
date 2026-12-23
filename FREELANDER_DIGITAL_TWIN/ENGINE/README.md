@@ -14,18 +14,18 @@ Osobny podprojekt silnika. Systemy: 2 `ENG`, 3 `FUEL`, 4 `LUB`, 5 `COOL`, 6 `AIR
 | `cad/check_interference.py` | kontrola złożenia → `MODELS_3D/engine_l_series/interference_report.json` |
 | `cad/mesh_check.py` | druga, niezależna metoda kontroli części wspólnych: siatki i biblioteka [Manifold](https://github.com/elalish/manifold) (`manifold3d`, Apache-2.0) |
 | `cad/build_engine.py` | GLB z hierarchią węzłów + manifest; z `--step` także lokalne pliki STEP (poza repozytorium); objętości z całkowania o dokładności 10⁻⁶ (domyślne `Volume()` myliło się do 10⁻³ przy powierzchniach B-spline) |
-| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 45,4 → 9,8 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne int16 ≤ 0,06°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
+| `cad/glb_meshopt.mjs` | kompresja GLB (EXT_meshopt_compression + KHR_mesh_quantization, Node.js): 46,3 → 10,0 MB; pozycje float32, zmierzony błąd ≤ 0,00195 mm, normalne int16 ≤ 0,06°; wynik dekodowany i sprawdzany dekoderem przeglądarki; `--decode` daje zwykły GLB dla innych narzędzi |
 | `cad/vendor/meshopt_encoder.mjs` | koder meshoptimizer 1.3.0 (MIT, licencja w `LICENSE_meshoptimizer.md`) |
 | `data/engine_bom_l_series.json` | 341 pozycji listy części silnika z katalogu Rimmer (numery LR, ilości, strona, dopasowanie do MY1999) |
 | `sim/kinematics.py` | kinematyka tłok–korbowód–wał i wzniosy zaworów (te same wzory co animacja w przeglądarce) |
 | `sim/out/kinematics_720.csv` | wynik: 1440 wierszy (krok 0,5° OWK), położenie i prędkość tłoków, wzniosy zaworów |
 
-Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 226 siatek w typach części, 3,46 mln trójkątów
-w scenie, GLB 9,8 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
+Wynik CAD: `MODELS_3D/engine_l_series/` (`engine_l_series.glb` – 228 siatek w typach części, 3,60 mln trójkątów
+w scenie, GLB 10,0 MB; `manifest.json`, `interference_report.json`; `step/*.step` tylko lokalnie). Siatki
 z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,25 rad; normalne do cieniowania są liczone z powierzchni CAD, nie z trójkątów; bryły dokładne są w plikach STEP. Tabela parametrów i statusy części: `DOCUMENTATION/SPECIFICATIONS.md`,
 `DOCUMENTATION/QA_STATUS.md` (generowane).
 
-## Co jest zamodelowane (226 typów części, 552 instancji, 134 zespoły demontażu)
+## Co jest zamodelowane (228 typów części, 567 instancji, 136 zespołów demontażu)
 
 * **Blok i dół silnika:** blok z kanałami olejowymi, zaślepkami i kołkami, 5 pokryw łożysk głównych (wycięcia pod
   noski panewek, gniazda języczków półpierścieni), 10 panewek głównych, 2 półpierścienie oporowe, wał korbowy
@@ -47,6 +47,10 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
 * **Dolot i odpowietrzenie:** uszczelka kolektorów LKJ100790, kolektor dolotowy LKB106700L z komorą nad kanałami,
   kanał LKB106420L nad pokrywą wałka z uszczelką WAL100120, przewód PNH101720 od chłodnicy powietrza (początek),
   przewód odpowietrzenia ERR6161 i zawór regulacji podciśnienia LLN100140L.
+* **Kolektor wydechowy** ERR6154 (żeliwo): trzy kołnierze (1 / 2 / 1 okno), rura zbiorcza za głowicą, kołnierz
+  turbosprężarki przy skrzyni biegów z przylgą do góry, króciec EGR w połowie długości, listwy i półki jak na rysunku;
+  4 szpilki TE108101L z tulejkami LKS100150L i nakrętkami FN108046 oraz 2 śruby FT108301ML. Tulejka i nakrętka
+  dociskają jednocześnie ucho kolektora dolotowego i kołnierz wydechowego. Najcieńsza ścianka 3,3 mm.
 * **Rozrząd paskowy:** przód – koło wału z wpustem, koło wałka z tłumikiem, napinacz ze sprężyną skrętną, rolka
   prowadząca, pasek, koło pasowe z tłumikiem, osłony; tył (napęd pompy) – piasta i koło wałka, koło pompy,
   napinacz, pasek, osłony.
@@ -68,28 +72,28 @@ z tolerancją 0,0012 × przekątna części, w granicach 0,02–0,08 mm, kąt 0,
   przelot obudowa–blok), pokrywa tylna PEN100440L z osiowym króćcem wlotu i 4 żebrami, 5 śrub 4378449 (M6×25 – C).
   W bloku: 3 nadlewy z gwintami M8 i nadlew przelotu ⌀12 do płaszcza wodnego. Kształty pompy i pokrywy wg zdjęć
   w katalogu (C), położenie i wymiary – D (szczegóły w „Znane niepewności”).
-* **Złącza:** 176 instancji śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
+* **Złącza:** 182 instancje śrub, wkrętów, szpilek i korków z gwintem helikalnym; rdzeń każdego złącza jest
   sprawdzany względem otworów (etap `probe`), a gwint musi zazębiać się z częścią, w którą śruba wchodzi (etap `mesh`).
 
 **Celowo nie zamodelowane (zapisane w manifeście jako `pending_systems`):** płaszcz wodny głowicy, przewody i węże,
-część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); kolektor wydechowy, EGR, turbosprężarka, wspornik kanału
+część wspornikowa obudowy pompy cieczy pod osprzęt (COOL); EGR, turbosprężarka, wspornik kanału
 dolotowego, chłodnica powietrza, filtr powietrza (AIRX); szyna paliwowa z przewodami (FUEL); alternator z pompą
 podciśnienia, rozrusznik, czujniki (ELEC); napęd osprzętu, pompa wspomagania, sprężarka klimatyzacji, łapy silnika. Wcześniejsze obwiednie
 tych zespołów usunięto, bo nie odpowiadały budowie części.
 
-**Statusy QA typów części: 224 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
+**Statusy QA typów części: 226 D, 2 C, brak A i B.** Średnica cylindra i skok są potwierdzone (B), ale kształty
 i większość wymiarów części to założenia rekonstrukcyjne – nie ma legalnie dostępnych rysunków producenta.
 
 ## Kontrola złożenia (`check_interference.py`, ok. 8 min na 4 rdzeniach)
 
 | Etap | Co sprawdza | Ostatni wynik |
 |---|---|---|
-| budowa brył | każda bryła poprawna w OpenCascade i bez szczelin na krawędziach (największa tolerancja krawędzi ≤ 0,01 mm) | 0 niepoprawnych, 0 szczelin ponad próg (226 typów części) |
-| `static` | wszystkie pary instancji niezadeklarowane jako złączone (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji (1 746 par) |
-| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (176 złączy) |
-| `mates` | pary złączone bez gwintu (łożyska, wciski, uszczelki, węże na króćcach, pasek–koło) na bryłach CAD; dozwolone tylko zamierzone dociski wypisane w kodzie z górną granicą objętości (pasek na kole, warga uszczelniacza zaworu, ściśnięta guma) | 0 niezamierzonych części wspólnych (194 pary) |
+| budowa brył | każda bryła poprawna w OpenCascade i bez szczelin na krawędziach (największa tolerancja krawędzi ≤ 0,01 mm) | 0 niepoprawnych, 0 szczelin ponad próg (228 typów części) |
+| `static` | wszystkie pary instancji niezadeklarowane jako złączone (z wstępnym odrzuceniem po gabarytach) w położeniu θ = 0; część wspólna > 0,5 mm³ = kolizja | 0 kolizji (1 778 par) |
+| `probe` | rdzeń trzpienia każdej śruby/szpilki/korka (walec 0,8·d) musi leżeć w otworach – wykrywa za długie śruby i przesunięte otwory | 0 niezgodności (182 złącza) |
+| `mates` | pary złączone bez gwintu (łożyska, wciski, uszczelki, węże na króćcach, pasek–koło) na bryłach CAD; dozwolone tylko zamierzone dociski wypisane w kodzie z górną granicą objętości (pasek na kole, warga uszczelniacza zaworu, ściśnięta guma) | 0 niezamierzonych części wspólnych (202 pary) |
 | `moving` | wał, tłoki, korbowody, rolki 0…330°, zawory i popychacze 0…690° co 30° oraz GMP przepłukania −15…+15° | 0 kolizji (10 012 par w 60 położeniach; to samo położenie względne liczone raz) |
-| `mesh` | druga metoda (siatki 0,02 mm, `mesh_check.py`): wszystkie pary z etapów `static`, `mates` i `moving` jeszcze raz, do tego łby śrub względem części złączonych i zazębienie gwintu każdej śruby; część wspólna > 0,5 mm³ o średniej grubości > 0,12 mm = błąd | 0 kolizji (2 388 par i 6 729 położeń ruchu); 176 z 176 złączy trafia w gwint |
+| `mesh` | druga metoda (siatki 0,02 mm, `mesh_check.py`): wszystkie pary z etapów `static`, `mates` i `moving` jeszcze raz, do tego łby śrub względem części złączonych i zazębienie gwintu każdej śruby; część wspólna > 0,5 mm³ o średniej grubości > 0,12 mm = błąd | 0 kolizji (2 444 pary i 6 729 położeń ruchu); 182 z 182 złączy trafia w gwint |
 | `walls` | minimalne ścianki w głowicy między wnękami (kanały, gniazda zaworów i popychaczy, prowadnice, otwory wtryskiwaczy, świec, śrub) oraz w bloku między płaszczem wodnym a cylindrami, gwintami, kanałami oleju, gniazdami i obrysem zewnętrznym, a także gwinty obudowy pompy cieczy względem spływu oleju i gwintu śruby głowicy; błąd < 1,5 mm, uwaga < 2,5 mm | 769 par, 0 błędów; głowica: najcieńsza 2,106 mm (PORT.1.IN – HBOLT.4), 12 uwag 2,106–2,256 mm; blok: najcieńsza 2,625 mm (JACKET – HEADFEED) |
 
 Sprężyna zaworu: najmniejsza długość pracy 29,0 mm, długość zblokowana 27,0 mm – zapas 2,0 mm.
@@ -206,6 +210,13 @@ przylgi (położenie liczone od szerokości bloku zamiast głowicy).
   uszczelka WAL100120 – proporcje ze zdjęcia, skala z założonego otworu ⌀9; rurka bagnetu – rysunek EABYDA1A i zdjęcie
   silnika z [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L_Series.jpg) (domena publiczna); żółty korek
   LQC100270L – to samo zdjęcie (katalog JLR podaje też czarny LQC100190L; wariant zależy od numeru silnika);
+* **kolektor wydechowy ERR6154 (układ C, wymiary D).** Kształt odczytano z rysunku JLR EABYHC1A; rysunek jest odwrócony
+  „do góry nogami”, a skalę daje rozstaw skrajnych okien na uszczelce LKJ100790 (326 mm). Szacowana dokładność to
+  ±2–3 mm w płaszczyźnie kołnierzy i ±10 mm w głębokości. Nie potwierdzone:
+  * położenie środkowej pary okien – na rysunku kolektora jest przesunięte o 8,5 mm względem uszczelki; przyjęto uszczelkę;
+  * pochylenie kołnierza turbosprężarki (w modelu poziomy) i układ jego trzech śrub;
+  * do czego służą dwie listwy z otworami na wprost śrub dolotu i dwie półki przy skrajnych kołnierzach;
+  * krawędź półki odsunięto o 3 mm od rysunku, bo w modelu dotykała nadlewu śruby kolektora dolotowego;
 * **uszczelki jako źródło wymiarów (C):** rozstaw cylindrów 93 mm z 3 zdjęć uszczelek pod głowicę (92,46–93,00 mm
   przy średnicy otworów 85,5 mm, [Ajusa 10101510](https://spareto.com/products/ajusa-gasket-cylinder-head/10101510):
   420 × 152 × 1,2 mm), obrys głowicy i położenie wtryskiwaczy z uszczelek

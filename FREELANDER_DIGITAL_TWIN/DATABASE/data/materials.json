@@ -7,6 +7,7 @@
  ],
  "classes": {
   "cast_iron":  {"name_pl": "Żeliwo (gatunek nieustalony)", "properties": null, "properties_status": "E"},
+  "cast_iron_exhaust": {"name_pl": "Żeliwo części gorących: kolektor wydechowy, obudowa turbiny (gatunek nieustalony; brunatny kolor – tylko wizualizacja)", "properties": null, "properties_status": "E"},
   "aluminium":  {"name_pl": "Stop aluminium (gatunek nieustalony)", "properties": null, "properties_status": "E"},
   "steel":      {"name_pl": "Stal (gatunek nieustalony)", "properties": null, "properties_status": "E"},
   "steel_dark": {"name_pl": "Stal – elementy złączne (klasa wytrzymałości i powłoka nieustalone; ciemny kolor – tylko wizualizacja)", "properties": null, "properties_status": "E"},
